@@ -48,7 +48,7 @@ export function buildCategoryGallery(scene, config) {
   const doorInteractables = [];
   const doorControllers = [];
 
-  addGalleryFloor(group, width, depth, materials);
+  const floorMesh = addGalleryFloor(group, width, depth, materials);
   addVaultAndSkylight(group, width, depth, bayCount, materials);
 
   // Pair authors along W and E walls from South to North
@@ -152,7 +152,6 @@ export function buildCategoryGallery(scene, config) {
         rotationY: 0,
       });
       group.add(bench.group);
-      segments.push(...bench.colliderSegments);
     }
   }
 
@@ -165,6 +164,7 @@ export function buildCategoryGallery(scene, config) {
 
   return {
     group,
+    floorMesh,
     slots: [],
     segments,
     triggers,
@@ -222,6 +222,7 @@ function addGalleryFloor(group, width, depth, materials) {
     strip.position.set(bx, 0.004, 0);
     group.add(strip);
   }
+  return floor;
 }
 
 function addVaultAndSkylight(group, width, depth, bayCount, materials) {
@@ -667,13 +668,6 @@ function buildNorthFocalWall(group, { width, depth, materials, segments }) {
   urn.position.set(0, 1.14, pedZ);
   urn.castShadow = true;
   group.add(urn);
-
-  segments.push(
-    { ax: -0.62, az: fixedZ + 0.1, bx: 0.62, bz: fixedZ + 0.1 },
-    { ax: 0.62, az: fixedZ + 0.1, bx: 0.62, bz: fixedZ + 1.32 },
-    { ax: 0.62, az: fixedZ + 1.32, bx: -0.62, bz: fixedZ + 1.32 },
-    { ax: -0.62, az: fixedZ + 1.32, bx: -0.62, bz: fixedZ + 0.1 },
-  );
 
   // Luminous glazed North lunette window above WALL_H
   addEndLunette(group, width, fixedZ, rotY, materials, true);

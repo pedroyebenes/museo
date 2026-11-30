@@ -454,7 +454,9 @@ export function createCatalog({
     document.body.classList.add('catalog-open');
     panel.addEventListener('keydown', trapFocus);
     renderCategories();
-    searchInput.focus();
+    if (!document.body.classList.contains('is-touch')) {
+      searchInput.focus();
+    }
   }
 
   function close({ navigated = false, viaEscape = false } = {}) {

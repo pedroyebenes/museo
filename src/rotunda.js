@@ -57,10 +57,10 @@ export function buildRotundaShell(group, opts) {
   const segments = [];
   const triggers = [];
 
-  addFloor(group, radius, mats, quality);
+  const floorMesh = addFloor(group, radius, mats, quality);
   addFloorInlays(group, radius, mats, quality);
   addClerestoryAndDome(group, radius, height, mats, quality);
-  addColumns(group, radius, height, doors, mats, quality, segments);
+  addColumns(group, radius, height, doors, mats, quality);
   const doorControllers = [];
   const doorInteractables = buildCurvedWalls(
     group,
@@ -73,7 +73,7 @@ export function buildRotundaShell(group, opts) {
     doorControllers,
   );
 
-  return { segments, triggers, doorInteractables, doorControllers };
+  return { floorMesh, segments, triggers, doorInteractables, doorControllers };
 }
 
 function addFloor(group, radius, mats, quality) {
@@ -90,6 +90,7 @@ function addFloor(group, radius, mats, quality) {
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   group.add(floor);
+  return floor;
 }
 
 function addFloorInlays(group, radius, mats, quality) {
@@ -265,7 +266,7 @@ function addClerestoryAndDome(group, radius, height, mats, quality) {
   group.add(beam);
 }
 
-function addColumns(group, radius, height, doors, mats, quality, segments) {
+function addColumns(group, radius, height, doors, mats, quality) {
   const n = doors.length;
   if (n === 0) return;
 
@@ -325,15 +326,6 @@ function addColumns(group, radius, height, doors, mats, quality, segments) {
       abacus.position.set(pos.x, colH + 0.12, pos.z);
       abacus.rotation.y = facingYaw(angle);
       group.add(abacus);
-
-      // Compact square collision around plinth so player walks cleanly around columns
-      const rCol = 0.42;
-      segments.push(
-        { ax: pos.x - rCol, az: pos.z - rCol, bx: pos.x + rCol, bz: pos.z - rCol },
-        { ax: pos.x + rCol, az: pos.z - rCol, bx: pos.x + rCol, bz: pos.z + rCol },
-        { ax: pos.x + rCol, az: pos.z + rCol, bx: pos.x - rCol, bz: pos.z + rCol },
-        { ax: pos.x - rCol, az: pos.z + rCol, bx: pos.x - rCol, bz: pos.z - rCol },
-      );
     }
   }
 }

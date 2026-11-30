@@ -99,15 +99,7 @@ export function createMuseumBench({
   shadow.position.y = 0.006;
   group.add(shadow);
 
-  const colliderSegments = makeBoxColliderSegments(
-    x,
-    z,
-    length / 2 + 0.06,
-    depth / 2 + 0.06,
-    rotationY,
-  );
-
-  return { group, colliderSegments };
+  return { group, colliderSegments: [] };
 }
 
 /**
@@ -215,8 +207,6 @@ export function createArmillaryCenterpiece({ materials }) {
   baseShadow.position.y = 0.006;
   group.add(baseShadow);
 
-  const colliderSegments = makeOctagonColliderSegments(0, 0, 1.72);
-
   // 4 benches arranged diagonally around the centerpiece so pathways to portals remain wide open
   const benchRadius = 3.25;
   for (let i = 0; i < 4; i++) {
@@ -232,10 +222,9 @@ export function createArmillaryCenterpiece({ materials }) {
       rotationY: -angle,
     });
     group.add(bench.group);
-    colliderSegments.push(...bench.colliderSegments);
   }
 
-  return { group, colliderSegments };
+  return { group, colliderSegments: [] };
 }
 
 /**
@@ -309,40 +298,4 @@ export function createWallTrackLighting(
 
     group.add(fixture);
   }
-}
-
-function makeBoxColliderSegments(cx, cz, halfW, halfD, rotY) {
-  const cos = Math.cos(rotY);
-  const sin = Math.sin(rotY);
-  const local = [
-    [-halfW, -halfD],
-    [halfW, -halfD],
-    [halfW, halfD],
-    [-halfW, halfD],
-  ];
-  const world = local.map(([lx, lz]) => ({
-    x: cx + lx * cos + lz * sin,
-    z: cz - lx * sin + lz * cos,
-  }));
-  return [0, 1, 2, 3].map((i) => {
-    const a = world[i];
-    const b = world[(i + 1) % 4];
-    return { ax: a.x, az: a.z, bx: b.x, bz: b.z };
-  });
-}
-
-function makeOctagonColliderSegments(cx, cz, radius) {
-  const segs = [];
-  const sides = 8;
-  for (let i = 0; i < sides; i++) {
-    const a1 = (i / sides) * Math.PI * 2;
-    const a2 = ((i + 1) / sides) * Math.PI * 2;
-    segs.push({
-      ax: cx + Math.sin(a1) * radius,
-      az: cz - Math.cos(a1) * radius,
-      bx: cx + Math.sin(a2) * radius,
-      bz: cz - Math.cos(a2) * radius,
-    });
-  }
-  return segs;
 }

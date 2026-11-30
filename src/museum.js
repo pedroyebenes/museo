@@ -42,7 +42,7 @@ export function buildAuthorRoom(scene, config) {
 
   const materials = getAuthorRoomMaterials(author, categoryId);
 
-  const { segments, triggers, doorInteractables, doorControllers } = buildRoomShell(group, {
+  const { floorMesh, segments, triggers, doorInteractables, doorControllers } = buildRoomShell(group, {
     width,
     depth,
     height,
@@ -146,7 +146,6 @@ export function buildAuthorRoom(scene, config) {
       rotationY: 0,
     });
     group.add(bench.group);
-    segments.push(...bench.colliderSegments);
   }
 
   scene.add(group);
@@ -157,14 +156,18 @@ export function buildAuthorRoom(scene, config) {
     yaw: 0,
   };
 
+  const dimensions = { width, depth, height: height + 0.6, ceilingHeight: height };
+
   return {
     group,
+    floorMesh,
+    paintings,
     slots,
     segments,
     triggers,
     doorInteractables,
     doorControllers,
-    dimensions: { width, depth, height: height + 0.6, ceilingHeight: height },
+    dimensions,
     author,
     authorId,
     categoryId,
@@ -173,55 +176,86 @@ export function buildAuthorRoom(scene, config) {
       fromCategory: defaultSpawn,
       fromHub: defaultSpawn,
       initial: defaultSpawn,
-      ...buildPaintingSpawns(slots, paintings, width, depth, hasBench),
+      ...buildPaintingSpawns(slots, paintings, dimensions),
     },
   };
 }
 
-function buildPaintingSpawns(slots, paintings, roomWidth, roomDepth, hasBench) {
-  const spawns = {};
+export function computePaintingViewPose(slot, painting, roomDimensions = {}, aspect = 1.45) {
+  const roomWidth = roomDimensions.width ?? MIN_SIDE;
+  const roomDepth = roomDimensions.depth ?? MIN_SIDE;
+  const ceilingHeight = roomDimensions.ceilingHeight ?? roomDimensions.height ?? MIN_HEIGHT;
   const maxX = roomWidth / 2 - 0.85;
   const maxZ = roomDepth / 2 - 0.85;
   const tanHalfV = Math.tan((68 * Math.PI) / 360);
-  const tanHalfH = tanHalfV * 1.45;
+  const effectiveAspect = Math.max(
+    0.42,
+    Math.min(2.2, Number.isFinite(aspect) && aspect > 0 ? aspect : 1.45),
+  );
+  const tanHalfH = tanHalfV * effectiveAspect;
 
+  const dims = painting?.dimensions;
+  const w = dims?.width > 0 ? dims.width * 0.01 : 2.0;
+  const h = dims?.height > 0 ? dims.height * 0.01 : 2.0;
+  const idealDist = Math.max(
+    (h * 0.5) / (tanHalfV * 0.72),
+    (w * 0.5) / (tanHalfH * 0.82),
+  );
+  const viewDist = Math.max(0.95, Math.min(12.5, idealDist));
+
+  const pos = slot.position
+    .clone()
+    .add(slot.normal.clone().multiplyScalar(viewDist));
+  pos.x = Math.max(-maxX, Math.min(maxX, pos.x));
+  pos.z = Math.max(-maxZ, Math.min(maxZ, pos.z));
+  pos.y =
+    slot.position.y > 2.35
+      ? Math.max(DEFAULT_PAINTING_Y, Math.min(ceilingHeight - 0.55, slot.position.y - 0.65))
+      : DEFAULT_PAINTING_Y;
+
+  const actualDist = Math.hypot(pos.x - slot.position.x, pos.z - slot.position.z);
+  const dy = slot.position.y - pos.y;
+  const pitch =
+    Math.abs(dy) > 0.35
+      ? Math.max(-0.35, Math.min(Math.PI / 4, Math.atan2(dy, Math.max(0.8, actualDist))))
+      : 0;
+
+  const yaw = Math.atan2(slot.normal.x, slot.normal.z);
+  return { position: pos, yaw, pitch };
+}
+
+export function getOrderedPaintingEntries(slots = [], paintings = []) {
+  const entries = [];
+  for (let i = 0; i < paintings.length; i++) {
+    const slot = slots[i];
+    const painting = paintings[i];
+    if (!slot || !painting) continue;
+    entries.push({ painting, slot, index: i });
+  }
+  const sideOrder = { W: 0, N: 1, E: 2 };
+  entries.sort((a, b) => {
+    const sa = sideOrder[a.slot.side] ?? 3;
+    const sb = sideOrder[b.slot.side] ?? 3;
+    if (sa !== sb) return sa - sb;
+    if (a.slot.side === 'W') return b.slot.position.z - a.slot.position.z;
+    if (a.slot.side === 'N') return a.slot.position.x - b.slot.position.x;
+    if (a.slot.side === 'E') return a.slot.position.z - b.slot.position.z;
+    return a.index - b.index;
+  });
+  return entries;
+}
+
+function buildPaintingSpawns(slots, paintings, roomDimensions) {
+  const spawns = {};
   for (let i = 0; i < paintings.length; i++) {
     const slot = slots[i];
     if (!slot) continue;
-    const dims = paintings[i].dimensions;
-    const w = dims?.width > 0 ? dims.width * 0.01 : 2.0;
-    const h = dims?.height > 0 ? dims.height * 0.01 : 2.0;
-    const idealDist = Math.max(
-      (h * 0.5) / (tanHalfV * 0.72),
-      (w * 0.5) / (tanHalfH * 0.76),
+    spawns[`atPainting:${paintings[i].id}`] = computePaintingViewPose(
+      slot,
+      paintings[i],
+      roomDimensions,
+      1.45,
     );
-    const viewDist = Math.max(0.95, Math.min(12.5, idealDist));
-
-    const pos = slot.position
-      .clone()
-      .add(slot.normal.clone().multiplyScalar(viewDist));
-    pos.y = DEFAULT_PAINTING_Y;
-    pos.x = Math.max(-maxX, Math.min(maxX, pos.x));
-    pos.z = Math.max(-maxZ, Math.min(maxZ, pos.z));
-
-    // Keep spawn out of central bench footprint if present
-    if (hasBench && Math.abs(pos.x) < 1.5 && Math.abs(pos.z) < 0.82) {
-      if (Math.abs(slot.normal.z) > 0.5) {
-        pos.z = -0.92;
-      } else {
-        pos.x = Math.sign(pos.x || -slot.normal.x) * 1.56;
-      }
-    }
-
-    const actualDist = Math.hypot(pos.x - slot.position.x, pos.z - slot.position.z);
-    const dy = slot.position.y - pos.y;
-    const pitch =
-      Math.abs(dy) > 0.35
-        ? Math.max(-0.35, Math.min(Math.PI / 4, Math.atan2(dy, Math.max(0.8, actualDist))))
-        : 0;
-
-    const yaw = Math.atan2(slot.normal.x, slot.normal.z);
-    spawns[`atPainting:${paintings[i].id}`] = { position: pos, yaw, pitch };
   }
   return spawns;
 }

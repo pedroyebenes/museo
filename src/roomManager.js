@@ -1,4 +1,8 @@
-import { buildAuthorRoom } from './museum.js';
+import {
+  buildAuthorRoom,
+  computePaintingViewPose,
+  getOrderedPaintingEntries,
+} from './museum.js';
 import { buildHub } from './hub.js';
 import { buildCategoryGallery } from './galleryHall.js';
 import { placePaintingsProgressive } from './paintings.js';
@@ -315,8 +319,34 @@ export function createRoomManager({
     mat.dispose();
   }
 
+  function computeRoomPaintingPose(room, paintingId) {
+    if (!room || room.kind !== 'author' || !paintingId) return null;
+    const idx = (room.paintings || []).findIndex((p) => p.id === paintingId);
+    if (idx === -1) return null;
+    const slot = room.slots?.[idx];
+    const painting = room.paintings[idx];
+    if (!slot || !painting) return null;
+    const pose = computePaintingViewPose(
+      slot,
+      painting,
+      room.dimensions,
+      camera.aspect,
+    );
+    return { ...pose, painting };
+  }
+
   function placeAtSpawn(spawnKey, room) {
-    const pose = room.spawn[spawnKey] || room.spawn.initial;
+    let pose = null;
+    if (
+      typeof spawnKey === 'string' &&
+      spawnKey.startsWith('atPainting:') &&
+      room.kind === 'author'
+    ) {
+      pose = computeRoomPaintingPose(room, spawnKey.slice('atPainting:'.length));
+    }
+    if (!pose) {
+      pose = room.spawn[spawnKey] || room.spawn.initial;
+    }
     controls.setPose(pose);
   }
 
@@ -376,6 +406,29 @@ export function createRoomManager({
     return { kind: currentKind, authorId: currentAuthorId, categoryId: currentCategoryId };
   }
 
+  function getFloorMesh() {
+    return currentRoom?.floorMesh ?? null;
+  }
+
+  function getOrderedPaintings() {
+    if (currentRoom?.kind !== 'author') return [];
+    return getOrderedPaintingEntries(currentRoom.slots, currentRoom.paintings);
+  }
+
+  function getPaintingViewPose(paintingId) {
+    return computeRoomPaintingPose(currentRoom, paintingId);
+  }
+
+  function getExitDestination() {
+    if (currentKind === 'author' && currentCategoryId) {
+      return { kind: 'category', categoryId: currentCategoryId };
+    }
+    if (currentKind === 'category') {
+      return { kind: 'hub' };
+    }
+    return null;
+  }
+
   return {
     loadHub,
     loadCategory,
@@ -384,6 +437,10 @@ export function createRoomManager({
     prefetchAuthor,
     update,
     getInteractables,
+    getFloorMesh,
+    getOrderedPaintings,
+    getPaintingViewPose,
+    getExitDestination,
     isTransitioning,
     getRoomState,
   };

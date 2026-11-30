@@ -15,10 +15,41 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
   const favoriteBtn = document.getElementById('info-favorite');
   const reportBtn = document.getElementById('info-report');
   const inspectBtn = document.getElementById('info-inspect');
+  const expandBtn = document.getElementById('info-expand');
 
   let current = null;
   let currentKind = null;
   let suppressed = false;
+  let mobileExpanded = false;
+
+  function applyMobileExpandState() {
+    panel.classList.toggle('mobile-expanded', mobileExpanded);
+    panel.classList.toggle('mobile-compact', !mobileExpanded);
+    if (!mobileExpanded) panel.scrollTop = 0;
+    if (expandBtn) {
+      expandBtn.setAttribute('aria-expanded', mobileExpanded ? 'true' : 'false');
+      expandBtn.textContent = mobileExpanded ? 'Ocultar' : 'Detalles';
+    }
+  }
+
+  expandBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  expandBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mobileExpanded = !mobileExpanded;
+    applyMobileExpandState();
+  });
+  panel?.addEventListener('pointerdown', (e) => {
+    if (document.body.classList.contains('is-touch')) {
+      e.stopPropagation();
+    }
+  });
+  panel?.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('is-touch')) return;
+    if (e.target.closest('button')) return;
+    e.stopPropagation();
+    mobileExpanded = !mobileExpanded;
+    applyMobileExpandState();
+  });
 
   reportBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -81,10 +112,17 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
     favoriteBtn?.classList.toggle('hidden', !isPainting);
     reportBtn?.classList.toggle('hidden', !isPainting);
     inspectBtn?.classList.toggle('hidden', !isPainting);
+    expandBtn?.classList.toggle(
+      'hidden',
+      !isPainting && !data.description && !(data.items && data.items.length > 0),
+    );
+    applyMobileExpandState();
     panel.classList.remove('hidden');
   }
 
   function hideDom() {
+    mobileExpanded = false;
+    applyMobileExpandState();
     authorEl.style.display = '';
     sizeEl.style.display = '';
     descEl.style.display = '';
@@ -92,6 +130,7 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
     favoriteBtn?.classList.add('hidden');
     reportBtn?.classList.add('hidden');
     inspectBtn?.classList.add('hidden');
+    expandBtn?.classList.add('hidden');
     panel.classList.add('hidden');
   }
 
@@ -102,6 +141,9 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
     const changed = !current || current.id !== data.id || currentKind !== resolvedKind;
     current = data;
     currentKind = resolvedKind;
+    if (changed) {
+      mobileExpanded = false;
+    }
     if (suppressed || !changed) return;
     renderCurrent();
   }
@@ -162,7 +204,7 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
   };
 }
 
-export function createRoomHUD({ onPrevAuthor, onNextAuthor } = {}) {
+export function createRoomHUD({ onPrevAuthor, onNextAuthor, onReport } = {}) {
   const el = document.getElementById('room-hud');
   const textEl = document.getElementById('room-hud-text');
   const prevBtn = document.getElementById('hud-prev-author');
@@ -173,6 +215,7 @@ export function createRoomHUD({ onPrevAuthor, onNextAuthor } = {}) {
   const bioMetaEl = document.getElementById('author-bio-meta');
   const bioTextEl = document.getElementById('author-bio-text');
   const bioCloseBtn = document.getElementById('author-bio-close');
+  const bioReportBtn = document.getElementById('author-bio-report');
 
   let baseText = '';
   let flashTimer = null;
@@ -190,6 +233,15 @@ export function createRoomHUD({ onPrevAuthor, onNextAuthor } = {}) {
   stopEvents(nextBtn, onNextAuthor);
   stopEvents(bioBtn, () => toggleBio());
   stopEvents(bioCloseBtn, () => closeBio());
+  stopEvents(bioReportBtn, () => {
+    closeBio();
+    onReport?.();
+  });
+  bioCard?.addEventListener('pointerdown', (e) => {
+    if (document.body.classList.contains('is-touch')) {
+      e.stopPropagation();
+    }
+  });
 
   function setLabel(text) {
     if (textEl) textEl.textContent = text;
@@ -383,7 +435,7 @@ export function createFocusTracker({ camera, getInteractables, overlay, onDoorHo
   let hoverStartMs = 0;
   let hoverFired = false;
 
-  function pickAtClientPoint(clientX, clientY) {
+  function pickAtClientPoint(clientX, clientY, { maxDistance = null } = {}) {
     const interactables = getInteractables();
     if (!interactables || interactables.length === 0) return null;
     pointerNdc.set(
@@ -391,20 +443,44 @@ export function createFocusTracker({ camera, getInteractables, overlay, onDoorHo
       -(clientY / window.innerHeight) * 2 + 1,
     );
     raycaster.setFromCamera(pointerNdc, camera);
-    const hits = raycaster.intersectObjects(interactables, true);
-    for (const hit of hits) {
-      const obj = findInteractable(hit.object);
-      if (!obj || hit.distance > maxViewDistanceFor(obj)) continue;
-      const kind = obj.userData.painting ? 'painting' : 'door';
-      const data = obj.userData.door ?? obj.userData.painting;
-      return {
-        kind,
-        data,
-        destination: obj.userData.destination ?? null,
-        object: obj,
-      };
+    const prevFar = raycaster.far;
+    raycaster.far = maxDistance ?? MAX_RAYCAST_DISTANCE;
+    try {
+      const hits = raycaster.intersectObjects(interactables, true);
+      for (const hit of hits) {
+        const obj = findInteractable(hit.object);
+        const limit = maxDistance ?? maxViewDistanceFor(obj);
+        if (!obj || hit.distance > limit) continue;
+        const kind = obj.userData.painting ? 'painting' : 'door';
+        const data = obj.userData.door ?? obj.userData.painting;
+        return {
+          kind,
+          data,
+          destination: obj.userData.destination ?? null,
+          object: obj,
+        };
+      }
+      return null;
+    } finally {
+      raycaster.far = prevFar;
     }
-    return null;
+  }
+
+  function pickFloorAtClientPoint(clientX, clientY, floorMesh) {
+    if (!floorMesh) return null;
+    pointerNdc.set(
+      (clientX / window.innerWidth) * 2 - 1,
+      -(clientY / window.innerHeight) * 2 + 1,
+    );
+    raycaster.setFromCamera(pointerNdc, camera);
+    const prevFar = raycaster.far;
+    raycaster.far = 80;
+    try {
+      const hits = raycaster.intersectObject(floorMesh, false);
+      return hits[0]?.point ?? null;
+    } finally {
+      raycaster.far = prevFar;
+    }
   }
 
   function setHighlight(group) {
@@ -477,7 +553,7 @@ export function createFocusTracker({ camera, getInteractables, overlay, onDoorHo
     clearDoorHover();
   }
 
-  return { update, pickAtClientPoint };
+  return { update, pickAtClientPoint, pickFloorAtClientPoint };
 }
 
 // Returns the topmost ancestor flagged as interactable (the painting/door group),

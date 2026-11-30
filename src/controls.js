@@ -19,22 +19,64 @@ const TOGGLE_ZOOM_FOV = 28;
 const FOV_DAMPING = 12;
 const DRAG_LOOK_SPEED = 0.0038;
 const CLICK_MAX_DRAG_PX = 5;
+const TAP_LOOK_SPEED = 0.0042;
+const TAP_MAX_MOVE_PX = 10;
+const TAP_MAX_DURATION_MS = 400;
+const CONTROL_MODE_KEY = 'museo:control-mode';
+const LEGACY_MOBILE_MODE_KEY = 'museo:mobile-control-mode';
 
 const ICON_RUN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.5 3.8 2.4 2.4V19h2v-7.2l-2.4-2.4 1.4-1.4L16 12l-4.6 4.6-1.4-1.4 2.4-2.4H5v-2h7z"/></svg>';
 const ICON_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-1.25 4h2.5v7.5h-2.5V11z"/></svg>';
-const ICON_REPORT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 1 21h22L12 2zm0 4.2 7.53 13.3H4.47L12 6.2zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>';
 const ICON_FLOAT_UP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 6-6 6h4v6h4v-6h4l-6-6z"/></svg>';
 const ICON_FLOAT_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 18 6-6h-4V6h-4v6H6l6 6z"/></svg>';
+const ICON_FPS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 2v2.07A8.001 8.001 0 0 0 4.07 11H2v2h2.07A8.001 8.001 0 0 0 11 19.93V22h2v-2.07A8.001 8.001 0 0 0 19.93 13H22v-2h-2.07A8.001 8.001 0 0 0 13 4.07V2h-2zm1 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>';
+const ICON_ONE_HAND = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-6-6V4zm0 4a4 4 0 1 0 4 4h-2a2 2 0 1 1-2-2V8zm0 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>';
+const ICON_DOCK_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
+const ICON_DOCK_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>';
+const ICON_DOCK_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
+const ICON_DOCK_CATALOG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>';
+const ICON_DOCK_HEIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 7 8h3v8H7l5 5 5-5h-3V8h3l-5-5z"/></svg>';
+
+function readStoredControlMode() {
+  try {
+    const stored = window.localStorage?.getItem(CONTROL_MODE_KEY);
+    if (stored === 'fps' || stored === 'free') return stored;
+    const legacy = window.localStorage?.getItem(LEGACY_MOBILE_MODE_KEY);
+    if (legacy === 'fps') return 'fps';
+    if (legacy === 'tap') return 'free';
+  } catch {}
+  return 'free';
+}
+
+function saveControlMode(mode) {
+  try {
+    window.localStorage?.setItem(CONTROL_MODE_KEY, mode);
+  } catch {}
+}
+
+function shortestAngleDelta(from, to) {
+  let d = (to - from) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return d;
+}
 
 export function createControls({
   camera,
   renderer,
+  scene = null,
   onLock,
   onUnlock,
   onPointerLockChange,
   onCanvasClick,
   onToggleInfo,
-  onReport,
+  onTouchTap,
+  onModeChange,
+  onMobileModeChange,
+  onDockBack,
+  onDockPrevPainting,
+  onDockNextPainting,
+  onOpenCatalog,
 }) {
   const controls = new PointerLockControls(camera, renderer.domElement);
   if (typeof controls._onPointerlockError === 'function') {
@@ -43,9 +85,12 @@ export function createControls({
   const isTouchDevice =
     window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
   const _euler = new THREE.Euler(0, 0, 0, 'YXZ');
+  const notifyModeChange = onModeChange || onMobileModeChange;
 
   let segments = [];
   let mobileActive = false;
+  let controlMode = readStoredControlMode();
+  let autoMove = null;
   let freeLookActive = false;
   let freeYaw = camera.rotation.y;
   let freePitch = camera.rotation.x;
@@ -229,6 +274,9 @@ export function createControls({
     freeYaw += dx * DRAG_LOOK_SPEED * zoomScale;
     freePitch += dy * DRAG_LOOK_SPEED * zoomScale;
     freePitch = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, freePitch));
+    touchYaw = freeYaw;
+    touchPitch = freePitch;
+    if (autoMove) autoMove.lockRotation = false;
     camera.rotation.set(freePitch, freeYaw, 0, 'YXZ');
   };
 
@@ -281,7 +329,11 @@ export function createControls({
     const wasFree = freeLookActive;
     freeLookActive = true;
     resetDragState();
+    controlMode = 'fps';
+    saveControlMode(controlMode);
+    syncControlModeClasses();
     document.body.classList.add('pointer-locked');
+    notifyModeChange?.('fps', { announce: false });
     onPointerLockChange?.(true, { interactive: !suspended && freeLookActive });
     if (!wasFree) onLock?.();
   });
@@ -289,12 +341,116 @@ export function createControls({
     clearKeys();
     document.body.classList.remove('pointer-locked');
     syncFreeAnglesFromCamera();
+    if (!suspended && freeLookActive) {
+      controlMode = 'free';
+      saveControlMode(controlMode);
+      syncControlModeClasses();
+      notifyModeChange?.('free', { announce: false });
+    }
     onPointerLockChange?.(false, { interactive: !suspended && freeLookActive });
   });
 
   const forward = new THREE.Vector3();
   const right = new THREE.Vector3();
   const move = new THREE.Vector3();
+
+  let walkMarker = null;
+  let walkMarkerRingGeo = null;
+  let walkMarkerDotGeo = null;
+  let walkMarkerMat = null;
+  if (scene) {
+    walkMarker = new THREE.Group();
+    walkMarker.name = 'controls:walk-marker';
+    walkMarker.rotation.x = -Math.PI / 2;
+    walkMarker.visible = false;
+    walkMarkerRingGeo = new THREE.RingGeometry(0.18, 0.25, 32);
+    walkMarkerDotGeo = new THREE.CircleGeometry(0.06, 20);
+    walkMarkerMat = new THREE.MeshBasicMaterial({
+      color: 0xd8b472,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    walkMarker.add(new THREE.Mesh(walkMarkerRingGeo, walkMarkerMat));
+    walkMarker.add(new THREE.Mesh(walkMarkerDotGeo, walkMarkerMat));
+    scene.add(walkMarker);
+  }
+
+  function syncControlModeClasses() {
+    document.body.classList.toggle('mode-free', controlMode === 'free');
+    document.body.classList.toggle('mode-fps', controlMode === 'fps');
+    if (!isTouchDevice) return;
+    document.body.classList.add('is-touch');
+    document.body.classList.toggle('mobile-mode-tap', controlMode === 'free');
+    document.body.classList.toggle('mobile-mode-fps', controlMode === 'fps');
+  }
+
+  function syncTouchAnglesFromCamera() {
+    _euler.setFromQuaternion(camera.quaternion, 'YXZ');
+    touchYaw = _euler.y;
+    touchPitch = _euler.x;
+    freeYaw = _euler.y;
+    freePitch = _euler.x;
+  }
+
+  function clampTargetPosition(x, z) {
+    const clamped = new THREE.Vector3(x, currentEyeY, z);
+    resolveCollisions(clamped);
+    return clamped;
+  }
+
+  function cancelAutoMove() {
+    autoMove = null;
+    if (walkMarker) walkMarker.visible = false;
+  }
+
+  function walkToPoint({ x, z }) {
+    if (!Number.isFinite(x) || !Number.isFinite(z)) return;
+    const clamped = clampTargetPosition(x, z);
+    autoMove = {
+      targetX: clamped.x,
+      targetZ: clamped.z,
+      targetY: null,
+      targetYaw: null,
+      targetPitch: null,
+      lockRotation: false,
+      speed: SPEED * 1.15,
+      stuckTime: 0,
+      onArrive: null,
+    };
+    if (walkMarker) {
+      walkMarker.position.set(clamped.x, 0.02, clamped.z);
+      walkMarker.scale.set(1, 1, 1);
+      walkMarker.visible = true;
+    }
+  }
+
+  function glideToPose({ position, yaw, pitch = 0, onArrive = null } = {}) {
+    if (!position) return;
+    const clamped = clampTargetPosition(position.x, position.z);
+    syncTouchAnglesFromCamera();
+    const hasYaw = typeof yaw === 'number' && Number.isFinite(yaw);
+    const safePitch = Math.max(
+      -Math.PI / 2 + 0.05,
+      Math.min(Math.PI / 2 - 0.05, Number.isFinite(pitch) ? pitch : 0),
+    );
+    const targetY = Math.max(EYE_HEIGHT, Math.min(maxEyeY, position.y ?? EYE_HEIGHT));
+    autoMove = {
+      targetX: clamped.x,
+      targetZ: clamped.z,
+      targetY,
+      targetYaw: hasYaw ? yaw : null,
+      targetPitch: hasYaw ? safePitch : null,
+      lockRotation: hasYaw,
+      speed: SPEED * 1.35,
+      stuckTime: 0,
+      onArrive,
+    };
+    if (walkMarker) walkMarker.visible = false;
+  }
+
+  syncControlModeClasses();
   const touchUi = createTouchUi();
 
   function update(dt) {
@@ -306,7 +462,14 @@ export function createControls({
     if (keys.back) dz -= 1;
     if (keys.right) dx += 1;
     if (keys.left) dx -= 1;
+
+    const manualVertHeld = keys.up || mobileUp || keys.down || mobileDown;
+    if (manualVertHeld && autoMove) {
+      autoMove.targetY = null;
+    }
+
     if (dx !== 0 || dz !== 0) {
+      cancelAutoMove();
       const len = Math.hypot(dx, dz);
       dx /= len;
       dz /= len;
@@ -325,6 +488,80 @@ export function createControls({
       resolveCollisions(camera.position);
       camera.position.z += move.z;
       resolveCollisions(camera.position);
+    } else if (autoMove) {
+      const toX = autoMove.targetX - camera.position.x;
+      const toZ = autoMove.targetZ - camera.position.z;
+      const dist = Math.hypot(toX, toZ);
+      let posDone = dist <= 0.06;
+
+      if (!posDone) {
+        const stepSpeed = Math.min(autoMove.speed, Math.max(1.2, dist * 4.5));
+        const step = Math.min(dist, stepSpeed * dt);
+        const prevX = camera.position.x;
+        const prevZ = camera.position.z;
+        camera.position.x += (toX / dist) * step;
+        resolveCollisions(camera.position);
+        camera.position.z += (toZ / dist) * step;
+        resolveCollisions(camera.position);
+
+        const moved = Math.hypot(camera.position.x - prevX, camera.position.z - prevZ);
+        if (moved < 0.004) {
+          autoMove.stuckTime += dt;
+          if (autoMove.stuckTime > 0.25) {
+            autoMove.targetX = camera.position.x;
+            autoMove.targetZ = camera.position.z;
+            posDone = true;
+          }
+        } else {
+          autoMove.stuckTime = 0;
+        }
+        if (Math.hypot(autoMove.targetX - camera.position.x, autoMove.targetZ - camera.position.z) <= 0.06) {
+          posDone = true;
+        }
+      }
+
+      let yDone = true;
+      if (autoMove.targetY !== null && !manualVertHeld) {
+        const desiredY = Math.max(EYE_HEIGHT, Math.min(maxEyeY, autoMove.targetY));
+        const yBlend = 1 - Math.exp(-8 * dt);
+        currentEyeY += (desiredY - currentEyeY) * yBlend;
+        if (Math.abs(desiredY - currentEyeY) <= 0.01) {
+          currentEyeY = desiredY;
+          yDone = true;
+        } else {
+          yDone = false;
+        }
+      }
+
+      let rotDone = true;
+      if (autoMove.lockRotation && autoMove.targetYaw !== null) {
+        const rotBlend = 1 - Math.exp(-9 * dt);
+        const dYaw = shortestAngleDelta(touchYaw, autoMove.targetYaw);
+        const dPitch = (autoMove.targetPitch ?? 0) - touchPitch;
+        touchYaw += dYaw * rotBlend;
+        touchPitch += dPitch * rotBlend;
+        if (Math.abs(dYaw) <= 0.008 && Math.abs(dPitch) <= 0.008) {
+          touchYaw = autoMove.targetYaw;
+          touchPitch = autoMove.targetPitch ?? 0;
+          rotDone = true;
+        } else {
+          rotDone = false;
+        }
+        freeYaw = touchYaw;
+        freePitch = touchPitch;
+        camera.rotation.set(touchPitch, touchYaw, 0, 'YXZ');
+      }
+
+      if (walkMarker && walkMarker.visible) {
+        const pulse = 1 + Math.sin(performance.now() * 0.008) * 0.08;
+        walkMarker.scale.set(pulse, pulse, 1);
+      }
+
+      if (posDone && rotDone && yDone) {
+        const arrivedCb = autoMove.onArrive;
+        cancelAutoMove();
+        arrivedCb?.();
+      }
     }
 
     const targetVertDir = (keys.up || mobileUp ? 1 : 0) - (keys.down || mobileDown ? 1 : 0);
@@ -399,6 +636,7 @@ export function createControls({
   }
 
   function setPose({ position, yaw, pitch = 0 }) {
+    cancelAutoMove();
     currentEyeY = Math.max(
       EYE_HEIGHT,
       Math.min(maxEyeY, position.y ?? EYE_HEIGHT),
@@ -442,7 +680,11 @@ export function createControls({
       startMobileControls();
       return;
     }
-    enterPointerLock();
+    if (controlMode === 'fps') {
+      enterPointerLock();
+    } else {
+      startFreeLookControls();
+    }
   }
 
   function requestLockSafely() {
@@ -469,12 +711,12 @@ export function createControls({
   }
 
   function togglePointerLock() {
-    if (controls.isLocked) exitPointerLock();
-    else enterPointerLock();
+    return setControlMode(controls.isLocked ? 'free' : 'fps', { announce: false });
   }
 
   function pause() {
     clearKeys();
+    cancelAutoMove();
     resetDragState();
     freeLookActive = false;
     document.body.classList.remove('pointer-locked');
@@ -486,6 +728,7 @@ export function createControls({
   function suspend() {
     suspended = true;
     clearKeys();
+    cancelAutoMove();
     resetDragState();
     if (controls.isLocked) controls.unlock();
     if (mobileActive) {
@@ -518,28 +761,72 @@ export function createControls({
   function startMobileControls() {
     if (mobileActive) return;
     mobileActive = true;
-    document.body.classList.add('is-touch');
-    touchYaw = camera.rotation.y;
-    touchPitch = camera.rotation.x;
+    syncControlModeClasses();
+    syncTouchAnglesFromCamera();
+    touchUi.updateModeButton();
     touchUi.root.classList.remove('hidden');
     document.addEventListener('touchmove', preventTouchScroll, { passive: false });
     onLock && onLock();
   }
 
   function preventTouchScroll(e) {
-    if (mobileActive) e.preventDefault();
+    if (!mobileActive) return;
+    if (
+      e.target?.closest?.(
+        '#info-panel, #author-bio-card, .catalog-card, .help-card, .welcome-card, .inspect-description',
+      )
+    ) {
+      return;
+    }
+    e.preventDefault();
   }
 
   function resetTouchState() {
+    cancelAutoMove();
     mobileMoveX = 0;
     mobileMoveZ = 0;
     mobileUp = false;
     mobileDown = false;
     stickPointerId = null;
     lookPointerId = null;
+    touchUi.clearTapPointers();
     touchUi.hideStick();
     touchUi.setRunActive(false);
     touchUi.clearFloatButtons();
+    touchUi.setFloatTrayOpen(false);
+  }
+
+  function setControlMode(mode, { announce = true, applyLock = true } = {}) {
+    const normalized = mode === 'fps' ? 'fps' : 'free';
+    const changed = normalized !== controlMode;
+    controlMode = normalized;
+    saveControlMode(controlMode);
+    syncControlModeClasses();
+    touchUi.updateModeButton();
+    if (changed) {
+      if (isTouchDevice) {
+        resetTouchState();
+      } else {
+        cancelAutoMove();
+        if (applyLock && freeLookActive && !suspended) {
+          if (controlMode === 'fps') enterPointerLock();
+          else exitPointerLock();
+        }
+      }
+    } else if (!isTouchDevice && applyLock && freeLookActive && !suspended) {
+      if (controlMode === 'fps' && !controls.isLocked) enterPointerLock();
+      else if (controlMode === 'free' && controls.isLocked) exitPointerLock();
+    }
+    notifyModeChange?.(controlMode, { announce });
+    return controlMode;
+  }
+
+  function toggleControlMode() {
+    return setControlMode(controlMode === 'free' ? 'fps' : 'free');
+  }
+
+  function getControlMode() {
+    return controlMode;
   }
 
   function applyStickDeadZone(value) {
@@ -553,28 +840,95 @@ export function createControls({
     root.id = 'touch-controls';
     root.className = 'hidden';
     root.innerHTML = `
+      <div id="touch-tap-zone" aria-label="Zona táctil de museo"></div>
       <div id="touch-move-zone" aria-label="Zona de movimiento"></div>
       <div id="touch-look-zone" aria-label="Zona de cámara"></div>
       <div id="touch-stick" aria-hidden="true">
         <div id="touch-stick-knob"></div>
       </div>
-      <button type="button" id="touch-report" class="touch-action-btn inactive" aria-label="Reportar error" aria-disabled="true">${ICON_REPORT}</button>
+      <button type="button" id="touch-mode-btn" class="touch-mode-btn" aria-label="Cambiar a modo FPS" aria-pressed="false">${ICON_FPS}<span>FPS</span></button>
       <button type="button" id="touch-float-up" class="touch-action-btn" aria-label="Subir">${ICON_FLOAT_UP}</button>
       <button type="button" id="touch-float-down" class="touch-action-btn" aria-label="Bajar">${ICON_FLOAT_DOWN}</button>
       <button type="button" id="touch-run" class="touch-action-btn" aria-label="Correr">${ICON_RUN}</button>
       <button type="button" id="touch-info" class="touch-action-btn" aria-label="Mostrar u ocultar ficha">${ICON_INFO}</button>
+      <div id="touch-dock" class="touch-dock" role="toolbar" aria-label="Navegación rápida">
+        <div id="touch-dock-float-tray" class="touch-dock-float-tray hidden">
+          <button type="button" id="touch-dock-up" class="touch-dock-tray-btn" aria-label="Subir">${ICON_FLOAT_UP}</button>
+          <button type="button" id="touch-dock-down" class="touch-dock-tray-btn" aria-label="Bajar">${ICON_FLOAT_DOWN}</button>
+        </div>
+        <button type="button" id="touch-dock-back" class="touch-dock-btn hidden" aria-label="Volver a la sala anterior">${ICON_DOCK_BACK}<span>Salir</span></button>
+        <button type="button" id="touch-dock-prev" class="touch-dock-btn hidden" aria-label="Obra anterior">${ICON_DOCK_PREV}</button>
+        <button type="button" id="touch-dock-catalog" class="touch-dock-btn touch-dock-btn-primary" aria-label="Abrir catálogo">${ICON_DOCK_CATALOG}<span>Catálogo</span></button>
+        <button type="button" id="touch-dock-next" class="touch-dock-btn hidden" aria-label="Obra siguiente">${ICON_DOCK_NEXT}</button>
+        <button type="button" id="touch-dock-float" class="touch-dock-btn" aria-expanded="false" aria-label="Ajustar altura">${ICON_DOCK_HEIGHT}</button>
+      </div>
     `;
     document.body.appendChild(root);
 
+    const tapZone = root.querySelector('#touch-tap-zone');
     const moveZone = root.querySelector('#touch-move-zone');
     const lookZone = root.querySelector('#touch-look-zone');
     const stick = root.querySelector('#touch-stick');
     const knob = root.querySelector('#touch-stick-knob');
-    const reportBtn = root.querySelector('#touch-report');
+    const modeBtn = root.querySelector('#touch-mode-btn');
     const upBtn = root.querySelector('#touch-float-up');
     const downBtn = root.querySelector('#touch-float-down');
     const runBtn = root.querySelector('#touch-run');
     const infoBtn = root.querySelector('#touch-info');
+    const dockBackBtn = root.querySelector('#touch-dock-back');
+    const dockPrevBtn = root.querySelector('#touch-dock-prev');
+    const dockCatalogBtn = root.querySelector('#touch-dock-catalog');
+    const dockNextBtn = root.querySelector('#touch-dock-next');
+    const dockFloatBtn = root.querySelector('#touch-dock-float');
+    const floatTray = root.querySelector('#touch-dock-float-tray');
+    const dockUpBtn = root.querySelector('#touch-dock-up');
+    const dockDownBtn = root.querySelector('#touch-dock-down');
+
+    const activePointers = new Map();
+    let tapCandidate = null;
+    let pinchStartDist = 0;
+    let pinchStartFov = DEFAULT_FOV;
+    let floatTrayOpen = false;
+
+    function clearTapPointers() {
+      activePointers.clear();
+      tapCandidate = null;
+      pinchStartDist = 0;
+    }
+
+    function updateModeButton() {
+      if (!modeBtn) return;
+      if (controlMode === 'fps') {
+        modeBtn.setAttribute('aria-pressed', 'true');
+        modeBtn.setAttribute('aria-label', 'Cambiar a modo Libre');
+        modeBtn.innerHTML = `${ICON_ONE_HAND}<span>Libre</span>`;
+      } else {
+        modeBtn.setAttribute('aria-pressed', 'false');
+        modeBtn.setAttribute('aria-label', 'Cambiar a modo FPS');
+        modeBtn.innerHTML = `${ICON_FPS}<span>FPS</span>`;
+      }
+    }
+
+    function setFloatTrayOpen(open) {
+      floatTrayOpen = Boolean(open);
+      floatTray.classList.toggle('hidden', !floatTrayOpen);
+      dockFloatBtn.classList.toggle('active', floatTrayOpen);
+      dockFloatBtn.setAttribute('aria-expanded', floatTrayOpen ? 'true' : 'false');
+      if (!floatTrayOpen) {
+        mobileUp = false;
+        mobileDown = false;
+        dockUpBtn.classList.remove('active');
+        dockDownBtn.classList.remove('active');
+      }
+    }
+
+    function setMobileRoomContext({ kind, paintingCount = 0, hasExit = false } = {}) {
+      dockBackBtn.classList.toggle('hidden', !hasExit);
+      const showTour = kind === 'author' && paintingCount > 0;
+      dockPrevBtn.classList.toggle('hidden', !showTour);
+      dockNextBtn.classList.toggle('hidden', !showTour);
+      setFloatTrayOpen(false);
+    }
 
     function showStickAt(x, y) {
       stick.style.left = `${x}px`;
@@ -619,8 +973,125 @@ export function createControls({
       knob.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
     }
 
+    const onTapPointerDown = (e) => {
+      if (!mobileActive || controlMode !== 'free') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      activePointers.set(e.pointerId, {
+        x: e.clientX,
+        y: e.clientY,
+        startX: e.clientX,
+        startY: e.clientY,
+      });
+      try {
+        tapZone.setPointerCapture(e.pointerId);
+      } catch {}
+
+      if (activePointers.size === 1) {
+        tapCandidate = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          startTime: performance.now(),
+          moved: false,
+          hadMultiTouch: false,
+        };
+        syncTouchAnglesFromCamera();
+      } else {
+        if (tapCandidate) tapCandidate.hadMultiTouch = true;
+        if (activePointers.size === 2) {
+          const pts = [...activePointers.values()];
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          pinchStartFov = targetFov;
+        }
+      }
+    };
+
+    const onTapPointerMove = (e) => {
+      if (!mobileActive || controlMode !== 'free') return;
+      const prev = activePointers.get(e.pointerId);
+      if (!prev) return;
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      prev.x = e.clientX;
+      prev.y = e.clientY;
+
+      if (activePointers.size >= 2) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        if (pinchStartDist > 12) {
+          const ratio = pinchStartDist / Math.max(12, dist);
+          targetFov = Math.max(MIN_FOV, Math.min(DEFAULT_FOV, pinchStartFov * ratio));
+        }
+        return;
+      }
+
+      if (tapCandidate && tapCandidate.pointerId === e.pointerId) {
+        const totalDist = Math.hypot(
+          e.clientX - tapCandidate.startX,
+          e.clientY - tapCandidate.startY,
+        );
+        if (totalDist > TAP_MAX_MOVE_PX) {
+          tapCandidate.moved = true;
+        }
+        if (totalDist <= 5 && !tapCandidate.moved) {
+          return;
+        }
+      }
+
+      if (autoMove) autoMove.lockRotation = false;
+      const zoomScale = camera.fov / DEFAULT_FOV;
+      touchYaw += dx * TAP_LOOK_SPEED * zoomScale;
+      touchPitch += dy * TAP_LOOK_SPEED * zoomScale;
+      touchPitch = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, touchPitch));
+      freeYaw = touchYaw;
+      freePitch = touchPitch;
+      camera.rotation.set(touchPitch, touchYaw, 0, 'YXZ');
+    };
+
+    const onTapPointerEnd = (e) => {
+      const tracked = activePointers.has(e.pointerId);
+      activePointers.delete(e.pointerId);
+      try {
+        if (tapZone.hasPointerCapture?.(e.pointerId)) {
+          tapZone.releasePointerCapture(e.pointerId);
+        }
+      } catch {}
+
+      if (activePointers.size < 2) {
+        pinchStartDist = 0;
+      }
+
+      if (
+        tracked &&
+        e.type === 'pointerup' &&
+        tapCandidate &&
+        tapCandidate.pointerId === e.pointerId
+      ) {
+        const elapsed = performance.now() - tapCandidate.startTime;
+        const movedDist = Math.hypot(
+          e.clientX - tapCandidate.startX,
+          e.clientY - tapCandidate.startY,
+        );
+        const isTap =
+          !tapCandidate.moved &&
+          !tapCandidate.hadMultiTouch &&
+          movedDist <= TAP_MAX_MOVE_PX &&
+          elapsed < TAP_MAX_DURATION_MS;
+        if (activePointers.size === 0) tapCandidate = null;
+        if (isTap && mobileActive && controlMode === 'free') {
+          if (floatTrayOpen) setFloatTrayOpen(false);
+          onTouchTap?.({ clientX: e.clientX, clientY: e.clientY });
+        }
+        return;
+      }
+
+      if (activePointers.size === 0) {
+        tapCandidate = null;
+      }
+    };
+
     const onMovePointerDown = (e) => {
-      if (!mobileActive || stickPointerId !== null) return;
+      if (!mobileActive || controlMode !== 'fps' || stickPointerId !== null) return;
       e.preventDefault();
       stickPointerId = e.pointerId;
       positionStickBase(e.clientX, e.clientY);
@@ -640,7 +1111,7 @@ export function createControls({
     };
 
     const onLookPointerDown = (e) => {
-      if (!mobileActive || lookPointerId !== null) return;
+      if (!mobileActive || controlMode !== 'fps' || lookPointerId !== null) return;
       lookPointerId = e.pointerId;
       lastLookX = e.clientX;
       lastLookY = e.clientY;
@@ -662,14 +1133,11 @@ export function createControls({
       if (e.pointerId === lookPointerId) lookPointerId = null;
     };
 
-    function setReportAvailable(available) {
-      reportBtn.setAttribute('aria-disabled', available ? 'false' : 'true');
-      reportBtn.classList.toggle('inactive', !available);
-    }
-
     function clearFloatButtons() {
       upBtn.classList.remove('active');
       downBtn.classList.remove('active');
+      dockUpBtn.classList.remove('active');
+      dockDownBtn.classList.remove('active');
     }
 
     function bindHoldButton(btn, setter) {
@@ -677,6 +1145,7 @@ export function createControls({
         if (!mobileActive) return;
         e.stopPropagation();
         e.preventDefault();
+        if (autoMove) autoMove.targetY = null;
         setter(true);
         btn.classList.add('active');
         try {
@@ -700,23 +1169,47 @@ export function createControls({
     bindHoldButton(downBtn, (val) => {
       mobileDown = val;
     });
+    bindHoldButton(dockUpBtn, (val) => {
+      mobileUp = val;
+    });
+    bindHoldButton(dockDownBtn, (val) => {
+      mobileDown = val;
+    });
 
-    reportBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      onReport && onReport();
-    });
-    runBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setRunActive(!mobileRun);
-    });
-    infoBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      onToggleInfo && onToggleInfo();
-    });
-    reportBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-    runBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-    infoBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    function bindTapButton(btn, handler) {
+      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handler?.();
+      });
+    }
 
+    bindTapButton(modeBtn, () => toggleControlMode());
+    bindTapButton(runBtn, () => setRunActive(!mobileRun));
+    bindTapButton(infoBtn, () => onToggleInfo?.());
+    bindTapButton(dockBackBtn, () => {
+      setFloatTrayOpen(false);
+      onDockBack?.();
+    });
+    bindTapButton(dockPrevBtn, () => {
+      setFloatTrayOpen(false);
+      onDockPrevPainting?.();
+    });
+    bindTapButton(dockCatalogBtn, () => {
+      setFloatTrayOpen(false);
+      onOpenCatalog?.();
+    });
+    bindTapButton(dockNextBtn, () => {
+      setFloatTrayOpen(false);
+      onDockNextPainting?.();
+    });
+    bindTapButton(dockFloatBtn, () => setFloatTrayOpen(!floatTrayOpen));
+
+    tapZone.addEventListener('pointerdown', onTapPointerDown);
+    tapZone.addEventListener('pointermove', onTapPointerMove);
+    tapZone.addEventListener('pointerup', onTapPointerEnd);
+    tapZone.addEventListener('pointercancel', onTapPointerEnd);
+    tapZone.addEventListener('lostpointercapture', onTapPointerEnd);
     moveZone.addEventListener('pointerdown', onMovePointerDown);
     moveZone.addEventListener('pointermove', onMovePointerMove);
     moveZone.addEventListener('pointerup', onMovePointerEnd);
@@ -726,8 +1219,15 @@ export function createControls({
     lookZone.addEventListener('pointerup', onLookPointerEnd);
     lookZone.addEventListener('pointercancel', onLookPointerEnd);
 
+    updateModeButton();
+
     function dispose() {
       document.removeEventListener('touchmove', preventTouchScroll);
+      tapZone.removeEventListener('pointerdown', onTapPointerDown);
+      tapZone.removeEventListener('pointermove', onTapPointerMove);
+      tapZone.removeEventListener('pointerup', onTapPointerEnd);
+      tapZone.removeEventListener('pointercancel', onTapPointerEnd);
+      tapZone.removeEventListener('lostpointercapture', onTapPointerEnd);
       moveZone.removeEventListener('pointerdown', onMovePointerDown);
       moveZone.removeEventListener('pointermove', onMovePointerMove);
       moveZone.removeEventListener('pointerup', onMovePointerEnd);
@@ -741,9 +1241,12 @@ export function createControls({
 
     return {
       root,
+      clearTapPointers,
+      updateModeButton,
+      setFloatTrayOpen,
+      setMobileRoomContext,
       hideStick,
       setRunActive,
-      setReportAvailable,
       clearFloatButtons,
       dispose,
     };
@@ -762,24 +1265,45 @@ export function createControls({
     canvas.removeEventListener('contextmenu', onCanvasContextMenu);
     document.removeEventListener('touchmove', preventTouchScroll);
     clearKeys();
+    cancelAutoMove();
     resetDragState();
     resetTouchState();
     freeLookActive = false;
     mobileActive = false;
-    document.body.classList.remove('is-touch', 'pointer-locked', 'is-dragging-view');
+    document.body.classList.remove(
+      'is-touch',
+      'mode-free',
+      'mode-fps',
+      'mobile-mode-tap',
+      'mobile-mode-fps',
+      'pointer-locked',
+      'is-dragging-view',
+    );
+    if (walkMarker) {
+      walkMarker.parent?.remove(walkMarker);
+      walkMarkerRingGeo?.dispose();
+      walkMarkerDotGeo?.dispose();
+      walkMarkerMat?.dispose();
+    }
     touchUi.dispose();
     controls.dispose();
   }
 
-  function setReportAvailable(available) {
-    touchUi.setReportAvailable(available);
-  }
+  function setReportAvailable() {}
 
   return {
     controls,
     update,
     isActive,
     isPointerLocked,
+    isTouchDevice,
+    getControlMode,
+    setControlMode,
+    toggleControlMode,
+    setMobileRoomContext: touchUi.setMobileRoomContext,
+    walkToPoint,
+    glideToPose,
+    cancelAutoMove,
     setSegments,
     setPose,
     setCeilingHeight,

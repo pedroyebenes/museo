@@ -32,7 +32,7 @@ export function buildHub(scene, config) {
 
   const materials = getHubMaterials();
 
-  const { segments, triggers, doorInteractables, doorControllers } = buildRotundaShell(group, {
+  const { floorMesh, segments, triggers, doorInteractables, doorControllers } = buildRotundaShell(group, {
     radius: RADIUS,
     height: HEIGHT,
     doors,
@@ -41,7 +41,6 @@ export function buildHub(scene, config) {
 
   const centerpiece = createArmillaryCenterpiece({ materials });
   group.add(centerpiece.group);
-  segments.push(...centerpiece.colliderSegments);
 
   scene.add(group);
 
@@ -52,6 +51,7 @@ export function buildHub(scene, config) {
 
   return {
     group,
+    floorMesh,
     slots: [],
     segments,
     triggers,

@@ -71,7 +71,7 @@ export function buildRoomShell(group, opts) {
     );
   }
 
-  return { segments, triggers, doorInteractables, doorControllers };
+  return { floorMesh: floor, segments, triggers, doorInteractables, doorControllers };
 }
 
 function buildWall(

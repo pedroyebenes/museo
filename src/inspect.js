@@ -35,6 +35,13 @@ export function createInspectModal({
   let lastX = 0;
   let lastY = 0;
   let copyTimer = null;
+  const activePointers = new Map();
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let lastTapTime = 0;
+  let lastTapX = 0;
+  let lastTapY = 0;
+  let lastDoubleTapAt = 0;
 
   function trapFocus(e) {
     if (e.key !== 'Tab' || !modal) return;
@@ -116,6 +123,9 @@ export function createInspectModal({
     tx = 0;
     ty = 0;
     dragPointerId = null;
+    activePointers.clear();
+    pinchStartDist = 0;
+    lastTapTime = 0;
 
     titleEl.textContent = painting.title ?? '';
     const size = formatPaintingDimensions(painting);
@@ -147,6 +157,9 @@ export function createInspectModal({
     if (!open || !modal) return;
     open = false;
     dragPointerId = null;
+    activePointers.clear();
+    pinchStartDist = 0;
+    lastTapTime = 0;
     resetCopyButtonLabel();
     modal.classList.add('hidden');
     modal.removeEventListener('keydown', trapFocus);
@@ -182,22 +195,68 @@ export function createInspectModal({
   stageEl?.addEventListener('dblclick', (e) => {
     if (!open) return;
     e.preventDefault();
+    if (performance.now() - lastDoubleTapAt < 450) return;
     setZoom(zoom > 1.2 ? 1 : 2.5);
   });
 
   stageEl?.addEventListener('pointerdown', (e) => {
-    if (!open || zoom <= 1.01 || dragPointerId !== null) return;
+    if (!open) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try {
+      stageEl.setPointerCapture(e.pointerId);
+    } catch {}
+
+    if (activePointers.size >= 2) {
+      dragPointerId = null;
+      stageEl.classList.remove('is-dragging');
+      lastTapTime = 0;
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        pinchStartZoom = zoom;
+      }
+      return;
+    }
+
+    if (e.pointerType !== 'mouse') {
+      const now = performance.now();
+      if (
+        now - lastTapTime <= 300 &&
+        Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) <= 24
+      ) {
+        lastTapTime = 0;
+        lastDoubleTapAt = now;
+        setZoom(zoom > 1.2 ? 1 : 2.5);
+        return;
+      }
+      lastTapTime = now;
+      lastTapX = e.clientX;
+      lastTapY = e.clientY;
+    }
+
+    if (zoom <= 1.01 || dragPointerId !== null) return;
     dragPointerId = e.pointerId;
     lastX = e.clientX;
     lastY = e.clientY;
     stageEl.classList.add('is-dragging');
-    try {
-      stageEl.setPointerCapture(e.pointerId);
-    } catch {}
   });
 
   stageEl?.addEventListener('pointermove', (e) => {
-    if (!open || e.pointerId !== dragPointerId) return;
+    if (!open) return;
+    const pt = activePointers.get(e.pointerId);
+    if (pt) {
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+    }
+    if (activePointers.size >= 2) {
+      const pts = [...activePointers.values()];
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (pinchStartDist > 10) {
+        setZoom(pinchStartZoom * (dist / pinchStartDist));
+      }
+      return;
+    }
+    if (e.pointerId !== dragPointerId) return;
     tx += e.clientX - lastX;
     ty += e.clientY - lastY;
     lastX = e.clientX;
@@ -206,12 +265,30 @@ export function createInspectModal({
   });
 
   const endDrag = (e) => {
-    if (e.pointerId !== dragPointerId) return;
-    dragPointerId = null;
-    stageEl?.classList.remove('is-dragging');
+    activePointers.delete(e.pointerId);
+    try {
+      if (stageEl?.hasPointerCapture?.(e.pointerId)) {
+        stageEl.releasePointerCapture(e.pointerId);
+      }
+    } catch {}
+    if (activePointers.size < 2) {
+      pinchStartDist = 0;
+    }
+    if (e.pointerId === dragPointerId) {
+      dragPointerId = null;
+      stageEl?.classList.remove('is-dragging');
+    }
+    if (activePointers.size === 1 && zoom > 1.01 && dragPointerId === null) {
+      const [remId, remPt] = [...activePointers.entries()][0];
+      dragPointerId = remId;
+      lastX = remPt.x;
+      lastY = remPt.y;
+      stageEl?.classList.add('is-dragging');
+    }
   };
   stageEl?.addEventListener('pointerup', endDrag);
   stageEl?.addEventListener('pointercancel', endDrag);
+  stageEl?.addEventListener('lostpointercapture', endDrag);
 
   zoomInBtn?.addEventListener('click', () => setZoom(zoom + ZOOM_STEP));
   zoomOutBtn?.addEventListener('click', () => setZoom(zoom - ZOOM_STEP));

@@ -70,6 +70,7 @@ async function boot() {
   const hud = createRoomHUD({
     onPrevAuthor: () => navigateWingAuthor(-1),
     onNextAuthor: () => navigateWingAuthor(1),
+    onReport: () => requestReport(),
   });
   const streamIndicator = createStreamIndicator();
   const roomFade = createRoomFade();
@@ -88,6 +89,74 @@ async function boot() {
   let hasEntered = false;
   let catalogOpenedFromPlaying = false;
   let restoreFpsAfterModal = false;
+  let activeTourPaintingId = null;
+
+  function syncControlModeSelectors(mode) {
+    document.querySelectorAll('[data-control-mode-option]').forEach((btn) => {
+      const active = btn.dataset.controlModeOption === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function handleScenePointAction(clientX, clientY) {
+    if (anyModalOpen() || !document.body.classList.contains('playing')) return;
+    hud.closeBio();
+
+    const picked = focus.pickAtClientPoint(clientX, clientY, { maxDistance: 60 });
+    if (picked?.kind === 'door' && picked.destination) {
+      cancelAutoMove();
+      roomManager.enterDestination(picked.destination);
+      return;
+    }
+    if (picked?.kind === 'painting') {
+      const pose = roomManager.getPaintingViewPose(picked.data.id);
+      if (!pose) {
+        openInspect(picked.data);
+        return;
+      }
+      const focused = overlay.getCurrentPainting()?.id === picked.data.id;
+      const dist = Math.hypot(
+        camera.position.x - pose.position.x,
+        camera.position.z - pose.position.z,
+      );
+      if (focused && dist <= 1.35) {
+        openInspect(picked.data);
+        return;
+      }
+      activeTourPaintingId = picked.data.id;
+      glideToPose(pose);
+      return;
+    }
+
+    const floorPoint = focus.pickFloorAtClientPoint(
+      clientX,
+      clientY,
+      roomManager.getFloorMesh(),
+    );
+    if (floorPoint) {
+      walkToPoint({ x: floorPoint.x, z: floorPoint.z });
+    }
+  }
+
+  function stepTourPainting(delta) {
+    const ordered = roomManager.getOrderedPaintings();
+    if (!ordered.length) return;
+    const refId = overlay.getCurrentPainting()?.id || activeTourPaintingId;
+    const curIdx = refId ? ordered.findIndex((entry) => entry.painting.id === refId) : -1;
+    const nextIdx =
+      curIdx === -1
+        ? delta >= 0
+          ? 0
+          : ordered.length - 1
+        : (curIdx + delta + ordered.length) % ordered.length;
+    const target = ordered[nextIdx];
+    if (!target) return;
+    const pose = roomManager.getPaintingViewPose(target.painting.id);
+    if (!pose) return;
+    activeTourPaintingId = target.painting.id;
+    glideToPose(pose);
+  }
 
   function isReportOpen() {
     return Boolean(reportModal && !reportModal.classList.contains('hidden'));
@@ -194,6 +263,13 @@ async function boot() {
     update: updateControls,
     isActive: controlsActive,
     isPointerLocked,
+    isTouchDevice,
+    getControlMode,
+    setControlMode,
+    setMobileRoomContext,
+    walkToPoint,
+    glideToPose,
+    cancelAutoMove,
     setSegments,
     setPose,
     setCeilingHeight,
@@ -209,6 +285,7 @@ async function boot() {
   } = createControls({
     camera,
     renderer,
+    scene,
     onLock: () => {
       hasEntered = true;
       welcome.classList.add('hidden');
@@ -216,6 +293,9 @@ async function boot() {
       document.getElementById('catalog-btn')?.classList.remove('hidden');
       fpsBtn?.classList.remove('hidden');
       document.getElementById('help-btn')?.classList.remove('hidden');
+      const locked = isPointerLocked();
+      fpsBtn?.setAttribute('aria-pressed', locked ? 'true' : 'false');
+      fpsBtn?.classList.toggle('active', locked);
     },
     onUnlock: () => {
       if (anyModalOpen()) return;
@@ -236,12 +316,12 @@ async function boot() {
       fpsBtn?.classList.toggle('active', locked);
       fpsBtn?.setAttribute(
         'title',
-        locked ? 'Salir del modo FPS (Esc o L)' : 'Activar modo FPS (L)',
+        locked ? 'Salir a Modo Libre (Esc o L)' : 'Activar Modo FPS (L)',
       );
       if (locked) {
-        hud.flash('Modo FPS · Esc para liberar cursor', 1800);
+        hud.flash('Modo FPS · Esc para Modo Libre', 1800);
       } else if (interactive && !anyModalOpen()) {
-        hud.flash('Cursor libre · L para FPS · Esc para pausar', 1800);
+        hud.flash('Modo Libre · Clic en suelo o cuadro · L para FPS', 1800);
       }
     },
     onCanvasClick: (info) => {
@@ -251,13 +331,7 @@ async function boot() {
         if (painting) openInspect(painting);
         return;
       }
-      const picked = focus.pickAtClientPoint(info.clientX, info.clientY);
-      if (!picked) return;
-      if (picked.kind === 'painting') {
-        openInspect(picked.data);
-      } else if (picked.kind === 'door' && picked.destination) {
-        roomManager.enterDestination(picked.destination);
-      }
+      handleScenePointAction(info.clientX, info.clientY);
     },
     onToggleInfo: () => {
       const suppressed = overlay.toggleSuppressed();
@@ -265,7 +339,44 @@ async function boot() {
         suppressed ? 'Información del cuadro: oculta' : 'Información del cuadro: visible',
       );
     },
-    onReport: () => requestReport(),
+    onTouchTap: ({ clientX, clientY }) => handleScenePointAction(clientX, clientY),
+    onModeChange: (mode, { announce = true } = {}) => {
+      syncControlModeSelectors(mode);
+      if (!isTouchDevice) {
+        const fpsActive = mode === 'fps' && isPointerLocked();
+        fpsBtn?.setAttribute('aria-pressed', fpsActive ? 'true' : 'false');
+        fpsBtn?.classList.toggle('active', fpsActive);
+      }
+      if (isTouchDevice && announce && document.body.classList.contains('playing')) {
+        hud.flash(
+          mode === 'free'
+            ? 'Modo Libre (1 mano) · Toca el suelo o un cuadro'
+            : 'Modo FPS (2 manos) · Stick izquierdo y cámara derecha',
+          2000,
+        );
+      }
+    },
+    onDockBack: () => {
+      const dest = roomManager.getExitDestination();
+      if (dest) {
+        cancelAutoMove();
+        roomManager.enterDestination(dest);
+      }
+    },
+    onDockPrevPainting: () => stepTourPainting(-1),
+    onDockNextPainting: () => stepTourPainting(1),
+    onOpenCatalog: () => openCatalog(),
+  });
+
+  syncControlModeSelectors(getControlMode());
+  document.querySelectorAll('.control-mode-switcher').forEach((group) => {
+    group.addEventListener('click', (e) => e.stopPropagation());
+  });
+  document.querySelectorAll('[data-control-mode-option]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setControlMode(btn.dataset.controlModeOption);
+    });
   });
 
   roomManager = createRoomManager({
@@ -279,6 +390,13 @@ async function boot() {
       setCeilingHeight(dims?.ceilingHeight ?? dims?.height);
     },
     onRoomChanged: (info) => {
+      cancelAutoMove();
+      activeTourPaintingId = info.paintingId ?? null;
+      setMobileRoomContext({
+        kind: info.kind,
+        paintingCount: info.paintingCount ?? 0,
+        hasExit: info.kind !== 'hub',
+      });
       overlay.hide();
       const themeKey =
         info.kind === 'hub'
@@ -368,8 +486,16 @@ async function boot() {
       lockOnClick();
       return;
     }
-    if (shouldRestoreFps && !viaEscape) {
-      enterPointerLock();
+    if (!isTouchDevice) {
+      if (viaEscape) {
+        if (shouldRestoreFps || isPointerLocked()) {
+          setControlMode('free', { announce: false, applyLock: false });
+        }
+        return;
+      }
+      if (getControlMode() === 'fps' && !isPointerLocked()) {
+        enterPointerLock();
+      }
     }
   }
 
