@@ -713,25 +713,30 @@ function addCategoryIntroPlaque(group, { category, authorCount, x, z, rotationY,
   c.height = H;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#f8f4eb';
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#211c18');
+  bg.addColorStop(1, '#161310');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
+
   ctx.strokeStyle = '#c9a66b';
   ctx.lineWidth = 8;
-  ctx.strokeRect(14, 14, W - 28, H - 28);
+  ctx.strokeRect(12, 12, W - 24, H - 24);
+  ctx.strokeStyle = 'rgba(245, 238, 220, 0.22)';
   ctx.lineWidth = 2;
   ctx.strokeRect(28, 28, W - 56, H - 56);
 
-  ctx.fillStyle = '#8b6d3f';
+  ctx.fillStyle = '#d8b980';
   ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
   ctx.fillText(`ALA DE EXHIBICIÓN · ${authorCount} AUTORES`, W / 2, 56);
 
-  ctx.fillStyle = '#1c1814';
+  ctx.fillStyle = '#f7f1e3';
   ctx.font = '600 44px Georgia, "Times New Roman", serif';
   let y = drawWrappedText(ctx, category.label, W / 2, 108, W - 110, 52);
 
-  ctx.strokeStyle = '#c9a66b';
+  ctx.strokeStyle = 'rgba(201, 166, 107, 0.55)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(W * 0.34, y + 14);
@@ -740,7 +745,7 @@ function addCategoryIntroPlaque(group, { category, authorCount, x, z, rotationY,
   y += 42;
 
   if (category.description) {
-    ctx.fillStyle = '#3d362d';
+    ctx.fillStyle = '#e6dfd0';
     ctx.font = '400 26px Georgia, serif';
     drawWrappedText(ctx, category.description, W / 2, y, W - 120, 38);
   }

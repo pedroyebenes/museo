@@ -324,36 +324,41 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   c.height = H_PX;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#f8f4eb';
+  const bg = ctx.createLinearGradient(0, 0, 0, H_PX);
+  bg.addColorStop(0, '#211c18');
+  bg.addColorStop(1, '#161310');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W_PX, H_PX);
+
   ctx.strokeStyle = '#c9a66b';
   ctx.lineWidth = 8;
-  ctx.strokeRect(14, 14, W_PX - 28, H_PX - 28);
+  ctx.strokeRect(12, 12, W_PX - 24, H_PX - 24);
+  ctx.strokeStyle = 'rgba(245, 238, 220, 0.22)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(30, 30, W_PX - 60, H_PX - 60);
+  ctx.strokeRect(28, 28, W_PX - 56, H_PX - 56);
 
   let y = 66;
-  ctx.fillStyle = '#1c1814';
+  ctx.fillStyle = '#f7f1e3';
   ctx.font = 'italic 600 48px Georgia, "Times New Roman", serif';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
   const title = bio.fullName || author;
   y = drawWrappedText(ctx, title, W_PX / 2, y, W_PX - 120, 56);
 
-  ctx.fillStyle = '#8b6d3f';
+  ctx.fillStyle = '#d8b980';
   ctx.font = '600 30px Georgia, serif';
   y += 14;
   ctx.fillText(bio.years || '', W_PX / 2, y);
   y += 42;
 
   if (bio.origin) {
-    ctx.fillStyle = '#6c5838';
+    ctx.fillStyle = '#c8baa2';
     ctx.font = 'italic 25px Georgia, serif';
     y = drawWrappedText(ctx, bio.origin, W_PX / 2, y, W_PX - 140, 34);
     y += 10;
   }
 
-  ctx.strokeStyle = '#c9a66b';
+  ctx.strokeStyle = 'rgba(201, 166, 107, 0.55)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(180, y + 12);
@@ -362,7 +367,7 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   y += 38;
 
   if (bio.bio) {
-    ctx.fillStyle = '#332d25';
+    ctx.fillStyle = '#e6dfd0';
     ctx.font = '400 27px Georgia, serif';
     ctx.textAlign = 'left';
     drawWrappedText(ctx, bio.bio, 76, y, W_PX - 152, 38);

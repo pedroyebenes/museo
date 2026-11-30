@@ -10,8 +10,8 @@ import {
 const CM_TO_M = 0.01;
 const FRAME_THICKNESS = 0.065;
 const FRAME_DEPTH = 0.07;
-const LABEL_HEIGHT = 0.15;
-const LABEL_WIDTH = 0.46;
+const LABEL_HEIGHT = 0.17;
+const LABEL_WIDTH = 0.50;
 const FALLBACK_LONG_SIDE = 2.0;
 const PAINTING_LOAD_CONCURRENCY = 4;
 
@@ -320,7 +320,7 @@ function buildPaintingMesh(texture, data) {
   group.add(canvas);
 
   const label = buildLabel(data);
-  label.position.set(0, -h / 2 - totalPad - 0.14, 0.004);
+  label.position.set(0, -h / 2 - totalPad - (LABEL_HEIGHT / 2 + 0.065), 0.004);
   group.add(label);
 
   group.userData.painting = data;
@@ -412,28 +412,67 @@ function getPaintingSize(data, texture) {
   return { w, h };
 }
 
+let labelBackingGeo = null;
+let labelBackingMat = null;
+
+function getLabelBacking() {
+  if (!labelBackingGeo) {
+    labelBackingGeo = new THREE.BoxGeometry(LABEL_WIDTH + 0.012, LABEL_HEIGHT + 0.012, 0.012);
+    labelBackingGeo.userData.shared = true;
+  }
+  if (!labelBackingMat) {
+    labelBackingMat = new THREE.MeshStandardMaterial({
+      color: 0x26201a,
+      roughness: 0.45,
+      metalness: 0.55,
+      envMapIntensity: 0.65,
+    });
+    labelBackingMat.userData.shared = true;
+  }
+  return { geometry: labelBackingGeo, material: labelBackingMat };
+}
+
 function buildLabel(data) {
   const c = document.createElement('canvas');
-  c.width = 640;
-  c.height = 210;
+  c.width = 768;
+  c.height = 256;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#f7f3ea';
+  const bg = ctx.createLinearGradient(0, 0, 0, c.height);
+  bg.addColorStop(0, '#211c18');
+  bg.addColorStop(1, '#161310');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = '#d6cbb8';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(3, 3, c.width - 6, c.height - 6);
 
-  const textWidth = c.width - 40;
-  const textX = 20;
+  ctx.strokeStyle = '#c9a66b';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
 
-  ctx.fillStyle = '#1c1917';
-  ctx.font = '600 30px Georgia, "Times New Roman", serif';
+  ctx.strokeStyle = 'rgba(245, 238, 220, 0.22)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(14, 14, c.width - 28, c.height - 28);
+
+  const textWidth = c.width - 60;
+  const textX = 30;
+
+  ctx.fillStyle = '#f7f1e3';
+  ctx.font = '600 38px Georgia, "Times New Roman", serif';
   ctx.textBaseline = 'middle';
-  drawWrappedText(ctx, data.title, textX, c.height * 0.28, textWidth, 34, 2);
+  const titleLines = wrapTextLines(ctx, data.title ?? '', textWidth, 2);
+  const titleStartY = titleLines.length <= 1 ? 92 : 66;
+  titleLines.forEach((entry, index) => {
+    ctx.fillText(entry, textX, titleStartY + index * 44);
+  });
 
-  ctx.fillStyle = '#57534e';
-  ctx.font = '400 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.strokeStyle = 'rgba(201, 166, 107, 0.35)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(textX, 162);
+  ctx.lineTo(c.width - textX, 162);
+  ctx.stroke();
+
+  ctx.fillStyle = '#d9ccb6';
+  ctx.font = '500 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   const metaParts = [];
   if (data.author && data.year) metaParts.push(`${data.author} · ${data.year}`);
   const size = formatPaintingDimensions(data);
@@ -441,7 +480,7 @@ function buildLabel(data) {
   ctx.fillText(
     ellipsize(ctx, metaParts.join(' · '), textWidth),
     textX,
-    c.height * 0.78,
+    204,
   );
 
   const tex = new THREE.CanvasTexture(c);
@@ -455,23 +494,28 @@ function buildLabel(data) {
   );
   group.add(card);
 
+  const backingSpec = getLabelBacking();
+  const backing = new THREE.Mesh(backingSpec.geometry, backingSpec.material);
+  backing.position.z = -0.007;
+  group.add(backing);
+
   const shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(LABEL_WIDTH + 0.04, LABEL_HEIGHT + 0.04),
     new THREE.MeshBasicMaterial({
       map: getSoftShadowTexture(),
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.28,
       depthWrite: false,
     }),
   );
-  shadow.position.set(0.006, -0.006, -0.002);
+  shadow.position.set(0.006, -0.006, -0.014);
   group.add(shadow);
 
   return group;
 }
 
-function drawWrappedText(ctx, text, x, startY, maxWidth, lineHeight, maxLines) {
-  const words = text.split(/\s+/).filter(Boolean);
+function wrapTextLines(ctx, text, maxWidth, maxLines) {
+  const words = String(text ?? '').split(/\s+/).filter(Boolean);
   const lines = [];
   let line = '';
 
@@ -500,9 +544,7 @@ function drawWrappedText(ctx, text, x, startY, maxWidth, lineHeight, maxLines) {
     else lines[maxLines - 1] = ellipsize(ctx, `${lines[maxLines - 1]} ${line}`, maxWidth);
   }
 
-  lines.slice(0, maxLines).forEach((entry, index) => {
-    ctx.fillText(entry, x, startY + index * lineHeight);
-  });
+  return lines.slice(0, maxLines);
 }
 
 function ellipsize(ctx, text, maxWidth) {
