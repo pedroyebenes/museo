@@ -1,7 +1,11 @@
 import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
 
+let activeScene = null;
+let activeRenderer = null;
+let activeHemi = null;
 let activeKeyLight = null;
+let activeFillLight = null;
 
 export function createScene() {
   const quality = getQualityProfile();
@@ -45,16 +49,46 @@ export function createScene() {
   }
   scene.add(keyLight);
   scene.add(keyLight.target);
-  activeKeyLight = keyLight;
 
   const fillLight = new THREE.DirectionalLight(0xeef3fa, 0.25);
   fillLight.position.set(-10, 12, -12);
   fillLight.castShadow = false;
   scene.add(fillLight);
 
+  activeScene = scene;
+  activeRenderer = renderer;
+  activeHemi = hemi;
+  activeKeyLight = keyLight;
+  activeFillLight = fillLight;
+
   updateRoomShadowBounds({ width: 27, depth: 27, height: 12 });
 
-  return { scene, camera, renderer, quality, updateRoomShadowBounds };
+  return { scene, camera, renderer, quality, updateRoomShadowBounds, applyRoomLighting };
+}
+
+export function applyRoomLighting(lighting) {
+  if (!lighting || !activeScene) return;
+  if (lighting.bg) activeScene.background.set(lighting.bg);
+  if (activeScene.fog) {
+    if (lighting.fog) activeScene.fog.color.set(lighting.fog);
+    if (typeof lighting.fogDensity === 'number') activeScene.fog.density = lighting.fogDensity;
+  }
+  if (activeHemi) {
+    if (lighting.hemiSky) activeHemi.color.set(lighting.hemiSky);
+    if (lighting.hemiGround) activeHemi.groundColor.set(lighting.hemiGround);
+    if (typeof lighting.hemiIntensity === 'number') activeHemi.intensity = lighting.hemiIntensity;
+  }
+  if (activeKeyLight) {
+    if (lighting.keyColor) activeKeyLight.color.set(lighting.keyColor);
+    if (typeof lighting.keyIntensity === 'number') activeKeyLight.intensity = lighting.keyIntensity;
+  }
+  if (activeFillLight) {
+    if (lighting.fillColor) activeFillLight.color.set(lighting.fillColor);
+    if (typeof lighting.fillIntensity === 'number') activeFillLight.intensity = lighting.fillIntensity;
+  }
+  if (activeRenderer && typeof lighting.exposure === 'number') {
+    activeRenderer.toneMappingExposure = lighting.exposure;
+  }
 }
 
 export function updateRoomShadowBounds(dimensions = {}) {

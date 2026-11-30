@@ -1,8 +1,13 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { createScene, updateRoomShadowBounds } from './scene.js';
+import {
+  createScene,
+  updateRoomShadowBounds,
+  applyRoomLighting,
+} from './scene.js';
 import { loadCatalogData } from './catalogData.js';
 import { initMaterialRenderer } from './proceduralTextureUtils.js';
+import { getCategoryTheme } from './materials.js';
 import { createControls } from './controls.js';
 import {
   createInfoOverlay,
@@ -65,6 +70,8 @@ async function boot() {
   let roomManager;
   let syncRoomUrl = false;
   let suppressNextRoomUrlSync = false;
+  let hasEntered = false;
+  let catalogOpenedFromPlaying = false;
 
   function replaceRoomUrl(route) {
     const url = buildRoomUrl(route);
@@ -131,6 +138,7 @@ async function boot() {
     isActive: controlsActive,
     setSegments,
     setPose,
+    setCeilingHeight,
     lockOnClick,
     suspend: suspendControls,
     resume: resumeControls,
@@ -140,6 +148,7 @@ async function boot() {
     camera,
     renderer,
     onLock: () => {
+      hasEntered = true;
       welcome.classList.add('hidden');
       document.body.classList.add('playing');
       document.getElementById('catalog-btn')?.classList.remove('hidden');
@@ -151,6 +160,10 @@ async function boot() {
       if (reportModal && !reportModal.classList.contains('hidden')) return;
       const helpModal = document.getElementById('help-modal');
       if (helpModal && !helpModal.classList.contains('hidden')) return;
+      if (hasEntered) {
+        const enterBtn = document.getElementById('enter-btn');
+        if (enterBtn) enterBtn.textContent = 'Continuar visita';
+      }
       welcome.classList.remove('hidden');
       document.body.classList.remove('playing');
       document.getElementById('catalog-btn')?.classList.add('hidden');
@@ -172,9 +185,19 @@ async function boot() {
     renderer,
     controls: { setSegments, setPose },
     catalog: catalogData,
-    onRoomBounds: (dims) => updateRoomShadowBounds(dims),
+    onRoomBounds: (dims) => {
+      updateRoomShadowBounds(dims);
+      setCeilingHeight(dims?.ceilingHeight ?? dims?.height);
+    },
     onRoomChanged: (info) => {
       overlay.hide();
+      const themeKey =
+        info.kind === 'hub'
+          ? 'hub'
+          : info.kind === 'category'
+            ? info.category.id
+            : info.author.category;
+      applyRoomLighting(getCategoryTheme(themeKey).lighting);
       if (info.kind === 'hub') {
         hud.set(`Gran Atrio — ${info.total} categorías`);
       } else if (info.kind === 'category') {
@@ -204,21 +227,38 @@ async function boot() {
     onGoToRoom: (authorId) => roomManager.loadAuthor(authorId),
     onGoToPainting: (authorId, paintingId) =>
       roomManager.loadAuthor(authorId, { paintingId }),
-    onClose: () => resumeAfterCatalog(),
+    onClose: (details) => resumeAfterCatalog(details),
   });
 
   const catalogBtn = document.getElementById('catalog-btn');
 
+  function isTypingTarget(el) {
+    return Boolean(
+      el &&
+        (el.tagName === 'INPUT' ||
+          el.tagName === 'TEXTAREA' ||
+          el.isContentEditable),
+    );
+  }
+
   function openCatalog() {
-    if (!document.body.classList.contains('playing')) return;
+    if (catalog?.isOpen()) return;
+    catalogOpenedFromPlaying = document.body.classList.contains('playing');
+    welcome.classList.add('hidden');
+    helpModal?.classList.add('hidden');
     overlay.hide();
     suspendControls();
     unlockControls();
     catalog.open();
   }
 
-  function resumeAfterCatalog() {
+  function resumeAfterCatalog({ navigated = false } = {}) {
     resumeControls();
+    if (!navigated && !catalogOpenedFromPlaying) {
+      welcome.classList.remove('hidden');
+      document.getElementById('enter-btn')?.focus();
+      return;
+    }
     if (!controlsActive()) lockOnClick();
   }
 
@@ -312,6 +352,18 @@ async function boot() {
     e.stopPropagation();
     lockOnClick();
   });
+  document.getElementById('welcome-catalog-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openCatalog();
+  });
+  renderer.domElement.addEventListener('click', () => {
+    if (controlsActive()) return;
+    if (catalog?.isOpen() || helpOpen()) return;
+    if (!welcome.classList.contains('hidden')) return;
+    const reportModal = document.getElementById('report-modal');
+    if (reportModal && !reportModal.classList.contains('hidden')) return;
+    lockOnClick();
+  });
 
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -332,8 +384,9 @@ async function boot() {
   window.addEventListener('keydown', (e) => {
     if (
       e.code === 'KeyM' &&
-      document.body.classList.contains('playing') &&
-      !catalog.isOpen()
+      !catalog?.isOpen() &&
+      !isTypingTarget(e.target) &&
+      document.getElementById('report-modal')?.classList.contains('hidden')
     ) {
       e.preventDefault();
       openCatalog();
@@ -355,6 +408,14 @@ async function boot() {
       e.preventDefault();
       if (helpOpen()) closeHelp();
       else openHelp();
+      return;
+    }
+    if (
+      !document.body.classList.contains('playing') ||
+      catalog?.isOpen() ||
+      helpOpen() ||
+      isTypingTarget(e.target)
+    ) {
       return;
     }
     if (e.code === 'KeyH') {

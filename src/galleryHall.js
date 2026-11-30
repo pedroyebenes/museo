@@ -164,7 +164,7 @@ export function buildCategoryGallery(scene, config) {
     segments,
     triggers,
     doorInteractables,
-    dimensions: { width, depth, height: WALL_H + VAULT_RISE },
+    dimensions: { width, depth, height: WALL_H + VAULT_RISE, ceilingHeight: WALL_H },
     author: null,
     kind: 'category',
     spawn: {

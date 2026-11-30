@@ -4,6 +4,10 @@ import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockCont
 const SPEED = 4.8; // m/s
 const RUN_MULT = 1.8;
 const EYE_HEIGHT = 1.6;
+const FLOAT_SPEED = 2.6; // m/s
+const FLOAT_RUN_MULT = 1.45;
+const FLOAT_DAMPING = 10;
+const CEILING_CLEARANCE = 0.55;
 const PLAYER_RADIUS = 0.32;
 const TOUCH_LOOK_SPEED = 0.0045;
 const TOUCH_STICK_RADIUS = 68;
@@ -29,6 +33,9 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
   let stickBaseY = 0;
   let mobileRun = false;
   let suspended = false;
+  let currentEyeY = EYE_HEIGHT;
+  let verticalVel = 0;
+  let maxEyeY = 6.0;
   let stickPointerId = null;
   let lookPointerId = null;
   let lastLookX = 0;
@@ -39,9 +46,23 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     left: false,
     right: false,
     run: false,
+    up: false,
+    down: false,
   };
 
+  function clearKeys() {
+    keys.forward = false;
+    keys.back = false;
+    keys.left = false;
+    keys.right = false;
+    keys.run = false;
+    keys.up = false;
+    keys.down = false;
+    verticalVel = 0;
+  }
+
   const onKeyDown = (e) => {
+    if (!isActive()) return;
     switch (e.code) {
       case 'KeyW':
       case 'ArrowUp':
@@ -62,6 +83,15 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       case 'ShiftLeft':
       case 'ShiftRight':
         keys.run = true;
+        break;
+      case 'Space':
+        e.preventDefault();
+        keys.up = true;
+        break;
+      case 'KeyC':
+      case 'ControlLeft':
+      case 'ControlRight':
+        keys.down = true;
         break;
     }
   };
@@ -87,14 +117,26 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       case 'ShiftRight':
         keys.run = false;
         break;
+      case 'Space':
+        keys.up = false;
+        break;
+      case 'KeyC':
+      case 'ControlLeft':
+      case 'ControlRight':
+        keys.down = false;
+        break;
     }
   };
 
   document.addEventListener('keydown', onKeyDown);
   document.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', clearKeys);
 
   controls.addEventListener('lock', () => onLock && onLock());
-  controls.addEventListener('unlock', () => onUnlock && onUnlock());
+  controls.addEventListener('unlock', () => {
+    clearKeys();
+    onUnlock && onUnlock();
+  });
 
   const forward = new THREE.Vector3();
   const right = new THREE.Vector3();
@@ -130,7 +172,20 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       camera.position.z += move.z;
       resolveCollisions(camera.position);
     }
-    camera.position.y = EYE_HEIGHT;
+
+    const targetVertDir = (keys.up ? 1 : 0) - (keys.down ? 1 : 0);
+    const floatMult = keys.run || mobileRun ? FLOAT_RUN_MULT : 1;
+    const targetVy = targetVertDir * FLOAT_SPEED * floatMult;
+    const blend = 1 - Math.exp(-FLOAT_DAMPING * dt);
+    verticalVel += (targetVy - verticalVel) * blend;
+    if (targetVertDir === 0 && Math.abs(verticalVel) < 0.002) {
+      verticalVel = 0;
+    }
+    currentEyeY = Math.max(
+      EYE_HEIGHT,
+      Math.min(maxEyeY, currentEyeY + verticalVel * dt),
+    );
+    camera.position.y = currentEyeY;
   }
 
   function resolveCollisions(pos) {
@@ -165,11 +220,26 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
   }
 
   function setPose({ position, yaw }) {
+    currentEyeY = Math.max(
+      EYE_HEIGHT,
+      Math.min(maxEyeY, position.y ?? EYE_HEIGHT),
+    );
+    verticalVel = 0;
     camera.position.copy(position);
+    camera.position.y = currentEyeY;
     if (typeof yaw === 'number') {
       camera.rotation.set(0, yaw, 0, 'YXZ');
       touchYaw = yaw;
       touchPitch = 0;
+    }
+  }
+
+  function setCeilingHeight(ceilingY) {
+    const numericCeiling = Number.isFinite(ceilingY) ? ceilingY : 6.0;
+    maxEyeY = Math.max(EYE_HEIGHT, numericCeiling - CEILING_CLEARANCE);
+    if (currentEyeY > maxEyeY) {
+      currentEyeY = maxEyeY;
+      camera.position.y = currentEyeY;
     }
   }
 
@@ -184,6 +254,7 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
 
   function suspend() {
     suspended = true;
+    clearKeys();
     if (controls.isLocked) controls.unlock();
     if (mobileActive) {
       resetTouchState();
@@ -198,6 +269,7 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
   }
 
   function unlock() {
+    clearKeys();
     if (controls.isLocked) controls.unlock();
     if (mobileActive) suspend();
   }
@@ -394,7 +466,9 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
   function dispose() {
     document.removeEventListener('keydown', onKeyDown);
     document.removeEventListener('keyup', onKeyUp);
+    window.removeEventListener('blur', clearKeys);
     document.removeEventListener('touchmove', preventTouchScroll);
+    clearKeys();
     resetTouchState();
     mobileActive = false;
     document.body.classList.remove('is-touch');
@@ -412,6 +486,7 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     isActive,
     setSegments,
     setPose,
+    setCeilingHeight,
     lockOnClick,
     suspend,
     resume,

@@ -39,12 +39,11 @@ Y en `public/catalog/index.json`:
 ## Cómo museo piensa
 
 1. App carga `/catalog/index.json`.
-2. Índice da orden de puertas: primero categorías, luego autores.
-3. App carga `public/catalog/authors/{id}.json`.
+2. Índice da orden de alas y puertas: Gran Atrio -> galería longitudinal de categoría -> sala de autor -> cuadros.
+3. App carga `public/catalog/authors/{id}.json` y mantiene caché LRU de salas de autor (`MAX_AUTHOR_ROOMS = 6`, con `disposeRoom` al desalojar).
 4. Sala de autor es rectángulo; cuadros van en paredes norte, este y oeste.
-5. Cargador mete `author` en memoria. Agente no lo escribe.
-6. Viaje: hall principal -> categoría -> autor -> cuadros.
-7. Catálogo (`M` o botón Catálogo) salta a categoría, sala o cuadro.
+5. Cargador mete `author` y `authorId` en memoria. Agente no los escribe en el JSON.
+6. Catálogo (`M`, botón Catálogo o desde menú de pausa `Esc`) salta a categoría, sala o cuadro; `Espacio` sube flotando y `C` / `Ctrl` baja al suelo.
 
 ## Forma de `index.json`
 
@@ -89,15 +88,21 @@ Campos obligatorios:
 - `description`: español, 1 a 3 frases.
 - `dimensions.width` y `dimensions.height`: centímetros reales.
 
-## URL buena
+## URL buena y obtención de cuadros
 
-Agente usa imagen directa de Wikimedia CDN:
+Agente usa imagen directa de Wikimedia CDN en `upload.wikimedia.org`:
 
 ```json
-"url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Monet_-_Impression%2C_Sunrise.jpg"
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg"
 ```
 
-Agente no usa `commons.wikimedia.org/wiki/Special:FilePath/...`. Eso puede traer redirect, HTML o mala codificación.
+Reglas de obtención y verificación de imágenes:
+
+- Consultar siempre la API de MediaWiki en lotes de hasta **50 títulos** (`https://commons.wikimedia.org/w/api.php`, y `https://en.wikipedia.org/w/api.php` con `pilicense=any` como apoyo para obras del siglo XX ausentes en Commons), enviando cabecera `User-Agent` identificativa (`MuseoVirtual/1.0 (https://github.com/pedroyebenes/museo)`).
+- **Miniaturas oficiales vs originales**: si el original supera `~5 MB` o `2500 px`, usar la `thumburl` oficial devuelta por MediaWiki (`iiurlwidth=1280` o `1920`). Nunca construir rutas `/thumb/...` a mano sin obtener `thumburl` desde la API.
+- **No usar** `commons.wikimedia.org/wiki/Special:FilePath/...` (trae redirecciones, HTML o mala codificación).
+- **No lanzar ráfagas de `HEAD`/`GET`** contra `upload.wikimedia.org` (devuelve `429 Retry-After`); usar `npm run check:urls` (`scripts/check-urls.mjs`) y `scripts/repair-catalog.mjs` para verificar lotes, hashes MD5, MIME y cabeceras con ritmo espaciado.
+- **Proporción y dimensiones**: verificar concordancia de orientación y relación de aspecto (`Math.abs(Math.log(imgRatio / dimRatio)) <= 0.22`), cruzando dimensiones reales con Wikidata (`P18`, `P2048` alto, `P2049` ancho) o fichas de museo; corregir ancho/alto invertidos y sustituir o eliminar obras rotas o duplicadas.
 
 En ruta de `upload.wikimedia.org`, caracteres raros van encoded:
 
@@ -106,13 +111,14 @@ En ruta de `upload.wikimedia.org`, caracteres raros van encoded:
 - `,`: `%2C`.
 - espacio: `%20` o mejor `_`.
 
-Validar imagen nueva:
+Validar una URL puntual o todo el catálogo:
 
 ```bash
 curl -L -I "URL_DE_IMAGEN" | sed -n '1,12p'
+npm run check:urls
 ```
 
-Debe salir estado válido y `content-type: image/...`.
+Debe salir estado válido y `content-type: image/...` (`check:urls` en `0 issues`).
 
 ## Cómo hacer cambios
 
@@ -167,40 +173,40 @@ Rellenar sala o `/museo`:
 
 Imagen buena:
 
-- Mejor: `upload.wikimedia.org`, archivo original o resolución alta.
+- Mejor: `upload.wikimedia.org`, archivo original si pesa `<= 5 MB` o `thumburl` oficial de MediaWiki (`iiurlwidth=1280` o `1920`).
 - IIIF vale solo si URL final es imagen directa y estable.
 - Evitar Google Images, Google Arts & Culture, miniatura pequeña, hotlink con cookies, CORS roto o HTML.
 - Si obra moderna tiene copyright dudoso, avisar o sustituir.
 
-## Cambios visuales
+## Cambios visuales, arquitectura y controles
 
-Si usuario pide paredes, texturas, iluminación ambiente, estilo clásico/neoclásico, costuras UV o más claridad:
+Si usuario pide paredes, texturas, estilos por ala, iluminación, controles o arquitectura 3D:
 
-- Archivos clave: `src/materials.js`, `src/wallBuilder.js`, `src/rotunda.js`, `src/scene.js`, `src/museum.js`.
-- Meta: paredes sin costuras, yeso/mármol claro, molduras doradas discretas, salas claras.
-- No añadir `PointLight` ni `SpotLight` nuevos. Primero ajustar luz global y materiales.
-- `src/scene.js`: tocar `HemisphereLight`, `AmbientLight`, `Fog`, `scene.background`, `toneMappingExposure`.
-- `src/wallBuilder.js`: paneles vecinos deben compartir offset UV en world space. Patrón no debe reiniciar en cada panel.
-- `src/rotunda.js`: arcos de rotonda también usan offset por arco para que pared no corte textura.
-- `src/materials.js`: pared superior clara (`#f5f2ea` a `#ebe6dc`), zócalo claro, oro pálido `#d4b878` / `#c7a060`.
-- Salas de autor: tinte muy suave; saturación baja, claridad alta.
-- Validar visualmente con `npm run dev`: mirar puertas, esquinas, paneles y hall.
-- Cerrar con `npm run build`.
+- **Tres tipologías de sala**:
+  - Gran Atrio: `src/rotunda.js`, `src/hub.js`.
+  - Galerías longitudinales de categoría: `src/galleryHall.js`.
+  - Salas de autor: `src/museum.js`, `src/wallBuilder.js`.
+  - Mobiliario y portadas compartidas: `src/museumProps.js`, `src/doorAssets.js`, `src/paintings.js`.
+- **Estilos e iluminación por ala**: definir paletas, materiales y ambiente global en `CATEGORY_THEMES` (`src/materials.js`) y aplicarlos con `applyRoomLighting` (`src/scene.js`). Toda variación debe hacerse clonando materiales (`userData.shared = false`, texturas con `userData.shared = true` en `src/proceduralTextureUtils.js`) y ajustando luces globales (`HemisphereLight`, `DirectionalLight`, `Fog`, `scene.background`, `toneMappingExposure`), **sin añadir `PointLight` ni `SpotLight` por sala**.
+- **Notas técnicas clave (Three.js r160 y cámara)**:
+  - Three.js r160 no tiene `scene.environmentIntensity`: ajustar `envMapIntensity` por material.
+  - En `PointerLockControls`, la cámara mira hacia `-Z` cuando `yaw = 0`: para enfocar de frente un cuadro con normal hacia la sala `n`, usar `Math.atan2(n.x, n.z)` (si se niega apunta `180°` al lado opuesto).
+  - En `src/wallBuilder.js` y `src/rotunda.js`, paneles vecinos comparten offset UV en world space para evitar costuras.
+  - Mantener el catálogo accesible también desde el menú de pausa (`Esc` / `#welcome` / `M`) y el modo flotar vertical (`Espacio` subir, `C` o `Ctrl` bajar) acotado al `ceilingHeight` de cada sala.
+- Validar con `npm run build` y comprobación visual en navegador (salas, esquinas, puertas, teletransporte y lucernarios).
 
 ## Checklist de salida
 
 - `npm run validate:catalog` pasa.
+- `npm run check:urls` pasa (`0 issues`).
 - Todo autor listado tiene archivo.
 - `author.id` igual a slug de archivo.
 - `author.category` existe y coincide con `index.json`.
 - Todo `painting.id` único.
-- Cada cuadro tiene URL, título, año, descripción, dimensiones.
-- URL es HTTPS y `upload.wikimedia.org`.
-- URL tiene encoding correcto.
-- Texto en español claro.
-- No tocar `dist/`.
-- No revivir catálogo viejo.
-- Si hubo cambio visual, build pasa y no aumentó número de luces dinámicas.
+- Cada cuadro tiene URL HTTPS directa de `upload.wikimedia.org`, encoding correcto, título, año, descripción clara en español y dimensiones reales coherentes en proporción.
+- No tocar `dist/` manualmente.
+- No revivir catálogo viejo (`public/paintings.json` / `public/authors.json`).
+- Si hubo cambio visual o de código: `npm run build` pasa, no aumentaron las luces dinámicas por sala y se validó visualmente en navegador.
 
 ## Errores cueva
 

@@ -160,7 +160,7 @@ export function buildAuthorRoom(scene, config) {
     segments,
     triggers,
     doorInteractables,
-    dimensions: { width, depth, height: height + 0.6 },
+    dimensions: { width, depth, height: height + 0.6, ceilingHeight: height },
     author,
     authorId,
     categoryId,

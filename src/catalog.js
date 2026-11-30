@@ -425,19 +425,19 @@ export function createCatalog({
 
   function goToCategory(categoryId) {
     if (!categoriesById[categoryId]) return;
-    close();
+    close({ navigated: true });
     onGoToCategory(categoryId);
   }
 
   function goToRoom(authorId) {
     if (!authorsById[authorId]) return;
-    close();
+    close({ navigated: true });
     onGoToRoom(authorId);
   }
 
   function goToPainting(authorId, paintingId) {
     if (!authorsById[authorId]) return;
-    close();
+    close({ navigated: true });
     onGoToPainting(authorId, paintingId);
   }
 
@@ -454,9 +454,10 @@ export function createCatalog({
     searchInput.focus();
   }
 
-  function close() {
+  function close({ navigated = false } = {}) {
     if (!open) return;
     open = false;
+    searchInput.blur();
     panel.classList.add('hidden');
     panel.removeEventListener('keydown', trapFocus);
     document.body.classList.remove('catalog-open');
@@ -465,7 +466,7 @@ export function createCatalog({
     selectedAuthorId = null;
     // Return focus to the control that opened the dialog (no-op if it is hidden).
     if (openerBtn?.offsetParent !== null) openerBtn?.focus();
-    onClose?.();
+    onClose?.({ navigated });
   }
 
   function toggle() {
@@ -487,7 +488,7 @@ export function createCatalog({
     renderCurrentView();
   });
 
-  closeBtn.addEventListener('click', close);
+  closeBtn.addEventListener('click', () => close());
 
   panel.addEventListener('click', (e) => {
     if (e.target === panel) close();

@@ -12,48 +12,231 @@ import {
 
 export { hashString };
 
-const CATEGORY_PALETTES = {
-  'renacimiento-manierismo': {
-    wall: '#f3ede0',
-    wainscot: '#e5dccb',
-    accent: '#b89352',
+const CATEGORY_THEMES = {
+  hub: {
+    wall: '#f5f0e6',
+    wainscot: '#e6dfd2',
+    limestone: '#eae2d4',
+    column: '#f2ece0',
+    floorGallery: '#faf5ec',
+    floorAuthor: '#ffffff',
+    baseboard: '#5a5046',
     trim: '#c9a66b',
+    accent: '#b89860',
+    ceil: '#f2eee5',
+    skylightColor: '#fffcf5',
+    skylightEmissive: '#fff6e4',
+    skylightIntensity: 0.85,
+    lighting: {
+      bg: '#ece6da',
+      fog: '#ece6da',
+      fogDensity: 0.0072,
+      hemiSky: '#fffbf4',
+      hemiGround: '#b8a690',
+      hemiIntensity: 0.92,
+      keyColor: '#fff6e6',
+      keyIntensity: 0.85,
+      fillColor: '#eef3fa',
+      fillIntensity: 0.25,
+      exposure: 1.06,
+    },
+  },
+  'renacimiento-manierismo': {
+    wall: '#efe2cc',
+    wainscot: '#d9c5a7',
+    limestone: '#dfd3be',
+    column: '#ede3d2',
+    floorGallery: '#f4ead8',
+    floorAuthor: '#f5e2c4',
+    baseboard: '#4e3a28',
+    trim: '#cfa352',
+    accent: '#b89352',
+    ceil: '#efe5d4',
+    skylightColor: '#fff8ea',
+    skylightEmissive: '#ffefd2',
+    skylightIntensity: 0.84,
+    lighting: {
+      bg: '#eee2ce',
+      fog: '#eee2ce',
+      fogDensity: 0.0075,
+      hemiSky: '#fff2d8',
+      hemiGround: '#b89a78',
+      hemiIntensity: 0.9,
+      keyColor: '#ffe7bf',
+      keyIntensity: 0.92,
+      fillColor: '#f2e8d8',
+      fillIntensity: 0.24,
+      exposure: 1.06,
+    },
   },
   barroco: {
-    wall: '#efe8da',
-    wainscot: '#ddd2be',
+    wall: '#dcc8c0',
+    wainscot: '#a88e7c',
+    limestone: '#d8cab8',
+    column: '#e3d5c5',
+    floorGallery: '#dfd2c2',
+    floorAuthor: '#c4a282',
+    baseboard: '#34241c',
+    trim: '#c89642',
     accent: '#a67c46',
-    trim: '#be9558',
+    ceil: '#dfd3c8',
+    skylightColor: '#fff4df',
+    skylightEmissive: '#ffe6bd',
+    skylightIntensity: 0.72,
+    lighting: {
+      bg: '#dfd2c4',
+      fog: '#dfd2c4',
+      fogDensity: 0.0085,
+      hemiSky: '#ffe8c8',
+      hemiGround: '#846a54',
+      hemiIntensity: 0.78,
+      keyColor: '#ffd9a0',
+      keyIntensity: 1.04,
+      fillColor: '#c8d2e2',
+      fillIntensity: 0.22,
+      exposure: 1.01,
+    },
   },
   'neoclasicismo-romanticismo': {
-    wall: '#f2f0e8',
-    wainscot: '#e2dfd4',
-    accent: '#b89b64',
-    trim: '#c9aa70',
+    wall: '#dce3da',
+    wainscot: '#c3cdc0',
+    limestone: '#eaeeec',
+    column: '#f1f4f2',
+    floorGallery: '#ebeee9',
+    floorAuthor: '#eadfce',
+    baseboard: '#444d46',
+    trim: '#c9b27a',
+    accent: '#98a493',
+    ceil: '#e8ece6',
+    skylightColor: '#f8fbf9',
+    skylightEmissive: '#edf4f0',
+    skylightIntensity: 0.88,
+    lighting: {
+      bg: '#e2e6e0',
+      fog: '#e2e6e0',
+      fogDensity: 0.0072,
+      hemiSky: '#f4f9f6',
+      hemiGround: '#9aa69a',
+      hemiIntensity: 0.88,
+      keyColor: '#f8f7ef',
+      keyIntensity: 0.88,
+      fillColor: '#d9e6ee',
+      fillIntensity: 0.3,
+      exposure: 1.05,
+    },
   },
   'impresionismo-postimpresionismo': {
-    wall: '#eef1ee',
-    wainscot: '#dde2dd',
-    accent: '#b9a374',
-    trim: '#c8b382',
+    wall: '#e2eaf0',
+    wainscot: '#cdd8e0',
+    limestone: '#eef2f5',
+    column: '#f4f7f9',
+    floorGallery: '#eff3f6',
+    floorAuthor: '#f7ecd8',
+    baseboard: '#505a64',
+    trim: '#d2be8a',
+    accent: '#8ea4b8',
+    ceil: '#edf2f6',
+    skylightColor: '#f7fbff',
+    skylightEmissive: '#edf6ff',
+    skylightIntensity: 0.94,
+    lighting: {
+      bg: '#e4ecf2',
+      fog: '#e4ecf2',
+      fogDensity: 0.0065,
+      hemiSky: '#eef7ff',
+      hemiGround: '#b5bfc8',
+      hemiIntensity: 0.98,
+      keyColor: '#fff9eb',
+      keyIntensity: 0.86,
+      fillColor: '#cfe4fa',
+      fillIntensity: 0.34,
+      exposure: 1.09,
+    },
   },
   'simbolismo-modernismo-naif': {
-    wall: '#f1edea',
-    wainscot: '#e1dad5',
-    accent: '#bfa065',
-    trim: '#cbb079',
+    wall: '#e1d9e4',
+    wainscot: '#c6bacb',
+    limestone: '#eae2ea',
+    column: '#f0eaf0',
+    floorGallery: '#ebe4ec',
+    floorAuthor: '#d7c0b4',
+    baseboard: '#3e3242',
+    trim: '#d4b05c',
+    accent: '#9d82a8',
+    ceil: '#e7e0e9',
+    skylightColor: '#fbf5ff',
+    skylightEmissive: '#f4e6ff',
+    skylightIntensity: 0.82,
+    lighting: {
+      bg: '#e4dce6',
+      fog: '#e4dce6',
+      fogDensity: 0.0076,
+      hemiSky: '#f7ecff',
+      hemiGround: '#98869e',
+      hemiIntensity: 0.84,
+      keyColor: '#ffe7cc',
+      keyIntensity: 0.86,
+      fillColor: '#d9c8f0',
+      fillIntensity: 0.34,
+      exposure: 1.04,
+    },
   },
   'arte-moderno-siglo-xx': {
-    wall: '#f5f4f0',
-    wainscot: '#e6e4de',
-    accent: '#5a534a',
-    trim: '#877d70',
+    wall: '#f6f7f8',
+    wainscot: '#e6e8eb',
+    limestone: '#eef0f2',
+    column: '#f4f5f7',
+    floorGallery: '#e6eaee',
+    floorAuthor: '#dee2e6',
+    useStoneAuthorFloor: true,
+    baseboard: '#2d3035',
+    trim: '#5c626a',
+    accent: '#4a4f56',
+    ceil: '#f4f5f6',
+    skylightColor: '#ffffff',
+    skylightEmissive: '#f5f8ff',
+    skylightIntensity: 0.96,
+    lighting: {
+      bg: '#eeeff0',
+      fog: '#eeeff0',
+      fogDensity: 0.006,
+      hemiSky: '#ffffff',
+      hemiGround: '#b8bcc2',
+      hemiIntensity: 0.98,
+      keyColor: '#fcfdff',
+      keyIntensity: 0.82,
+      fillColor: '#e6eef8',
+      fillIntensity: 0.32,
+      exposure: 1.08,
+    },
   },
   'arte-japones': {
-    wall: '#f4efe2',
-    wainscot: '#e3d9c5',
+    wall: '#ece8da',
+    wainscot: '#d7cfb8',
+    limestone: '#e8e0ce',
+    column: '#efe9da',
+    floorGallery: '#eae2cf',
+    floorAuthor: '#efdcb8',
+    baseboard: '#2c2219',
+    trim: '#4a3b2c',
     accent: '#6e5a44',
-    trim: '#8d7558',
+    ceil: '#ece6d6',
+    skylightColor: '#fffbf0',
+    skylightEmissive: '#fff4dc',
+    skylightIntensity: 0.86,
+    lighting: {
+      bg: '#ece5d4',
+      fog: '#ece5d4',
+      fogDensity: 0.0072,
+      hemiSky: '#fff7e2',
+      hemiGround: '#a89978',
+      hemiIntensity: 0.9,
+      keyColor: '#ffefd0',
+      keyIntensity: 0.84,
+      fillColor: '#e5ead8',
+      fillIntensity: 0.28,
+      exposure: 1.05,
+    },
   },
 };
 
@@ -63,15 +246,12 @@ let canvasWeaveNormalCached = null;
 let softShadowTexCached = null;
 let galleryWashTexCached = null;
 
+export function getCategoryTheme(categoryId) {
+  return CATEGORY_THEMES[categoryId] || CATEGORY_THEMES.hub;
+}
+
 export function getCategoryPalette(categoryId) {
-  return (
-    CATEGORY_PALETTES[categoryId] || {
-      wall: '#f3efe6',
-      wainscot: '#e4ddd0',
-      accent: '#b89860',
-      trim: '#c9a66b',
-    }
-  );
+  return getCategoryTheme(categoryId);
 }
 
 export function getSharedMaterials() {
@@ -80,91 +260,95 @@ export function getSharedMaterials() {
   return cached;
 }
 
+function cloneTinted(mat, colorHex, shared = false) {
+  const cloned = mat.clone();
+  if (colorHex) cloned.color = new THREE.Color(colorHex);
+  cloned.userData = { shared };
+  return cloned;
+}
+
+function buildThemedMaterials(
+  base,
+  theme,
+  { wallColor = theme.wall, isGallery = false, shared = false } = {},
+) {
+  const floorBase =
+    isGallery || theme.useStoneAuthorFloor ? base.travertineFloorMat : base.floorMat;
+  const floorTint = isGallery ? theme.floorGallery : theme.floorAuthor;
+
+  const skylightGlassMat = base.skylightGlassMat.clone();
+  if (theme.skylightColor) skylightGlassMat.color = new THREE.Color(theme.skylightColor);
+  if (theme.skylightEmissive) skylightGlassMat.emissive = new THREE.Color(theme.skylightEmissive);
+  if (typeof theme.skylightIntensity === 'number') {
+    skylightGlassMat.emissiveIntensity = theme.skylightIntensity;
+  }
+  skylightGlassMat.userData = { shared };
+
+  return {
+    ...base,
+    floorMat: cloneTinted(floorBase, floorTint, shared),
+    travertineFloorMat: cloneTinted(base.travertineFloorMat, theme.floorGallery, shared),
+    wallMat: cloneTinted(base.wallMat, wallColor, shared),
+    wainscotMat: cloneTinted(base.wainscotMat, theme.wainscot, shared),
+    ceilMat: cloneTinted(base.ceilMat, theme.ceil || theme.wall, shared),
+    limestoneMat: cloneTinted(base.limestoneMat, theme.limestone, shared),
+    columnMat: cloneTinted(base.columnMat, theme.column || theme.limestone, shared),
+    brassMat: cloneTinted(base.brassMat, theme.trim, shared),
+    trimMat: cloneTinted(base.trimMat, theme.trim, shared),
+    baseboardMat: cloneTinted(base.baseboardMat, theme.baseboard, shared),
+    skylightGlassMat,
+    accentColor: new THREE.Color(theme.accent),
+    titleColor: new THREE.Color(theme.accent),
+    categoryPalette: theme,
+  };
+}
+
 export function getHubMaterials() {
   if (hubCached) return hubCached;
   const base = getSharedMaterials();
-
-  const wallMat = base.wallMat.clone();
-  wallMat.color = new THREE.Color('#f5f0e6');
-  wallMat.userData = { shared: true };
-
-  const wainscotMat = base.wainscotMat.clone();
-  wainscotMat.color = new THREE.Color('#e6dfd2');
-  wainscotMat.userData = { shared: true };
-
-  hubCached = {
-    ...base,
-    floorMat: base.travertineFloorMat,
-    wallMat,
-    wainscotMat,
-  };
+  hubCached = buildThemedMaterials(base, CATEGORY_THEMES.hub, {
+    isGallery: true,
+    shared: true,
+  });
   return hubCached;
 }
 
 export function getCategoryRoomMaterials(categoryId) {
   const base = getSharedMaterials();
-  const palette = getCategoryPalette(categoryId);
-
-  const wallMat = base.wallMat.clone();
-  wallMat.color = new THREE.Color(palette.wall);
-  wallMat.userData = { shared: false };
-
-  const wainscotMat = base.wainscotMat.clone();
-  wainscotMat.color = new THREE.Color(palette.wainscot);
-  wainscotMat.userData = { shared: false };
-
-  const trimMat = base.trimMat.clone();
-  trimMat.color = new THREE.Color(palette.trim);
-  trimMat.userData = { shared: false };
-
-  return {
-    ...base,
-    floorMat: base.travertineFloorMat,
-    wallMat,
-    wainscotMat,
-    trimMat,
-    accentColor: new THREE.Color(palette.accent),
-    titleColor: new THREE.Color(palette.accent),
-    categoryPalette: palette,
-  };
+  const theme = getCategoryTheme(categoryId);
+  return buildThemedMaterials(base, theme, {
+    isGallery: true,
+    shared: false,
+  });
 }
 
 export function getAuthorRoomMaterials(author, categoryId = null) {
   const base = getSharedMaterials();
-  const palette = categoryId ? getCategoryPalette(categoryId) : null;
+  const theme = getCategoryTheme(categoryId);
   const hue = hashHue(author);
 
-  const wallMat = base.wallMat.clone();
-  if (palette) {
-    // Subtle curator tint around the category's gallery tone
-    const c = new THREE.Color(palette.wall);
+  let wallColor;
+  if (categoryId && CATEGORY_THEMES[categoryId]) {
+    // Very subtle curator nuance per artist keeping the wing's identity intact
+    const c = new THREE.Color(theme.wall);
     const hsl = {};
     c.getHSL(hsl);
-    const shift = ((hue % 24) - 12) / 360;
-    wallMat.color = new THREE.Color().setHSL(
+    const shift = ((hue % 16) - 8) / 360;
+    wallColor = new THREE.Color().setHSL(
       (hsl.h + shift + 1) % 1,
-      Math.min(0.1, hsl.s + 0.015),
+      Math.min(0.16, hsl.s),
       hsl.l,
     );
   } else {
-    wallMat.color = new THREE.Color().setHSL(hue / 360, 0.05, 0.95);
+    wallColor = new THREE.Color().setHSL(hue / 360, 0.05, 0.95);
   }
-  wallMat.userData = { shared: false };
-
-  const wainscotMat = base.wainscotMat.clone();
-  wainscotMat.color = new THREE.Color(palette?.wainscot || '#e5ded0');
-  wainscotMat.userData = { shared: false };
-
-  const trimMat = base.trimMat.clone();
-  trimMat.color = new THREE.Color(palette?.trim || '#c9a66b');
-  trimMat.userData = { shared: false };
 
   return {
-    ...base,
-    wallMat,
-    wainscotMat,
-    trimMat,
-    accentColor: new THREE.Color(palette?.accent || '#c9a66b'),
+    ...buildThemedMaterials(base, theme, {
+      wallColor,
+      isGallery: false,
+      shared: false,
+    }),
     authorHue: hue,
   };
 }
