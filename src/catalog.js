@@ -457,7 +457,7 @@ export function createCatalog({
     searchInput.focus();
   }
 
-  function close({ navigated = false } = {}) {
+  function close({ navigated = false, viaEscape = false } = {}) {
     if (!open) return;
     open = false;
     searchInput.blur();
@@ -469,7 +469,7 @@ export function createCatalog({
     selectedAuthorId = null;
     // Return focus to the control that opened the dialog (no-op if it is hidden).
     if (openerBtn?.offsetParent !== null) openerBtn?.focus();
-    onClose?.({ navigated });
+    onClose?.({ navigated, viaEscape });
   }
 
   function toggle() {

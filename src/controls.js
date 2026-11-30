@@ -17,6 +17,8 @@ const DEFAULT_FOV = 68;
 const MIN_FOV = 22;
 const TOGGLE_ZOOM_FOV = 28;
 const FOV_DAMPING = 12;
+const DRAG_LOOK_SPEED = 0.0038;
+const CLICK_MAX_DRAG_PX = 5;
 
 const ICON_RUN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.5 3.8 2.4 2.4V19h2v-7.2l-2.4-2.4 1.4-1.4L16 12l-4.6 4.6-1.4-1.4 2.4-2.4H5v-2h7z"/></svg>';
 const ICON_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-1.25 4h2.5v7.5h-2.5V11z"/></svg>';
@@ -24,13 +26,36 @@ const ICON_REPORT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="fals
 const ICON_FLOAT_UP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 6-6 6h4v6h4v-6h4l-6-6z"/></svg>';
 const ICON_FLOAT_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 18 6-6h-4V6h-4v6H6l6 6z"/></svg>';
 
-export function createControls({ camera, renderer, onLock, onUnlock, onToggleInfo, onReport }) {
+export function createControls({
+  camera,
+  renderer,
+  onLock,
+  onUnlock,
+  onPointerLockChange,
+  onCanvasClick,
+  onToggleInfo,
+  onReport,
+}) {
   const controls = new PointerLockControls(camera, renderer.domElement);
+  if (typeof controls._onPointerlockError === 'function') {
+    document.removeEventListener('pointerlockerror', controls._onPointerlockError);
+  }
   const isTouchDevice =
     window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+  const _euler = new THREE.Euler(0, 0, 0, 'YXZ');
 
   let segments = [];
   let mobileActive = false;
+  let freeLookActive = false;
+  let freeYaw = camera.rotation.y;
+  let freePitch = camera.rotation.x;
+  let dragPointerId = null;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let lastDragX = 0;
+  let lastDragY = 0;
+  let dragMoved = false;
+  let suppressNextContextMenu = false;
   let mobileMoveX = 0;
   let mobileMoveZ = 0;
   let touchYaw = camera.rotation.y;
@@ -58,6 +83,18 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     up: false,
     down: false,
   };
+
+  function syncFreeAnglesFromCamera() {
+    _euler.setFromQuaternion(camera.quaternion, 'YXZ');
+    freeYaw = _euler.y;
+    freePitch = _euler.x;
+  }
+
+  function resetDragState() {
+    dragPointerId = null;
+    dragMoved = false;
+    document.body.classList.remove('is-dragging-view');
+  }
 
   function clearKeys() {
     keys.forward = false;
@@ -146,15 +183,113 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     );
   };
 
+  const onWindowBlur = () => {
+    clearKeys();
+    resetDragState();
+  };
+
+  const canvas = renderer.domElement;
+
+  const onCanvasPointerDown = (e) => {
+    if (suspended || !freeLookActive || controls.isLocked || mobileActive) return;
+    if (e.pointerType === 'touch') return;
+    if (e.button !== 0 && e.button !== 2) return;
+    if (dragPointerId !== null) return;
+    dragPointerId = e.pointerId;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    lastDragX = e.clientX;
+    lastDragY = e.clientY;
+    dragMoved = false;
+    syncFreeAnglesFromCamera();
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {}
+  };
+
+  const onCanvasPointerMove = (e) => {
+    if (e.pointerId !== dragPointerId) return;
+    if (suspended || !freeLookActive || controls.isLocked || mobileActive) {
+      resetDragState();
+      return;
+    }
+    const dx = e.clientX - lastDragX;
+    const dy = e.clientY - lastDragY;
+    lastDragX = e.clientX;
+    lastDragY = e.clientY;
+    if (!dragMoved) {
+      if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) <= CLICK_MAX_DRAG_PX) {
+        return;
+      }
+      dragMoved = true;
+      document.body.classList.add('is-dragging-view');
+      if (e.buttons & 2) suppressNextContextMenu = true;
+    }
+    const zoomScale = camera.fov / DEFAULT_FOV;
+    freeYaw += dx * DRAG_LOOK_SPEED * zoomScale;
+    freePitch += dy * DRAG_LOOK_SPEED * zoomScale;
+    freePitch = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, freePitch));
+    camera.rotation.set(freePitch, freeYaw, 0, 'YXZ');
+  };
+
+  const onCanvasPointerEnd = (e) => {
+    if (e.pointerId !== dragPointerId) return;
+    const wasClick =
+      e.type === 'pointerup' &&
+      !dragMoved &&
+      e.button === 0 &&
+      !suspended &&
+      freeLookActive &&
+      !controls.isLocked &&
+      !mobileActive;
+    try {
+      if (canvas.hasPointerCapture?.(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+    } catch {}
+    resetDragState();
+    if (wasClick) {
+      onCanvasClick?.({ clientX: e.clientX, clientY: e.clientY });
+    }
+  };
+
+  const onCanvasMouseDown = (e) => {
+    if (controls.isLocked && !suspended && e.button === 0) {
+      onCanvasClick?.({ locked: true });
+    }
+  };
+
+  const onCanvasContextMenu = (e) => {
+    if (suppressNextContextMenu || (freeLookActive && dragMoved)) {
+      suppressNextContextMenu = false;
+      e.preventDefault();
+    }
+  };
+
   document.addEventListener('keydown', onKeyDown);
   document.addEventListener('keyup', onKeyUp);
-  window.addEventListener('blur', clearKeys);
-  renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
+  window.addEventListener('blur', onWindowBlur);
+  canvas.addEventListener('wheel', onWheel, { passive: false });
+  canvas.addEventListener('pointerdown', onCanvasPointerDown);
+  canvas.addEventListener('pointermove', onCanvasPointerMove);
+  canvas.addEventListener('pointerup', onCanvasPointerEnd);
+  canvas.addEventListener('pointercancel', onCanvasPointerEnd);
+  canvas.addEventListener('mousedown', onCanvasMouseDown);
+  canvas.addEventListener('contextmenu', onCanvasContextMenu);
 
-  controls.addEventListener('lock', () => onLock && onLock());
+  controls.addEventListener('lock', () => {
+    const wasFree = freeLookActive;
+    freeLookActive = true;
+    resetDragState();
+    document.body.classList.add('pointer-locked');
+    onPointerLockChange?.(true, { interactive: !suspended && freeLookActive });
+    if (!wasFree) onLock?.();
+  });
   controls.addEventListener('unlock', () => {
     clearKeys();
-    onUnlock && onUnlock();
+    document.body.classList.remove('pointer-locked');
+    syncFreeAnglesFromCamera();
+    onPointerLockChange?.(false, { interactive: !suspended && freeLookActive });
   });
 
   const forward = new THREE.Vector3();
@@ -278,6 +413,8 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
         Math.min(Math.PI / 2 - 0.05, Number.isFinite(pitch) ? pitch : 0),
       );
       camera.rotation.set(safePitch, yaw, 0, 'YXZ');
+      freeYaw = yaw;
+      freePitch = safePitch;
       touchYaw = yaw;
       touchPitch = safePitch;
     }
@@ -292,18 +429,64 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     }
   }
 
+  function startFreeLookControls() {
+    if (freeLookActive) return;
+    freeLookActive = true;
+    syncFreeAnglesFromCamera();
+    onLock?.();
+  }
+
   function lockOnClick() {
     if (suspended) return;
     if (isTouchDevice) {
       startMobileControls();
       return;
     }
-    controls.lock();
+    enterPointerLock();
+  }
+
+  function requestLockSafely() {
+    if (typeof canvas.requestPointerLock !== 'function') return;
+    try {
+      const result = canvas.requestPointerLock();
+      if (result && typeof result.catch === 'function') {
+        result.catch(() => {});
+      }
+    } catch {}
+  }
+
+  function enterPointerLock() {
+    if (suspended || isTouchDevice) return;
+    if (!freeLookActive) startFreeLookControls();
+    resetDragState();
+    if (!controls.isLocked) {
+      requestLockSafely();
+    }
+  }
+
+  function exitPointerLock() {
+    if (controls.isLocked) controls.unlock();
+  }
+
+  function togglePointerLock() {
+    if (controls.isLocked) exitPointerLock();
+    else enterPointerLock();
+  }
+
+  function pause() {
+    clearKeys();
+    resetDragState();
+    freeLookActive = false;
+    document.body.classList.remove('pointer-locked');
+    if (controls.isLocked) controls.unlock();
+    onPointerLockChange?.(false, { interactive: false });
+    onUnlock?.();
   }
 
   function suspend() {
     suspended = true;
     clearKeys();
+    resetDragState();
     if (controls.isLocked) controls.unlock();
     if (mobileActive) {
       resetTouchState();
@@ -319,12 +502,17 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
 
   function unlock() {
     clearKeys();
+    resetDragState();
     if (controls.isLocked) controls.unlock();
     if (mobileActive) suspend();
   }
 
   function isActive() {
-    return !suspended && (controls.isLocked || mobileActive);
+    return !suspended && (controls.isLocked || freeLookActive || mobileActive);
+  }
+
+  function isPointerLocked() {
+    return controls.isLocked;
   }
 
   function startMobileControls() {
@@ -564,13 +752,21 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
   function dispose() {
     document.removeEventListener('keydown', onKeyDown);
     document.removeEventListener('keyup', onKeyUp);
-    window.removeEventListener('blur', clearKeys);
-    renderer.domElement.removeEventListener('wheel', onWheel);
+    window.removeEventListener('blur', onWindowBlur);
+    canvas.removeEventListener('wheel', onWheel);
+    canvas.removeEventListener('pointerdown', onCanvasPointerDown);
+    canvas.removeEventListener('pointermove', onCanvasPointerMove);
+    canvas.removeEventListener('pointerup', onCanvasPointerEnd);
+    canvas.removeEventListener('pointercancel', onCanvasPointerEnd);
+    canvas.removeEventListener('mousedown', onCanvasMouseDown);
+    canvas.removeEventListener('contextmenu', onCanvasContextMenu);
     document.removeEventListener('touchmove', preventTouchScroll);
     clearKeys();
+    resetDragState();
     resetTouchState();
+    freeLookActive = false;
     mobileActive = false;
-    document.body.classList.remove('is-touch');
+    document.body.classList.remove('is-touch', 'pointer-locked', 'is-dragging-view');
     touchUi.dispose();
     controls.dispose();
   }
@@ -583,12 +779,17 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     controls,
     update,
     isActive,
+    isPointerLocked,
     setSegments,
     setPose,
     setCeilingHeight,
     toggleZoom,
     resetZoom,
     lockOnClick,
+    enterPointerLock,
+    exitPointerLock,
+    togglePointerLock,
+    pause,
     suspend,
     resume,
     unlock,

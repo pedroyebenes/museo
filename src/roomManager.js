@@ -375,6 +375,7 @@ export function createRoomManager({
     loadHub,
     loadCategory,
     loadAuthor,
+    enterDestination: handleDestination,
     prefetchAuthor,
     update,
     getInteractables,

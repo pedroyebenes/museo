@@ -145,6 +145,7 @@ function buildWall(group, wallSpec, dims, mats, segments, triggers, doorInteract
       hitbox.position.add(normalIn.clone().multiplyScalar(0.18));
       hitbox.rotation.y = rotY;
       hitbox.userData.door = d.doorInfo;
+      hitbox.userData.destination = d.destination;
       group.add(hitbox);
       doorInteractables.push(hitbox);
     }

@@ -78,6 +78,7 @@ async function boot() {
   const reportModal = document.getElementById('report-modal');
   const helpModal = document.getElementById('help-modal');
   const helpBtn = document.getElementById('help-btn');
+  const fpsBtn = document.getElementById('fps-btn');
 
   let catalog = null;
   let inspectModal = null;
@@ -86,6 +87,7 @@ async function boot() {
   let suppressNextRoomUrlSync = false;
   let hasEntered = false;
   let catalogOpenedFromPlaying = false;
+  let restoreFpsAfterModal = false;
 
   function isReportOpen() {
     return Boolean(reportModal && !reportModal.classList.contains('hidden'));
@@ -191,11 +193,15 @@ async function boot() {
   const {
     update: updateControls,
     isActive: controlsActive,
+    isPointerLocked,
     setSegments,
     setPose,
     setCeilingHeight,
     toggleZoom,
     lockOnClick,
+    enterPointerLock,
+    togglePointerLock,
+    pause: pauseControls,
     suspend: suspendControls,
     resume: resumeControls,
     unlock: unlockControls,
@@ -208,6 +214,7 @@ async function boot() {
       welcome.classList.add('hidden');
       document.body.classList.add('playing');
       document.getElementById('catalog-btn')?.classList.remove('hidden');
+      fpsBtn?.classList.remove('hidden');
       document.getElementById('help-btn')?.classList.remove('hidden');
     },
     onUnlock: () => {
@@ -219,9 +226,38 @@ async function boot() {
       welcome.classList.remove('hidden');
       document.body.classList.remove('playing');
       document.getElementById('catalog-btn')?.classList.add('hidden');
+      fpsBtn?.classList.add('hidden');
       document.getElementById('help-btn')?.classList.add('hidden');
       hud.closeBio();
       overlay.hide();
+    },
+    onPointerLockChange: (locked, { interactive = false } = {}) => {
+      fpsBtn?.setAttribute('aria-pressed', locked ? 'true' : 'false');
+      fpsBtn?.classList.toggle('active', locked);
+      fpsBtn?.setAttribute(
+        'title',
+        locked ? 'Salir del modo FPS (Esc o L)' : 'Activar modo FPS (L)',
+      );
+      if (locked) {
+        hud.flash('Modo FPS · Esc para liberar cursor', 1800);
+      } else if (interactive && !anyModalOpen()) {
+        hud.flash('Cursor libre · L para FPS · Esc para pausar', 1800);
+      }
+    },
+    onCanvasClick: (info) => {
+      if (anyModalOpen() || !document.body.classList.contains('playing')) return;
+      if (info?.locked) {
+        const painting = overlay.getCurrentPainting();
+        if (painting) openInspect(painting);
+        return;
+      }
+      const picked = focus.pickAtClientPoint(info.clientX, info.clientY);
+      if (!picked) return;
+      if (picked.kind === 'painting') {
+        openInspect(picked.data);
+      } else if (picked.kind === 'door' && picked.destination) {
+        roomManager.enterDestination(picked.destination);
+      }
     },
     onToggleInfo: () => {
       const suppressed = overlay.toggleSuppressed();
@@ -321,15 +357,26 @@ async function boot() {
         hud.flash('No se pudo copiar el enlace');
       }
     },
-    onClose: () => {
-      resumeControls();
-      if (!controlsActive()) lockOnClick();
-    },
+    onClose: (details) => finishModalResume(details),
   });
+
+  function finishModalResume({ viaEscape = false } = {}) {
+    const shouldRestoreFps = restoreFpsAfterModal;
+    restoreFpsAfterModal = false;
+    resumeControls();
+    if (!controlsActive()) {
+      lockOnClick();
+      return;
+    }
+    if (shouldRestoreFps && !viaEscape) {
+      enterPointerLock();
+    }
+  }
 
   function openInspect(painting = overlay.getCurrentPainting()) {
     if (!document.body.classList.contains('playing')) return;
     if (anyModalOpen() || !painting) return;
+    restoreFpsAfterModal = isPointerLocked();
     overlay.hide();
     hud.closeBio();
     suspendControls();
@@ -351,6 +398,7 @@ async function boot() {
   function openCatalog() {
     if (catalog?.isOpen()) return;
     catalogOpenedFromPlaying = document.body.classList.contains('playing');
+    restoreFpsAfterModal = isPointerLocked();
     welcome.classList.add('hidden');
     helpModal?.classList.add('hidden');
     hud.closeBio();
@@ -360,35 +408,19 @@ async function boot() {
     catalog.open();
   }
 
-  function resumeAfterCatalog({ navigated = false } = {}) {
-    resumeControls();
+  function resumeAfterCatalog({ navigated = false, viaEscape = false } = {}) {
     if (!navigated && !catalogOpenedFromPlaying) {
+      restoreFpsAfterModal = false;
+      resumeControls();
       welcome.classList.remove('hidden');
       document.getElementById('enter-btn')?.focus();
       return;
     }
-    if (!controlsActive()) lockOnClick();
+    finishModalResume({ viaEscape });
   }
 
-  function resumeAfterReport() {
-    resumeControls();
-    if (controlsActive()) return;
-
-    const isTouch =
-      document.body.classList.contains('is-touch') ||
-      window.matchMedia('(pointer: coarse)').matches ||
-      navigator.maxTouchPoints > 0;
-
-    if (isTouch && !catalog?.isOpen()) {
-      lockOnClick();
-      return;
-    }
-
-    welcome.classList.remove('hidden');
-    document.body.classList.remove('playing');
-    document.getElementById('catalog-btn')?.classList.add('hidden');
-    document.getElementById('help-btn')?.classList.add('hidden');
-    lockOnClick();
+  function resumeAfterReport(details) {
+    finishModalResume(details);
   }
 
   function openReport(context) {
@@ -405,6 +437,7 @@ async function boot() {
 
     if (!reportContext) return;
 
+    restoreFpsAfterModal = isPointerLocked();
     hud.flash(reportContext.description, 1800);
     hud.closeBio();
     overlay.hide();
@@ -421,6 +454,7 @@ async function boot() {
   function openHelp() {
     if (!document.body.classList.contains('playing')) return;
     if (anyModalOpen()) return;
+    restoreFpsAfterModal = isPointerLocked();
     hud.closeBio();
     overlay.hide();
     suspendControls();
@@ -429,18 +463,23 @@ async function boot() {
     document.getElementById('help-close')?.focus();
   }
 
-  function closeHelp() {
+  function closeHelp({ viaEscape = false } = {}) {
     if (!helpOpen()) return;
     helpModal.classList.add('hidden');
-    resumeControls();
-    if (!controlsActive()) lockOnClick();
+    finishModalResume({ viaEscape });
   }
+
+  fpsBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  fpsBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePointerLock();
+  });
 
   helpBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     openHelp();
   });
-  document.getElementById('help-close')?.addEventListener('click', closeHelp);
+  document.getElementById('help-close')?.addEventListener('click', () => closeHelp());
   helpModal?.addEventListener('click', (e) => {
     if (e.target === helpModal) closeHelp();
   });
@@ -461,12 +500,6 @@ async function boot() {
   document.getElementById('welcome-catalog-btn')?.addEventListener('click', (e) => {
     e.stopPropagation();
     openCatalog();
-  });
-  renderer.domElement.addEventListener('click', () => {
-    if (controlsActive()) return;
-    if (anyModalOpen()) return;
-    if (!welcome.classList.contains('hidden')) return;
-    lockOnClick();
   });
 
   window.addEventListener('resize', () => {
@@ -498,7 +531,7 @@ async function boot() {
       return;
     }
     if (e.code === 'Escape' && isInspectOpen()) {
-      inspectModal.close();
+      inspectModal.close({ viaEscape: true });
       return;
     }
     if (e.code === 'KeyE' && isInspectOpen() && !isTypingTarget(e.target)) {
@@ -507,11 +540,20 @@ async function boot() {
       return;
     }
     if (e.code === 'Escape' && helpOpen()) {
-      closeHelp();
+      closeHelp({ viaEscape: true });
       return;
     }
     if (e.code === 'Escape' && catalog?.isOpen()) {
-      catalog.close();
+      catalog.close({ viaEscape: true });
+      return;
+    }
+    if (
+      e.code === 'Escape' &&
+      document.body.classList.contains('playing') &&
+      !anyModalOpen() &&
+      !isPointerLocked()
+    ) {
+      pauseControls();
       return;
     }
     if (
@@ -533,6 +575,10 @@ async function boot() {
       isTypingTarget(e.target)
     ) {
       return;
+    }
+    if (e.code === 'KeyL') {
+      e.preventDefault();
+      togglePointerLock();
     }
     if (e.code === 'KeyH') {
       const suppressed = overlay.toggleSuppressed();

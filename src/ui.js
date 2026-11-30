@@ -374,6 +374,7 @@ export function createFocusTracker({ camera, getInteractables, overlay, onDoorHo
   const raycaster = new THREE.Raycaster();
   raycaster.far = MAX_RAYCAST_DISTANCE;
   const center = new THREE.Vector2(0, 0);
+  const pointerNdc = new THREE.Vector2();
   let lastCheck = 0;
   let lastCamPos = new THREE.Vector3();
   let lastCamRot = new THREE.Euler();
@@ -381,6 +382,30 @@ export function createFocusTracker({ camera, getInteractables, overlay, onDoorHo
   let hoveredAuthorId = null;
   let hoverStartMs = 0;
   let hoverFired = false;
+
+  function pickAtClientPoint(clientX, clientY) {
+    const interactables = getInteractables();
+    if (!interactables || interactables.length === 0) return null;
+    pointerNdc.set(
+      (clientX / window.innerWidth) * 2 - 1,
+      -(clientY / window.innerHeight) * 2 + 1,
+    );
+    raycaster.setFromCamera(pointerNdc, camera);
+    const hits = raycaster.intersectObjects(interactables, true);
+    for (const hit of hits) {
+      const obj = findInteractable(hit.object);
+      if (!obj || hit.distance > maxViewDistanceFor(obj)) continue;
+      const kind = obj.userData.painting ? 'painting' : 'door';
+      const data = obj.userData.door ?? obj.userData.painting;
+      return {
+        kind,
+        data,
+        destination: obj.userData.destination ?? null,
+        object: obj,
+      };
+    }
+    return null;
+  }
 
   function setHighlight(group) {
     if (highlighted === group) return;
@@ -452,7 +477,7 @@ export function createFocusTracker({ camera, getInteractables, overlay, onDoorHo
     clearDoorHover();
   }
 
-  return { update };
+  return { update, pickAtClientPoint };
 }
 
 // Returns the topmost ancestor flagged as interactable (the painting/door group),
@@ -487,21 +512,21 @@ export function createReportDialog() {
     confirmBtn.focus();
   }
 
-  function close() {
+  function close({ viaEscape = false } = {}) {
     modal.classList.add('hidden');
     document.body.classList.remove('report-open');
     pendingUrl = null;
     const cb = onDismiss;
     onDismiss = null;
-    cb?.();
+    cb?.({ viaEscape });
   }
 
   confirmBtn.addEventListener('click', () => {
     if (pendingUrl) window.open(pendingUrl, '_blank', 'noopener,noreferrer');
-    close();
+    close({ viaEscape: true });
   });
 
-  cancelBtn.addEventListener('click', close);
+  cancelBtn.addEventListener('click', () => close());
 
   modal.addEventListener('click', (e) => {
     if (e.target === modal) close();
@@ -510,7 +535,7 @@ export function createReportDialog() {
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Escape' && !modal.classList.contains('hidden')) {
       e.stopPropagation();
-      close();
+      close({ viaEscape: true });
     }
   });
 

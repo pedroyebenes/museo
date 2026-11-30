@@ -120,6 +120,7 @@ export function buildCategoryGallery(scene, config) {
     materials,
     segments,
     triggers,
+    doorInteractables,
   });
 
   // North wall: Focal architectural niche, pedestal, and lunette skylight
@@ -445,13 +446,17 @@ function buildLongWall(
       hitbox.position.set(fixedX + normalIn.x * 0.18, DOOR_H / 2, d.position);
       hitbox.rotation.y = rotY;
       hitbox.userData.door = d.doorInfo;
+      hitbox.userData.destination = d.destination;
       group.add(hitbox);
       doorInteractables.push(hitbox);
     }
   }
 }
 
-function buildSouthWall(group, { width, depth, category, authorCount, materials, segments, triggers }) {
+function buildSouthWall(
+  group,
+  { width, depth, category, authorCount, materials, segments, triggers, doorInteractables },
+) {
   const fixedZ = depth / 2;
   const rotY = Math.PI;
   const normalIn = new THREE.Vector3(0, 0, -1);
@@ -520,6 +525,24 @@ function buildSouthWall(group, { width, depth, category, authorCount, materials,
     maxZ: fixedZ + RECESS_DEPTH - 0.05,
     destination: { kind: 'hub' },
   });
+
+  if (doorInteractables) {
+    const hitbox = new THREE.Mesh(
+      new THREE.PlaneGeometry(RETURN_DOOR_W, RETURN_DOOR_H),
+      new THREE.MeshBasicMaterial({ visible: false }),
+    );
+    hitbox.position.set(0, RETURN_DOOR_H / 2, fixedZ - 0.18);
+    hitbox.rotation.y = rotY;
+    hitbox.userData.door = {
+      id: 'door:hub',
+      title: 'Gran Atrio',
+      subtitle: 'Hall principal',
+      description: 'Regresa a la rotonda central para elegir otra ala.',
+    };
+    hitbox.userData.destination = { kind: 'hub' };
+    group.add(hitbox);
+    doorInteractables.push(hitbox);
+  }
 
   // South wall lunette filler above WALL_H
   addEndLunette(group, width, fixedZ, rotY, materials, false);

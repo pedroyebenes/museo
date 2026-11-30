@@ -154,23 +154,34 @@ canvas,
   line-height: 1.45;
 }
 
+body.playing:not(.is-touch):not(.pointer-locked) canvas { cursor: grab; }
+body.playing.is-dragging-view canvas { cursor: grabbing; }
+
 #crosshair {
   position: fixed;
   left: 50%;
   top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  margin-top: -3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.78);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.38);
   pointer-events: none;
   z-index: 5;
+  opacity: 0.35;
   display: none;
 }
 
 body.playing #crosshair { display: block; }
+body.playing.pointer-locked #crosshair {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  opacity: 0.85;
+}
 body.is-touch.playing #crosshair { display: none; }
 body.catalog-open #crosshair { display: none !important; }
 
@@ -963,6 +974,11 @@ body.playing #room-hud:not(.hidden) { display: inline-flex; }
   .shortcut-hint {
     display: none;
   }
+
+  .fps-btn,
+  .kbd-hint {
+    display: none !important;
+  }
 }
 
 @media not (pointer: coarse) {
@@ -1125,6 +1141,109 @@ body.playing #room-hud:not(.hidden) { display: inline-flex; }
   background: rgba(199, 160, 96, 0.22);
   border-color: var(--museum-gold);
   outline: none;
+}
+
+.fps-btn {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(4.35rem, calc(env(safe-area-inset-right) + 3.35rem));
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--museum-border);
+  border-radius: 999px;
+  background: rgba(12, 9, 7, 0.72);
+  color: var(--museum-cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.fps-btn-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.fps-btn:hover,
+.fps-btn:focus-visible,
+.fps-btn.active {
+  background: rgba(199, 160, 96, 0.22);
+  border-color: var(--museum-gold);
+  outline: none;
+}
+
+body.is-touch .fps-btn {
+  display: none !important;
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.2rem;
+  padding: 0 0.32rem;
+  border: 1px solid rgba(199, 160, 96, 0.32);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--museum-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.hud-kbd {
+  display: none;
+}
+
+body.is-touch .kbd-hint {
+  display: none !important;
+}
+
+@media not (pointer: coarse) and (min-width: 768px) {
+  #room-hud {
+    max-width: calc(100vw - 24rem);
+  }
+}
+
+body.pointer-locked .catalog-btn,
+body.pointer-locked .fps-btn,
+body.pointer-locked .help-btn,
+body.pointer-locked .hud-nav-btn,
+body.pointer-locked .info-inspect-btn,
+body.pointer-locked .info-favorite-btn,
+body.pointer-locked .info-report-btn {
+  pointer-events: none;
+  cursor: default;
+  background: rgba(12, 9, 7, 0.56);
+  border-color: rgba(199, 160, 96, 0.22);
+}
+
+body.pointer-locked .hud-kbd {
+  display: inline-flex;
+}
+
+body.pointer-locked .hud-nav-btn {
+  width: auto;
+  min-width: 1.55rem;
+  padding: 0.14rem 0.38rem;
+  border-radius: 999px;
+  gap: 0.28rem;
+}
+
+body.pointer-locked .kbd-hint {
+  color: var(--museum-gold);
+  border-color: rgba(199, 160, 96, 0.55);
+  background: rgba(199, 160, 96, 0.14);
 }
 
 /* The report button lives top-right on touch; nudge help below it to avoid overlap. */

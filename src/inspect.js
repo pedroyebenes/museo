@@ -143,7 +143,7 @@ export function createInspectModal({
     closeBtn?.focus();
   }
 
-  function close({ skipCallback = false } = {}) {
+  function close({ skipCallback = false, viaEscape = false } = {}) {
     if (!open || !modal) return;
     open = false;
     dragPointerId = null;
@@ -152,7 +152,7 @@ export function createInspectModal({
     modal.removeEventListener('keydown', trapFocus);
     document.body.classList.remove('inspect-open');
     current = null;
-    if (!skipCallback) onClose?.();
+    if (!skipCallback) onClose?.({ viaEscape });
   }
 
   function isOpen() {

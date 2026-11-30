@@ -475,6 +475,7 @@ function addOrientedDoor(group, mats, door, radius, height, triggers, segments) 
     hitbox.position.add(normalIn.clone().multiplyScalar(0.18));
     hitbox.rotation.y = rotY;
     hitbox.userData.door = door.doorInfo;
+    hitbox.userData.destination = destination;
     group.add(hitbox);
     return hitbox;
   }
