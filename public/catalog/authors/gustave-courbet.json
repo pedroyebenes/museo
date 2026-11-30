@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "courbet-taller",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Courbet_LAtelier_du_peintre.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Courbet_LAtelier_du_peintre.jpg/1920px-Courbet_LAtelier_du_peintre.jpg",
       "title": "El taller del pintor",
       "year": 1855,
       "description": "Autorretrato alegórico donde Courbet se presenta rodeado de amigos, modelos y personajes simbólicos. Manifiesto visual del realismo que explica su concepción del arte y la sociedad.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "courbet-entierro-ornans",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg/1920px-Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg",
       "title": "Entierro en Ornans",
       "year": 1849,
       "description": "Funeral campesino en escala histórica que elevó la vida rural a tema digno de gran lienzo. Courbet desafió la jerarquía académica de géneros con una escena provincial sin héroes ni pathos retórico.",
@@ -30,19 +30,8 @@
       }
     },
     {
-      "id": "courbet-desesperado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Gustave_Courbet_-_The_Desperate_Man_(Self-Portrait)_-_Google_Art_Project.jpg",
-      "title": "El hombre desesperado (Autorretrato)",
-      "year": 1843,
-      "description": "Courbet se agarra el pelo con los ojos desorbitados en un autorretrato de intensidad romántica. Obra temprana que anticipa su búsqueda de expresión cruda y directa.",
-      "dimensions": {
-        "width": 54,
-        "height": 45
-      }
-    },
-    {
       "id": "courbet-piedras",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Gustave_Courbet_-_The_Stone_Breakers_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Gustave_Courbet_018.jpg/1920px-Gustave_Courbet_018.jpg",
       "title": "Los quebrantadores de piedra",
       "year": 1849,
       "description": "Dos obreros destrozando rocas en un camino rural. Courbet dignifica el trabajo manual con una escala antes reservada a la historia y provocó el rechazo del establishment artístico.",
@@ -53,7 +42,7 @@
     },
     {
       "id": "courbet-olas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg",
       "title": "La ola",
       "year": 1870,
       "description": "Mar embravecido que ocupa casi todo el lienzo con espuma y roca oscura. Courbet pinta la naturaleza con fuerza materialista, sin romanticismo decorativo.",
@@ -64,7 +53,7 @@
     },
     {
       "id": "courbet-mediterraneo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg",
       "title": "El Mediterráneo",
       "year": 1854,
       "description": "Mar azul y rocas bañadas por luz meridional en una escala monumental. Courbet pinta la naturaleza con materialidad directa y sin idealización académica.",
@@ -75,29 +64,29 @@
     },
     {
       "id": "courbet-mujer-espanola",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg/1280px-Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg",
       "title": "Mujer española",
       "year": 1854,
       "description": "Figura femenina en traje oscuro posa con sobriedad y fuerza. Courbet combina retrato y carácter nacional con realismo sobrio.",
       "dimensions": {
-        "width": 54,
-        "height": 45
+        "width": 45,
+        "height": 54
       }
     },
     {
       "id": "courbet-luchadores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg",
       "title": "Los luchadores",
       "year": 1853,
       "description": "Dos hombres luchan cuerpo a cuerpo con una tensión física casi escultórica. Courbet eleva un tema popular a la dignidad del gran formato.",
       "dimensions": {
-        "width": 120,
-        "height": 80
+        "width": 80,
+        "height": 120
       }
     },
     {
       "id": "courbet-invierno-jura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg",
       "title": "Invierno en el Jura",
       "year": 1874,
       "description": "Paisaje nevado de su tierra natal con árboles oscuros y cielo pesado. Courbet pinta el invierno con crudeza y una paleta sombría.",

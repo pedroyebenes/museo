@@ -9,68 +9,57 @@
   "paintings": [
     {
       "id": "la-tour-tramposo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg/1280px-Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg",
       "title": "El tramposo con el as de trébol",
       "year": 1635,
       "description": "Jugadores de cartas engañan a un joven mientras una criada observa. La Tour dramatiza el engaño con luz de vela y gestos contenidos de gran tensión psicológica.",
       "dimensions": {
-        "width": 106,
-        "height": 146
+        "width": 146,
+        "height": 106
       }
     },
     {
       "id": "la-tour-magdalena",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Georges_de_La_Tour_-_Magdalene_at_the_Mirror.jpg/800px-Georges_de_La_Tour_-_Magdalene_at_the_Mirror.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Georges_de_La_Tour_006.jpg/1280px-Georges_de_La_Tour_006.jpg",
       "title": "Magdalena con la llama humeante",
       "year": 1640,
       "description": "Magdalena medita ante un cráneo y una vela que se apaga. Obra nocturna de recogimiento espiritual donde la luz define la materia con minimalismo casi abstracto.",
       "dimensions": {
-        "width": 128,
-        "height": 94
+        "width": 94,
+        "height": 128
       }
     },
     {
       "id": "la-tour-nino-nuevo",
-      "url": "https://www.metmuseum.org/toah/images/hb/hb_49.10.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg/1280px-Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg",
       "title": "El recién nacido",
       "year": 1645,
       "description": "Madre e hija contemplan al bebé a la luz de una vela. Escena íntima de maternidad donde La Tour convierte lo doméstico en devoción silenciosa.",
       "dimensions": {
-        "width": 76,
-        "height": 91
+        "width": 91,
+        "height": 76
       }
     },
     {
       "id": "la-tour-joseph-carpintero",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/La_Tour_Joseph_Charpentier_Louvre_MI_1087_n0v.jpg/800px-La_Tour_Joseph_Charpentier_Louvre_MI_1087_n0v.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Saint_Joseph_Charpentier.jpg/1280px-Saint_Joseph_Charpentier.jpg",
       "title": "San José carpintero",
       "year": 1645,
       "description": "José trabaja la madera mientras el Niño sostiene una vela. La escena une trabajo manual y misterio cristiano en un claroscuro de gran serenidad.",
       "dimensions": {
-        "width": 137,
-        "height": 101
-      }
-    },
-    {
-      "id": "la-tour-educacion-maria",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Georges_de_La_Tour_-_The_Education_of_the_Virgin_-_NGL.1962.1.4_-_Dulwich_Picture_Gallery.jpg/800px-Georges_de_La_Tour_-_The_Education_of_the_Virgin_-_NGL.1962.1.4_-_Dulwich_Picture_Gallery.jpg",
-      "title": "La educación de la Virgen",
-      "year": 1640,
-      "description": "Santa Ana enseña a leer a la joven María a la luz de una vela. La Tour convierte la escena doméstica en meditación silenciosa de gran intimidad.",
-      "dimensions": {
-        "width": 165,
-        "height": 130
+        "width": 102,
+        "height": 137
       }
     },
     {
       "id": "la-tour-job",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Georges_de_La_Tour_-_Job_Tourmented_by_his_Wife.jpg/800px-Georges_de_La_Tour_-_Job_Tourmented_by_his_Wife.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/La_Tour_Job_IMG_4267-1.jpg/1280px-La_Tour_Job_IMG_4267-1.jpg",
       "title": "Job",
       "year": 1650,
       "description": "El patriarca sufriente medita en la penumbra junto a su esposa. La Tour reduce la escena bíblica a figuras esenciales iluminadas por una luz interior.",
       "dimensions": {
-        "width": 145,
-        "height": 110
+        "width": 110,
+        "height": 145
       }
     }
   ]

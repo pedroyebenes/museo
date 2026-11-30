@@ -6,7 +6,7 @@
   "paintings": [
     {
       "id": "john-singer-sargent-madame-x",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Madame_X_(Madame_Pierre_Gautreau)%2C_John_Singer_Sargent%2C_1884_(unfree_frame_crop).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Madame_X_%28Madame_Pierre_Gautreau%29%2C_John_Singer_Sargent%2C_1884_%28unfree_frame_crop%29.jpg",
       "title": "Madame X",
       "year": 1883,
       "description": "Retrato de Virginie Gautreau con vestido negro y pose de perfil marcada. La elegancia de la figura y la frialdad del fondo construyen una imagen moderna de prestigio, deseo y controversia social.",
@@ -17,7 +17,7 @@
     },
     {
       "id": "sargent-carnacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg/1280px-John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg",
       "title": "Clavel, lirio, lirio, rosa",
       "year": 1885,
       "description": "Dos niñas encendiendo linternas entre flores al crepúsculo. Sargent captura la hora azul con pinceladas sugerentes inspiradas en el impresionismo.",
@@ -28,7 +28,7 @@
     },
     {
       "id": "sargent-hijas-boitt",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/The_Daughters_of_Edward_Darley_Boit%2C_John_Singer_Sargent%2C_1882_(unfree_frame_crop).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_Daughters_of_Edward_Darley_Boit%2C_John_Singer_Sargent%2C_1882_%28unfree_frame_crop%29.jpg/1280px-The_Daughters_of_Edward_Darley_Boit%2C_John_Singer_Sargent%2C_1882_%28unfree_frame_crop%29.jpg",
       "title": "Las hijas de Edward Darley Boit",
       "year": 1882,
       "description": "Cuatro hermanas en un salón lujoso de París, dos en primer plano y dos perdidas en la penumbra. Retrato de grupo que equilibra intimidad familiar y distancia psicológica.",
@@ -39,18 +39,18 @@
     },
     {
       "id": "sargent-jaleo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/John_Singer_Sargent_-_El_Jaleo_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/EL_JALEO-SINGER.jpg/1280px-EL_JALEO-SINGER.jpg",
       "title": "El jaleo",
       "year": 1882,
       "description": "Bailarina flamenca en medio de un tablao con guitarras y palmas. Sargent captura el movimiento y el sonido del espectáculo español con pincelada vigorosa y luz teatral.",
       "dimensions": {
-        "width": 237,
-        "height": 352
+        "width": 348,
+        "height": 232
       }
     },
     {
       "id": "sargent-gassed",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/John_Singer_Sargent_-_Gassed_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/John_Singer_Sargent_-_Gassed_%281919%29.jpg/1920px-John_Singer_Sargent_-_Gassed_%281919%29.jpg",
       "title": "Gassed",
       "year": 1919,
       "description": "Soldados ciegos por gas caminan en fila tras una escena de campo de batalla. Sargent documenta la Primera Guerra Mundial con realismo monumental y pathos contenido.",
@@ -61,7 +61,7 @@
     },
     {
       "id": "sargent-dama-verde",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_%281892%29.jpeg/1280px-John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_%281892%29.jpeg",
       "title": "Lady Agnew de Lochnaw",
       "year": 1892,
       "description": "Retrato de Lady Agnew recostada en un sillón blanco con vestido blanco y chal chino. Sargent captura la elegancia escocesa con pincelada fluida y mirada directa al espectador.",
@@ -72,7 +72,7 @@
     },
     {
       "id": "sargent-ramon-subercaseaux",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/John_Singer_Sargent_-_Portrait_of_Ramon_Subercaseaux_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/John_Singer_Sargent%2C_Portrait_de_Madame_Ram%C3%B3n_Subercaseaux.jpg/1280px-John_Singer_Sargent%2C_Portrait_de_Madame_Ram%C3%B3n_Subercaseaux.jpg",
       "title": "Retrato de Ramón Subercaseaux",
       "year": 1880,
       "description": "El pintor chileno posa al piano en un interior elegante de París. Sargent documenta la vida artística internacional con virtuosismo técnico y atmósfera íntima.",
@@ -83,7 +83,7 @@
     },
     {
       "id": "sargent-interior-venecia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/John_Singer_Sargent_-_An_Interior_in_Venice_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/John_Singer_Sargent_-_An_Interior_in_Venice_-_Inl%C3%A5n_JSS_409-01_-_Royal_Academy_of_Arts.jpg",
       "title": "Un interior en Venecia",
       "year": 1882,
       "description": "Dos mujeres conversan en un palazzo veneciano con luz filtrada desde el canal. Sargent traduce la ciudad lagunar en atmósfera de seda, mármol y ocio cosmopolita.",
@@ -93,19 +93,8 @@
       }
     },
     {
-      "id": "sargent-general-pozzo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/John_Singer_Sargent_-_General_Pozzo_di_Borgo_-_Google_Art_Project.jpg",
-      "title": "General Pozzo di Borgo",
-      "year": 1906,
-      "description": "Retrato ecuestre del general corsicano con uniforme y caballo en movimiento. Sargent demuestra su dominio de la pintura de historia y el retrato oficial.",
-      "dimensions": {
-        "width": 150,
-        "height": 200
-      }
-    },
-    {
       "id": "sargent-stevenson",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/John_Singer_Sargent_-_Robert_Louis_Stevenson_and_His_Wife_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Sargent_-_Robert_Louis_Stevenson_and_His_Wife%2C_1885%2C_lot.12.jpg/1280px-Sargent_-_Robert_Louis_Stevenson_and_His_Wife%2C_1885%2C_lot.12.jpg",
       "title": "Robert Louis Stevenson y su esposa",
       "year": 1885,
       "description": "El escritor escocés posa con su esposa en un interior lleno de luz y sombra. Sargent captura la personalidad literaria con pincelada suelta y atmósfera de intimidad bohemia.",
@@ -116,24 +105,13 @@
     },
     {
       "id": "sargent-calle-venecia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/John_Singer_Sargent_-_Street_in_Venice_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/John_Singer_Sargent_-_Street_in_Venice_%28NGAi%29.jpg/1280px-John_Singer_Sargent_-_Street_in_Venice_%28NGAi%29.jpg",
       "title": "Calle en Venecia",
       "year": 1882,
       "description": "Dos mujeres caminan por una calle estrecha veneciana mientras un hombre las observa desde un portal. Escena de inquietud urbana pintada con pincelada sugerente y luz crepuscular.",
       "dimensions": {
-        "width": 45,
-        "height": 54
-      }
-    },
-    {
-      "id": "sargent-cecilia-beaux",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/John_Singer_Sargent_-_Portrait_of_Cecilia_Beaux_-_Google_Art_Project.jpg",
-      "title": "Retrato de Cecilia Beaux",
-      "year": 1892,
-      "description": "La pintora estadounidense posa con mirada firme y vestido oscuro. Sargent retrata a una colega artista con respeto y pincelada ágil que define su maestría en el género.",
-      "dimensions": {
-        "width": 100,
-        "height": 81
+        "width": 53.9,
+        "height": 45.1
       }
     }
   ]

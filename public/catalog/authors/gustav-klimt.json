@@ -16,11 +16,11 @@
         "width": 180,
         "height": 180
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/1280px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
     },
     {
       "id": "klimt-judith",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Gustav_Klimt_-_Judith_I_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Judith_1.jpg/1280px-Judith_1.jpg",
       "title": "Judith I",
       "year": 1901,
       "description": "Judith sostiene la cabeza de Holofernes con expresión sensual y decoración bizantina. Klimt fusiona erotismo simbólico y ornamentación preciosa.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "klimt-adela",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Gustav_Klimt_-_Portrait_of_Adele_Bloch-Bauer_I_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Gustav_Klimt%2C_1907%2C_Adele_Bloch-Bauer_I%2C_Neue_Galerie_New_York.jpg/1280px-Gustav_Klimt%2C_1907%2C_Adele_Bloch-Bauer_I%2C_Neue_Galerie_New_York.jpg",
       "title": "Retrato de Adele Bloch-Bauer I",
       "year": 1907,
       "description": "Dama vienesa envuelta en oro y mosaicos bizantinos. Obra cumbre del periodo dorado de Klimt y emblema del gusto modernista de la burguesía judía.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "klimt-atene",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Gustav_Klimt_-_Pallas_Athena_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Gustav_Klimt_045.jpg/1280px-Gustav_Klimt_045.jpg",
       "title": "Palas Atenea",
       "year": 1898,
       "description": "La diosa de la sabiduría con armadura dorada y mirada severa. Klimt funde simbolismo vienés y decoración bizantina en una figura de poder femenino.",
@@ -53,40 +53,40 @@
     },
     {
       "id": "klimt-arbol-vida",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Gustav_Klimt_-_The_Tree_of_Life%2C_Stoclet_Frieze_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4%2C_Part_of_the_tree_of_life_%281910-11%29.jpg/1920px-Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4%2C_Part_of_the_tree_of_life_%281910-11%29.jpg",
       "title": "El árbol de la vida",
       "year": 1909,
       "description": "Árbol simétrico con espirales doradas del frieze Stoclet. Klimt condensa vida, crecimiento y ornamento en un emblema del modernismo decorativo.",
       "dimensions": {
-        "width": 195,
-        "height": 102
+        "width": 102,
+        "height": 200
       }
     },
     {
       "id": "klimt-danae",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Gustav_Klimt_-_Danae_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Klimt_-_Danae_-_1907-08.jpeg/1280px-Klimt_-_Danae_-_1907-08.jpeg",
       "title": "Dánae",
       "year": 1907,
       "description": "La princesa mitológica recibe a Zeus transformado en lluvia de oro. Klimt une erotismo simbólico y decoración bizantina en el periodo dorado.",
       "dimensions": {
-        "width": 77,
-        "height": 83
+        "width": 83,
+        "height": 77
       }
     },
     {
       "id": "klimt-serpientes-agua",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Gustav_Klimt_-_Water_Serpents_I_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Gustav_Klimt_067.jpg",
       "title": "Serpientes de agua I",
       "year": 1904,
       "description": "Figuras femeninas ondulan entre acuáticas serpentineces y fondos verdes. Klimt explora deseo y movimiento con arabescos y planos decorativos.",
       "dimensions": {
-        "width": 50,
-        "height": 20
+        "width": 20,
+        "height": 50
       }
     },
     {
       "id": "klimt-virgen",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Gustav_Klimt_-_The_Virgin_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/KlimtDieJungfrau.jpg/1280px-KlimtDieJungfrau.jpg",
       "title": "La virgen",
       "year": 1913,
       "description": "Mujer dormida rodeada de compañeras en espiral de color y patrón. Klimt simboliza despertar sexual y fecundidad con mosaicos y tonos vivos.",
@@ -97,7 +97,7 @@
     },
     {
       "id": "klimt-esperanza-ii",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Gustav_Klimt_-_Hope_II_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Gustav_Klimt_-_Hope%2C_II_-_Google_Art_Project.jpg/1280px-Gustav_Klimt_-_Hope%2C_II_-_Google_Art_Project.jpg",
       "title": "Esperanza II",
       "year": 1907,
       "description": "Mujer embarazada flanqueada por figuras de la muerte y enfermedad. Klimt confronta maternidad y mortalidad con oro y diseño simbólico.",
@@ -108,18 +108,18 @@
     },
     {
       "id": "klimt-muerte-vida",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg/1280px-Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg",
       "title": "Muerte y vida",
       "year": 1910,
       "description": "Esqueleto sonriente contempla un amasijo de cuerpos dormidos y abrazados. Alegoría modernista sobre el ciclo vital en clave decorativa.",
       "dimensions": {
-        "width": 178,
-        "height": 198
+        "width": 198,
+        "height": 178
       }
     },
     {
       "id": "klimt-tres-edades",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Gustav_Klimt_-_The_Three_Ages_of_Woman_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Klimt_-_The_Three_Ages_of_Woman_%281905%29_Google_Art_Project.jpg/1280px-Klimt_-_The_Three_Ages_of_Woman_%281905%29_Google_Art_Project.jpg",
       "title": "Las tres edades de la mujer",
       "year": 1905,
       "description": "Niña, madre y anciana encarnan el paso del tiempo ante un fondo onírico. Klimt vincula simbolismo vienés y decoración simétrica.",

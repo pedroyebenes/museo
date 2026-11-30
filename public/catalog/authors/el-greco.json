@@ -27,17 +27,17 @@
         "width": 109,
         "height": 121
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/El_Greco_View_of_Toledo.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/El_Greco_View_of_Toledo.jpg/1280px-El_Greco_View_of_Toledo.jpg"
     },
     {
       "id": "greco-anunciacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/El_Greco_-_The_Annunciation_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/El_Greco_-_The_Annunciation_-_Google_Art_Project.jpg/1280px-El_Greco_-_The_Annunciation_-_Google_Art_Project.jpg",
       "title": "La Anunciación",
       "year": 1576,
       "description": "Arcángel Gabriel anuncia a la Virgen en un espacio vertical de color frío y figuras alargadas. El Greco adapta la tradición bizantina a la espiritualidad manierista toledana.",
       "dimensions": {
-        "width": 114,
-        "height": 105
+        "width": 83.6,
+        "height": 114
       }
     },
     {
@@ -47,30 +47,30 @@
       "year": 1592,
       "description": "Dos fundadores de la Iglesia conversan con gestos enfáticos y rostros iluminados. El Greco dramatiza el encuentro teológico con su característico alargamiento y color incandescente.",
       "dimensions": {
-        "width": 121,
-        "height": 105
+        "width": 105,
+        "height": 121
       }
     },
     {
       "id": "greco-apostol-santiago",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/El_Greco_-_St._James_the_Greater_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/El_Greco_-_St._James_the_Greater_-_Google_Art_Project.jpg/1280px-El_Greco_-_St._James_the_Greater_-_Google_Art_Project.jpg",
       "title": "Santiago el Mayor",
       "year": 1610,
       "description": "Apóstol de perfil con túnica verde y mirada extática hacia arriba. El Greco condensa la espiritualidad manierista en figuras alargadas de intensidad devocional.",
       "dimensions": {
-        "width": 77,
-        "height": 64
+        "width": 64,
+        "height": 77
       }
     },
     {
       "id": "greco-apertura-quinto-sello",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/El_Greco%2C_The_Vision_of_Saint_John_%281608-1614%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/El_Greco%2C_The_Vision_of_Saint_John_%281608-1614%29.jpg/1280px-El_Greco%2C_The_Vision_of_Saint_John_%281608-1614%29.jpg",
       "title": "La apertura del quinto sello",
       "year": 1608,
       "description": "Figuras desnudas alzan los brazos bajo un cielo apocalíptico de color incandescente. Visión bíblica pintada con el dramatismo espiritual de la madurez toledana.",
       "dimensions": {
-        "width": 224,
-        "height": 199
+        "width": 199,
+        "height": 224
       }
     }
   ]

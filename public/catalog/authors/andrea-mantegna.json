@@ -31,46 +31,46 @@
     },
     {
       "id": "mantegna-retrato-hombre",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg/1280px-Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg",
       "title": "Retrato de un hombre",
       "year": 1470,
       "description": "Hombre de perfil sobre fondo claro con expresión severa. Mantegna aplica al retrato la precisión lineal y la dignidad clásica propias de su formación paduana.",
       "dimensions": {
-        "width": 32,
-        "height": 28
-      }
-    },
-    {
-      "id": "mantegna-redentor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg",
-      "title": "Cristo como Redentor sufriente",
-      "year": 1500,
-      "description": "Cristo resucitado muestra sus heridas en un paisaje apocalíptico. Obra tardía de intensa devoción donde la anatomía clásica sirve a la meditación sobre el sacrificio.",
-      "dimensions": {
-        "width": 78,
-        "height": 65
-      }
-    },
-    {
-      "id": "mantegna-virgen-nino",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg",
-      "title": "La Virgen y el Niño",
-      "year": 1490,
-      "description": "María sostiene al Niño ante un paraje de rocas y cielo despejado. Mantegna equilibra ternura maternal y solidez monumental en una madonna de carácter escultórico.",
-      "dimensions": {
-        "width": 43,
+        "width": 28,
         "height": 32
       }
     },
     {
+      "id": "mantegna-redentor",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg/1280px-Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg",
+      "title": "Cristo como Redentor sufriente",
+      "year": 1500,
+      "description": "Cristo resucitado muestra sus heridas en un paisaje apocalíptico. Obra tardía de intensa devoción donde la anatomía clásica sirve a la meditación sobre el sacrificio.",
+      "dimensions": {
+        "width": 47.5,
+        "height": 78
+      }
+    },
+    {
+      "id": "mantegna-virgen-nino",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg/1280px-Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg",
+      "title": "La Virgen y el Niño",
+      "year": 1490,
+      "description": "María sostiene al Niño ante un paraje de rocas y cielo despejado. Mantegna equilibra ternura maternal y solidez monumental en una madonna de carácter escultórico.",
+      "dimensions": {
+        "width": 32,
+        "height": 43
+      }
+    },
+    {
       "id": "mantegna-triunfo-senadores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg/1280px-Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg",
       "title": "Triunfo de los senadores",
       "year": 1500,
       "description": "Figuras clásicas desfilan en un friso de arquitectura romana. Mantegna evoca la antigüedad con precisión arqueológica y relieve casi escultórico.",
       "dimensions": {
-        "width": 68,
-        "height": 45
+        "width": 64.6,
+        "height": 68
       }
     }
   ]

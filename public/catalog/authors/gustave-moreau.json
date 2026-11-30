@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "moreau-jupiter-semele",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Gustave_Moreau_-_Jupiter_and_Semele_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Jupiter_and_Semele_by_Gustave_Moreau.jpg/1280px-Jupiter_and_Semele_by_Gustave_Moreau.jpg",
       "title": "Júpiter y Semele",
       "year": 1895,
       "description": "El dios se revela a Semele en un torbellino de fuego y ornamentación. Moreau condensa mito, pasión y destrucción en un universo simbolista abrumador.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "moreau-aparicion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg/1280px-Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
       "title": "La aparición",
       "year": 1876,
       "description": "Salomé ve surgir la cabeza del Bautista en un palacio fantasmagórico. Obra cumbre del simbolismo que funde erotismo, misterio y preciosismo.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "moreau-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Gustave_Moreau_-_Salome_Dancing_before_Herod_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Salome_Dancing_before_Herod_by_Gustave_Moreau.jpg",
       "title": "Salomé danzando ante Herodes",
       "year": 1876,
       "description": "La bailarina gira ante el trono mientras la aparición se insinúa al fondo. Moreau multiplica detalles arquitectónicos y joyas en escena teatral.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "moreau-galatea",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Gustave_Moreau_-_Galatea_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Gustave_Moreau_-_Galat%C3%A9e_%28Museo_Thyssen-Bornemisza%29.jpg/1280px-Gustave_Moreau_-_Galat%C3%A9e_%28Museo_Thyssen-Bornemisza%29.jpg",
       "title": "Galatea",
       "year": 1880,
       "description": "La ninfa emerge del mar ante un paisaje mineral y arquitectónico. Moreau transforma el mito clásico en visión interior de belleza inaccesible.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "moreau-edipo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Gustave_Moreau_-_Oedipus_and_the_Sphinx_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg/1280px-Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg",
       "title": "Edipo y la esfinge",
       "year": 1864,
       "description": "Enfrentamiento mortal entre héroe y criatura en un desierto simbólico. Moreau convierte la escena griega en meditación sobre enigma y destino.",
@@ -64,29 +64,29 @@
     },
     {
       "id": "moreau-prometeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gustave_Moreau_-_Prometheus_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg/1280px-Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg",
       "title": "Prometeo",
       "year": 1868,
       "description": "Titán encadenado ante águila y rocas de un paisaje fantástico. Moreau eleva la rebeldía mítica con color rico y figuras escultóricas.",
       "dimensions": {
-        "width": 43,
-        "height": 35
+        "width": 35,
+        "height": 43
       }
     },
     {
       "id": "moreau-unicornios",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Gustave_Moreau_-_The_Unicorns_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Gustave_Moreau_Les_Licornes.jpg/1280px-Gustave_Moreau_Les_Licornes.jpg",
       "title": "Los unicornios",
       "year": 1885,
       "description": "Criaturas legendarias en un claro mítico de vegetación y luz dorada. Moreau pinta la fantasía medieval con acabado de miniatura ampliada.",
       "dimensions": {
-        "width": 115,
-        "height": 90
+        "width": 90,
+        "height": 115
       }
     },
     {
       "id": "moreau-hércules",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Gustave_Moreau_-_Hercules_and_the_Lernaean_Hydra_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG/1280px-Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG",
       "title": "Hércules y la hidra de Lerna",
       "year": 1876,
       "description": "Héroe combate la hidra en un pantano de formas serpentinas. Moreau dramatiza el mito con detalle joyero y atmósfera de pesadilla clásica.",
@@ -97,7 +97,7 @@
     },
     {
       "id": "moreau-orfeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg/1280px-Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg",
       "title": "Orfeo",
       "year": 1865,
       "description": "Cabeza del poeta flotando en un paisaje de ruinas y vegetación. Moreau anticipa visiones surrealistas desde la tradición simbolista francesa.",
@@ -107,63 +107,19 @@
       }
     },
     {
-      "id": "moreau-musa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Gustave_Moreau_-_The_Muse_Leaving_her_Poet_-_Google_Art_Project.jpg",
-      "title": "La musa abandona a su poeta",
-      "year": 1864,
-      "description": "Figura alada se aleja de un poeta postrado entre arquitecturas oníricas. Moreau personifica inspiración y abandono en clave alegórica.",
-      "dimensions": {
-        "width": 88,
-        "height": 60
-      }
-    },
-    {
-      "id": "moreau-dios-marcial",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gustave_Moreau_-_Jupiter_and_Europa_-_Google_Art_Project.jpg",
-      "title": "Júpiter y Europa",
-      "year": 1869,
-      "description": "El dios, transformado, rapta a Europa en un mar de detalles ornamentales. Moreau funde erotismo mítico y fantasía arquitectónica.",
-      "dimensions": {
-        "width": 75,
-        "height": 95
-      }
-    },
-    {
-      "id": "moreau-lot",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Gustave_Moreau_-_Lot_and_His_Daughters_-_Google_Art_Project.jpg",
-      "title": "Lot y sus hijas",
-      "year": 1876,
-      "description": "Escena bíblica en caverna de rocas fantasmagóricas. Moreau aborda el mito con lujo decorativo y ambigüedad moral propia del fin de siglo.",
-      "dimensions": {
-        "width": 103,
-        "height": 82
-      }
-    },
-    {
       "id": "moreau-chimera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Gustave_Moreau_-_The_Chimeras_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg/1280px-Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg",
       "title": "Las quimeras",
       "year": 1884,
       "description": "Criaturas híbridas habitan un acantilado de ensueño. Moreau explora lo monstruoso y lo fabuloso con minuciosidad casi arqueológica.",
       "dimensions": {
-        "width": 125,
-        "height": 90
-      }
-    },
-    {
-      "id": "moreau-baco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Gustave_Moreau_-_Bacchus_and_the_Tiger_-_Google_Art_Project.jpg",
-      "title": "Baco y el tigre",
-      "year": 1865,
-      "description": "Dios del vino aparece montado en felino entre vegetación exótica. Moreau mezcla orientalismo simbolista y violencia mítica contenida.",
-      "dimensions": {
-        "width": 90,
-        "height": 60
+        "width": 135,
+        "height": 178
       }
     },
     {
       "id": "moreau-pieta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Gustave_Moreau_-_Pieta_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Gustave_Moreau_-_Piet%C3%A0.jpg/1280px-Gustave_Moreau_-_Piet%C3%A0.jpg",
       "title": "Piedad",
       "year": 1876,
       "description": "Cristo muerto sostenido por la Virgen en un paisaje de roca y luz irreal. Moreau reinterpreta la escena sagrada con lirismo decorativo.",
@@ -174,24 +130,13 @@
     },
     {
       "id": "moreau-sirenas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Gustave_Moreau_-_The_Sirens_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg/1280px-The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg",
       "title": "Las sirenas",
       "year": 1882,
       "description": "Criaturas marinas cantan ante un navegante en aguas de fantasía. Moreau convierte el mito en poema visual de seducción y muerte.",
       "dimensions": {
         "width": 95,
         "height": 75
-      }
-    },
-    {
-      "id": "moreau-caballo-pegaso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Gustave_Moreau_-_Pegasus_and_the_Muse_-_Google_Art_Project.jpg",
-      "title": "Pegaso y la musa",
-      "year": 1889,
-      "description": "Caballo alado y musa habitan un paisaje clásico de ensueño. Moreau celebra la inspiración artística con preciosismo simbolista.",
-      "dimensions": {
-        "width": 80,
-        "height": 60
       }
     }
   ]

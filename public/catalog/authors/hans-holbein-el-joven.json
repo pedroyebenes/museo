@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "holbein-embajadores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/1280px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
       "title": "Los embajadores",
       "year": 1533,
       "description": "Dos diplomáticos franceses rodeados de instrumentos científicos y un cráneo distorsionado en anamorfosis. Obra maestra del retrato renacentista que mezcla erudición, poder y vanitas.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "holbein-enrique-viii",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg/1280px-Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg",
       "title": "Retrato de Enrique VIII",
       "year": 1537,
       "description": "El monarca Tudor en pose majestuosa con ropas bordadas y mirada imperiosa. Holbein fijó la imagen icónica del rey que dominaría la iconografía inglesa durante siglos.",
@@ -31,40 +31,40 @@
     },
     {
       "id": "holbein-erasmo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Hans_Holbein_the_Younger_-_Erasmus_of_Rotterdam_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg/1280px-Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg",
       "title": "Erasmo de Róterdam",
       "year": 1523,
       "description": "El humanista escribe en su estudio con libros y expresión concentrada. Holbein retrata al intelectual más influyente de Europa con sobriedad y detalle casi miniaturístico.",
       "dimensions": {
-        "width": 43,
-        "height": 32
+        "width": 32,
+        "height": 43
       }
     },
     {
       "id": "holbein-tomas-mor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Hans_Holbein_the_Younger_-_Portrait_of_Sir_Thomas_More_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg/1280px-Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
       "title": "Retrato de sir Tomás Moro",
       "year": 1527,
       "description": "El estadista y autor de Utopia posa con cadena de oro y expresión grave. Holbein captura la dignidad intelectual de uno de los hombres más cultos del Renacimiento inglés.",
       "dimensions": {
-        "width": 74,
-        "height": 59
+        "width": 59,
+        "height": 74
       }
     },
     {
       "id": "holbein-retrato-dama",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Hans_Holbein_the_Younger_-_Portrait_of_a_Lady_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_%28Anne_Lovell%3F%29_-_Google_Art_Project.jpg/1280px-Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_%28Anne_Lovell%3F%29_-_Google_Art_Project.jpg",
       "title": "Retrato de una dama",
       "year": 1520,
       "description": "Mujer anónima con tocado y joyas posa sobre fondo azul. Holbein combina precisión flamenca y elegancia cortesana en un retrato de sobria distinción.",
       "dimensions": {
-        "width": 35,
-        "height": 26
+        "width": 26,
+        "height": 35
       }
     },
     {
       "id": "holbein-jane-seymour",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg/1280px-Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg",
       "title": "Retrato de Jane Seymour",
       "year": 1537,
       "description": "Tercera esposa de Enrique VIII posa con ricos bordados y expresión contenida. Holbein fija la imagen oficial de la reina Tudor con detalle casi miniaturístico.",

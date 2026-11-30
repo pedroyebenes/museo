@@ -16,7 +16,7 @@
         "width": 279,
         "height": 173
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1920px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
     },
     {
       "id": "botticelli-primavera",
@@ -27,11 +27,11 @@
         "width": 314,
         "height": 202
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Botticelli-primavera.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/1920px-Botticelli-primavera.jpg"
     },
     {
       "id": "botticelli-venus-mars",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Sandro_Botticelli_-_Venus_and_Mars_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Botticelli_-_Venus_and_Mars2.jpeg/1920px-Botticelli_-_Venus_and_Mars2.jpeg",
       "title": "Venus y Marte",
       "year": 1485,
       "description": "La diosa contempla al dios de la guerra dormido mientras sátiros juegan con su armadura. Botticelli combina erotismo clásico y humor refinado.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "botticelli-calumnia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Sandro_Botticelli_-_The_Calumny_of_Apelles_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sandro_Botticelli_La_calumnia_de_Apeles.jpg/1280px-Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
       "title": "La calumnia de Apeles",
       "year": 1495,
       "description": "Alegoría basada en un texto de Luciano con figuras de la calumnia, la envidia y la verdad. Botticelli traduce la erudición clásica en una escena narrativa de precisión lineal.",
@@ -53,18 +53,18 @@
     },
     {
       "id": "botticelli-adoracion-magos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Sandro_Botticelli_-_Adoration_of_the_Magi_of_1475_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Botticelli_Adorazione_dei_magi.jpg/1280px-Botticelli_Adorazione_dei_magi.jpg",
       "title": "Adoración de los Magos",
       "year": 1475,
       "description": "Epifanía con multitud de personajes entre los que aparecen miembros de la familia Médici. Botticelli combina devoción, retrato y arquitectura renacentista en un tapiz humano.",
       "dimensions": {
-        "width": 111,
-        "height": 134
+        "width": 134,
+        "height": 111
       }
     },
     {
       "id": "botticelli-madonna-magnificat",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg/1280px-Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg",
       "title": "Madonna del Magnificat",
       "year": 1483,
       "description": "Virgen entronizada escribe el Magnificat rodeada de ángeles y figuras celestiales. Botticelli organiza la gloria mariana con línea sinuosa y color claro.",
@@ -75,7 +75,7 @@
     },
     {
       "id": "botticelli-madonna-granada",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Sandro_Botticelli_-_Madonna_of_the_Pomegranate_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg/1280px-Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg",
       "title": "Madonna de la granada",
       "year": 1487,
       "description": "María sostiene al Niño y una granada símbolo de la Pasión. Tondo florentino donde Botticelli equilibra ternura maternal y erudición simbólica.",

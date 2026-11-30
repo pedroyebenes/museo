@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "vuillard-jarrón-flores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Edouard_Vuillard_-_Le_Pot_de_fleurs_(Pot_of_Flowers)_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg/1280px-Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg",
       "title": "El jarrón de flores",
       "year": 1900,
       "description": "Jarrón con flores sobre un mueble ante un fondo de papel pintado. Vuillard fusiona naturaleza muerta y decoración interior en una superficie ornamental de color.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "vuillard-madame-hessel",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Edouard_Vuillard_-_Madame_Hessel_au_Sofa_(Madame_Hessel_on_the_Sofa)_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Edouard_Vuillard_-_Madame_Hessel_au_Sofa_%28Madame_Hessel_on_the_Sofa%29_-_Google_Art_Project.jpg/1280px-Edouard_Vuillard_-_Madame_Hessel_au_Sofa_%28Madame_Hessel_on_the_Sofa%29_-_Google_Art_Project.jpg",
       "title": "Madame Hessel en el sofá",
       "year": 1905,
       "description": "Lucy Hessel recostada en un sofá entre textiles y sombras. Retrato íntimo de su musa y mecenas, pintado con pincelada breve y atmósfera de salón parisino.",
@@ -53,24 +53,24 @@
     },
     {
       "id": "vuillard-interior-verde",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Green_Interior_%28Figure_Seated_by_a_Curtained_Window%29_MET_DP345575.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/The_Green_Interior_%28Figure_Seated_by_a_Curtained_Window%29_MET_DP345575.jpg/1280px-The_Green_Interior_%28Figure_Seated_by_a_Curtained_Window%29_MET_DP345575.jpg",
       "title": "El interior verde",
       "year": 1891,
       "description": "Salón parisino con figuras femeninas apenas distinguibles entre el verde de los papeles pintados. Obra nabi temprana donde el interior se convierte en campo abstracto de color.",
       "dimensions": {
-        "width": 65,
-        "height": 54
+        "width": 44.2,
+        "height": 65
       }
     },
     {
       "id": "vuillard-madre-hermana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg/1280px-Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg",
       "title": "La madre y la hermana del artista",
       "year": 1893,
       "description": "La madre y la hermana de Vuillard cosen en un interior cargado de patrones. Escena autobiográfica que condensa su infancia en un taller de corsés parisino.",
       "dimensions": {
-        "width": 46,
-        "height": 57
+        "width": 57,
+        "height": 46
       }
     },
     {
@@ -80,19 +80,19 @@
       "year": 1897,
       "description": "Figuras conversan en un café parisino entre espejos y madera oscura. Vuillard captura la vida social urbana con pincelada breve y atmósfera de intimidad pública.",
       "dimensions": {
-        "width": 65,
-        "height": 54
+        "width": 61.9,
+        "height": 65
       }
     },
     {
       "id": "vuillard-jardines-publicos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg/1280px-Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg",
       "title": "Jardines públicos",
       "year": 1894,
       "description": "Niñeras y niños en un jardín parisino entre árboles y bancos. Vuillard observa la vida burguesa al aire libre con color suave y figuras integradas en el paisaje.",
       "dimensions": {
         "width": 65,
-        "height": 54
+        "height": 44.6
       }
     },
     {
@@ -108,13 +108,13 @@
     },
     {
       "id": "vuillard-comedor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg/1280px-%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg",
       "title": "El comedor",
       "year": 1895,
       "description": "Figuras alrededor de una mesa en un comedor parisino con papel pintado florido. Vuillard convierte la comida familiar en decoración donde las figuras se funden con las paredes.",
       "dimensions": {
         "width": 65,
-        "height": 54
+        "height": 40.5
       }
     }
   ]

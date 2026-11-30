@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "fragonard-columpio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg",
       "title": "El columpio",
       "year": 1767,
       "description": "Joven en un columpio lanza su zapato mientras un cortesano oculto contempla desde la maleza. Obra cumbre del rococó erótico con luz filtrada y vegetación exuberante.",
@@ -20,29 +20,29 @@
     },
     {
       "id": "fragonard-beso-robado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg",
       "title": "El beso robado",
       "year": 1780,
       "description": "Pareja se besa a escondidas en un palco o pasillo íntimo. Fragonard captura el instante furtivo del deseo con color cálido y composición teatral.",
       "dimensions": {
-        "width": 45,
-        "height": 55
+        "width": 55,
+        "height": 45
       }
     },
     {
       "id": "fragonard-lectura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Jean-Honor%C3%A9_Fragonard_-_A_Young_Girl_Reading_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Fragonard%2C_The_Reader.jpg/1280px-Fragonard%2C_The_Reader.jpg",
       "title": "Joven leyendo",
       "year": 1776,
       "description": "Muchacha absorta en un libro sobre un diván con cojines amarillos. Retrato íntimo donde la lectura se convierte en escena de recogimiento y elegancia doméstica.",
       "dimensions": {
-        "width": 81,
-        "height": 65
+        "width": 64.8,
+        "height": 81.1
       }
     },
     {
       "id": "fragonard-amor-escultor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Jean-Honor%C3%A9_Fragonard_-_Love_as_Folly_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Love_as_Folly_A10943.jpg/1280px-Love_as_Folly_A10943.jpg",
       "title": "El amor como locura",
       "year": 1775,
       "description": "Cupido como loco con campanas y figuras alegóricas en un paisaje fantástico. Fragonard mezcla mitología, teatro y humor en una escena rococó de enérgica pincelada.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "fragonard-gallina-ciega",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Jean-Honor%C3%A9_Fragonard_-_Blind-Man%27s_Buff_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Jean-Honor%C3%A9_Fragonard_-_Cabra-cega.jpg",
       "title": "Gallina ciega",
       "year": 1775,
       "description": "Jóvenes aristócratas juegan en un parque iluminado por la tarde. Fragonard captura el placer galante con pincelada vaporosa y vegetación exuberante.",
@@ -64,35 +64,35 @@
     },
     {
       "id": "fragonard-invierno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg",
       "title": "El invierno",
       "year": 1755,
       "description": "Figura femenina se abriga junto a un brasero en un interior íntimo. De la serie de las estaciones, traduce el frío en una escena de recogimiento doméstico.",
       "dimensions": {
-        "width": 69,
-        "height": 93
+        "width": 93,
+        "height": 42.1
       }
     },
     {
       "id": "fragonard-pastores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg",
       "title": "Paisaje con pastores y rebaño",
       "year": 1760,
       "description": "Pastores descansan junto a ovejas en un paisaje italiano idealizado. Fragonard demuestra su maestría paisajística más allá del rococó galante.",
       "dimensions": {
-        "width": 74,
-        "height": 98
+        "width": 98,
+        "height": 74
       }
     },
     {
       "id": "fragonard-competicion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg",
       "title": "La competición",
       "year": 1755,
       "description": "Jóvenes compiten en un jardín galante bajo la atenta mirada de cortesanos. Fragonard captura el espíritu lúdico del rococó con pincelada rápida y color brillante.",
       "dimensions": {
-        "width": 115,
-        "height": 90
+        "width": 90,
+        "height": 115
       }
     }
   ]

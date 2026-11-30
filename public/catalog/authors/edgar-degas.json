@@ -16,7 +16,7 @@
         "width": 75,
         "height": 85
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Edgar_Degas_The_Dance_Class.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Edgar_Degas_The_Dance_Class.jpg/1280px-Edgar_Degas_The_Dance_Class.jpg"
     },
     {
       "id": "degas-absenta",
@@ -25,35 +25,35 @@
       "year": 1876,
       "description": "Pareja absorta en un café parisino, separada por la mesa y el vaso verde de absenta. Degas retrata la soledad compartida de la vida moderna sin moralina.",
       "dimensions": {
-        "width": 92,
-        "height": 68
+        "width": 68,
+        "height": 92
       }
     },
     {
       "id": "degas-estrella",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Edgar_Degas_-_Ballet_%28L%27%C3%89toile%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Edgar_Degas_-_Ballet_%28L%27%C3%89toile%29.jpg/1280px-Edgar_Degas_-_Ballet_%28L%27%C3%89toile%29.jpg",
       "title": "La estrella (Bailarina en escena)",
       "year": 1878,
       "description": "Bailarina en pointe bajo un foco de gas mientras el telón cae. Pastel sobre monotipo que captura el instante efímero del aplauso y la fatiga del espectáculo.",
       "dimensions": {
-        "width": 58,
-        "height": 42
+        "width": 42,
+        "height": 58
       }
     },
     {
       "id": "degas-repeticion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg/1280px-The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg",
       "title": "Ensayo de ballet en escena",
       "year": 1874,
       "description": "Bailarinas ensayan en escena mientras figuras del teatro observan desde la oscuridad. Degas captura el instante casual del espectáculo con recortes audaces y pastel sobre monotipo.",
       "dimensions": {
-        "width": 54,
-        "height": 73
+        "width": 73,
+        "height": 54
       }
     },
     {
       "id": "degas-peinado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Woman_Combing_Her_Hair_MET_DT1917.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Woman_Combing_Her_Hair_MET_DT1917.jpg/1280px-Woman_Combing_Her_Hair_MET_DT1917.jpg",
       "title": "Peinándose",
       "year": 1888,
       "description": "Mujer peina a otra en un interior íntimo de tonos rosados y ocres. Degas aplica pastel con crudeza casi escultórica en una escena de vida privada lejos del escenario.",
@@ -63,30 +63,19 @@
       }
     },
     {
-      "id": "degas-clase-danza",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Edgar_Degas_The_Dance_Class.jpg",
-      "title": "La clase de danza",
-      "year": 1873,
-      "description": "Bailarinas ensayan ante el maestro Jules Perrot en un estudio del Opera de París. Degas recorta la escena como una instantánea y somete el movimiento a una geometría observacional precisa.",
-      "dimensions": {
-        "width": 85,
-        "height": 75
-      }
-    },
-    {
       "id": "degas-familia-bellelli",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg/1280px-Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg",
       "title": "La familia Bellelli",
       "year": 1867,
       "description": "Retrato de grupo de la familia de su tía en Florencia, marcado por la rigidez y la pena. Obra temprana maestra donde Degas combina retrato psicológico y composición clásica.",
       "dimensions": {
-        "width": 200,
-        "height": 250
+        "width": 250,
+        "height": 200
       }
     },
     {
       "id": "degas-carreras-caballos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Race_Horses_MET_DP131000.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Race_Horses_MET_DP131000.jpg/1280px-Race_Horses_MET_DP131000.jpg",
       "title": "Carreras de caballos",
       "year": 1885,
       "description": "Jinetes y pur-sang en pleno galope vistos con recorte audaz y polvo levantado. Degas aplica al turf aristocrático la misma atención al movimiento que dedica al ballet.",
@@ -102,13 +91,13 @@
       "year": 1870,
       "description": "Músicos en el foso vistos desde arriba mientras una bailarina aparece en escena. Composición teatral que superpone realidad y espectáculo con perspectiva inclinada.",
       "dimensions": {
-        "width": 56,
-        "height": 46
+        "width": 46,
+        "height": 56
       }
     },
     {
       "id": "degas-mujer-banandose",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg/1280px-Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg",
       "title": "Mujer bañándose en una bañera poco profunda",
       "year": 1885,
       "description": "Desnudo femenino inclinado sobre una bañera en un interior íntimo. Degas observa el cuerpo sin idealizarlo, con pastel seco y encuadres que recortan como una fotografía.",
@@ -119,7 +108,7 @@
     },
     {
       "id": "degas-bailarinas-rosa-verde",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Dancers%2C_Pink_and_Green_MET_DT1853.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dancers%2C_Pink_and_Green_MET_DT1853.jpg/1280px-Dancers%2C_Pink_and_Green_MET_DT1853.jpg",
       "title": "Bailarinas en rosa y verde",
       "year": 1890,
       "description": "Grupo de bailarinas ajusta sus tutús en un camerino. Pastel sobre papel donde el rosa y el verde vibran contra el fondo oscuro del teatro.",
@@ -135,8 +124,8 @@
       "year": 1877,
       "description": "Caballos y jinetes se agrupan antes de la salida en un paisaje abierto. Degas captura la tensión previa al arranque con figuras recortadas y horizonte bajo.",
       "dimensions": {
-        "width": 62,
-        "height": 92
+        "width": 92,
+        "height": 62
       }
     }
   ]

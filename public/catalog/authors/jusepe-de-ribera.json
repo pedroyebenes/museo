@@ -9,18 +9,18 @@
   "paintings": [
     {
       "id": "ribera-apolo-marsias",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Jusepe_de_Ribera_-_Apollo_and_Marsyas_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Jos%C3%A9_de_Ribera_-_Apollo_Flaying_Marsyas_-_WGA19374.jpg",
       "title": "Apolo y Marsias",
       "year": 1637,
       "description": "Apolo desolla al sátiro vencido en un concurso musical. Ribera dramatiza el castigo mitológico con anatomía cruda y claroscuro violento.",
       "dimensions": {
-        "width": 182,
-        "height": 232
+        "width": 255,
+        "height": 202
       }
     },
     {
       "id": "ribera-martirio-filipo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Jusepe_de_Ribera_-_The_Martyrdom_of_Saint_Philip_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Jos%C3%A9_de_Ribera_054.jpg/1280px-Jos%C3%A9_de_Ribera_054.jpg",
       "title": "El martirio de san Felipe",
       "year": 1639,
       "description": "El apóstol es elevado en la cruz mientras figuras observan desde abajo. Escena de heroísmo cristiano pintada con realismo físico y luz lateral intensa.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "ribera-pie-bot",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Jusepe_de_Ribera_-_The_Clubfoot_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/El_patizambo%2C_por_Jos%C3%A9_de_Ribera.jpg/1280px-El_patizambo%2C_por_Jos%C3%A9_de_Ribera.jpg",
       "title": "El patizambo",
       "year": 1642,
       "description": "Joven mendigo sonríe mientras muestra su documento de pobreza. Ribera dignifica la marginación con retrato directo y ternura inesperada.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "ribera-democrito",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Jusepe_de_Ribera_-_Democritus_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/%28Toulouse%29_D%C3%A9mocrite_%281630%29_-_Jusepe_de_Ribera_-_Madrid%2C_Museo_Nacional_del_Prado.jpg/1280px-%28Toulouse%29_D%C3%A9mocrite_%281630%29_-_Jusepe_de_Ribera_-_Madrid%2C_Museo_Nacional_del_Prado.jpg",
       "title": "Demócrito",
       "year": 1630,
       "description": "El filósofo sonríe ante la vanidad del mundo con un cráneo en las manos. Ribera retrata la sabiduría cínica con naturalismo crudo y luz lateral intensa.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "ribera-santa-teresa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Santa_Teresa_de_Jes%C3%BAs%2C_de_Jos%C3%A9_de_Ribera_%28Museo_de_Bellas_Artes_de_Sevilla%29.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Santa_Teresa_de_Jes%C3%BAs%2C_de_Jos%C3%A9_de_Ribera_%28Museo_de_Bellas_Artes_de_Sevilla%29.JPG/1280px-Santa_Teresa_de_Jes%C3%BAs%2C_de_Jos%C3%A9_de_Ribera_%28Museo_de_Bellas_Artes_de_Sevilla%29.JPG",
       "title": "Santa Teresa de Ávila",
       "year": 1640,
       "description": "La mística carmelita recibe la visión con rostro extático y manos unidas. Ribera une devoción española y naturalismo napolitano en un retrato de gran intensidad.",
@@ -64,13 +64,13 @@
     },
     {
       "id": "ribera-jacob",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/El_sue%C3%B1o_de_Jacob%2C_por_Jos%C3%A9_de_Ribera.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/El_sue%C3%B1o_de_Jacob%2C_por_Jos%C3%A9_de_Ribera.jpg/1280px-El_sue%C3%B1o_de_Jacob%2C_por_Jos%C3%A9_de_Ribera.jpg",
       "title": "El sueño de Jacob",
       "year": 1639,
       "description": "Jacob descansa mientras ángeles suben y bajan por la escala celestial. Ribera dramatiza la visión bíblica con claroscuro nocturno y anatomía robusta.",
       "dimensions": {
-        "width": 179,
-        "height": 233
+        "width": 233,
+        "height": 179
       }
     }
   ]

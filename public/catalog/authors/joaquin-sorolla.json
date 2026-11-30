@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "sorolla-pescado-caro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg",
       "title": "¡Y aún dicen que el pescado es caro!",
       "year": 1894,
       "description": "Lienzo de denuncia social: dos pescadores asisten a un compañero herido en la sentina de una barca. Sorolla obtuvo con él la primera medalla en la Exposición Nacional de Madrid.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "sorolla-regreso-pesca",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg/1920px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
       "title": "El regreso de la pesca",
       "year": 1894,
       "description": "Dos bueyes remolcan un barco de vela latina en la playa del Cabañal, mientras pescadores coordinan la maniobra bajo una luz mediterránea intensa. Obra clave de la etapa social del pintor, adquirida por el Estado francés en el Salón de 1895.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "sorolla-triste-herencia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_(1899).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_%281899%29.jpg/1920px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_%281899%29.jpg",
       "title": "Triste herencia",
       "year": 1899,
       "description": "Niños tullidos bañándose en la playa del Cabañal, vigilados por un sacerdote. Premio en la Exposición Universal de París (1900) y consagración internacional del pintor.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "sorolla-paseo-orilla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg",
       "title": "Paseo a orillas del mar",
       "year": 1909,
       "description": "Clotilde y su hija María pasean por la playa con sombrillas y vestidos blancos. Una de las obras más reconocibles del luminismo sorollesco.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "sorolla-chicos-playa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg/1280px-Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg",
       "title": "Chicos en la playa",
       "year": 1909,
       "description": "Tres niños tumbados en la orilla, reflejados en la película de agua. Composición casi cenital y pincelada vibrante que captura el sol del Mediterráneo.",
@@ -74,19 +74,8 @@
       }
     },
     {
-      "id": "sorolla-paseo-mar",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Walk_on_the_Beach_-_Google_Art_Project.jpg",
-      "title": "Paseo a orillas del mar",
-      "year": 1909,
-      "description": "Pareja camina sobre la arena mojada mientras la falda captura la brisa marina. Sorolla pinta la luz mediterránea con empaste luminoso y movimiento.",
-      "dimensions": {
-        "width": 205,
-        "height": 200
-      }
-    },
-    {
       "id": "sorolla-despues-bano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg",
       "title": "Después del baño",
       "year": 1919,
       "description": "Niño envuelto en toalla sobre la arena mientras el mar resplandece detrás. Intimidad veraniega captada con empaste suelto y reflejos de agua casi abstractos.",
@@ -97,18 +86,18 @@
     },
     {
       "id": "sorolla-madre",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg",
       "title": "Madre",
       "year": 1895,
       "description": "Madre abraza a su hijo en la orilla del mar con gesto protector y mirada serena. Sorolla une intimidad maternal y luminismo mediterráneo en una escena de ternura contenida.",
       "dimensions": {
-        "width": 125,
-        "height": 169
+        "width": 169,
+        "height": 125
       }
     },
     {
       "id": "sorolla-jardines-casa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg",
       "title": "Los jardines de la casa familiar Sorolla",
       "year": 1920,
       "description": "Jardín de la casa-museo madrileña con fuentes, azulejos y vegetación exuberante. Sorolla pinta su refugio personal como paraíso de luz y color mediterráneo.",
@@ -119,7 +108,7 @@
     },
     {
       "id": "sorolla-barcas-playa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_(1894).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_%281894%29.jpg/1280px-Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_%281894%29.jpg",
       "title": "Barcas en la playa, Valencia",
       "year": 1894,
       "description": "Barcas varadas en la arena valenciana bajo un sol intenso. Paisaje luminista donde Sorolla captura el brillo del mar y la vida pesquera del Levante español.",
@@ -130,7 +119,7 @@
     },
     {
       "id": "sorolla-buscando-mariscos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg/1280px-Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg",
       "title": "Buscando mariscos, playa de Valencia",
       "year": 1907,
       "description": "Figuras inclinadas recogen mariscos en la orilla mientras la luz ciega sobre el agua. Escena de labor cotidiana elevada a poema de sol, sal y movimiento.",
@@ -141,7 +130,7 @@
     },
     {
       "id": "sorolla-corriendo-playa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Running_on_the_Beach_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Running_along_the_Beach_by_Joaqu%C3%ADn_Sorolla_y_Bastida%2C_1908.jpg",
       "title": "Corriendo por la playa",
       "year": 1908,
       "description": "Niños corren desnudos hacia el mar en un estallido de luz y movimiento. Una de las escenas más celebradas del luminismo sorollesco, donde la infancia y el Mediterráneo se funden.",
@@ -152,24 +141,13 @@
     },
     {
       "id": "sorolla-pescadores-valencia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Fishermen_from_Valencia_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_%281895%29.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_%281895%29.jpg",
       "title": "Pescadores de Valencia",
       "year": 1908,
       "description": "Pescadores valencianos con redes y barcas bajo la luz meridiana. Sorolla dignifica el trabajo manual con color puro y composición dinámica típica de su madurez luminista.",
       "dimensions": {
-        "width": 150,
-        "height": 200
-      }
-    },
-    {
-      "id": "sorolla-cristianos-marruecos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Christians_in_Morocco_-_Google_Art_Project.jpg",
-      "title": "Cristianos en Marruecos",
-      "year": 1910,
-      "description": "Prisioneros cristianos encadenados avanzan por un paisaje marroquí. Sorolla recupera el tono histórico y humanitario de su etapa social con color dramático y composición cinematográfica.",
-      "dimensions": {
-        "width": 205,
-        "height": 300
+        "width": 200,
+        "height": 150
       }
     }
   ]

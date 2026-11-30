@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "hopper-nighthawks",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Nighthawks_by_Edward_Hopper_1942.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Nighthawks_by_Edward_Hopper_1942.jpg/1920px-Nighthawks_by_Edward_Hopper_1942.jpg",
       "title": "Noctámbulos",
       "year": 1942,
       "description": "Clientes nocturnos en diner de luz fluorescente y calles vacías. Icono de la soledad americana y la ciudad moderna.",
@@ -20,24 +20,24 @@
     },
     {
       "id": "hopper-gas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Hopper-Gas-1940.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Hopper-Gas-1940.png/1280px-Hopper-Gas-1940.png",
       "title": "Gasolina",
       "year": 1940,
       "description": "Gasolinera al anochecer con bombas iluminadas y bosque oscuro. Hopper convierte lo cotidiano en escena de suspense silencioso.",
       "dimensions": {
-        "width": 68,
-        "height": 102
+        "width": 102,
+        "height": 68
       }
     },
     {
       "id": "hopper-automat",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Automat-edward-hopper-1927.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Automat-edward-hopper-1927.jpg/1280px-Automat-edward-hopper-1927.jpg",
       "title": "Automat",
       "year": 1927,
       "description": "Mujer sola en cafetería automática bajo luz nocturna. Soledad femenina y modernidad urbana en una de sus obras más citadas.",
       "dimensions": {
-        "width": 71,
-        "height": 91
+        "width": 91,
+        "height": 71
       }
     },
     {
@@ -47,19 +47,19 @@
       "year": 1931,
       "description": "Mujer sentada en cama de hotel mirando al vacío. Hopper pinta desarraigo y contemplación íntima.",
       "dimensions": {
-        "width": 107,
-        "height": 132
+        "width": 132,
+        "height": 107
       }
     },
     {
       "id": "hopper-faro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Light_at_Two_Lights.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Light_at_Two_Lights.jpg/1280px-Light_at_Two_Lights.jpg",
       "title": "Faro de Two Lights",
       "year": 1929,
       "description": "Faro sobre rocas de costa nueva inglesa en luz dura. Paisaje americano de soledad y resistencia.",
       "dimensions": {
-        "width": 75,
-        "height": 100
+        "width": 100,
+        "height": 75
       }
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "id": "hopper-mar",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Ground_swell.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ground_swell.jpg/1280px-Ground_swell.jpg",
       "title": "Marejada",
       "year": 1939,
       "description": "Jóvenes en barca sobre mar de olas suaves y horizonte limpio. Hopper combina realismo y quietud emocional en la costa.",
@@ -107,41 +107,19 @@
       }
     },
     {
-      "id": "hopper-west",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Edward_Hopper_-_Western_Motif_-_Google_Art_Project.jpg",
-      "title": "Motivo del oeste",
-      "year": 1950,
-      "description": "Edificio adobe bajo cielo intenso del sudoeste. Hopper adapta su luz austera al paisaje americano amplio.",
-      "dimensions": {
-        "width": 81,
-        "height": 100
-      }
-    },
-    {
-      "id": "hopper-cape",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Edward_Hopper_-_Cape_Cod_Morning_-_Google_Art_Project.jpg",
-      "title": "Mañana en Cape Cod",
-      "year": 1950,
-      "description": "Mujer en ventana ante paisaje luminoso de madera y hierba. Luz americana de espera y quietud.",
-      "dimensions": {
-        "width": 87,
-        "height": 102
-      }
-    },
-    {
       "id": "hopper-room",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Edward_Hopper_-_Room_in_New_York_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Room-in-new-york-edward-hopper-1932.jpg",
       "title": "Habitación en Nueva York",
       "year": 1932,
       "description": "Pareja distante en apartamento urbano iluminado. Hopper dramatiza silencio y separación con luz de interior.",
       "dimensions": {
-        "width": 74,
-        "height": 91
+        "width": 93,
+        "height": 73.7
       }
     },
     {
       "id": "hopper-morning-sun",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Edward_Hopper_-_Morning_Sun_-_c_1952_-_Columbus_Museum_of_Art.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Edward_Hopper_-_Morning_Sun_-_c_1952_-_Columbus_Museum_of_Art.jpg/1280px-Edward_Hopper_-_Morning_Sun_-_c_1952_-_Columbus_Museum_of_Art.jpg",
       "title": "Sol de la mañana",
       "year": 1952,
       "description": "Mujer desnuda en cama bañada por sol de ventana. Intimidad solitaria y luz como protagonista emocional.",
@@ -152,24 +130,13 @@
     },
     {
       "id": "hopper-new-movie",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Edward_Hopper_-_New_York_Movie_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Newyork-movie-edward-hopper-1939.jpg",
       "title": "Cine de Nueva York",
       "year": 1939,
       "description": "Ushers y público en palco de cine de luz dorada. Hopper contrasta espectáculo y soledad en la ciudad.",
       "dimensions": {
-        "width": 82,
-        "height": 102
-      }
-    },
-    {
-      "id": "hopper-chair",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Edward_Hopper_-_Chair_Car_-_Google_Art_Project.jpg",
-      "title": "Coche cama",
-      "year": 1965,
-      "description": "Pasajeros solitarios en tren nocturno de luz artificial. Obra tardía sobre movimiento y aislamiento.",
-      "dimensions": {
-        "width": 127,
-        "height": 102
+        "width": 102,
+        "height": 82
       }
     }
   ]

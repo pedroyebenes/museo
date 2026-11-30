@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "lautrec-moulin-rouge",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg/1280px-Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg",
       "title": "En el Moulin Rouge",
       "year": 1892,
       "description": "Escena nocturna del cabaret parisino con figuras de perfil y rostro en primer plano. Lautrec retrata la vida bohemia con recortes compositivos inspirados en la fotografía y el ukiyo-e.",
@@ -20,18 +20,18 @@
     },
     {
       "id": "lautrec-baile-moulin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Henri_de_Toulouse-Lautrec_-_The_Dance_at_the_Moulin_Rouge_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg/1280px-HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg",
       "title": "El baile en el Moulin Rouge",
       "year": 1890,
       "description": "Parejas bailan bajo las luces del local mientras el público observa desde las mesas. Lautrec condensa el movimiento y el bullicio del ocio popular montmartrense.",
       "dimensions": {
-        "width": 115,
-        "height": 150
+        "width": 150,
+        "height": 115
       }
     },
     {
       "id": "lautrec-jane-avril",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg/1280px-Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg",
       "title": "Jane Avril",
       "year": 1891,
       "description": "Retrato de la célebre bailarina del Moulin Rouge con falda en movimiento. Lautrec captura su elegancia nerviosa y la energía del espectáculo parisino en contornos sinuosos.",
@@ -42,29 +42,18 @@
     },
     {
       "id": "lautrec-cama",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Henri_de_Toulouse-Lautrec_-_In_Bed_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Lautrec_in_bed_1892.jpg",
       "title": "En la cama",
       "year": 1893,
       "description": "Dos figuras abrazadas bajo sábanas blancas en un interior íntimo. Lautrec retrata la intimidad sin idealización, con una sensibilidad poco habitual en la pintura de cabaret.",
       "dimensions": {
-        "width": 54,
+        "width": 43.6,
         "height": 70
       }
     },
     {
-      "id": "lautrec-retrato-chocolat",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Henri_de_Toulouse-Lautrec_-_Portrait_of_Chocolat_-_Google_Art_Project.jpg",
-      "title": "Retrato de Chocolat",
-      "year": 1895,
-      "description": "El célebre clown afroamericano posa con traje de escena y mirada directa. Lautrec dignifica al artista de circo con línea expresiva y color plano.",
-      "dimensions": {
-        "width": 81,
-        "height": 100
-      }
-    },
-    {
       "id": "lautrec-circo-fernando",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Henri_de_Toulouse-Lautrec_-_At_the_Circus_Fernando_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg/1280px-Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg",
       "title": "En el circo Fernando",
       "year": 1888,
       "description": "Jinete ecuestre y payaso en el circo parisino captados con recorte audaz. Lautrec documenta el espectáculo popular con la inmediatez del cartel moderno.",

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "kahlo-dos-fridas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Frida_Kahlo_%281907-1954%29_-_Las_dos_Fridas_%281939%29.jpg/600px-Las_dos_Fridas_%281939%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/f/f9/The_Two_Fridas.jpg",
       "title": "Las dos Fridas",
       "year": 1939,
       "description": "Doble autorretrato con corazones unidos por vena visible. Kahlo dramatiza identidad dividida tras divorciarse de Diego Rivera.",
@@ -20,73 +20,40 @@
     },
     {
       "id": "kahlo-columna",
-      "url": "https://uploads5.wikiart.org/images/frida-kahlo/the-broken-column-1944-2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/4/4b/The_Broken_Column.jpg",
       "title": "La columna rota",
       "year": 1944,
       "description": "Cuerpo clavado y hendido que sangra bajo corsé. Autorretrato de dolor físico convertido en icono universal.",
       "dimensions": {
-        "width": 39,
-        "height": 30
+        "width": 30.7,
+        "height": 40
       }
     },
     {
       "id": "kahlo-autorretrato",
-      "url": "https://uploads8.wikiart.org/images/frida-kahlo/self-portrait-with-thorn-necklace-and-hummingbird-1940-2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/1/1e/Frida_Kahlo_%28self_portrait%29.jpg",
       "title": "Autorretrato con collar de espinas",
       "year": 1940,
       "description": "Frida con collar de espinas, colibrí y mariposas en vegetación. Síntesis de su lenguaje simbólico mexicano.",
       "dimensions": {
-        "width": 62,
-        "height": 47
+        "width": 47,
+        "height": 62
       }
     },
     {
       "id": "kahlo-henry",
-      "url": "https://uploads0.wikiart.org/images/frida-kahlo/self-portrait-with-monkey-1938-2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/f/fc/Frida_Kahlo_Self-portrait_with_monkey_1938.jpg",
       "title": "Autorretrato con mono",
       "year": 1940,
       "description": "Frida con chango y gato en fondo de hojas tropicales. Animal de compañía como confidente en autorretrato íntimo.",
       "dimensions": {
-        "width": 55,
-        "height": 46
-      }
-    },
-    {
-      "id": "kahlo-suicidio",
-      "url": "https://www.phillipscollection.org/sites/default/files/styles/image_width_rectangle_large/public/2023-07/Kahlo_The%20Suicide%20of%20Dorothy%20Hale.jpg",
-      "title": "El suicidio de Dorothy Hale",
-      "year": 1939,
-      "description": "Secuencia de la caída de Hale desde edificio neoyorquino. Kahlo narra tragedia real con crudeza casi teatral.",
-      "dimensions": {
-        "width": 60,
-        "height": 50
-      }
-    },
-    {
-      "id": "kahlo-roots",
-      "url": "https://www.museomam.org/fridakahlo/db/raices-full.jpg",
-      "title": "Raíces",
-      "year": 1943,
-      "description": "Frida tumbada con venas que se convierten en raíces vegetales. Conexión entre cuerpo, tierra y fertilidad simbólica.",
-      "dimensions": {
-        "width": 30,
-        "height": 23
-      }
-    },
-    {
-      "id": "kahlo-marcos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Frida_Kahlo_-_Self-Portrait_with_Cropped_Hair_-_Moma.jpg",
-      "title": "Autorretrato con pelo corto",
-      "year": 1940,
-      "description": "Frida vestida de hombre con cabello recortado y versos de canción. Respuesta pictórica a la ruptura con Rivera.",
-      "dimensions": {
-        "width": 40,
-        "height": 32
+        "width": 30.5,
+        "height": 40.6
       }
     },
     {
       "id": "kahlo-hospital",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Frida_Kahlo_-_Henry_Ford_Hospital%2C_Detroit.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/d/d9/Frida_Kahlo_painting_Henry_Ford_Hospital_1932.jpeg",
       "title": "Hospital Henry Ford",
       "year": 1932,
       "description": "Autorretrato de aborto con objetos flotantes conectados por venas. Kahlo convierte trauma médico en alegoría personal.",
@@ -96,19 +63,8 @@
       }
     },
     {
-      "id": "kahlo-mexico",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Frida_Kahlo_-_My_Ancestors,_My_Grandparents_and_I_-_Google_Art_Project_Modified.jpg",
-      "title": "Mis abuelos, mis padres y yo",
-      "year": 1936,
-      "description": "Árbol genealógico de identidad mestiza entre México y Europa. Autobiografía como cosmogonía familiar.",
-      "dimensions": {
-        "width": 30,
-        "height": 23
-      }
-    },
-    {
       "id": "kahlo-venadito",
-      "url": "https://www.museomam.org/fridakahlo/db/elvenadoherido-full.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/9/92/The_Wounded_Deer_1946.jpg",
       "title": "El venado herido",
       "year": 1946,
       "description": "Cabeza de Frida sobre cuerpo de venado atravesado por flechas. Dolor emocional y físico en metáfora forestal.",
@@ -119,57 +75,35 @@
     },
     {
       "id": "kahlo-diego",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Frida_Kahlo_-_Frida_and_Diego_Rivera_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/75/Frieda_and_Diego_Rivera.jpg",
       "title": "Frida y Diego Rivera",
       "year": 1931,
       "description": "Retratos dobles en estilo ingenuo de su boda. Kahlo se presenta diminuta ante el muralista en escena autobiográfica.",
       "dimensions": {
-        "width": 100,
-        "height": 81
-      }
-    },
-    {
-      "id": "kahlo-luna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Frida_Kahlo_-_Self-Portrait_Dedicated_to_Dr._Eloesser_-_Google_Art_Project.jpg",
-      "title": "Autorretrato dedicado al Dr. Eloesser",
-      "year": 1940,
-      "description": "Frida con collar y pendientes ante paisaje urbano. Gratitud y dolor contenido en retrato de amistad.",
-      "dimensions": {
-        "width": 55,
-        "height": 46
-      }
-    },
-    {
-      "id": "kahlo-naturaleza",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Frida_Kahlo_-_Self-Portrait_with_Braid_-_Google_Art_Project.jpg",
-      "title": "Autorretrato con trenza",
-      "year": 1941,
-      "description": "Frida con trenza que envuelve su cuerpo como atadura. Identidad mexicana y dolor amoroso en autorretrato clásico.",
-      "dimensions": {
-        "width": 55,
-        "height": 46
+        "width": 79,
+        "height": 100
       }
     },
     {
       "id": "kahlo-viva",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Frida_Kahlo_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/4/4f/Self_portrait_with_loose_hair_Kahlo_Frida.jpg",
       "title": "Autorretrato",
       "year": 1948,
       "description": "Rostro enmarcado por hojas con mirada directa y labios rojos. Kahlo afirma presencia vital pese al deterioro físico.",
       "dimensions": {
-        "width": 55,
-        "height": 46
+        "width": 46,
+        "height": 55
       }
     },
     {
       "id": "kahlo-love",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Frida_Kahlo_-_The_Love_Embrace_of_the_Universe_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/2/2e/The_Love_Embrace_of_the_Universe%2C_the_Earth_%28Mexico%29%2C_Myself%2C_Diego%2C_and_Se%C3%B1or_Xolotl.jpg",
       "title": "El abrazo de amor del universo",
       "year": 1949,
       "description": "Frida abraza a Diego mientras la envuelven la tierra y el cosmos. Síntesis de amor, mexicanidad y universo simbólico.",
       "dimensions": {
-        "width": 70,
-        "height": 60
+        "width": 60,
+        "height": 70
       }
     }
   ]

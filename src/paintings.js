@@ -1,25 +1,29 @@
 import * as THREE from 'three';
 import { loadPaintingTexture } from './textureUtils.js';
 import { getQualityProfile } from './qualityProfile.js';
+import {
+  getCanvasWeaveNormalMap,
+  getGalleryWashTexture,
+  getSoftShadowTexture,
+} from './materials.js';
 
 const CM_TO_M = 0.01;
-const FRAME_THICKNESS = 0.06;
-const FRAME_DEPTH = 0.08;
-const LABEL_HEIGHT = 0.18;
-const LABEL_WIDTH = 1.2;
+const FRAME_THICKNESS = 0.065;
+const FRAME_DEPTH = 0.07;
+const LABEL_HEIGHT = 0.15;
+const LABEL_WIDTH = 0.46;
 const FALLBACK_LONG_SIDE = 2.0;
-// Wikimedia es quisquillosa cuando la sala dispara muchas descargas a la vez.
-const PAINTING_LOAD_CONCURRENCY = 2;
+const PAINTING_LOAD_CONCURRENCY = 4;
 
 export const PAINTING_LAYOUT = {
   labelHeight: LABEL_HEIGHT,
   labelWidth: LABEL_WIDTH,
-  labelGap: 0.04,
+  labelGap: 0.08,
   frameThickness: FRAME_THICKNESS,
-  floorClearance: 0.15,
-  ceilingClearance: 0.4,
+  floorClearance: 0.2,
+  ceilingClearance: 0.48,
   wallPadding: 1.5,
-  paintingGap: 0.8,
+  paintingGap: 0.85,
   eyeHeight: 1.6,
 };
 
@@ -135,43 +139,188 @@ async function runLimited(items, concurrency, worker) {
   );
 }
 
+function getFrameStyle(categoryId) {
+  switch (categoryId) {
+    case 'arte-moderno-siglo-xx':
+      return {
+        outerColor: 0x2a2420,
+        outerRough: 0.45,
+        outerMetal: 0.08,
+        innerColor: 0xf2eee5,
+        innerMetal: 0.0,
+        outerW: 0.042,
+        innerW: 0.014,
+        depth: 0.055,
+      };
+    case 'arte-japones':
+      return {
+        outerColor: 0x1e1b18,
+        outerRough: 0.4,
+        outerMetal: 0.1,
+        innerColor: 0xf4efe2,
+        innerMetal: 0.0,
+        outerW: 0.036,
+        innerW: 0.048,
+        depth: 0.045,
+      };
+    case 'impresionismo-postimpresionismo':
+    case 'simbolismo-modernismo-naif':
+      return {
+        outerColor: 0xcab27e,
+        outerRough: 0.36,
+        outerMetal: 0.68,
+        innerColor: 0xf4efe4,
+        innerMetal: 0.02,
+        outerW: 0.056,
+        innerW: 0.016,
+        depth: 0.068,
+      };
+    default:
+      // Renacimiento, Barroco, Neoclasicismo: antique walnut + gilded gold bevel
+      return {
+        outerColor: 0x422d1e,
+        outerRough: 0.42,
+        outerMetal: 0.16,
+        innerColor: 0xc9a66b,
+        innerMetal: 0.72,
+        outerW: 0.064,
+        innerW: 0.02,
+        depth: 0.075,
+      };
+  }
+}
+
 function buildPaintingMesh(texture, data) {
   const { w, h } = getPaintingSize(data, texture);
+  const style = getFrameStyle(data.categoryId);
 
   const group = new THREE.Group();
 
-  const frame = new THREE.Mesh(
-    new THREE.BoxGeometry(
-      w + FRAME_THICKNESS * 2,
-      h + FRAME_THICKNESS * 2,
-      FRAME_DEPTH,
-    ),
-    new THREE.MeshStandardMaterial({
-      color: 0x1a1a1a,
-      roughness: 0.6,
-      metalness: 0.1,
-      emissive: 0x221a10,
-      emissiveIntensity: 0.08,
-    }),
-  );
-  frame.position.z = -FRAME_DEPTH / 2;
-  group.add(frame);
-  // Referenced by the focus highlighter (ui.js) to brighten the frame when looked at.
-  group.userData.frameMaterial = frame.material;
+  const innerW = style.innerW;
+  const outerW = style.outerW;
+  const frameDepth = style.depth;
+  const totalPad = innerW + outerW;
 
-  const canvasMaterial = new THREE.MeshBasicMaterial({
-    map: texture ?? buildPlaceholderTexture(data, w, h),
+  // Soft baked wall spotlight wash behind & above painting
+  const washMat = new THREE.MeshBasicMaterial({
+    map: getGalleryWashTexture(),
+    transparent: true,
+    opacity: 0.15,
+    depthWrite: false,
   });
-  const canvas = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    canvasMaterial,
+  const washPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(Math.max(w * 1.8, 1.6), Math.max(h * 1.9, 2.2)),
+    washMat,
   );
-  canvas.position.z = 0.001;
+  washPlane.position.set(0, h * 0.16, -0.045);
+  group.add(washPlane);
+
+  // Soft baked drop shadow directly behind frame
+  const shadowMat = new THREE.MeshBasicMaterial({
+    map: getSoftShadowTexture(),
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+  });
+  const shadowPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(w + totalPad * 2 + 0.18, h + totalPad * 2 + 0.18),
+    shadowMat,
+  );
+  shadowPlane.position.set(0.018, -0.022, -0.042);
+  group.add(shadowPlane);
+
+  // Molded 4-bar outer frame (per-painting material so focus highlighter animates cleanly)
+  const outerMat = new THREE.MeshStandardMaterial({
+    color: style.outerColor,
+    roughness: style.outerRough,
+    metalness: style.outerMetal,
+    emissive: 0x3b2d18,
+    emissiveIntensity: 0.04,
+    envMapIntensity: 0.65,
+  });
+  group.userData.frameMaterial = outerMat;
+
+  const innerMat = new THREE.MeshStandardMaterial({
+    color: style.innerColor,
+    roughness: style.innerMetal > 0.3 ? 0.35 : 0.78,
+    metalness: style.innerMetal,
+    envMapIntensity: 0.55,
+  });
+
+  // Outer perimeter bars
+  const topBotW = w + totalPad * 2;
+  const sideH = h + innerW * 2;
+  const outerZ = -frameDepth / 2 + 0.015;
+
+  const topBar = new THREE.Mesh(new THREE.BoxGeometry(topBotW, outerW, frameDepth), outerMat);
+  topBar.position.set(0, h / 2 + innerW + outerW / 2, outerZ);
+  topBar.castShadow = true;
+  group.add(topBar);
+
+  const botBar = new THREE.Mesh(new THREE.BoxGeometry(topBotW, outerW, frameDepth), outerMat);
+  botBar.position.set(0, -(h / 2 + innerW + outerW / 2), outerZ);
+  botBar.castShadow = true;
+  group.add(botBar);
+
+  const leftBar = new THREE.Mesh(new THREE.BoxGeometry(outerW, sideH, frameDepth), outerMat);
+  leftBar.position.set(-(w / 2 + innerW + outerW / 2), 0, outerZ);
+  leftBar.castShadow = true;
+  group.add(leftBar);
+
+  const rightBar = new THREE.Mesh(new THREE.BoxGeometry(outerW, sideH, frameDepth), outerMat);
+  rightBar.position.set(w / 2 + innerW + outerW / 2, 0, outerZ);
+  rightBar.castShadow = true;
+  group.add(rightBar);
+
+  // Inner fillet / passe-partout bars
+  const innerDepth = frameDepth * 0.68;
+  const innerZ = -innerDepth / 2 + 0.008;
+  const iTopBotW = w + innerW * 2;
+
+  const iTop = new THREE.Mesh(new THREE.BoxGeometry(iTopBotW, innerW, innerDepth), innerMat);
+  iTop.position.set(0, h / 2 + innerW / 2, innerZ);
+  group.add(iTop);
+
+  const iBot = new THREE.Mesh(new THREE.BoxGeometry(iTopBotW, innerW, innerDepth), innerMat);
+  iBot.position.set(0, -(h / 2 + innerW / 2), innerZ);
+  group.add(iBot);
+
+  const iLeft = new THREE.Mesh(new THREE.BoxGeometry(innerW, h, innerDepth), innerMat);
+  iLeft.position.set(-(w / 2 + innerW / 2), 0, innerZ);
+  group.add(iLeft);
+
+  const iRight = new THREE.Mesh(new THREE.BoxGeometry(innerW, h, innerDepth), innerMat);
+  iRight.position.set(w / 2 + innerW / 2, 0, innerZ);
+  group.add(iRight);
+
+  // Backing board behind canvas so nothing is hollow
+  const backing = new THREE.Mesh(
+    new THREE.PlaneGeometry(w + 0.01, h + 0.01),
+    outerMat,
+  );
+  backing.position.z = -0.012;
+  group.add(backing);
+
+  // Painting canvas with subtle linen weave normal & luminous gallery lighting integration
+  const displayTex = texture ?? buildPlaceholderTexture(data, w, h);
+  const canvasMaterial = new THREE.MeshStandardMaterial({
+    map: displayTex,
+    normalMap: getCanvasWeaveNormalMap(),
+    normalScale: new THREE.Vector2(0.05, 0.05),
+    roughness: 0.84,
+    metalness: 0.0,
+    envMapIntensity: 0.15,
+    emissive: 0xffffff,
+    emissiveMap: displayTex,
+    emissiveIntensity: 0.25,
+  });
+  const canvas = new THREE.Mesh(new THREE.PlaneGeometry(w, h), canvasMaterial);
+  canvas.position.z = 0.002;
   canvas.userData.painting = data;
   group.add(canvas);
 
   const label = buildLabel(data);
-  label.position.set(0, -h / 2 - LABEL_HEIGHT - PAINTING_LAYOUT.labelGap, 0.002);
+  label.position.set(0, -h / 2 - totalPad - 0.14, 0.004);
   group.add(label);
 
   group.userData.painting = data;
@@ -187,8 +336,6 @@ function imageErrorCode(err) {
   return err?.imageHttpStatus ? `HTTP ${err.imageHttpStatus}` : null;
 }
 
-// Texture shown in place of a painting whose image failed to load, so the frame
-// still reads as a labelled artwork rather than an unexplained black rectangle.
 function buildPlaceholderTexture(data, w, h) {
   const longSide = 768;
   const aspect = w / h;
@@ -197,35 +344,31 @@ function buildPlaceholderTexture(data, w, h) {
   c.height = aspect >= 1 ? Math.round(longSide / aspect) : longSide;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#1a1a1a';
+  ctx.fillStyle = '#f2ede3';
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = 'rgba(199, 160, 96, 0.4)';
+  ctx.strokeStyle = 'rgba(180, 148, 92, 0.55)';
   ctx.lineWidth = 6;
-  ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+  ctx.strokeRect(12, 12, c.width - 24, c.height - 24);
 
-  ctx.fillStyle = '#c7a060';
+  ctx.fillStyle = '#8b6d3f';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const iconSize = Math.round(Math.min(c.width, c.height) * 0.18);
-  ctx.font = `${iconSize}px -apple-system, "Segoe UI", sans-serif`;
-  ctx.fillText('🖼', c.width / 2, c.height / 2 - iconSize * 0.7);
-
-  ctx.font = '600 30px -apple-system, "Segoe UI", sans-serif';
+  ctx.font = '600 28px Georgia, "Times New Roman", serif';
   const unavailableText = data.imageErrorCode
     ? `Imagen no disponible (${data.imageErrorCode})`
     : 'Imagen no disponible';
   ctx.fillText(
     ellipsize(ctx, unavailableText, c.width - 48),
     c.width / 2,
-    c.height / 2 + 6,
+    c.height / 2 - 16,
   );
 
-  ctx.fillStyle = '#a89880';
-  ctx.font = '400 24px -apple-system, "Segoe UI", sans-serif';
+  ctx.fillStyle = '#5c5346';
+  ctx.font = '400 22px -apple-system, "Segoe UI", sans-serif';
   ctx.fillText(
     ellipsize(ctx, data.title ?? '', c.width - 48),
     c.width / 2,
-    c.height / 2 + iconSize * 0.7,
+    c.height / 2 + 22,
   );
 
   const tex = new THREE.CanvasTexture(c);
@@ -235,44 +378,62 @@ function buildPlaceholderTexture(data, w, h) {
 
 function getPaintingSize(data, texture) {
   const { width, height } = data.dimensions ?? {};
-  if (width > 0 && height > 0) {
-    return { w: width * CM_TO_M, h: height * CM_TO_M };
-  }
+  let w = 0;
+  let h = 0;
 
-  if (!texture) {
+  if (width > 0 && height > 0) {
+    w = width * CM_TO_M;
+    h = height * CM_TO_M;
+  } else if (texture?.image?.width > 0 && texture?.image?.height > 0) {
+    const aspect = texture.image.width / texture.image.height;
+    if (aspect >= 1) {
+      w = FALLBACK_LONG_SIDE;
+      h = FALLBACK_LONG_SIDE / aspect;
+    } else {
+      w = FALLBACK_LONG_SIDE * aspect;
+      h = FALLBACK_LONG_SIDE;
+    }
+    return { w, h };
+  } else {
     return { w: FALLBACK_LONG_SIDE, h: FALLBACK_LONG_SIDE };
   }
 
-  const img = texture.image;
-  const aspect = img.width / img.height;
-  if (aspect >= 1) {
-    return { w: FALLBACK_LONG_SIDE, h: FALLBACK_LONG_SIDE / aspect };
+  // Runtime aspect-ratio safeguard: never stretch a painting if JSON ratio disagrees > 14%
+  if (texture?.image?.width > 0 && texture?.image?.height > 0) {
+    const imgAspect = texture.image.width / texture.image.height;
+    const dimAspect = w / h;
+    if (Math.abs(Math.log(imgAspect / dimAspect)) > 0.14) {
+      const area = w * h;
+      w = Math.sqrt(area * imgAspect);
+      h = Math.sqrt(area / imgAspect);
+    }
   }
-  return { w: FALLBACK_LONG_SIDE * aspect, h: FALLBACK_LONG_SIDE };
+
+  return { w, h };
 }
 
 function buildLabel(data) {
   const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = Math.round(512 * (LABEL_HEIGHT / LABEL_WIDTH));
+  c.width = 640;
+  c.height = 210;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#1a1a1a';
+  ctx.fillStyle = '#f7f3ea';
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = '#555';
+  ctx.strokeStyle = '#d6cbb8';
   ctx.lineWidth = 4;
-  ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
+  ctx.strokeRect(3, 3, c.width - 6, c.height - 6);
 
-  const textWidth = c.width - 32;
-  const textX = 16;
+  const textWidth = c.width - 40;
+  const textX = 20;
 
-  ctx.fillStyle = '#f0e8d6';
-  ctx.font = '600 28px -apple-system, "Segoe UI", sans-serif';
+  ctx.fillStyle = '#1c1917';
+  ctx.font = '600 30px Georgia, "Times New Roman", serif';
   ctx.textBaseline = 'middle';
-  drawWrappedText(ctx, data.title, textX, c.height * 0.28, textWidth, 30, 2);
+  drawWrappedText(ctx, data.title, textX, c.height * 0.28, textWidth, 34, 2);
 
-  ctx.fillStyle = '#bbb';
-  ctx.font = '400 22px -apple-system, "Segoe UI", sans-serif';
+  ctx.fillStyle = '#57534e';
+  ctx.font = '400 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   const metaParts = [];
   if (data.author && data.year) metaParts.push(`${data.author} · ${data.year}`);
   const size = formatPaintingDimensions(data);
@@ -286,10 +447,27 @@ function buildLabel(data) {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = getQualityProfile().anisotropy;
-  return new THREE.Mesh(
+
+  const group = new THREE.Group();
+  const card = new THREE.Mesh(
     new THREE.PlaneGeometry(LABEL_WIDTH, LABEL_HEIGHT),
     new THREE.MeshBasicMaterial({ map: tex }),
   );
+  group.add(card);
+
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(LABEL_WIDTH + 0.04, LABEL_HEIGHT + 0.04),
+    new THREE.MeshBasicMaterial({
+      map: getSoftShadowTexture(),
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false,
+    }),
+  );
+  shadow.position.set(0.006, -0.006, -0.002);
+  group.add(shadow);
+
+  return group;
 }
 
 function drawWrappedText(ctx, text, x, startY, maxWidth, lineHeight, maxLines) {

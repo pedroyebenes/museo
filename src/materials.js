@@ -3,19 +3,76 @@ import { getQualityProfile } from './qualityProfile.js';
 import {
   configureCanvasTexture,
   createHeightBuffer,
-  createSeededRandom,
   createTileableNoise2D,
   fbmNoise2D,
   hashString,
   heightBufferToNormalTexture,
+  valueBufferToRoughnessTexture,
 } from './proceduralTextureUtils.js';
 
 export { hashString };
 
-// Shared textures + materials. Created once and reused across every room.
-// Marked with userData.shared = true so the room disposer skips them.
+const CATEGORY_PALETTES = {
+  'renacimiento-manierismo': {
+    wall: '#f3ede0',
+    wainscot: '#e5dccb',
+    accent: '#b89352',
+    trim: '#c9a66b',
+  },
+  barroco: {
+    wall: '#efe8da',
+    wainscot: '#ddd2be',
+    accent: '#a67c46',
+    trim: '#be9558',
+  },
+  'neoclasicismo-romanticismo': {
+    wall: '#f2f0e8',
+    wainscot: '#e2dfd4',
+    accent: '#b89b64',
+    trim: '#c9aa70',
+  },
+  'impresionismo-postimpresionismo': {
+    wall: '#eef1ee',
+    wainscot: '#dde2dd',
+    accent: '#b9a374',
+    trim: '#c8b382',
+  },
+  'simbolismo-modernismo-naif': {
+    wall: '#f1edea',
+    wainscot: '#e1dad5',
+    accent: '#bfa065',
+    trim: '#cbb079',
+  },
+  'arte-moderno-siglo-xx': {
+    wall: '#f5f4f0',
+    wainscot: '#e6e4de',
+    accent: '#5a534a',
+    trim: '#877d70',
+  },
+  'arte-japones': {
+    wall: '#f4efe2',
+    wainscot: '#e3d9c5',
+    accent: '#6e5a44',
+    trim: '#8d7558',
+  },
+};
 
 let cached = null;
+let hubCached = null;
+let canvasWeaveNormalCached = null;
+let softShadowTexCached = null;
+let galleryWashTexCached = null;
+
+export function getCategoryPalette(categoryId) {
+  return (
+    CATEGORY_PALETTES[categoryId] || {
+      wall: '#f3efe6',
+      wainscot: '#e4ddd0',
+      accent: '#b89860',
+      trim: '#c9a66b',
+    }
+  );
+}
 
 export function getSharedMaterials() {
   if (cached) return cached;
@@ -23,67 +80,102 @@ export function getSharedMaterials() {
   return cached;
 }
 
-export function getAuthorRoomMaterials(author) {
+export function getHubMaterials() {
+  if (hubCached) return hubCached;
   const base = getSharedMaterials();
+
+  const wallMat = base.wallMat.clone();
+  wallMat.color = new THREE.Color('#f5f0e6');
+  wallMat.userData = { shared: true };
+
+  const wainscotMat = base.wainscotMat.clone();
+  wainscotMat.color = new THREE.Color('#e6dfd2');
+  wainscotMat.userData = { shared: true };
+
+  hubCached = {
+    ...base,
+    floorMat: base.travertineFloorMat,
+    wallMat,
+    wainscotMat,
+  };
+  return hubCached;
+}
+
+export function getCategoryRoomMaterials(categoryId) {
+  const base = getSharedMaterials();
+  const palette = getCategoryPalette(categoryId);
+
+  const wallMat = base.wallMat.clone();
+  wallMat.color = new THREE.Color(palette.wall);
+  wallMat.userData = { shared: false };
+
+  const wainscotMat = base.wainscotMat.clone();
+  wainscotMat.color = new THREE.Color(palette.wainscot);
+  wainscotMat.userData = { shared: false };
+
+  const trimMat = base.trimMat.clone();
+  trimMat.color = new THREE.Color(palette.trim);
+  trimMat.userData = { shared: false };
+
+  return {
+    ...base,
+    floorMat: base.travertineFloorMat,
+    wallMat,
+    wainscotMat,
+    trimMat,
+    accentColor: new THREE.Color(palette.accent),
+    titleColor: new THREE.Color(palette.accent),
+    categoryPalette: palette,
+  };
+}
+
+export function getAuthorRoomMaterials(author, categoryId = null) {
+  const base = getSharedMaterials();
+  const palette = categoryId ? getCategoryPalette(categoryId) : null;
   const hue = hashHue(author);
+
   const wallMat = base.wallMat.clone();
-  wallMat.color = new THREE.Color().setHSL(hue / 360, 0.06, 0.96);
+  if (palette) {
+    // Subtle curator tint around the category's gallery tone
+    const c = new THREE.Color(palette.wall);
+    const hsl = {};
+    c.getHSL(hsl);
+    const shift = ((hue % 24) - 12) / 360;
+    wallMat.color = new THREE.Color().setHSL(
+      (hsl.h + shift + 1) % 1,
+      Math.min(0.1, hsl.s + 0.015),
+      hsl.l,
+    );
+  } else {
+    wallMat.color = new THREE.Color().setHSL(hue / 360, 0.05, 0.95);
+  }
+  wallMat.userData = { shared: false };
 
   const wainscotMat = base.wainscotMat.clone();
-  wainscotMat.color = new THREE.Color().setHSL(hue / 360, 0.05, 0.9);
+  wainscotMat.color = new THREE.Color(palette?.wainscot || '#e5ded0');
+  wainscotMat.userData = { shared: false };
 
   const trimMat = base.trimMat.clone();
-  trimMat.color = new THREE.Color().setHSL(((hue + 34) % 360) / 360, 0.35, 0.62);
+  trimMat.color = new THREE.Color(palette?.trim || '#c9a66b');
+  trimMat.userData = { shared: false };
 
   return {
     ...base,
     wallMat,
     wainscotMat,
     trimMat,
+    accentColor: new THREE.Color(palette?.accent || '#c9a66b'),
     authorHue: hue,
-    artistDomeMat: makeArtistDomeMaterial(hue),
   };
 }
 
-export function getCategoryRoomMaterials(category) {
-  const base = getHubMaterials();
-  const hue = hashHue(category);
-  const accentColor = new THREE.Color().setHSL(hue / 360, 0.62, 0.68);
-  const lightColor = new THREE.Color().setHSL(hue / 360, 0.7, 0.78);
-  const wallMat = base.wallMat.clone();
-  wallMat.color = new THREE.Color().setHSL(hue / 360, 0.08, 0.94);
-
-  const wainscotMat = base.wainscotMat.clone();
-  wainscotMat.color = new THREE.Color().setHSL(hue / 360, 0.07, 0.86);
-
-  const trimMat = base.trimMat.clone();
-  trimMat.color = new THREE.Color().setHSL(((hue + 28) % 360) / 360, 0.42, 0.6);
-
-  const domeMat = getPantheonDomeMaterial(hue);
-
-  return {
-    ...base,
-    wallMat,
-    wainscotMat,
-    trimMat,
-    domeMat,
-    oculusColor: lightColor,
-    oculusEmissive: lightColor,
-    skylightColor: lightColor,
-    chandelierLightColor: lightColor,
-    chandelierBulbColor: lightColor,
-    medallionColor: accentColor,
-    titleColor: accentColor,
-  };
-}
-
-export function getReadableHashTextColor(value, background = '#0e0a06') {
+export function getReadableHashTextColor(value, background = '#1c1814') {
   const hue = hashHue(value);
-  let color = new THREE.Color().setHSL(hue / 360, 0.62, 0.72);
+  let color = new THREE.Color().setHSL(hue / 360, 0.42, 0.74);
   while (contrastRatio(color, new THREE.Color(background)) < 4.5) {
     const hsl = {};
     color.getHSL(hsl);
-    if (hsl.l >= 0.9) break;
+    if (hsl.l >= 0.92) break;
     color = new THREE.Color().setHSL(hsl.h, hsl.s, hsl.l + 0.04);
   }
   return `#${color.getHexString()}`;
@@ -111,960 +203,556 @@ function relativeLuminance(color) {
 
 function build() {
   const quality = getQualityProfile();
-  const { floorTex, floorNormal } = makeParquetTexture(quality);
-  const floorMat = new THREE.MeshStandardMaterial({
-    map: floorTex,
-    roughness: 0.78,
-    metalness: 0.06,
-  });
-  if (floorNormal) {
-    floorMat.normalMap = floorNormal;
-    floorMat.normalScale.set(0.2, 0.2);
-  }
-  floorMat.userData.shared = true;
 
-  const { colorTex: wallTex, normalTex: wallNormal } = makePlasterWallTexture(quality);
+  const {
+    colorTex: parquetTex,
+    normalTex: parquetNormal,
+    roughTex: parquetRough,
+  } = makeHerringboneParquetTextures(quality);
+  const floorMat = new THREE.MeshStandardMaterial({
+    map: parquetTex,
+    normalMap: parquetNormal,
+    normalScale: new THREE.Vector2(0.32, 0.32),
+    roughnessMap: parquetRough,
+    roughness: 1.0,
+    metalness: 0.04,
+    envMapIntensity: 0.45,
+  });
+  floorMat.userData = { shared: true };
+
+  const {
+    colorTex: travTex,
+    normalTex: travNormal,
+    roughTex: travRough,
+  } = makeTravertineFloorTextures(quality);
+  const travertineFloorMat = new THREE.MeshStandardMaterial({
+    map: travTex,
+    normalMap: travNormal,
+    normalScale: new THREE.Vector2(0.22, 0.22),
+    roughnessMap: travRough,
+    roughness: 1.0,
+    metalness: 0.05,
+    envMapIntensity: 0.65,
+  });
+  travertineFloorMat.userData = { shared: true };
+
+  const { colorTex: wallTex, normalTex: wallNormal } = makePlasterWallTextures(quality);
   const wallMat = new THREE.MeshStandardMaterial({
     map: wallTex,
-    roughness: 0.92,
+    normalMap: wallNormal,
+    normalScale: new THREE.Vector2(0.22, 0.22),
+    roughness: 0.88,
     metalness: 0.02,
+    envMapIntensity: 0.32,
   });
-  if (wallNormal) {
-    wallMat.normalMap = wallNormal;
-    wallMat.normalScale.set(0.55, 0.55);
-  }
-  wallMat.userData.shared = true;
+  wallMat.userData = { shared: true };
 
-  const { colorTex: wainscotTex, normalTex: wainscotNormal } = makeWainscotTexture(quality);
+  const {
+    colorTex: wainscotTex,
+    normalTex: wainscotNormal,
+    roughTex: wainscotRough,
+  } = makeWainscotTextures(quality);
   const wainscotMat = new THREE.MeshStandardMaterial({
     map: wainscotTex,
-    roughness: 0.48,
-    metalness: 0.12,
+    normalMap: wainscotNormal,
+    normalScale: new THREE.Vector2(0.45, 0.45),
+    roughnessMap: wainscotRough,
+    roughness: 1.0,
+    metalness: 0.03,
+    envMapIntensity: 0.38,
   });
-  if (wainscotNormal) {
-    wainscotMat.normalMap = wainscotNormal;
-    wainscotMat.normalScale.set(0.85, 0.85);
-  }
-  wainscotMat.userData.shared = true;
+  wainscotMat.userData = { shared: true };
 
-  const ceilTex = makeCofferedCeilingTexture(quality);
   const ceilMat = new THREE.MeshStandardMaterial({
-    map: ceilTex,
-    roughness: 0.95,
+    color: 0xf2eee5,
+    roughness: 0.92,
     metalness: 0.0,
+    envMapIntensity: 0.25,
   });
-  ceilMat.userData.shared = true;
+  ceilMat.userData = { shared: true };
 
-  const frameMat = new THREE.MeshStandardMaterial({
-    color: 0x2e2420,
-    roughness: 0.45,
-    metalness: 0.28,
+  const limestoneMat = new THREE.MeshStandardMaterial({
+    color: 0xeae2d4,
+    roughness: 0.68,
+    metalness: 0.02,
+    envMapIntensity: 0.45,
   });
-  frameMat.userData.shared = true;
+  limestoneMat.userData = { shared: true };
+
+  const columnMat = new THREE.MeshStandardMaterial({
+    color: 0xf2ece0,
+    roughness: 0.42,
+    metalness: 0.04,
+    envMapIntensity: 0.6,
+  });
+  columnMat.userData = { shared: true };
+
+  const brassMat = new THREE.MeshStandardMaterial({
+    color: 0xc9a66b,
+    roughness: 0.32,
+    metalness: 0.78,
+    envMapIntensity: 0.9,
+  });
+  brassMat.userData = { shared: true };
+
+  const trimMat = brassMat.clone();
+  trimMat.userData = { shared: true };
 
   const baseboardMat = new THREE.MeshStandardMaterial({
-    color: 0x5c4a3a,
-    roughness: 0.5,
-    metalness: 0.1,
+    color: 0x5a5046,
+    roughness: 0.62,
+    metalness: 0.05,
+    envMapIntensity: 0.35,
   });
-  baseboardMat.userData.shared = true;
+  baseboardMat.userData = { shared: true };
 
-  const trimMat = new THREE.MeshStandardMaterial({
-    color: 0xd4b878,
-    roughness: 0.4,
-    metalness: 0.45,
+  const darkBronzeMat = new THREE.MeshStandardMaterial({
+    color: 0x2a2520,
+    roughness: 0.42,
+    metalness: 0.65,
+    envMapIntensity: 0.75,
   });
-  trimMat.userData.shared = true;
+  darkBronzeMat.userData = { shared: true };
+
+  const walnutMat = new THREE.MeshStandardMaterial({
+    color: 0x4a3222,
+    roughness: 0.48,
+    metalness: 0.05,
+    envMapIntensity: 0.45,
+  });
+  walnutMat.userData = { shared: true };
+
+  const leatherMat = new THREE.MeshStandardMaterial({
+    color: 0x3b251b,
+    roughness: 0.62,
+    metalness: 0.04,
+    envMapIntensity: 0.35,
+  });
+  leatherMat.userData = { shared: true };
+
+  const skylightGlassMat = new THREE.MeshStandardMaterial({
+    color: 0xfffcf5,
+    emissive: 0xfff6e4,
+    emissiveIntensity: 0.85,
+    roughness: 0.25,
+    metalness: 0.02,
+    envMapIntensity: 0.4,
+    side: THREE.DoubleSide,
+  });
+  skylightGlassMat.userData = { shared: true };
+
+  const frameMat = darkBronzeMat.clone();
+  frameMat.userData = { shared: true };
 
   return {
     floorMat,
+    travertineFloorMat,
     wallMat,
     wainscotMat,
     ceilMat,
-    frameMat,
-    baseboardMat,
+    limestoneMat,
+    columnMat,
+    brassMat,
     trimMat,
+    baseboardMat,
+    darkBronzeMat,
+    walnutMat,
+    leatherMat,
+    skylightGlassMat,
+    frameMat,
   };
 }
 
-let hubCached = null;
-let domeMatCached = null;
-
-export function getHubMaterials() {
-  if (hubCached) return hubCached;
-  const quality = getQualityProfile();
-  const base = build();
-  const hubFloorTex = makeMarbleFloorTexture(quality);
-  const floorMat = new THREE.MeshStandardMaterial({
-    map: hubFloorTex,
-    roughness: 0.42,
-    metalness: 0.12,
-  });
-  floorMat.userData.shared = true;
-
-  const wallMat = base.wallMat.clone();
-  wallMat.color = new THREE.Color('#f7f3ea');
-
-  const wainscotMat = base.wainscotMat.clone();
-  wainscotMat.color = new THREE.Color('#e0d6c6');
-
-  hubCached = { ...base, floorMat, wallMat, wainscotMat };
-  return hubCached;
-}
-
-function makeMarbleFloorTexture(quality = getQualityProfile()) {
-  const size = quality.architectureTextureSize.hubMarble;
-  const c = document.createElement('canvas');
-  c.width = size;
-  c.height = size;
-  const ctx = c.getContext('2d');
-  const cx = c.width / 2;
-  const cy = c.height / 2;
-  const scale = size / 1024;
-
-  const bg = ctx.createRadialGradient(cx, cy, 40 * scale, cx, cy, 520 * scale);
-  bg.addColorStop(0, '#f7efe0');
-  bg.addColorStop(0.55, '#ead9bc');
-  bg.addColorStop(1, '#ccb892');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, c.width, c.height);
-
-  const veinNoise = createTileableNoise2D(64, 64, 'hub-marble-vein');
-  const img = ctx.getImageData(0, 0, c.width, c.height);
-  const d = img.data;
-  for (let y = 0; y < c.height; y++) {
-    for (let x = 0; x < c.width; x++) {
-      const n = fbmNoise2D(veinNoise, x / (48 * scale), y / (48 * scale), 3, 2, 0.55);
-      const vein = Math.sin((x * 0.018 + y * 0.011 + n * 4) * Math.PI) * 0.5 + 0.5;
-      const tint = (n - 0.5) * 14 + (vein - 0.5) * 18;
-      const i = (y * c.width + x) * 4;
-      d[i] = Math.max(0, Math.min(255, d[i] + tint * 0.6));
-      d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + tint * 0.5));
-      d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + tint * 0.35));
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-
-  ctx.strokeStyle = 'rgba(199,160,96,0.28)';
-  ctx.lineWidth = 2.5 * scale;
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(a) * 500 * scale, cy + Math.sin(a) * 500 * scale);
-    ctx.stroke();
-  }
-
-  for (let r = 120 * scale; r <= 460 * scale; r += 80 * scale) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  const tex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
-    wrapS: THREE.ClampToEdgeWrapping,
-    wrapT: THREE.ClampToEdgeWrapping,
-  });
-  return tex;
-}
-
-function makeSanPietroDomeFrescoTexture() {
-  const W = 2048;
-  const H = 1024;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const ctx = c.getContext('2d');
-  const RIBS = 16;
-  const secW = W / RIBS;
-
-  // Background: lapis lazuli blue, gold at apex
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0.00, '#fff5c0');
-  bg.addColorStop(0.05, '#c8890e');
-  bg.addColorStop(0.13, '#1c3a8a');
-  bg.addColorStop(0.55, '#162f78');
-  bg.addColorStop(0.88, '#0f2260');
-  bg.addColorStop(1.00, '#0a1848');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // 16 gold ribs (structural ribs of the dome)
-  const rW = secW * 0.09;
-  for (let i = 0; i < RIBS; i++) {
-    const x = i * secW;
-    const g = ctx.createLinearGradient(x - rW * 2.5, 0, x + rW * 2.5, 0);
-    g.addColorStop(0,    'rgba(190,148,50,0)');
-    g.addColorStop(0.25, 'rgba(215,175,72,0.45)');
-    g.addColorStop(0.48, 'rgba(240,205,95,0.92)');
-    g.addColorStop(0.52, 'rgba(245,210,100,0.92)');
-    g.addColorStop(0.75, 'rgba(215,175,72,0.45)');
-    g.addColorStop(1,    'rgba(190,148,50,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(x - rW * 2.5, 0, rW * 5, H);
-  }
-
-  // Horizontal gold divider bands
-  for (const yf of [0.13, 0.40, 0.53, 0.61, 0.76, 0.88]) {
-    const y = H * yf;
-    const bh = H * 0.013;
-    const g = ctx.createLinearGradient(0, y, 0, y + bh);
-    g.addColorStop(0,   'rgba(190,148,50,0.3)');
-    g.addColorStop(0.3, 'rgba(232,187,78,0.82)');
-    g.addColorStop(0.7, 'rgba(232,187,78,0.82)');
-    g.addColorStop(1,   'rgba(190,148,50,0.3)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, y, W, bh);
-  }
-
-  // Inner ring near apex
-  ctx.fillStyle = 'rgba(240,200,90,0.82)';
-  ctx.fillRect(0, H * 0.09, W, H * 0.005);
-
-  // Upper apostle figures (13% – 40%)
-  for (let i = 0; i < RIBS; i++) {
-    domeDrawApostle(ctx, (i + 0.5) * secW, H * 0.135, secW * 0.68, H * 0.26);
-  }
-
-  // Inscription band: "TV ES PETRVS..." (53% – 61%)
-  const inscY = H * 0.535;
-  const inscH = H * 0.07;
-  ctx.fillStyle = 'rgba(6,12,42,0.90)';
-  ctx.fillRect(0, inscY, W, inscH);
-  const fSize = Math.floor(inscH * 0.56);
-  ctx.font = `bold ${fSize}px "Times New Roman", Times, serif`;
-  ctx.fillStyle = 'rgba(228,190,78,0.97)';
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'left';
-  const insc = '  TV · ES · PETRVS · ET · SVPER · HANC · PETRAM · AEDIFICABO · ECCLESIAM · MEAM · ET · TIBI · DABO · CLAVES · REGNI · CAELORVM  ';
-  const tw = ctx.measureText(insc).width;
-  for (let x = 0; x < W + tw; x += tw) ctx.fillText(insc, x, inscY + inscH / 2);
-
-  // Angel / cherub row (61% – 76%)
-  for (let i = 0; i < RIBS; i++) {
-    domeDrawAngel(ctx, (i + 0.5) * secW, H * 0.615, secW * 0.55, H * 0.13);
-  }
-
-  // Arched windows arcade (76% – 88%)
-  for (let i = 0; i < RIBS; i++) {
-    domeDrawArch(ctx, (i + 0.5) * secW, H * 0.762, secW * 0.62, H * 0.10);
-  }
-
-  // Bottom cornice strip (88% – 100%)
-  const cg = ctx.createLinearGradient(0, H * 0.88, 0, H);
-  cg.addColorStop(0, '#1e2d6a');
-  cg.addColorStop(0.4, '#2a3d88');
-  cg.addColorStop(1, '#0e1848');
-  ctx.fillStyle = cg;
-  ctx.fillRect(0, H * 0.88, W, H * 0.12);
-  for (let d = 0; d < 4; d++) {
-    ctx.fillStyle = `rgba(215,175,72,${0.5 - d * 0.1})`;
-    ctx.fillRect(0, H * 0.88 + d * H * 0.024, W, H * 0.004);
-  }
-
-  // Golden apex glow (composited on top)
-  const glow = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, H * 0.32);
-  glow.addColorStop(0.00, 'rgba(255,248,188,0.95)');
-  glow.addColorStop(0.12, 'rgba(235,195,80,0.75)');
-  glow.addColorStop(0.32, 'rgba(180,140,40,0.28)');
-  glow.addColorStop(0.60, 'rgba(20,50,130,0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, W, H * 0.36);
-
-  // Mosaic tesserae grid (very subtle)
-  ctx.globalAlpha = 0.024;
-  ctx.strokeStyle = '#000';
-  ctx.lineWidth = 0.5;
-  for (let x = 0; x < W; x += 9) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-  for (let y = 0; y < H; y += 9) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  ctx.globalAlpha = 1;
-
-  const tex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
-    generateMipmaps: true,
-  });
-  tex.repeat.set(-1, 1);
-  tex.offset.set(1, 0);
-  return tex;
-}
-
-function domeDrawApostle(ctx, cx, topY, figW, figH) {
-  const headR = figW * 0.135;
-  const headCY = topY + headR * 1.5;
-
-  // Halo
-  ctx.beginPath();
-  ctx.arc(cx, headCY, headR * 1.68, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(245,210,95,0.88)';
-  ctx.lineWidth = figW * 0.042;
-  ctx.stroke();
-
-  // Head
-  ctx.beginPath();
-  ctx.ellipse(cx, headCY, headR, headR * 1.08, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(245,215,145,0.92)';
-  ctx.fill();
-
-  // Outer robe
-  const bodyTop = headCY + headR * 1.08;
-  const bodyBot = topY + figH;
-  ctx.beginPath();
-  ctx.moveTo(cx - figW * 0.14, bodyTop);
-  ctx.lineTo(cx - figW * 0.40, bodyBot);
-  ctx.lineTo(cx + figW * 0.40, bodyBot);
-  ctx.lineTo(cx + figW * 0.14, bodyTop);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(228,192,108,0.78)';
-  ctx.fill();
-
-  // Inner robe highlight
-  ctx.beginPath();
-  ctx.moveTo(cx - figW * 0.06, bodyTop);
-  ctx.lineTo(cx - figW * 0.20, bodyBot);
-  ctx.lineTo(cx + figW * 0.20, bodyBot);
-  ctx.lineTo(cx + figW * 0.06, bodyTop);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(248,220,148,0.40)';
-  ctx.fill();
-
-  // Left arm holding scroll
-  ctx.beginPath();
-  ctx.moveTo(cx - figW * 0.11, bodyTop + figH * 0.10);
-  ctx.lineTo(cx - figW * 0.38, bodyTop + figH * 0.32);
-  ctx.lineTo(cx - figW * 0.22, bodyTop + figH * 0.36);
-  ctx.lineTo(cx - figW * 0.05, bodyTop + figH * 0.14);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(228,192,108,0.68)';
-  ctx.fill();
-
-  // Scroll
-  ctx.fillStyle = 'rgba(248,220,148,0.82)';
-  ctx.fillRect(cx - figW * 0.41, bodyTop + figH * 0.28, figW * 0.17, figH * 0.11);
-}
-
-function domeDrawAngel(ctx, cx, topY, figW, figH) {
-  const headR = figW * 0.15;
-  const headCY = topY + headR * 1.4;
-
-  // Halo
-  ctx.beginPath();
-  ctx.arc(cx, headCY, headR * 1.62, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(245,210,95,0.90)';
-  ctx.lineWidth = figW * 0.045;
-  ctx.stroke();
-
-  // Head (rounder, cherubic)
-  ctx.beginPath();
-  ctx.arc(cx, headCY, headR * 1.04, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(245,215,145,0.93)';
-  ctx.fill();
-
-  // Wings
-  for (const dir of [-1, 1]) {
-    ctx.beginPath();
-    ctx.moveTo(cx, headCY + headR * 0.5);
-    ctx.quadraticCurveTo(cx + dir * figW * 0.56, headCY - headR * 0.4, cx + dir * figW * 0.52, headCY + figH * 0.32);
-    ctx.quadraticCurveTo(cx + dir * figW * 0.30, headCY + figH * 0.42, cx, headCY + figH * 0.36);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(228,192,108,0.58)';
-    ctx.fill();
-    // Wing highlight
-    ctx.beginPath();
-    ctx.moveTo(cx, headCY + headR * 0.5);
-    ctx.quadraticCurveTo(cx + dir * figW * 0.34, headCY - headR * 0.25, cx + dir * figW * 0.31, headCY + figH * 0.20);
-    ctx.quadraticCurveTo(cx + dir * figW * 0.17, headCY + figH * 0.28, cx, headCY + figH * 0.28);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(248,220,148,0.28)';
-    ctx.fill();
-  }
-
-  // Small torso
-  ctx.beginPath();
-  ctx.ellipse(cx, headCY + headR + figH * 0.14, figW * 0.14, figH * 0.12, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(228,192,108,0.72)';
-  ctx.fill();
-}
-
-function domeDrawArch(ctx, cx, topY, archW, archH) {
-  const archR = archW * 0.44;
-  const baseY = topY + archH * 0.95;
-  const sprY = topY + archH * 0.40;
-
-  // Interior glow
-  const ig = ctx.createRadialGradient(cx, sprY, 0, cx, sprY, archW * 0.52);
-  ig.addColorStop(0,   'rgba(240,220,150,0.22)');
-  ig.addColorStop(0.5, 'rgba(200,180,100,0.08)');
-  ig.addColorStop(1,   'rgba(20,50,130,0)');
-
-  ctx.beginPath();
-  ctx.moveTo(cx - archW * 0.42, baseY);
-  ctx.lineTo(cx - archW * 0.42, sprY);
-  ctx.arc(cx, sprY, archW * 0.42, Math.PI, 0);
-  ctx.lineTo(cx + archW * 0.42, baseY);
-  ctx.closePath();
-  ctx.fillStyle = ig;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(215,175,72,0.78)';
-  ctx.lineWidth = archW * 0.034;
-  ctx.stroke();
-
-  // Keystone
-  ctx.beginPath();
-  ctx.moveTo(cx - archW * 0.055, topY + archH * 0.08);
-  ctx.lineTo(cx + archW * 0.055, topY + archH * 0.08);
-  ctx.lineTo(cx + archW * 0.038, topY + archH * 0.20);
-  ctx.lineTo(cx - archW * 0.038, topY + archH * 0.20);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(215,175,72,0.82)';
-  ctx.fill();
-}
-
-export function getDomeMaterial() {
-  if (domeMatCached) return domeMatCached;
-  domeMatCached = new THREE.MeshStandardMaterial({
-    map: makeSanPietroDomeFrescoTexture(),
-    side: THREE.DoubleSide,
-    roughness: 0.82,
-    metalness: 0.08,
-  });
-  domeMatCached.userData.shared = true;
-  return domeMatCached;
-}
-
-function makeParquetTexture(quality = getQualityProfile()) {
+function makeHerringboneParquetTextures(quality = getQualityProfile()) {
   const size = quality.architectureTextureSize.floor;
   const c = document.createElement('canvas');
   c.width = size;
   c.height = size;
   const ctx = c.getContext('2d');
-  const rand = createSeededRandom('parquet');
-  const scale = size / 2048;
+  const img = ctx.createImageData(size, size);
+  const d = img.data;
 
-  const PLANK_H = Math.round(56 * scale);
-  const palette = ['#7a5230', '#82542f', '#6a4220', '#7d4f2a', '#85583a', '#704a26'];
-  const heightBuf = quality.enableNormalMaps ? createHeightBuffer(size, size, 0.5) : null;
+  const heightBuf = createHeightBuffer(size, size, 0.52);
+  const roughBuf = new Float32Array(size * size).fill(0.46);
+  const grainNoise = createTileableNoise2D(16, 16, 'oak-grain');
 
-  let y = 0;
-  let rowOffset = 0;
-  while (y < c.height) {
-    let x = -rowOffset;
-    while (x < c.width) {
-      const w = Math.round((180 + rand() * 220) * scale);
-      const color = palette[Math.floor(rand() * palette.length)];
-      ctx.fillStyle = color;
-      ctx.fillRect(x, y, w, PLANK_H);
+  const N = 16; // 4x1 herringbone tiles perfectly on any N multiple of 8
+  const K = 4;
+  const unitPx = size / N;
+  const palette = [
+    [156, 114, 72],
+    [168, 126, 82],
+    [142, 102, 63],
+    [150, 108, 68],
+    [176, 134, 89],
+    [136, 97, 58],
+  ];
 
-      const grainCount = Math.round(8 * scale);
-      ctx.strokeStyle = 'rgba(0,0,0,0.045)';
-      ctx.lineWidth = 1;
-      for (let g = 0; g < grainCount; g++) {
-        const gy = y + 8 * scale + rand() * (PLANK_H - 16 * scale);
-        ctx.beginPath();
-        ctx.moveTo(x + 4 * scale, gy);
-        ctx.lineTo(x + w - 4 * scale, gy);
-        ctx.stroke();
-        if (heightBuf) {
-          const hx = Math.min(c.width - 1, Math.max(0, Math.round(x + w * 0.5)));
-          const hy = Math.min(c.height - 1, Math.max(0, Math.round(gy)));
-          heightBuf[hy * size + hx] = Math.min(1, heightBuf[hy * size + hx] + 0.015);
-        }
+  for (let py = 0; py < size; py++) {
+    const gy = Math.floor(py / unitPx);
+    const ly = (py - gy * unitPx) / unitPx;
+
+    for (let px = 0; px < size; px++) {
+      const gx = Math.floor(px / unitPx);
+      const lx = (px - gx * unitPx) / unitPx;
+
+      const diff = ((gx - gy) % 8 + 8) % 8;
+      let sx;
+      let sy;
+      let u;
+      let v;
+      if (diff < K) {
+        sx = ((gx - diff) % N + N) % N;
+        sy = gy;
+        u = (diff + lx) / K;
+        v = ly;
+      } else {
+        const step = 7 - diff;
+        sx = gx;
+        sy = ((gy - step) % N + N) % N;
+        u = (step + ly) / K;
+        v = lx;
       }
 
-      ctx.strokeStyle = 'rgba(255,240,210,0.04)';
-      for (let g = 0; g < 4; g++) {
-        const gy = y + 10 * scale + rand() * (PLANK_H - 20 * scale);
-        ctx.beginPath();
-        ctx.moveTo(x + 4 * scale, gy);
-        ctx.lineTo(x + w - 4 * scale, gy);
-        ctx.stroke();
+      const plankHash = ((sx * 73856093) ^ (sy * 19349663)) >>> 0;
+      const base = palette[plankHash % palette.length];
+      const toneShift = ((plankHash >> 4) % 13) - 6;
+
+      // Edge distances in pixels inside the plank
+      const edgeU = Math.min(u, 1 - u) * K * unitPx;
+      const edgeV = Math.min(v, 1 - v) * unitPx;
+      const edgePx = Math.min(edgeU, edgeV);
+
+      const seedOffset = (plankHash % 100) * 0.13;
+      const g1 = fbmNoise2D(
+        grainNoise,
+        (u * 2.0 + seedOffset) % 16,
+        (v * 14.0 + seedOffset) % 16,
+        3,
+        2,
+        0.5,
+      );
+      const streak = Math.sin((v * 24 + g1 * 6 + seedOffset) * Math.PI) * 0.5 + 0.5;
+      const woodVar = (g1 - 0.5) * 14 + (streak - 0.5) * 9 + toneShift;
+
+      let bevelDark = 0;
+      let h = 0.52 + (g1 - 0.5) * 0.04;
+      let rough = 0.42 + (1 - streak) * 0.1 + ((plankHash >> 8) % 5) * 0.015;
+
+      if (edgePx < 2.2) {
+        const t = edgePx / 2.2;
+        bevelDark = (1 - t) * 42;
+        h = 0.25 + t * 0.27;
+        rough = 0.86 - t * 0.4;
       }
 
-      const bevel = Math.max(1, Math.round(2 * scale));
-      ctx.fillStyle = 'rgba(0,0,0,0.12)';
-      ctx.fillRect(x, y + PLANK_H - bevel, w, bevel);
-      ctx.fillStyle = 'rgba(255,245,220,0.06)';
-      ctx.fillRect(x, y, w, bevel);
+      const idx = py * size + px;
+      const i = idx * 4;
+      d[i] = Math.max(0, Math.min(255, base[0] + woodVar - bevelDark));
+      d[i + 1] = Math.max(0, Math.min(255, base[1] + woodVar * 0.85 - bevelDark * 0.9));
+      d[i + 2] = Math.max(0, Math.min(255, base[2] + woodVar * 0.65 - bevelDark * 0.8));
+      d[i + 3] = 255;
 
-      ctx.strokeStyle = 'rgba(0,0,0,0.14)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x + 0.5, y + 0.5, w - 1, PLANK_H - 1);
-
-      if (heightBuf) {
-        for (let py = y; py < y + PLANK_H && py < size; py++) {
-          for (let px = Math.max(0, x); px < x + w && px < size; px++) {
-            const edgeDist = Math.min(px - x, x + w - px, py - y, y + PLANK_H - py);
-            const bump = edgeDist < bevel * 2 ? -0.025 : 0.008 + rand() * 0.004;
-            heightBuf[py * size + px] = Math.max(0, Math.min(1, 0.5 + bump));
-          }
-        }
-      }
-
-      x += w;
+      heightBuf[idx] = h;
+      roughBuf[idx] = rough;
     }
-    y += PLANK_H;
-    rowOffset = Math.round((rowOffset + 140 * scale) % (400 * scale));
   }
 
-  const floorTex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
-    repeat: [4, 4],
+  ctx.putImageData(img, 0, 0);
+  const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
+  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
+    strength: 3.2,
+    wrapX: true,
+    wrapY: true,
   });
-  const floorNormal = quality.enableNormalMaps
-    ? heightBufferToNormalTexture(heightBuf, size, size, { strength: 3.5, wrapX: true, wrapY: true })
-    : null;
-  if (floorNormal) {
-    floorNormal.wrapS = floorNormal.wrapT = THREE.RepeatWrapping;
-    floorNormal.repeat.set(4, 4);
-  }
-  return { floorTex, floorNormal };
+  const roughTex = valueBufferToRoughnessTexture(roughBuf, size, size, {
+    wrapX: true,
+    wrapY: true,
+  });
+  return { colorTex, normalTex, roughTex };
 }
 
-function makePlasterWallTexture(quality = getQualityProfile()) {
+function makeTravertineFloorTextures(quality = getQualityProfile()) {
+  const size = quality.architectureTextureSize.marble;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  const d = img.data;
+
+  const heightBuf = createHeightBuffer(size, size, 0.5);
+  const roughBuf = new Float32Array(size * size).fill(0.36);
+
+  const P = 8;
+  const stoneNoise = createTileableNoise2D(P, P, 'travertine-base');
+  const veinNoise = createTileableNoise2D(P * 2, P * 2, 'travertine-vein');
+
+  const slabs = 2; // 2x2 slabs per tile (1.2m slabs at 2.4m world UV tile)
+  const slabPx = size / slabs;
+  const slabShifts = [-4, 3, 2, -2];
+
+  for (let py = 0; py < size; py++) {
+    const sy = Math.floor(py / slabPx);
+    const edgeY = Math.min(py - sy * slabPx, (sy + 1) * slabPx - py);
+
+    for (let px = 0; px < size; px++) {
+      const sx = Math.floor(px / slabPx);
+      const edgeX = Math.min(px - sx * slabPx, (sx + 1) * slabPx - px);
+      const edgeDist = Math.min(edgeX, edgeY);
+
+      const u = (px / size) * P;
+      const v = (py / size) * P;
+      const n = fbmNoise2D(stoneNoise, u, v, 3, 2, 0.5);
+      const turb = fbmNoise2D(veinNoise, (px / size) * P * 2, (py / size) * P * 2, 3, 2, 0.55);
+
+      const slabIdx = sy * slabs + sx;
+      const veinArg = ((px / size) * 2 + (py / size) + turb * 1.8 + slabIdx * 0.37) * Math.PI * 2;
+      const vein = Math.pow(Math.sin(veinArg) * 0.5 + 0.5, 0.55);
+
+      const baseShift = slabShifts[slabIdx % slabShifts.length];
+      const tone = (n - 0.5) * 14 - (1 - vein) * 18 + baseShift;
+
+      let groutDark = 0;
+      let h = 0.5 + (n - 0.5) * 0.04 - (1 - vein) * 0.025;
+      let rough = 0.32 + (1 - vein) * 0.1 + (n - 0.5) * 0.06;
+
+      if (edgeDist < 2.2) {
+        const t = edgeDist / 2.2;
+        groutDark = (1 - t) * 34;
+        h = 0.28 + t * 0.22;
+        rough = 0.84 - t * 0.48;
+      }
+
+      const idx = py * size + px;
+      const i = idx * 4;
+      d[i] = Math.max(0, Math.min(255, 236 + tone - groutDark));
+      d[i + 1] = Math.max(0, Math.min(255, 227 + tone * 0.94 - groutDark));
+      d[i + 2] = Math.max(0, Math.min(255, 210 + tone * 0.82 - groutDark * 0.92));
+      d[i + 3] = 255;
+
+      heightBuf[idx] = h;
+      roughBuf[idx] = rough;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
+  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
+    strength: 2.2,
+    wrapX: true,
+    wrapY: true,
+  });
+  const roughTex = valueBufferToRoughnessTexture(roughBuf, size, size, {
+    wrapX: true,
+    wrapY: true,
+  });
+  return { colorTex, normalTex, roughTex };
+}
+
+function makePlasterWallTextures(quality = getQualityProfile()) {
   const size = quality.architectureTextureSize.wall;
   const c = document.createElement('canvas');
   c.width = size;
   c.height = size;
   const ctx = c.getContext('2d');
-  const noise = createTileableNoise2D(size, size, 'plaster-wall');
-  const heightBuf = quality.enableNormalMaps ? createHeightBuffer(size, size, 0.5) : null;
-
   const img = ctx.createImageData(size, size);
   const d = img.data;
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const vGrad = y / size;
-      const baseR = 248 - vGrad * 8;
-      const baseG = 245 - vGrad * 9;
-      const baseB = 238 - vGrad * 12;
 
-      const n = fbmNoise2D(noise, x / 32, y / 32, 4, 2, 0.5);
-      const micro = fbmNoise2D(noise, x / 6, y / 6, 2, 2, 0.45);
-      const grain = fbmNoise2D(noise, x / 2.2, y / 2.2, 2, 2, 0.4);
-      const band = Math.sin((y / size) * Math.PI * 8) * 0.015;
-      const variation = (n - 0.5) * 12 + (micro - 0.5) * 6 + (grain - 0.5) * 3 + band * 255;
+  const P1 = 12;
+  const P2 = 36;
+  const coarse = createTileableNoise2D(P1, P1, 'plaster-coarse');
+  const fine = createTileableNoise2D(P2, P2, 'plaster-fine');
+  const heightBuf = createHeightBuffer(size, size, 0.5);
 
-      const i = (y * size + x) * 4;
-      d[i] = Math.max(0, Math.min(255, baseR + variation));
-      d[i + 1] = Math.max(0, Math.min(255, baseG + variation));
-      d[i + 2] = Math.max(0, Math.min(255, baseB + variation * 0.9));
+  for (let py = 0; py < size; py++) {
+    const vNorm = py / size; // 0 = top, 1 = bottom in canvas imageData
+    // Subtle baked architectural AO near cornice (top) and chair rail (bottom)
+    const topAo = vNorm < 0.14 ? (1 - vNorm / 0.14) * 9 : 0;
+    const botAo = vNorm > 0.86 ? ((vNorm - 0.86) / 0.14) * 11 : 0;
+    const ao = topAo + botAo;
+
+    for (let px = 0; px < size; px++) {
+      const n1 = fbmNoise2D(coarse, (px / size) * P1, (py / size) * P1, 3, 2, 0.5);
+      const n2 = fbmNoise2D(fine, (px / size) * P2, (py / size) * P2, 2, 2, 0.45);
+      const varTint = (n1 - 0.5) * 8 + (n2 - 0.5) * 4 - ao;
+
+      const idx = py * size + px;
+      const i = idx * 4;
+      d[i] = Math.max(0, Math.min(255, 245 + varTint));
+      d[i + 1] = Math.max(0, Math.min(255, 242 + varTint));
+      d[i + 2] = Math.max(0, Math.min(255, 235 + varTint * 0.94));
       d[i + 3] = 255;
 
-      if (heightBuf) {
-        heightBuf[y * size + x] = 0.5 + (n - 0.5) * 0.08 + (micro - 0.5) * 0.04 + (grain - 0.5) * 0.02;
-      }
+      heightBuf[idx] = 0.5 + (n1 - 0.5) * 0.05 + (n2 - 0.5) * 0.03;
     }
   }
+
   ctx.putImageData(img, 0, 0);
-
-  for (let y = 0; y < size; y += Math.round(size / 8)) {
-    const g = ctx.createLinearGradient(0, y, 0, y + size / 10);
-    g.addColorStop(0, 'rgba(255,255,255,0)');
-    g.addColorStop(0.5, 'rgba(255,255,255,0.05)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, y, size, size / 10);
-  }
-
   const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
-  const normalTex = quality.enableNormalMaps
-    ? heightBufferToNormalTexture(heightBuf, size, size, { strength: 2.5, wrapX: true, wrapY: true })
-    : null;
+  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
+    strength: 1.8,
+    wrapX: true,
+    wrapY: true,
+  });
   return { colorTex, normalTex };
 }
 
-function makeWainscotTexture(quality = getQualityProfile()) {
+function makeWainscotTextures(quality = getQualityProfile()) {
   const width = quality.architectureTextureSize.wainscotW;
   const height = quality.architectureTextureSize.wainscotH;
   const c = document.createElement('canvas');
   c.width = width;
   c.height = height;
   const ctx = c.getContext('2d');
-  const colorNoise = createTileableNoise2D(width, height, 'wainscot-marble');
-  const turbNoise = createTileableNoise2D(width, height, 'wainscot-turb');
-  const heightBuf = quality.enableNormalMaps ? createHeightBuffer(width, height, 0.5) : null;
-
   const img = ctx.createImageData(width, height);
   const d = img.data;
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const vGrad = y / height;
-      const baseR = 238 - vGrad * 18;
-      const baseG = 228 - vGrad * 20;
-      const baseB = 210 - vGrad * 22;
 
-      // Base color variation (coarse Perlin)
-      const cn = fbmNoise2D(colorNoise, x / 40, y / 24, 3, 2, 0.5);
-      const colorVar = (cn - 0.5) * 18;
+  const P = 8;
+  const stone = createTileableNoise2D(P, P, 'wainscot-grain');
+  const heightBuf = createHeightBuffer(width, height, 0.5);
+  const roughBuf = new Float32Array(width * height).fill(0.54);
 
-      // Perlin marble turbulence: sum of |noise| at multiple scales
-      const turbLow = Math.abs(fbmNoise2D(turbNoise, x / 80, y / 80, 3, 2.1, 0.52) * 2 - 1);
-      const turbHigh = Math.abs(fbmNoise2D(turbNoise, x / 22, y / 22, 2, 2, 0.48) * 2 - 1);
-      const turb = turbLow * 3.4 + turbHigh * 0.9;
+  const panels = 2; // 2 classical recessed panels per tile
+  const panelW = width / panels;
 
-      // Marble veins: sine of position + turbulence → natural curved bands
-      const veinRaw = Math.sin((x / width * 4.5 + turb) * Math.PI);
-      // Normalize to [0, 1]: 0 = vein core (dark), 1 = marble body
-      const veinSharp = veinRaw * 0.5 + 0.5;
-      // Sharpen transition for thinner veins
-      const veinFactor = Math.pow(veinSharp, 0.45);
+  for (let py = 0; py < height; py++) {
+    const vNorm = py / height;
+    const baseGrad = (1 - vNorm) * 6 - (vNorm > 0.88 ? ((vNorm - 0.88) / 0.12) * 14 : 0);
 
-      // Darken at vein core, subtle bright edge
-      const veinDark = (1 - veinFactor) * 30;
-      const veinEdge = veinFactor > 0.65 ? (veinFactor - 0.65) / 0.35 * 7 : 0;
+    for (let px = 0; px < width; px++) {
+      const localX = (px % panelW) / panelW;
+      const localY = vNorm;
 
-      const i = (y * width + x) * 4;
-      d[i]     = Math.max(0, Math.min(255, baseR + colorVar - veinDark * 0.9 + veinEdge));
-      d[i + 1] = Math.max(0, Math.min(255, baseG + colorVar - veinDark + veinEdge));
-      d[i + 2] = Math.max(0, Math.min(255, baseB + colorVar * 0.85 - veinDark * 0.65 + veinEdge * 0.8));
-      d[i + 3] = 255;
-      if (heightBuf) {
-        heightBuf[y * width + x] = 0.5 + (cn - 0.5) * 0.05 - (1 - veinFactor) * 0.05;
-      }
-    }
-  }
-  ctx.putImageData(img, 0, 0);
+      // Recessed classical frame bounds inside each panel
+      const marginX = 0.12;
+      const marginY = 0.16;
+      const dx = Math.min(localX - marginX, 1 - marginX - localX);
+      const dy = Math.min(localY - marginY, 1 - marginY - localY);
+      const insideDist = Math.min(dx, dy);
 
-  for (let i = 1; i < 4; i++) {
-    const x = (i * width) / 4;
-    const dividerW = Math.max(4, Math.round(width / 128));
-    const g = ctx.createLinearGradient(x - dividerW, 0, x + dividerW, 0);
-    g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(0.5, 'rgba(0,0,0,0.10)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(x - dividerW, 0, dividerW * 2, height);
-    ctx.strokeStyle = 'rgba(199,160,96,0.28)';
-    ctx.lineWidth = 0.6;
-    ctx.beginPath();
-    ctx.moveTo(x, height * 0.04);
-    ctx.lineTo(x, height * 0.96);
-    ctx.stroke();
-    if (heightBuf) {
-      for (let py = 0; py < height; py++) {
-        for (let dx = -dividerW; dx <= dividerW; dx++) {
-          const px = x + dx;
-          if (px < 0 || px >= width) continue;
-          heightBuf[py * width + Math.round(px)] = 0.42;
+      const n = fbmNoise2D(stone, (px / width) * P, (py / height) * P, 2, 2, 0.5);
+      let shade = baseGrad + (n - 0.5) * 6;
+      let h = 0.55 + (n - 0.5) * 0.02;
+      let rough = 0.50;
+
+      if (insideDist > 0) {
+        if (insideDist < 0.035) {
+          // Bevel edge around the recessed field
+          const dir = localY < 0.5 ? -1 : 1;
+          shade += dir * 10 - 6;
+          h = 0.42;
+          rough = 0.62;
+        } else {
+          shade -= 6;
+          h = 0.36;
+          rough = 0.66;
         }
       }
+
+      const idx = py * width + px;
+      const i = idx * 4;
+      d[i] = Math.max(0, Math.min(255, 232 + shade));
+      d[i + 1] = Math.max(0, Math.min(255, 226 + shade));
+      d[i + 2] = Math.max(0, Math.min(255, 214 + shade * 0.94));
+      d[i + 3] = 255;
+
+      heightBuf[idx] = h;
+      roughBuf[idx] = rough;
     }
   }
 
+  ctx.putImageData(img, 0, 0);
   const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
     wrapS: THREE.RepeatWrapping,
     wrapT: THREE.ClampToEdgeWrapping,
   });
-  const normalTex = quality.enableNormalMaps
-    ? heightBufferToNormalTexture(heightBuf, width, height, { strength: 3, wrapX: true, wrapY: false })
-    : null;
-  if (normalTex) {
-    normalTex.wrapS = THREE.RepeatWrapping;
-    normalTex.wrapT = THREE.ClampToEdgeWrapping;
-  }
-  return { colorTex, normalTex };
-}
-
-let pantheonDomeTexCached = null;
-
-function getPantheonDomeTex() {
-  if (!pantheonDomeTexCached) {
-    pantheonDomeTexCached = makePantheonDomeTexture();
-    pantheonDomeTexCached.userData.shared = true;
-  }
-  return pantheonDomeTexCached;
-}
-
-function getPantheonDomeMaterial(hue) {
-  const mat = new THREE.MeshStandardMaterial({
-    map: getPantheonDomeTex(),
-    side: THREE.DoubleSide,
-    roughness: 0.88,
-    metalness: 0.04,
-    color: new THREE.Color().setHSL(hue / 360, 0.12, 0.94),
+  const normalTex = heightBufferToNormalTexture(heightBuf, width, height, {
+    strength: 2.8,
+    wrapX: true,
+    wrapY: false,
   });
-  mat.userData.shared = false;
-  return mat;
+  const roughTex = valueBufferToRoughnessTexture(roughBuf, width, height, {
+    wrapX: true,
+    wrapY: false,
+  });
+  return { colorTex, normalTex, roughTex };
 }
 
-function makePantheonDomeTexture() {
-  const W = 2048;
-  const H = 1024;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const ctx = c.getContext('2d');
-
-  // Base: warm travertine limestone
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0.0,  '#fff8e8');
-  bg.addColorStop(0.08, '#ecdbb8');
-  bg.addColorStop(0.55, '#d8c4a0');
-  bg.addColorStop(0.85, '#c4ae88');
-  bg.addColorStop(1.0,  '#b09870');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // Stone grain
-  const stoneNoise = createTileableNoise2D(64, 32, 'pantheon-stone');
-  const stoneImg = ctx.getImageData(0, 0, W, H);
-  const sd = stoneImg.data;
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const n = fbmNoise2D(stoneNoise, x / 60, y / 60, 3, 2, 0.5);
-      const grain = (n - 0.5) * 14;
-      const i = (y * W + x) * 4;
-      sd[i]     = Math.max(0, Math.min(255, sd[i]     + grain));
-      sd[i + 1] = Math.max(0, Math.min(255, sd[i + 1] + grain * 0.9));
-      sd[i + 2] = Math.max(0, Math.min(255, sd[i + 2] + grain * 0.7));
+export function getCanvasWeaveNormalMap() {
+  if (canvasWeaveNormalCached) return canvasWeaveNormalCached;
+  const size = 128;
+  const heightBuf = createHeightBuffer(size, size, 0.5);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const warp = Math.sin((x / 4) * Math.PI * 2);
+      const weft = Math.sin((y / 4) * Math.PI * 2);
+      heightBuf[y * size + x] = 0.5 + (warp + weft) * 0.08;
     }
   }
-  ctx.putImageData(stoneImg, 0, 0);
-
-  // Coffered grid: 5 rings × 28 columns
-  const COLS = 28;
-  const ROWS = 5;
-  const startY = H * 0.09;
-  const endY   = H * 0.80;
-  const cofferW = W / COLS;
-  const cofferH = (endY - startY) / ROWS;
-
-  for (let row = 0; row < ROWS; row++) {
-    for (let col = 0; col < COLS; col++) {
-      const cx = col * cofferW;
-      const cy = startY + row * cofferH;
-
-      const bfX = cofferW * 0.11;
-      const bfY = cofferH * 0.11;
-
-      // Shadow border
-      const shadowG = ctx.createLinearGradient(cx, cy, cx + cofferW, cy + cofferH);
-      shadowG.addColorStop(0, 'rgba(0,0,0,0.18)');
-      shadowG.addColorStop(0.5, 'rgba(0,0,0,0.07)');
-      shadowG.addColorStop(1, 'rgba(0,0,0,0.18)');
-      ctx.fillStyle = shadowG;
-      ctx.fillRect(cx + bfX * 0.3, cy + bfY * 0.3, cofferW - bfX * 0.6, cofferH - bfY * 0.6);
-
-      // Inner panel (lighter)
-      const innerG = ctx.createLinearGradient(cx, cy, cx, cy + cofferH);
-      innerG.addColorStop(0, 'rgba(0,0,0,0.10)');
-      innerG.addColorStop(0.5, 'rgba(255,255,255,0.03)');
-      innerG.addColorStop(1, 'rgba(255,255,255,0.07)');
-      ctx.fillStyle = innerG;
-      ctx.fillRect(cx + bfX, cy + bfY, cofferW - bfX * 2, cofferH - bfY * 2);
-
-      // Gold rosette
-      const rx = cx + cofferW / 2;
-      const ry = cy + cofferH / 2;
-      const rRad = Math.min(cofferW, cofferH) * 0.075;
-
-      ctx.beginPath();
-      ctx.arc(rx, ry, rRad * 1.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(140,110,50,0.28)';
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(rx, ry, rRad, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(188,148,65,0.82)';
-      ctx.fill();
-
-      // 8 petal rings
-      ctx.strokeStyle = 'rgba(212,172,78,0.6)';
-      ctx.lineWidth = Math.max(0.4, rRad * 0.32);
-      for (let p = 0; p < 8; p++) {
-        const angle = (p / 8) * Math.PI * 2;
-        const px = rx + Math.cos(angle) * rRad * 2.3;
-        const py = ry + Math.sin(angle) * rRad * 2.3;
-        ctx.beginPath();
-        ctx.arc(px, py, rRad * 0.5, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    }
-  }
-
-  // Base cornice strip
-  const corniceY = H * 0.80;
-  ctx.fillStyle = 'rgba(148,118,72,0.65)';
-  ctx.fillRect(0, corniceY, W, H * 0.045);
-  ctx.strokeStyle = 'rgba(200,165,88,0.82)';
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(0, corniceY); ctx.lineTo(W, corniceY); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(0, corniceY + H * 0.045); ctx.lineTo(W, corniceY + H * 0.045); ctx.stroke();
-
-  // Oculus glow at apex
-  const oculusG = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, H * 0.11);
-  oculusG.addColorStop(0.0, 'rgba(255,252,228,1.0)');
-  oculusG.addColorStop(0.3, 'rgba(255,234,158,0.85)');
-  oculusG.addColorStop(0.7, 'rgba(220,184,98,0.4)');
-  oculusG.addColorStop(1.0, 'rgba(180,138,58,0)');
-  ctx.fillStyle = oculusG;
-  ctx.fillRect(0, 0, W, H * 0.13);
-
-  const tex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
-    generateMipmaps: true,
+  canvasWeaveNormalCached = heightBufferToNormalTexture(heightBuf, size, size, {
+    strength: 1.5,
+    wrapX: true,
+    wrapY: true,
   });
-  tex.repeat.set(-1, 1);
-  tex.offset.set(1, 0);
-  return tex;
+  canvasWeaveNormalCached.repeat.set(10, 10);
+  return canvasWeaveNormalCached;
 }
 
-let artistDomeTexCached = null;
-
-function getArtistDomeTex() {
-  if (!artistDomeTexCached) {
-    artistDomeTexCached = makeArtistSkyTexture();
-    artistDomeTexCached.userData.shared = true;
-  }
-  return artistDomeTexCached;
-}
-
-export function makeArtistDomeMaterial(hue = 0) {
-  const mat = new THREE.MeshStandardMaterial({
-    map: getArtistDomeTex(),
-    side: THREE.DoubleSide,
-    roughness: 0.90,
-    metalness: 0.02,
-    color: new THREE.Color().setHSL(hue / 360, 0.06, 0.97),
-  });
-  mat.userData.shared = false;
-  return mat;
-}
-
-function makeArtistSkyTexture() {
-  const W = 2048;
-  const H = 1024;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const ctx = c.getContext('2d');
-
-  // Sky gradient: warm white at zenith → soft pale blue at base
-  const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0.0,  '#fffef8');
-  sky.addColorStop(0.12, '#f8f2e4');
-  sky.addColorStop(0.38, '#edf2f8');
-  sky.addColorStop(0.68, '#e4ecf5');
-  sky.addColorStop(0.88, '#d8e2ec');
-  sky.addColorStop(1.0,  '#c8d4e4');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H);
-
-  // Subtle cloud wisps
-  const cloudNoise = createTileableNoise2D(64, 32, 'artist-sky-clouds');
-  const cloudImg = ctx.getImageData(0, 0, W, H);
-  const cd = cloudImg.data;
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const vf = y / H;
-      if (vf > 0.10 && vf < 0.75) {
-        const fade = Math.sin(((vf - 0.10) / 0.65) * Math.PI);
-        const n = fbmNoise2D(cloudNoise, x / 110, y / 55, 4, 2.1, 0.5);
-        const cloud = Math.max(0, (n - 0.40) * 1.8) * fade;
-        const i = (y * W + x) * 4;
-        const w = cloud * 20;
-        cd[i]     = Math.min(255, cd[i]     + w);
-        cd[i + 1] = Math.min(255, cd[i + 1] + w);
-        cd[i + 2] = Math.min(255, cd[i + 2] + w * 0.75);
-      }
-    }
-  }
-  ctx.putImageData(cloudImg, 0, 0);
-
-  // Gold cornice band at base
-  const corniceG = ctx.createLinearGradient(0, H * 0.80, 0, H);
-  corniceG.addColorStop(0,   'rgba(200,165,78,0)');
-  corniceG.addColorStop(0.4, 'rgba(188,148,62,0.55)');
-  corniceG.addColorStop(1.0, 'rgba(158,122,48,0.75)');
-  ctx.fillStyle = corniceG;
-  ctx.fillRect(0, H * 0.80, W, H * 0.20);
-
-  ctx.strokeStyle = 'rgba(212,175,82,0.88)';
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(0, H * 0.82); ctx.lineTo(W, H * 0.82); ctx.stroke();
-
-  // Oculus glow
-  const oculusG = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, H * 0.14);
-  oculusG.addColorStop(0.0, 'rgba(255,252,238,1.0)');
-  oculusG.addColorStop(0.25, 'rgba(255,248,222,0.75)');
-  oculusG.addColorStop(0.65, 'rgba(230,235,245,0.35)');
-  oculusG.addColorStop(1.0, 'rgba(200,215,235,0)');
-  ctx.fillStyle = oculusG;
-  ctx.fillRect(0, 0, W, H * 0.16);
-
-  const tex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
-    generateMipmaps: true,
-  });
-  tex.repeat.set(-1, 1);
-  tex.offset.set(1, 0);
-  return tex;
-}
-
-export function buildNeutralEnvMap(renderer) {
-  const W = 512;
-  const H = 256;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const ctx = c.getContext('2d');
-
-  // Warm gallery environment: skylight ceiling, neutral walls, warm floor
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0.0,  '#fff8f0');
-  grad.addColorStop(0.30, '#f5ede0');
-  grad.addColorStop(0.52, '#e8d8c4');
-  grad.addColorStop(0.72, '#c8b89a');
-  grad.addColorStop(1.0,  '#a09070');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
-
-  const canvasTex = new THREE.CanvasTexture(c);
-  canvasTex.mapping = THREE.EquirectangularReflectionMapping;
-  canvasTex.colorSpace = THREE.SRGBColorSpace;
-
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  pmrem.compileEquirectangularShader();
-  const envMap = pmrem.fromEquirectangular(canvasTex).texture;
-  pmrem.dispose();
-  canvasTex.dispose();
-  return envMap;
-}
-
-function makeCofferedCeilingTexture(quality = getQualityProfile()) {
-  const size = quality.architectureTextureSize.ceiling;
+export function getSoftShadowTexture() {
+  if (softShadowTexCached) return softShadowTexCached;
+  const size = 256;
   const c = document.createElement('canvas');
   c.width = size;
   c.height = size;
   const ctx = c.getContext('2d');
-  const scale = size / 1024;
+  const g = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    size * 0.14,
+    size / 2,
+    size / 2,
+    size * 0.5,
+  );
+  g.addColorStop(0.0, 'rgba(20, 15, 10, 0.88)');
+  g.addColorStop(0.45, 'rgba(20, 15, 10, 0.45)');
+  g.addColorStop(0.8, 'rgba(20, 15, 10, 0.10)');
+  g.addColorStop(1.0, 'rgba(20, 15, 10, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
 
-  ctx.fillStyle = '#f5f0e4';
-  ctx.fillRect(0, 0, c.width, c.height);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.userData.shared = true;
+  softShadowTexCached = tex;
+  return tex;
+}
 
-  const STEP = Math.round(128 * scale);
-  const beamW = Math.max(3, Math.round(4 * scale));
+export function getGalleryWashTexture() {
+  if (galleryWashTexCached) return galleryWashTexCached;
+  const size = 256;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(
+    size / 2,
+    size * 0.36,
+    size * 0.04,
+    size / 2,
+    size * 0.48,
+    size * 0.5,
+  );
+  g.addColorStop(0.0, 'rgba(255, 249, 234, 0.95)');
+  g.addColorStop(0.45, 'rgba(255, 246, 224, 0.50)');
+  g.addColorStop(0.82, 'rgba(255, 242, 214, 0.12)');
+  g.addColorStop(1.0, 'rgba(255, 240, 210, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
 
-  ctx.fillStyle = 'rgba(0,0,0,0.16)';
-  for (let i = 0; i < c.width; i += STEP) {
-    ctx.fillRect(i, 0, beamW, c.height);
-    ctx.fillRect(0, i, c.width, beamW);
-  }
-
-  for (let i = beamW; i < c.width; i += STEP) {
-    for (let j = beamW; j < c.height; j += STEP) {
-      const w = STEP - beamW;
-      const g = ctx.createLinearGradient(i, j, i, j + w);
-      g.addColorStop(0, 'rgba(0,0,0,0.06)');
-      g.addColorStop(0.45, 'rgba(0,0,0,0)');
-      g.addColorStop(1, 'rgba(255,240,210,0.04)');
-      ctx.fillStyle = g;
-      ctx.fillRect(i + beamW * 0.5, j + beamW * 0.5, w - beamW, w - beamW);
-
-      ctx.strokeStyle = 'rgba(199,160,96,0.5)';
-      ctx.lineWidth = Math.max(1, 1.5 * scale);
-      const inset = Math.round(14 * scale);
-      ctx.strokeRect(i + inset, j + inset, w - inset * 2, w - inset * 2);
-    }
-  }
-
-  const tex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
-    repeat: [3, 3],
-  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.userData.shared = true;
+  galleryWashTexCached = tex;
   return tex;
 }

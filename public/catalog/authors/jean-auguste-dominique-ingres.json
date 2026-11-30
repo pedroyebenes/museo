@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "jean-auguste-dominique-ingres-la-gran-odalisca",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Jean_Auguste_Dominique_Ingres%2C_La_Grande_Odalisque%2C_1814.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Jean_Auguste_Dominique_Ingres%2C_La_Grande_Odalisque%2C_1814.jpg/1280px-Jean_Auguste_Dominique_Ingres%2C_La_Grande_Odalisque%2C_1814.jpg",
       "title": "La gran odalisca",
       "year": 1814,
       "description": "Desnudo orientalista construido con una línea elegante y una anatomía deliberadamente alargada. La obra combina ideal clásico, exotismo y distancia sensual.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "ingres-primavera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Jean_Auguste_Dominique_Ingres_-_The_Spring_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Jean_Auguste_Dominique_Ingres_-_The_Spring_-_Google_Art_Project.jpg/1920px-Jean_Auguste_Dominique_Ingres_-_The_Spring_-_Google_Art_Project.jpg",
       "title": "La primavera",
       "year": 1856,
       "description": "Figura femenina idealizada sostiene un ramo en un paisaje clásico. Ingres prolonga la tradición académica del desnudo alegórico hasta su vejez.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "ingres-edipo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jean_Auguste_Dominique_Ingres_-_Oedipus_and_the_Sphinx_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/%C5%92dipe_explique_l%27%C3%A9nigme_du_sphinx_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_218.jpg/1280px-%C5%92dipe_explique_l%27%C3%A9nigme_du_sphinx_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_218.jpg",
       "title": "Edipo y la Esfinge",
       "year": 1827,
       "description": "Edipo responde al enigma en un paisaje teatral de rocas y cielo tormentoso. Ingres combina erudición clásica y tensión psicológica en una escena mitológica.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "ingres-napoleon-trono",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Jean_Auguste_Dominique_Ingres_-_Napoleon_on_his_Imperial_throne_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Ingres%2C_Napoleon_on_his_Imperial_throne.jpg/1280px-Ingres%2C_Napoleon_on_his_Imperial_throne.jpg",
       "title": "Napoleón en su trono imperial",
       "year": 1806,
       "description": "El emperador en trono dorado con gesto hierático y ropajes imperiales. Ingres fija la imagen del poder napoleónico con rigor neoclásico y detalle miniaturístico.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "ingres-banio-turco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Jean_Auguste_Dominique_Ingres_-_The_Turkish_Bath_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Le_Bain_Turc%2C_by_Jean_Auguste_Dominique_Ingres%2C_from_C2RMFFXD.jpg/1280px-Le_Bain_Turc%2C_by_Jean_Auguste_Dominique_Ingres%2C_from_C2RMFFXD.jpg",
       "title": "El baño turco",
       "year": 1862,
       "description": "Desnudos femeninos en un hammam circular vistos desde arriba. Obra tardía donde Ingres condensa orientalismo, erotismo académico y virtuosismo lineal.",
@@ -64,7 +64,7 @@
     },
     {
       "id": "ingres-jupiter-tetis",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Jean_Auguste_Dominique_Ingres_-_Jupiter_and_Thetis_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/J%C3%BApiter_y_Tetis%2C_por_Dominique_Ingres.jpg",
       "title": "Júpiter y Tetis",
       "year": 1811,
       "description": "Tetis suplica a Júpiter en el Olimpo con cuerpos de contorno ideal. Ingres demuestra su virtuosismo académico en una escena mitológica de frialdad clásica.",
@@ -75,13 +75,13 @@
     },
     {
       "id": "ingres-apotheosis-homer",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Jean_Auguste_Dominique_Ingres_-_The_Apotheosis_of_Homer_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hom%C3%A8re_d%C3%A9ifi%C3%A9%2C_dit_aussi_L%27apoth%C3%A9ose_d%27Hom%C3%A8re_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_INV_5417_%3B_C_196.jpg/1920px-Hom%C3%A8re_d%C3%A9ifi%C3%A9%2C_dit_aussi_L%27apoth%C3%A9ose_d%27Hom%C3%A8re_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_INV_5417_%3B_C_196.jpg",
       "title": "La apoteosis de Homero",
       "year": 1827,
       "description": "Homero entronizado recibe la gloria entre musas y poetas de la Antigüedad. Ingres celebra el canon clásico con composición académica de figuras escultóricas.",
       "dimensions": {
-        "width": 386,
-        "height": 512
+        "width": 512,
+        "height": 386
       }
     }
   ]

@@ -6,7 +6,7 @@
   "paintings": [
     {
       "id": "winslow-homer-the-gulf-stream",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Winslow_Homer_-_The_Gulf_Stream_-_Metropolitan_Museum_of_Art.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Winslow_Homer_-_The_Gulf_Stream_-_Metropolitan_Museum_of_Art.jpg/1280px-Winslow_Homer_-_The_Gulf_Stream_-_Metropolitan_Museum_of_Art.jpg",
       "title": "The Gulf Stream",
       "year": 1899,
       "description": "Un hombre permanece a la deriva en una barca dañada, rodeado por el mar y amenazas visibles. Homer concentra la escena en la resistencia humana frente a una naturaleza indiferente.",
@@ -17,7 +17,7 @@
     },
     {
       "id": "homer-viento-favorable",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Winslow_Homer_-_Breezing_Up_(A_Fair_Wind)_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Winslow_Homer_-_Breezing_Up_%28A_Fair_Wind%29_-_Google_Art_Project.jpg/1280px-Winslow_Homer_-_Breezing_Up_%28A_Fair_Wind%29_-_Google_Art_Project.jpg",
       "title": "Viento favorable",
       "year": 1876,
       "description": "Pescadores regresando con velas hinchadas bajo cielo claro. Homer combina realismo americano y vigor marítimo en una escena optimista de la vida costera.",
@@ -28,18 +28,18 @@
     },
     {
       "id": "homer-campana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Winslow_Homer_-_The_Life_Line_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Winslow_Homer_-_The_Life_Line_-_Google_Art_Project.jpg/1280px-Winslow_Homer_-_The_Life_Line_-_Google_Art_Project.jpg",
       "title": "La línea de salvamento",
       "year": 1884,
       "description": "Hombre rescata a una mujer inconsciente durante un naufragio. Homer dramatiza la supervivencia en el mar con una composición diagonal audaz y realismo crudo.",
       "dimensions": {
-        "width": 113.7,
-        "height": 72.7
+        "width": 72.7,
+        "height": 113.7
       }
     },
     {
       "id": "homer-caza-ciervo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Winslow_Homer_-_Hound_and_Hunter_%281892%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Winslow_Homer_-_Hound_and_Hunter_%281892%29.jpg/1280px-Winslow_Homer_-_Hound_and_Hunter_%281892%29.jpg",
       "title": "La caza del ciervo",
       "year": 1865,
       "description": "Cazadores adentran en un bosque otoñal durante la Guerra Civil. Homer combina paisaje americano y narrativa de supervivencia con realismo directo y color sobrio.",
@@ -50,29 +50,29 @@
     },
     {
       "id": "homer-juego-cuerda",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Winslow_Homer_-_Snap_the_Whip_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Snap_the_Whip_1872_Winslow_Homer.jpg/1280px-Snap_the_Whip_1872_Winslow_Homer.jpg",
       "title": "Juego de la cuerda",
       "year": 1872,
       "description": "Niños rurales juegan a la cuerda frente a una escuela de madera. Homer celebra la infancia americana con movimiento, polvo y luz de verano en el campo.",
       "dimensions": {
-        "width": 56,
-        "height": 91
+        "width": 50.8,
+        "height": 30.5
       }
     },
     {
       "id": "homer-caza-zorro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Winslow_Homer_-_The_Fox_Hunt_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Fox_Hunt_1893_Winslow_Homer.jpg/1280px-Fox_Hunt_1893_Winslow_Homer.jpg",
       "title": "La caza del zorro",
       "year": 1893,
       "description": "Cuervos atacan a un zorro en la nieve mientras el paisaje se extiende hacia el horizonte. Paisaje invernal simbólico donde la naturaleza aparece indiferente y violenta.",
       "dimensions": {
-        "width": 96.5,
-        "height": 174
+        "width": 174,
+        "height": 96.5
       }
     },
     {
       "id": "homer-aviso-niebla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Winslow_Homer_-_The_Fog_Warning_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Winslow_Homer_-_The_Fog_Warning_-_Google_Art_Project.jpg/1280px-Winslow_Homer_-_The_Fog_Warning_-_Google_Art_Project.jpg",
       "title": "La advertencia de la niebla",
       "year": 1885,
       "description": "Pescador rema entre niebla y mar agitado mientras observa un velero lejano. Homer condensa la soledad del Atlántico en una escena de alerta y esfuerzo físico.",
@@ -83,7 +83,7 @@
     },
     {
       "id": "homer-northeaster",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Winslow_Homer_-_Northeaster_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Northeaster_by_Winslow_Homer_1895.jpg/1280px-Northeaster_by_Winslow_Homer_1895.jpg",
       "title": "Viento del noreste",
       "year": 1895,
       "description": "Olas rompen contra las rocas de Prouts Neck bajo un cielo gris. Homer condensa la fuerza del Atlántico en espuma, sal y roca sin figuras humanas.",
@@ -94,18 +94,18 @@
     },
     {
       "id": "homer-prisioneros",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Winslow_Homer_-_Prisoners_from_the_Front_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Winslow_Homer_-_Prisoners_from_the_Front.jpg/1280px-Winslow_Homer_-_Prisoners_from_the_Front.jpg",
       "title": "Prisioneros del frente",
       "year": 1866,
       "description": "Soldados confederados rinden ante un oficial de la Unión. Homer documenta la Guerra Civil con distancia observadora y composición que equilibra dignidad y derrota.",
       "dimensions": {
-        "width": 61,
-        "height": 97
+        "width": 96.5,
+        "height": 60.9
       }
     },
     {
       "id": "homer-noche-verano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Winslow_Homer_-_Summer_Night%2C_1890.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Winslow_Homer_-_Summer_Night%2C_1890.jpg/1280px-Winslow_Homer_-_Summer_Night%2C_1890.jpg",
       "title": "Noche de verano",
       "year": 1890,
       "description": "Figuras bailan a la luz de la luna junto al mar en una noche de verano. Homer combina paisaje nocturno y escena social con atmósfera misteriosa y realismo americano.",

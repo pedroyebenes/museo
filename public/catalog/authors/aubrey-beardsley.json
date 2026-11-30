@@ -16,113 +16,47 @@
       }
     },
     {
-      "id": "beardsley-capa-negra",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Aubrey_Beardsley_-_The_Black_Cape_-_Google_Art_Project.jpg",
-      "title": "La capa negra",
-      "year": 1893,
-      "description": "Salomé envuelta en una capa que oculta y revela a la vez. Dibujo de contornos extremos que condensa erotismo y amenaza en el arte nouveau británico.",
-      "dimensions": {
-        "width": 23,
-        "height": 18
-      }
-    },
-    {
       "id": "beardsley-john-y-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Aubrey_Beardsley_-_The_Climax_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Aubrey_Beardsley_-_The_Climax.jpg",
       "title": "El clímax",
       "year": 1893,
       "description": "Ilustración para Salomé de Wilde: la heroína sostiene la cabeza del Bautista en una escena de contornos extremos. Beardsley condensa erotismo y violencia en el arte nouveau británico.",
       "dimensions": {
-        "width": 23,
-        "height": 18
+        "width": 18,
+        "height": 23
       }
     },
     {
       "id": "beardsley-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Aubrey_Beardsley_-_Salome_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Aubrey_Beardsley%27s_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg/1280px-Aubrey_Beardsley%27s_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg",
       "title": "Salomé",
       "year": 1893,
       "description": "Salomé en traje decorativo con motivos florales y arabescos negros. Beardsley define el art nouveau británico con línea pura y erotismo simbólico finisecular.",
       "dimensions": {
-        "width": 23,
-        "height": 18
-      }
-    },
-    {
-      "id": "beardsley-john-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Aubrey_Beardsley_-_John_and_Salome_-_Google_Art_Project.jpg",
-      "title": "Juan y Salomé",
-      "year": 1893,
-      "description": "Ilustración para la Salomé de Wilde con figuras estilizadas y fondo blanco absoluto. Beardsley condensa teatro y decadencia en un dibujo de contornos extremos.",
-      "dimensions": {
-        "width": 23,
-        "height": 18
+        "width": 18,
+        "height": 23
       }
     },
     {
       "id": "beardsley-recompensa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Aubrey_Beardsley_-_The_Dancer's_Reward_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Aubrey_Beardsley_-_The_Dancer%27s_Reward.jpg/1280px-Aubrey_Beardsley_-_The_Dancer%27s_Reward.jpg",
       "title": "La recompensa de la bailarina",
       "year": 1893,
       "description": "Salomé recibe la cabeza del Bautista en una estampa de línea extrema. Beardsley condensa teatro, erotismo y violencia en blanco y negro puro.",
       "dimensions": {
-        "width": 23,
-        "height": 18
-      }
-    },
-    {
-      "id": "beardsley-tocador-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Aubrey_Beardsley_-_The_Toilette_of_Salome_-_Google_Art_Project.jpg",
-      "title": "El tocador de Salomé",
-      "year": 1893,
-      "description": "Escena de preparación con figuras alargadas y fondos vacíos. Beardsley transforma la ilustración finisecular en diseño abstracto y provocador.",
-      "dimensions": {
-        "width": 23,
-        "height": 18
+        "width": 18,
+        "height": 23
       }
     },
     {
       "id": "beardsley-herodias",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Aubrey_Beardsley_-_Enter_Herodias_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Enter_Herodias_LACMA_M.73.49.jpg/1280px-Enter_Herodias_LACMA_M.73.49.jpg",
       "title": "Entra Herodías",
       "year": 1893,
       "description": "Herodías avanza en traje de contornos sinuosos para la Salomé de Wilde. Dibujo de siluetas planas que define el art nouveau británico.",
       "dimensions": {
-        "width": 23,
-        "height": 18
-      }
-    },
-    {
-      "id": "beardsley-artista-ego",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Aubrey_Beardsley_-_The_Artist_and_his_Ego_-_Google_Art_Project.jpg",
-      "title": "El artista y su ego",
-      "year": 1894,
-      "description": "Autorretrato simbólico con figuras alegóricas y arabescos negros. Beardsley ironiza sobre fama, decadencia y creación en clave modernista.",
-      "dimensions": {
-        "width": 23,
-        "height": 18
-      }
-    },
-    {
-      "id": "beardsley-mascara",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Aubrey_Beardsley_-_The_Masked_Ball_-_Google_Art_Project.jpg",
-      "title": "Baile de máscaras",
-      "year": 1894,
-      "description": "Figuras enmascaradas en composición de líneas verticales y vacíos blancos. Beardsley convierte la fiesta aristocrática en teatro gráfico de contornos extremos.",
-      "dimensions": {
-        "width": 23,
-        "height": 18
-      }
-    },
-    {
-      "id": "beardsley-lady-gold",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Aubrey_Beardsley_-_Lady_Gold's_Escape_-_Google_Art_Project.jpg",
-      "title": "La fuga de lady Gold",
-      "year": 1894,
-      "description": "Escena narrativa de figuras estilizadas y motivos florales negros. Beardsley narra con economía de trazo y erotismo sugerido propio del decadentismo.",
-      "dimensions": {
-        "width": 23,
-        "height": 18
+        "width": 18,
+        "height": 23
       }
     }
   ]

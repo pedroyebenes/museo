@@ -16,50 +16,28 @@
         "width": 97,
         "height": 169
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg/1280px-Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg"
     },
     {
       "id": "zurbaran-agno-dios",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Agnus_Dei_by_Francisco_de_Zurbar%C3%A1n_-_WGA26060.jpg/500px-Agnus_Dei_by_Francisco_de_Zurbar%C3%A1n_-_WGA26060.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_006.jpg/1280px-Francisco_de_Zurbar%C3%A1n_006.jpg",
       "title": "Agnus Dei",
       "year": 1635,
       "description": "Cordero atado sobre un altar oscuro, símbolo del sacrificio cristo. Zurbarán convierte un bodegón animal en meditación sobria de fe barroca española.",
       "dimensions": {
-        "width": 38,
-        "height": 62
+        "width": 62,
+        "height": 37.3
       }
     },
     {
       "id": "zurbaran-francisco-exaltacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Francisco_de_Zurbar%C3%A1n_-_Saint_Francis_in_Meditation_-_WGA26042.jpg/500px-Francisco_de_Zurbar%C3%A1n_-_Saint_Francis_in_Meditation_-_WGA26042.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Francisco_de_Zurbar%C3%A1n_009.jpg",
       "title": "San Francisco en éxtasis",
       "year": 1635,
       "description": "El santo contempla un cráneo mientras un ángel le susurra al oído en la oscuridad. Zurbarán convierte la devoción franciscana en meditación sobria de luz y silencio.",
       "dimensions": {
-        "width": 152,
-        "height": 99
-      }
-    },
-    {
-      "id": "zurbaran-virgen-ildefonso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Francisco_de_Zurbar%C3%A1n_-_Saint_Ildefonsus_-_WGA26024.jpg/500px-Francisco_de_Zurbar%C3%A1n_-_Saint_Ildefonsus_-_WGA26024.jpg",
-      "title": "Aparición de la Virgen a san Ildefonso",
-      "year": 1635,
-      "description": "La Virgen entrega una casulla al obispo arrodillado ante un altar. Zurbarán organiza la escena con claridad teatral y blancos luminosos sobre fondo oscuro.",
-      "dimensions": {
-        "width": 179,
-        "height": 232
-      }
-    },
-    {
-      "id": "zurbaran-casa-labranza",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Francisco_de_Zurbar%C3%A1n_-_Labrador_with_his_Son_-_WGA.jpg/500px-Francisco_de_Zurbar%C3%A1n_-_Labrador_with_his_Son_-_WGA.jpg",
-      "title": "Labrador con su hijo",
-      "year": 1655,
-      "description": "Campesino y niño posan con dignidad sobre fondo neutro. Zurbarán eleva la figura humilde a retrato de presencia casi escultórica.",
-      "dimensions": {
-        "width": 126,
-        "height": 99
+        "width": 137,
+        "height": 162
       }
     }
   ]

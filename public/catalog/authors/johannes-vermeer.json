@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "vermeer-joven-perla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/1665_Girl_with_a_Pearl_Earring.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/1280px-1665_Girl_with_a_Pearl_Earring.jpg",
       "title": "La joven de la perla",
       "year": 1665,
       "description": "Conocida como la \"Mona Lisa del Norte\", esta tronie capta a una joven anónima que gira hacia el espectador. La luz, el turbante azul y la perla convierten un estudio de expresión en una presencia íntima y enigmática.",
@@ -19,19 +19,8 @@
       }
     },
     {
-      "id": "vermeer-perla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/1665_Girl_with_a_Pearl_Earring.jpg",
-      "title": "La joven de la perla",
-      "year": 1665,
-      "description": "Retrato tricromo de figura anónima con turbante exótico y pendiente de perla. La mirada oblicua y el fondo oscuro concentran toda la atención en el rostro.",
-      "dimensions": {
-        "width": 39,
-        "height": 44.5
-      }
-    },
-    {
       "id": "vermeer-lechera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Johannes_Vermeer_-_The_Milkmaid_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/1280px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
       "title": "La lechera",
       "year": 1658,
       "description": "Servidora vertiendo leche junto a una mesa con pan y cesta. Vermeer eleva una escena doméstica mediante luz lateral y detalle casi táctil.",
@@ -42,7 +31,7 @@
     },
     {
       "id": "vermeer-diana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Johannes_Vermeer_-_Diana_and_Her_Companions_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg/1280px-Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg",
       "title": "Diana y sus compañeras",
       "year": 1655,
       "description": "Diana y sus ninfas descansan en un paisaje clásico con luz suave. Obra temprana donde Vermeer aún dialoga con la pintura de historia antes de especializarse en escenas domésticas.",
@@ -53,7 +42,7 @@
     },
     {
       "id": "vermeer-arte-pintura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Johannes_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg/1280px-Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
       "title": "El arte de la pintura",
       "year": 1668,
       "description": "Pintor retrata a una modelo vestida de Clío ante un mapa y un candelabro. Vermeer medita sobre su propio oficio con una escena enigmática de luz y perspectiva.",
@@ -64,7 +53,7 @@
     },
     {
       "id": "vermeer-vista-delft",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Johannes_Vermeer_-_View_of_Delft_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg/1280px-Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg",
       "title": "Vista de Delft",
       "year": 1661,
       "description": "Panorama de la ciudad natal bajo un cielo nublado con reflejos en el agua. Obra cumbre del paisaje holandés donde la luz define la identidad urbana.",
@@ -75,7 +64,7 @@
     },
     {
       "id": "vermeer-concierto",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Johannes_Vermeer_-_The_Music_Lesson_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg/1280px-Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg",
       "title": "La lección de música",
       "year": 1665,
       "description": "Maestro y alumna junto a un clave en un interior bañado de luz lateral. Vermeer captura la intimidad educativa con geometría silenciosa y color sobrio.",

@@ -1,7 +1,8 @@
-import { createScene } from './scene.js';
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { createScene, updateRoomShadowBounds } from './scene.js';
 import { loadCatalogData } from './catalogData.js';
 import { initMaterialRenderer } from './proceduralTextureUtils.js';
-import { buildNeutralEnvMap } from './materials.js';
 import { createControls } from './controls.js';
 import {
   createInfoOverlay,
@@ -26,7 +27,12 @@ async function boot() {
 
   const { scene, camera, renderer } = createScene();
   initMaterialRenderer(renderer);
-  scene.environment = buildNeutralEnvMap(renderer);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  envScene.dispose();
+  pmrem.dispose();
 
   if (
     window.matchMedia('(pointer: coarse)').matches ||
@@ -166,10 +172,11 @@ async function boot() {
     renderer,
     controls: { setSegments, setPose },
     catalog: catalogData,
+    onRoomBounds: (dims) => updateRoomShadowBounds(dims),
     onRoomChanged: (info) => {
       overlay.hide();
       if (info.kind === 'hub') {
-        hud.set(`Hall principal — ${info.total} categorías`);
+        hud.set(`Gran Atrio — ${info.total} categorías`);
       } else if (info.kind === 'category') {
         hud.set(`${info.category.label} — ${info.authorCount} autores`);
       } else {
@@ -220,9 +227,9 @@ async function boot() {
     if (controlsActive()) return;
 
     const isTouch =
-      document.body.classList.contains('is-touch')
-      || window.matchMedia('(pointer: coarse)').matches
-      || navigator.maxTouchPoints > 0;
+      document.body.classList.contains('is-touch') ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      navigator.maxTouchPoints > 0;
 
     if (isTouch && !catalog?.isOpen()) {
       lockOnClick();
@@ -240,8 +247,8 @@ async function boot() {
     if (catalog?.isOpen()) return;
 
     const reportContext =
-      context
-      ?? buildReportContext({
+      context ??
+      buildReportContext({
         overlay,
         roomManager,
         catalogData,
@@ -324,9 +331,9 @@ async function boot() {
 
   window.addEventListener('keydown', (e) => {
     if (
-      e.code === 'KeyM'
-      && document.body.classList.contains('playing')
-      && !catalog.isOpen()
+      e.code === 'KeyM' &&
+      document.body.classList.contains('playing') &&
+      !catalog.isOpen()
     ) {
       e.preventDefault();
       openCatalog();
@@ -341,9 +348,9 @@ async function boot() {
       return;
     }
     if (
-      e.key === '?'
-      && document.body.classList.contains('playing')
-      && !catalog?.isOpen()
+      e.key === '?' &&
+      document.body.classList.contains('playing') &&
+      !catalog?.isOpen()
     ) {
       e.preventDefault();
       if (helpOpen()) closeHelp();

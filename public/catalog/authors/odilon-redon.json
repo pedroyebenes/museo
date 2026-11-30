@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "redon-ciclope",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Odilon_Redon_-_The_Cyclops%2C_c._1914.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Odilon_Redon_-_The_Cyclops%2C_c._1914.jpg/1280px-Odilon_Redon_-_The_Cyclops%2C_c._1914.jpg",
       "title": "El cíclope",
       "year": 1914,
       "description": "Una cabeza gigantesca observa con ternura a Galatea dormida entre flores. Redon transforma el mito en una visión simbolista donde lo monstruoso se vuelve contemplativo y casi melancólico.",
@@ -36,18 +36,18 @@
     },
     {
       "id": "redon-apolo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Odilon_Redon_-_Apollo%27s_Chariot_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Odilon_Redon_-_Der_Wagen_des_Apolls.jpg",
       "title": "El carro de Apolo",
       "year": 1912,
       "description": "Dios solar surcando un cielo de color pastel entre nubes doradas. Redon transforma la mitología clásica en un sueño luminoso de formas flotantes.",
       "dimensions": {
-        "width": 80,
-        "height": 60
+        "width": 77,
+        "height": 91.5
       }
     },
     {
       "id": "redon-ojo-globo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Odilon_Redon_-_The_eye_like_a_strange_balloon_mounts_toward_infinity_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/To_Edgar_Poe_%28The_Eye%2C_Like_a_Strange_Balloon%2C_Mounts_toward_Infinity%29_%28A_Edgar_Poe_%28L%27oeil%2C_comme_un_ballon_bizarre_se_dirige_vers_l%27infini%29%29_LACMA_AC1997.14.1.1.jpg/1280px-thumbnail.jpg",
       "title": "El ojo, como un globo extraño, se dirige hacia el infinito",
       "year": 1882,
       "description": "Globo ocular surca un cielo gris sobre un mar desolado. Redon condensa el simbolismo finisecular en una imagen onírica de visión y misterio.",
@@ -58,18 +58,18 @@
     },
     {
       "id": "redon-orfeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Odilon_Redon_-_Orpheus_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg/1280px-Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg",
       "title": "Orfeo",
       "year": 1903,
       "description": "Cabeza flotante de Orfeo cantando entre nubes rosadas. Redon transforma el mito en poema visual de color pastel y forma imaginaria.",
       "dimensions": {
-        "width": 67,
-        "height": 54
+        "width": 54,
+        "height": 67
       }
     },
     {
       "id": "redon-ojos-cerrados",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg/1280px-Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg",
       "title": "Ojos cerrados",
       "year": 1890,
       "description": "Cabeza femenina de ojos cerrados flota en un fondo floral difuso. Redon invita a la contemplación interior y al mundo onírico más allá de la vista.",
@@ -80,7 +80,7 @@
     },
     {
       "id": "redon-san-jorge",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Odilon_Redon_-_Saint_George_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg/1280px-Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg",
       "title": "San Jorge",
       "year": 1890,
       "description": "El santo y el dragón aparecen como visiones suspendidas en un paisaje irreal. Redon reinterpreta la hagiografía con poesía simbolista y color pastel.",
@@ -91,46 +91,35 @@
     },
     {
       "id": "redon-nubes-flores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg/1280px-Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
       "title": "Nubes floridas",
       "year": 1903,
       "description": "Rostro femenino emerge entre nubes que se confunden con pétalos. Obra tardía donde el color luminoso sustituye al carboncillo de sus inicios.",
       "dimensions": {
-        "width": 44,
-        "height": 54
+        "width": 54,
+        "height": 44
       }
     },
     {
       "id": "redon-beatriz",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg/1280px-Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg",
       "title": "Beatriz",
       "year": 1897,
       "description": "Perfil clásico de Beatriz entre flores y bruma dorada. Redon acerca la tradición dantesca a una meditación silenciosa sobre belleza y memoria.",
       "dimensions": {
-        "width": 60,
-        "height": 45
+        "width": 45,
+        "height": 60
       }
     },
     {
       "id": "redon-flor-campo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Odilon_Redon_-_The_Flower_of_the_Field_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Odilon_redon_geraniums_et_fleurs_des_champs113847%29.jpg/1280px-Odilon_redon_geraniums_et_fleurs_des_champs113847%29.jpg",
       "title": "La flor del campo",
       "year": 1900,
       "description": "Figura femenina y botánica se funden en un jardín de color intenso. Redon celebra la naturaleza como revelación espiritual y decorativa.",
       "dimensions": {
-        "width": 65,
-        "height": 54
-      }
-    },
-    {
-      "id": "redon-ofelia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Odilon_Redon_-_Ophelia_among_the_Flowers_-_Google_Art_Project.jpg",
-      "title": "Ofelia entre las flores",
-      "year": 1905,
-      "description": "Ofelia flota entre flores de color pastel en un jardín onírico. Redon acerca a Shakespeare al simbolismo francés con poesía visual delicada.",
-      "dimensions": {
-        "width": 60,
-        "height": 48
+        "width": 54,
+        "height": 65
       }
     }
   ]

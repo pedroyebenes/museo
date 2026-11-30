@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "mucha-job",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg/1280px-Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg",
       "title": "Job",
       "year": 1896,
       "description": "Cartel icónico con figura femenina de cabello sinuoso sosteniendo cartas de Job. Mucha inventa el art nouveau comercial con línea decorativa y color pastel.",
@@ -25,7 +25,7 @@
       "year": 1896,
       "description": "Musa estacional rodeada de flores y arabescos en panel vertical. Mucha personifica las estaciones con gracia simbolista y ornamentación fluida.",
       "dimensions": {
-        "width": 30,
+        "width": 36.3,
         "height": 70
       }
     },
@@ -36,7 +36,7 @@
       "year": 1896,
       "description": "Figura femenina entre frutos y hojas en composición estrecha y elegante. Mucha convierte el ciclo natural en decoración modernista.",
       "dimensions": {
-        "width": 30,
+        "width": 36.4,
         "height": 70
       }
     },
@@ -47,7 +47,7 @@
       "year": 1896,
       "description": "Dama otoñal con uvas y hojas secas en marco floral. Panel decorativo que resume la estética art nouveau de Mucha.",
       "dimensions": {
-        "width": 30,
+        "width": 37,
         "height": 70
       }
     },
@@ -58,7 +58,7 @@
       "year": 1896,
       "description": "Figura envuelta en manto invernal entre ramas desnudas. Mucha equilibra frialdad estacional y calidez ornamental.",
       "dimensions": {
-        "width": 30,
+        "width": 37.2,
         "height": 70
       }
     },
@@ -69,13 +69,13 @@
       "year": 1902,
       "description": "Figuras celestes en medallones decorativos de contorno sinuoso. Mucha eleva cartel publicitario a poema visual simbolista.",
       "dimensions": {
-        "width": 40,
+        "width": 30.9,
         "height": 80
       }
     },
     {
       "id": "mucha-madonna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Alfons_Mucha_-_Madonna_of_the_Lilies_%281905%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Alfons_Mucha_-_Madonna_of_the_Lilies_%281905%29.jpg/1280px-Alfons_Mucha_-_Madonna_of_the_Lilies_%281905%29.jpg",
       "title": "Madonna de los lirios",
       "year": 1905,
       "description": "Virgen entre lirios en panel de devoción modernista. Mucha reinterpreta lo sacro con ornamentación checa y línea serena.",
@@ -97,7 +97,7 @@
     },
     {
       "id": "mucha-reverie",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Reverie_1897.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Reverie_1897.jpg/1280px-Reverie_1897.jpg",
       "title": "Ensoñación",
       "year": 1897,
       "description": "Mujer pensativa en marco floral de ensueño. Cartel que condensa la feminidad art nouveau en mirada distante y arabescos.",
@@ -119,12 +119,12 @@
     },
     {
       "id": "mucha-sarah",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg/1280px-Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg",
       "title": "Sarah Bernhardt en Gismonda",
       "year": 1894,
       "description": "Cartel que lanzó la fama de Mucha con la diva en arco decorativo. Obra fundacional del art nouveau y del retrato escénico moderno.",
       "dimensions": {
-        "width": 40,
+        "width": 21.2,
         "height": 60
       }
     },

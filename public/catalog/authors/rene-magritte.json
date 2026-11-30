@@ -9,29 +9,29 @@
   "paintings": [
     {
       "id": "magritte-trahison",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Ren%C3%A9_Magritte_-_The_Treachery_of_Images_(This_is_not_a_pipe)_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Magritte_treachery.jpg/1280px-Magritte_treachery.jpg",
       "title": "La traición de las imágenes",
       "year": 1929,
       "description": "Pipa y leyenda que afirma que no es pipa. Magritte cuestiona la relación entre palabra, imagen y realidad.",
       "dimensions": {
-        "width": 60,
-        "height": 81
+        "width": 81.1,
+        "height": 60.3
       }
     },
     {
       "id": "magritte-son-hombre",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Ren%C3%A9_Magritte_-_The_Son_of_Man_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/e/e5/Magritte_TheSonOfMan.jpg",
       "title": "El hijo del hombre",
       "year": 1964,
       "description": "Hombre de traje con manzana flotante ante el rostro. Autorretrato enigmático sobre lo visible y lo oculto.",
       "dimensions": {
-        "width": 116,
-        "height": 89
+        "width": 90,
+        "height": 116
       }
     },
     {
       "id": "magritte-empire-luz",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Ren%C3%A9_Magritte_-_The_Empire_of_Lights_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/8/8f/The_Empire_of_Light_Belgium.jpg",
       "title": "El imperio de la luz",
       "year": 1954,
       "description": "Casa nocturna bajo cielo diurno de nubes blancas. Magritte yuxtapone opuestos lógicos con calma hipnótica.",
@@ -42,29 +42,29 @@
     },
     {
       "id": "magritte-amantes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Ren%C3%A9_Magritte_-_The_Lovers_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/thumb/5/59/Ren%C3%A9_Magritte_-_The_Lovers_%28Les_Amants%29_1928.jpg/1280px-Ren%C3%A9_Magritte_-_The_Lovers_%28Les_Amants%29_1928.jpg",
       "title": "Los amantes",
       "year": 1928,
       "description": "Pareja besándose con velos cubriendo rostros. Magritte transforma intimidad en misterio y claustrofobia poética.",
       "dimensions": {
-        "width": 54,
-        "height": 73
+        "width": 73.4,
+        "height": 54
       }
     },
     {
       "id": "magritte-hombres-pluma",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ren%C3%A9_Magritte_-_Golconda_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/71/Golconde.jpg",
       "title": "Golconda",
       "year": 1953,
       "description": "Hombres de bombín flotan en filas sobre fachadas urbanas. Magritte convierte lo cotidiano en escena onírica repetitiva.",
       "dimensions": {
-        "width": 81,
-        "height": 100
+        "width": 100.3,
+        "height": 80
       }
     },
     {
       "id": "magritte-condicion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Ren%C3%A9_Magritte_-_The_Human_Condition_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/1/1f/Ren%C3%A9_Magritte_The_Human_Condition.jpg",
       "title": "La condición humana",
       "year": 1933,
       "description": "Paisaje pintado sobre caballete coincide con la ventana. Magritte reflexiona sobre arte, naturaleza y representación.",
@@ -74,30 +74,19 @@
       }
     },
     {
-      "id": "magritte-dominio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Ren%C3%A9_Magritte_-_The_Dominion_of_Light_-_Google_Art_Project.jpg",
-      "title": "El dominio de la luz",
-      "year": 1954,
-      "description": "Variante del imperio de la luz con calle oscura y cielo diurno. Poema visual sobre contradicción y fascinación.",
-      "dimensions": {
-        "width": 78,
-        "height": 98
-      }
-    },
-    {
       "id": "magritte-falsa-espejo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Ren%C3%A9_Magritte_-_The_False_Mirror_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/thumb/1/11/The_False_Mirror.jpg/1280px-The_False_Mirror.jpg",
       "title": "El falso espejo",
       "year": 1928,
       "description": "Ojo humano cuyo iris es cielo nublado. Magritte fusiona visión, mundo exterior y metáfora surrealista.",
       "dimensions": {
-        "width": 54,
-        "height": 73
+        "width": 73,
+        "height": 54
       }
     },
     {
       "id": "magritte-cielo-muralla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Ren%C3%A9_Magritte_-_The_Castle_of_the_Pyrenees_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/b/b0/Rene_Magritte_-_The_Castle_of_the_Pyrenees.jpg",
       "title": "El castillo de los Pirineos",
       "year": 1959,
       "description": "Roca con castillo flota sobre mar en calma imposible. Imagen de ensueño que resume el universo magritiano.",
@@ -107,36 +96,14 @@
       }
     },
     {
-      "id": "magritte-muralla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Ren%C3%A9_Magritte_-_Personal_Values_-_Google_Art_Project.jpg",
-      "title": "Valores personales",
-      "year": 1952,
-      "description": "Objetos domésticos gigantes en habitación clausurada. Magritte desproporciona lo íntimo hasta lo inquietante.",
-      "dimensions": {
-        "width": 100,
-        "height": 81
-      }
-    },
-    {
-      "id": "magritte-musica",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Ren%C3%A9_Magritte_-_The_Music_Lesson_-_Google_Art_Project.jpg",
-      "title": "La lección de música",
-      "year": 1926,
-      "description": "Interior imposible con piano y ventana al mar. Primera fase surrealista de Magritte en clave poética.",
-      "dimensions": {
-        "width": 65,
-        "height": 54
-      }
-    },
-    {
       "id": "magritte-luna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Ren%C3%A9_Magritte_-_The_Sixteenth_of_September_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/0/0e/Magritte_-_16th_September_%281956%29.jpg",
       "title": "El dieciséis de septiembre",
       "year": 1956,
       "description": "Luna sobre edificio urbano en escena de silencio metafísico. Magritte suspende tiempo y lógica cotidiana.",
       "dimensions": {
-        "width": 60,
-        "height": 50
+        "width": 88,
+        "height": 115
       }
     }
   ]

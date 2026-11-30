@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "mondrian-rojo-azul",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/1280px-Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
       "title": "Composición con rojo, azul y amarillo",
       "year": 1930,
       "description": "Rectángulos primarios separados por líneas negras en fondo blanco. Síntesis del neoplasticismo y de la búsqueda de orden universal.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "mondrian-broadway",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg/1280px-Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg",
       "title": "Broadway Boogie Woogie",
       "year": 1942,
       "description": "Cuadrícula vibrante inspirada en Manhattan y el jazz. Obra tardía que humaniza el rigor geométrico con ritmo y luz.",
@@ -31,29 +31,18 @@
     },
     {
       "id": "mondrian-arbol",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Piet_Mondrian_-_Gray_Tree_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Gray_Tree_1911.jpg/1280px-Gray_Tree_1911.jpg",
       "title": "Árbol gris",
       "year": 1911,
       "description": "Árbol simplificado en ramas negras sobre fondo gris. Paso clave hacia abstracción desde naturaleza.",
       "dimensions": {
-        "width": 79,
-        "height": 109
-      }
-    },
-    {
-      "id": "mondrian-madrid",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Piet_Mondrian_-_Composition_II_in_Red%2C_Blue%2C_and_Yellow_-_Google_Art_Project.jpg",
-      "title": "Composición II en rojo, azul y amarillo",
-      "year": 1930,
-      "description": "Planos primarios en equilibrio asimétrico perfecto. Mondrian busca lo esencial mediante exclusión y proporción.",
-      "dimensions": {
-        "width": 66,
-        "height": 66
+        "width": 109.1,
+        "height": 79.7
       }
     },
     {
       "id": "mondrian-victory",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Piet_Mondrian_-_Victory_Boogie_Woogie_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Piet_Mondriaan_Victory_Boogie_Woogie.jpg/1280px-Piet_Mondriaan_Victory_Boogie_Woogie.jpg",
       "title": "Victory Boogie Woogie",
       "year": 1944,
       "description": "Cuadrícula inacabada de color y ritmo urbano. Testamento visual de Mondrian sobre energía y armonía moderna.",
@@ -64,40 +53,29 @@
     },
     {
       "id": "mondrian-tableau",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Piet_Mondrian_-_Composition_with_Large_Blue_Plane%2C_Red%2C_Black%2C_Yellow%2C_and_Gray_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Piet_Mondriaan_-_Composition_with_large_red_plane%2C_blue%2C_gray%2C_black_and_yellow_-_B124_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg",
       "title": "Composición con plano azul grande",
       "year": 1921,
       "description": "Transición hacia neoplasticismo con planos de color y líneas irregulares. Mondrian acerca forma y espiritualidad.",
       "dimensions": {
-        "width": 60,
-        "height": 50
+        "width": 50,
+        "height": 60.5
       }
     },
     {
       "id": "mondrian-flor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Piet_Mondrian_-_Chrysanthemum_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg/1280px-Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg",
       "title": "Crisantemo",
       "year": 1908,
       "description": "Flor analizada en color postimpresionista antes de la abstracción total. Etapa naturalista de Mondrian.",
       "dimensions": {
         "width": 50,
-        "height": 40
-      }
-    },
-    {
-      "id": "mondrian-pier",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Piet_Mondrian_-_Composition_with_Grid_9_-_Google_Art_Project.jpg",
-      "title": "Composición con cuadrícula 9",
-      "year": 1919,
-      "description": "Cuadrícula temprana en tonos grises y ocres. Mondrian experimenta con estructura antes del neoplasticismo puro.",
-      "dimensions": {
-        "width": 86,
-        "height": 106
+        "height": 33.3
       }
     },
     {
       "id": "mondrian-oval",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Piet_Mondrian_-_Composition_with_Oval_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg/1280px-Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg",
       "title": "Composición con óvalo",
       "year": 1914,
       "description": "Líneas y color dentro de marco ovalado. Fase cubista-neerlandesa en camino hacia la abstracción.",
@@ -108,7 +86,7 @@
     },
     {
       "id": "mondrian-new-york",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Piet_Mondrian_-_New_York_City_I_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg/1280px-Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg",
       "title": "Nueva York I",
       "year": 1942,
       "description": "Bandas de color que anticipan Broadway Boogie Woogie. Mondrian traduce ritmo urbano en geometría luminosa.",
@@ -119,7 +97,7 @@
     },
     {
       "id": "mondrian-diamond",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Piet_Mondrian_-_Composition_with_Yellow%2C_Red%2C_Black%2C_Blue_and_Gray_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg/1280px-Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg",
       "title": "Composición en diamante",
       "year": 1921,
       "description": "Composición en losange con planos primarios. Mondrian explora forma cuadrada rotada y equilibrio dinámico.",
@@ -130,13 +108,13 @@
     },
     {
       "id": "mondrian-planes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Piet_Mondrian_-_Composition_with_Color_Planes_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Piet_Mondriaan_-_Composition_with_color_planes_and_gray_lines_2_-_B93_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg",
       "title": "Composición con planos de color",
       "year": 1917,
       "description": "Rectángulos de color sin líneas negras definitivas. Etapa de transición hacia el neoplasticismo maduro.",
       "dimensions": {
-        "width": 48,
-        "height": 60
+        "width": 61.2,
+        "height": 49
       }
     }
   ]

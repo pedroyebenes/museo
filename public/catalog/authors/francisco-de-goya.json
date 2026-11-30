@@ -16,7 +16,7 @@
         "width": 345,
         "height": 266
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/El_tres_de_mayo_de_1808_en_Madrid.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/El_tres_de_mayo_de_1808_en_Madrid.jpg/1920px-El_tres_de_mayo_de_1808_en_Madrid.jpg"
     },
     {
       "id": "goya-maja-desnuda",
@@ -27,7 +27,7 @@
         "width": 191,
         "height": 98
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/La_Maja_desnuda_por_Goya.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/La_Maja_desnuda_por_Goya.jpg/1920px-La_Maja_desnuda_por_Goya.jpg"
     },
     {
       "id": "goya-sueno-razon",
@@ -38,7 +38,7 @@
         "width": 15,
         "height": 22
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_(No._43)%2C_from_Los_Caprichos_-_Google_Art_Project.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg"
     },
     {
       "id": "goya-saturno",
@@ -49,7 +49,7 @@
         "width": 81,
         "height": 143
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_(1819-1823).jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg/1280px-Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg"
     },
     {
       "id": "francisco-de-goya-la-familia-de-carlos-iv",
@@ -64,7 +64,7 @@
     },
     {
       "id": "goya-maja-vestida",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Maja_vestida_(Prado).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maja_vestida_%28Prado%29.jpg/1920px-Maja_vestida_%28Prado%29.jpg",
       "title": "La maja vestida",
       "year": 1800,
       "description": "Pareja de La maja desnuda, muestra a la misma figura reclinada con traje popular y mirada directa. La obra combina sensualidad, retrato cortesano y ambigüedad social en torno al Madrid de finales del siglo XVIII.",
@@ -75,7 +75,7 @@
     },
     {
       "id": "goya-duelo-a-garrotazos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg/1920px-Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg",
       "title": "Duelo a garrotazos",
       "year": 1823,
       "description": "Una de las Pinturas negras de la Quinta del Sordo, representa a dos hombres enfrentados en un combate brutal. La escena se ha interpretado como imagen amarga de la violencia fratricida y la obstinación humana.",
@@ -86,7 +86,7 @@
     },
     {
       "id": "goya-perro-semihundido",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Goya_Dog.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Goya_Dog.jpg/1280px-Goya_Dog.jpg",
       "title": "Perro semihundido",
       "year": 1823,
       "description": "Pintura negra de composición radical, con la cabeza de un perro aislada bajo un gran campo vacío. Su economía visual la convierte en una de las imágenes más modernas y enigmáticas de Goya.",
@@ -97,7 +97,7 @@
     },
     {
       "id": "goya-dos-mayo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/El_dos_de_mayo_de_1808_en_Madrid.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/El_dos_de_mayo_de_1808_en_Madrid.jpg/1920px-El_dos_de_mayo_de_1808_en_Madrid.jpg",
       "title": "El dos de mayo de 1808 en Madrid",
       "year": 1814,
       "description": "Goya conmemora la sublevación popular madrileña contra las tropas napoleónicas con una escena caótica de lucha cuerpo a cuerpo en la Puerta del Sol.",
@@ -108,46 +108,46 @@
     },
     {
       "id": "goya-autorretrato-caballete",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg/1280px-Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg",
       "title": "Autorretrato ante el caballete",
       "year": 1795,
       "description": "Goya se representa pintando ante un caballete en un interior sombrío. El autorretrato afirma la dignidad del artista moderno con pincelada directa y mirada intensa.",
       "dimensions": {
-        "width": 114,
+        "width": 94,
         "height": 146
       }
     },
     {
       "id": "goya-escena-inquisicion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg/1280px-Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg",
       "title": "Escena de la Inquisición",
       "year": 1816,
       "description": "Condemados con sambenitos y capirote en una escena de autos de fe. Goya denuncia la crueldad institucional con una composición densa y claustrofóbica.",
       "dimensions": {
-        "width": 46,
-        "height": 73
+        "width": 73,
+        "height": 46
       }
     },
     {
       "id": "goya-ciego-cantor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg/1280px-Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg",
       "title": "El ciego cantor",
       "year": 1820,
       "description": "Músico ciego acompañado por jóvenes en un paisaje abierto. La escena mezcla costumbrismo, compasión y una mirada crítica sobre la precariedad.",
       "dimensions": {
-        "width": 40,
-        "height": 32
+        "width": 32,
+        "height": 40
       }
     },
     {
       "id": "goya-modos-volar",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg/1280px-Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg",
       "title": "Modos de volar",
       "year": 1816,
       "description": "Estampa de los Disparates con figuras que intentan elevarse mediante artilugios imposibles. Goya convierte la ambición humana en sátira fantástica.",
       "dimensions": {
-        "width": 24,
-        "height": 35
+        "width": 35,
+        "height": 24
       }
     }
   ]

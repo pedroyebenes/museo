@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "monet-impresion-sol-naciente",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Monet_-_Impression%2C_Sunrise.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg",
       "title": "Impresión, sol naciente",
       "year": 1872,
       "description": "Vista del puerto de Le Havre al amanecer, reducida a brumas, reflejos y un sol naranja. Dio nombre al impresionismo cuando un crítico empleó el título de forma despectiva en 1874.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "monet-urraca",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Monet_-_The_Magpie.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Monet_-_The_Magpie.jpg/1280px-Monet_-_The_Magpie.jpg",
       "title": "La urraca",
       "year": 1869,
       "description": "Paisaje invernal con una urraca posada sobre una cancela. Estudio de las sombras coloreadas en la nieve que anticipa el lenguaje impresionista.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "monet-mujer-sombrilla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Women_with_umbrella_(1875)_by_Claude_Monet.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Women_with_umbrella_%281875%29_by_Claude_Monet.jpg/1280px-Women_with_umbrella_%281875%29_by_Claude_Monet.jpg",
       "title": "Mujer con sombrilla",
       "year": 1875,
       "description": "Retrato al aire libre de Camille y Jean Monet, esposa e hijo del pintor. La pincelada suelta y el contraluz capturan la brisa y la luz del momento.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "monet-catedral-rouen",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Claude_Monet_-_Rouen_Cathedral%2C_Facade_(Sunset).JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Claude_Monet_-_Rouen_Cathedral%2C_Facade_%28Sunset%29.JPG/1280px-Claude_Monet_-_Rouen_Cathedral%2C_Facade_%28Sunset%29.JPG",
       "title": "La catedral de Rouen, fachada (atardecer)",
       "year": 1894,
       "description": "De la serie en la que Monet pintó la misma fachada gótica a diferentes horas y estaciones para estudiar cómo la luz transforma la materia.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "monet-nenufares",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/1280px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
       "title": "Nenúfares",
       "year": 1906,
       "description": "Una de las muchas vistas del estanque de Giverny. La superficie del agua se funde con los reflejos del cielo y las flores, deshaciendo la profundidad.",
@@ -64,23 +64,23 @@
     },
     {
       "id": "monet-boulevard-capucines",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Le_Boulevard_des_Capucines._Claude_Monet._1873.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Le_Boulevard_des_Capucines._Claude_Monet._1873.jpg/1280px-Le_Boulevard_des_Capucines._Claude_Monet._1873.jpg",
       "title": "Bulevar de Capuchinas",
       "year": 1873,
       "description": "Vista desde el estudio de Nadar sobre uno de los bulevares haussmannianos de París. Multitudes y banderas sugieren la vida urbana moderna que el impresionismo acaba de descubrir.",
       "dimensions": {
-        "width": 60,
-        "height": 80
+        "width": 80,
+        "height": 60
       }
     },
     {
       "id": "monet-chopos-epte",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Monet_Poplars_on_the_River_Epte.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Monet_Poplars_on_the_River_Epte.jpg/1280px-Monet_Poplars_on_the_River_Epte.jpg",
       "title": "Chopos en las orillas del Epte",
       "year": 1891,
       "description": "Serie sobre álamos reflejados en el río Epte. Monet estudiaba cómo la luz vertical transforma el follaje y su sombra sobre el agua.",
       "dimensions": {
-        "width": 100,
+        "width": 78.5,
         "height": 100
       }
     },
@@ -108,7 +108,7 @@
     },
     {
       "id": "monet-campo-amapolas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Monet%2C_Claude_-_Poppy_Field.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Monet%2C_Claude_-_Poppy_Field.jpg/1280px-Monet%2C_Claude_-_Poppy_Field.jpg",
       "title": "Campo de amapolas",
       "year": 1873,
       "description": "Camille y Jean Monet caminan entre amapolas rojas cerca de Argenteuil. Paisaje impresionista por excelencia: color puro, luz abierta y figuras integradas en el campo.",
@@ -119,7 +119,7 @@
     },
     {
       "id": "monet-grenouillere",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg/1280px-Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg",
       "title": "La Grenouillère",
       "year": 1869,
       "description": "Escena de ocio fluvial en la famosa guinguette de la isla de Croissy. Monet y Renoir pintaron el mismo lugar ese verano, explorando reflejos y figuras sobre el agua.",
@@ -135,57 +135,46 @@
       "year": 1877,
       "description": "Vapor y hierro en la gran estación parisina. Monet captura la modernidad industrial con pinceladas rápidas y una atmósfera densa de humo y luz filtrada.",
       "dimensions": {
-        "width": 75,
-        "height": 104
-      }
-    },
-    {
-      "id": "monet-nenufares-1919",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Claude_Monet_-_Water_Lilies_-_1919%2C_Metropolitan.jpg",
-      "title": "Nenúfares",
-      "year": 1919,
-      "description": "Lienzo tardío del ciclo de Giverny conservado en el Metropolitan. La superficie acuática se disuelve en manchas de color que borran el horizonte tradicional.",
-      "dimensions": {
-        "width": 130,
-        "height": 200
+        "width": 104,
+        "height": 75
       }
     },
     {
       "id": "monet-puente-japones",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Claude_Monet_-_The_Japanese_Footbridge.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_Monet_-_The_Japanese_Footbridge.jpg/1280px-Claude_Monet_-_The_Japanese_Footbridge.jpg",
       "title": "El puente japonés",
       "year": 1899,
       "description": "Arco verde sobre el estanque de nenúfares que Monet diseñó en su jardín. El puente se convierte en marco para explorar reflejos y vegetación.",
       "dimensions": {
-        "width": 81,
-        "height": 101
-      }
-    },
-    {
-      "id": "monet-san-giorgio-maggiore",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Claude_Monet%2C_Saint-Georges_majeur_au_cr%C3%A9puscule.jpg",
-      "title": "San Giorgio Maggiore al atardecer",
-      "year": 1908,
-      "description": "La iglesia veneciana emerge como silueta sobre aguas doradas al caer la tarde. Monet captura la ciudad flotante desde su habitación con pinceladas de luz casi abstracta.",
-      "dimensions": {
-        "width": 65.2,
-        "height": 92.4
-      }
-    },
-    {
-      "id": "monet-acantilado-etretat",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Claude_Monet_The_Cliffs_at_Etretat.jpg",
-      "title": "El acantilado de Étretat, puesta de sol",
-      "year": 1883,
-      "description": "El arco natural de Étretat se recorta contra un cielo anaranjado mientras la marea sube. Monet estudia la costa normanda con la misma obsesión serial que aplicará a los almiares y a Rouen.",
-      "dimensions": {
-        "width": 60,
+        "width": 101,
         "height": 81
       }
     },
     {
+      "id": "monet-san-giorgio-maggiore",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Claude_Monet%2C_Saint-Georges_majeur_au_cr%C3%A9puscule.jpg/1280px-Claude_Monet%2C_Saint-Georges_majeur_au_cr%C3%A9puscule.jpg",
+      "title": "San Giorgio Maggiore al atardecer",
+      "year": 1908,
+      "description": "La iglesia veneciana emerge como silueta sobre aguas doradas al caer la tarde. Monet captura la ciudad flotante desde su habitación con pinceladas de luz casi abstracta.",
+      "dimensions": {
+        "width": 92.4,
+        "height": 65.2
+      }
+    },
+    {
+      "id": "monet-acantilado-etretat",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Claude_Monet_The_Cliffs_at_Etretat.jpg/1280px-Claude_Monet_The_Cliffs_at_Etretat.jpg",
+      "title": "El acantilado de Étretat, puesta de sol",
+      "year": 1883,
+      "description": "El arco natural de Étretat se recorta contra un cielo anaranjado mientras la marea sube. Monet estudia la costa normanda con la misma obsesión serial que aplicará a los almiares y a Rouen.",
+      "dimensions": {
+        "width": 81,
+        "height": 60
+      }
+    },
+    {
       "id": "monet-jardin-giverny",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/The_Artist's_Garden_at_Giverny_by_Claude_Monet_1900.jpeg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/The_Artist%27s_Garden_at_Giverny_by_Claude_Monet_1900.jpeg",
       "title": "El jardín del artista en Giverny",
       "year": 1900,
       "description": "Sendero florido bajo arcos de rosas en el jardín que Monet diseñó en Giverny. El color puro y la perspectiva del pasillo anticipan el ciclo tardío de los nenúfares.",
@@ -201,8 +190,8 @@
       "year": 1876,
       "description": "Paseantes y niños en el jardín de las Tullerías bajo árboles recortados. Vista urbana temprana donde Monet integra figuras modernas en un paisaje de ocio parisino.",
       "dimensions": {
-        "width": 50,
-        "height": 75
+        "width": 75,
+        "height": 50
       }
     }
   ]

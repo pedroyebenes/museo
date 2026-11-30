@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "veronese-bodas-cana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg/1920px-Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
       "title": "Las bodas de Caná",
       "year": 1563,
       "description": "Monumental escena bíblica encargada para el refectorio de San Giorgio Maggiore de Venecia. Veronese convierte el milagro de las bodas en un banquete veneciano de más de ciento treinta personajes, con una prodigiosa armonía de color y arquitectura.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "veronese-familia-dario",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg/1920px-Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg",
       "title": "La familia de Darío ante Alejandro",
       "year": 1565,
       "description": "Encuentro histórico entre conquistador y realeza persa en un escenario teatral. Veronese demuestra su dominio del retrato colectivo y del color veneciano.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "veronese-marte-venus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg/1280px-Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg",
       "title": "Marte y Venus unidos por el amor",
       "year": 1578,
       "description": "Alegoría mitológica donde Cupido ata a los dioses del amor y la guerra. Veronese despliega sedas, armaduras y paisaje veneciano con elegancia decorativa.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "veronese-cena-emmaus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Paolo_Veronese_-_The_Supper_at_Emmaus_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Paolo_Veronese_-_Supper_in_Emmaus_-_WGA24854.jpg",
       "title": "La cena de Emaús",
       "year": 1559,
       "description": "Cristo revelado en un banquete aristocrático veneciano. Veronese eleva el episóngelico con arquitectura clásica, sirvientes y un despliegue de color y seda.",
@@ -52,36 +52,14 @@
       }
     },
     {
-      "id": "veronese-juicio-paris",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Paolo_Veronese_-_The_Judgement_of_Paris_-_Google_Art_Project.jpg",
-      "title": "El juicio de Paris",
-      "year": 1570,
-      "description": "Paris entrega la manzana a Venus entre Juno y Minerva. Veronese convierte el mito en escena de lujo veneciano con figuras monumentales y paisaje luminoso.",
-      "dimensions": {
-        "width": 80,
-        "height": 72
-      }
-    },
-    {
       "id": "veronese-cena-levi",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Paolo_Veronese_-_The_Feast_in_the_House_of_Levi_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg/1920px-The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg",
       "title": "La cena en casa de Leví",
       "year": 1573,
       "description": "Banquete bíblico convertido en escena de lujo veneciano con decenas de personajes. Veronese desafió la Inquisición y amplió la escena sagrada hasta límites teatrales.",
       "dimensions": {
         "width": 1309,
         "height": 555
-      }
-    },
-    {
-      "id": "veronese-unfaithfulness",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg",
-      "title": "La familia de Darío ante Alejandro",
-      "year": 1565,
-      "description": "La familia persa se inclina ante el conquistador macedonio en una escena de seda y arquitectura clásica. Veronese celebra el poder y el protocolo histórico con color veneciano.",
-      "dimensions": {
-        "width": 475,
-        "height": 236
       }
     }
   ]

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "miguel-angel-tondo-doni",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg/1280px-Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg",
       "title": "Tondo Doni",
       "year": 1506,
       "description": "Único panel al óleo autógrafo conservado de Miguel Ángel, encargado por Agnolo Doni. La Sagrada Familia ocupa el centro del tondo; los desnudos del fondo, en un paisaje de ruinas clásicas, anticipan el manierismo.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "miguel-angel-creacion-adan",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/1920px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg",
       "title": "La creación de Adán",
       "year": 1512,
       "description": "Fresco del techo de la Capilla Sixtina: Dios y Adán se inclinan el uno hacia el otro en el instante previo al contacto de los dedos. La escena sintetiza el humanismo renacentista y es una de las imágenes más reproducidas de la historia del arte.",
@@ -42,13 +42,13 @@
     },
     {
       "id": "miguel-angel-diluvio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/El_Diluvio.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/El_Diluvio.jpg/1920px-El_Diluvio.jpg",
       "title": "El diluvio universal",
       "year": 1509,
       "description": "Fresco del techo de la Capilla Sixtina que narra el diluvio del Génesis. Decenas de cuerpos se agolpan en una composición densa y torcida, buscando refugio antes de la ira divina.",
       "dimensions": {
         "width": 520,
-        "height": 230
+        "height": 346.9
       }
     },
     {
@@ -80,13 +80,13 @@
       "year": 1509,
       "description": "Figura profética de la Capilla Sixtina, representada con energía juvenil y torsión monumental. Su gesto suspendido concentra tensión física y autoridad espiritual.",
       "dimensions": {
-        "width": 380,
-        "height": 350
+        "width": 276.9,
+        "height": 380
       }
     },
     {
       "id": "miguel-angel-tormento-san-antonio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg/1280px-Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg",
       "title": "El tormento de san Antonio Abad",
       "year": 1487,
       "description": "Obra juvenil en la que demonios arrastran al eremita por los aires. Miguel Ángel demuestra ya su dominio del cuerpo en movimiento y del drama espiritual.",
@@ -97,13 +97,13 @@
     },
     {
       "id": "miguel-angel-anunciacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg/1280px-Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg",
       "title": "Anunciación a la Virgen",
       "year": 1508,
       "description": "El ángel anuncia a María en un interior de arquitectura clásica. Panel temprano que anticipa la gravedad escultórica de su madurez florentina.",
       "dimensions": {
-        "width": 115,
-        "height": 88
+        "width": 88,
+        "height": 115
       }
     }
   ]

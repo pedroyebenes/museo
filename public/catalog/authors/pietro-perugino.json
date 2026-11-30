@@ -6,7 +6,7 @@
   "paintings": [
     {
       "id": "pietro-perugino-entrega-de-las-llaves-a-san-pedro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Entrega_de_las_llaves_a_San_Pedro_%28Perugino%29.jpg/1920px-Entrega_de_las_llaves_a_San_Pedro_%28Perugino%29.jpg",
       "title": "Entrega de las llaves a san Pedro",
       "year": 1481,
       "description": "Cristo entrega a san Pedro las llaves de la Iglesia ante una plaza de perspectiva rigurosa. La escena combina doctrina, orden arquitectónico y serenidad narrativa.",
@@ -17,29 +17,29 @@
     },
     {
       "id": "perugino-entrega-llaves",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Pietro_Perugino_-_Delivery_of_the_Keys_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Perugino_-_Entrega_de_las_llaves_a_San_Pedro_%28Capilla_Sixtina%2C_1481-82%29.jpg/1920px-Perugino_-_Entrega_de_las_llaves_a_San_Pedro_%28Capilla_Sixtina%2C_1481-82%29.jpg",
       "title": "La entrega de las llaves a San Pedro",
       "year": 1482,
       "description": "Cristo entrega las llaves a Pedro en una plaza perspectiva flanqueada por arquitectura. Perugino establece el modelo compositivo que Rafael perfeccionará después.",
       "dimensions": {
-        "width": 330,
-        "height": 550
+        "width": 550,
+        "height": 335
       }
     },
     {
       "id": "perugino-madonna-collegio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Pietro_Perugino_-_Madonna_with_Child_Enthroned_with_Saints_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Pietro_Perugino_cat30.jpg/1280px-Pietro_Perugino_cat30.jpg",
       "title": "Madonna con el Niño entronizada con santos",
       "year": 1493,
       "description": "Sacra conversazione en un paisaje apacible con santos laterales. Perugino equilibra devoción y armonía renacentista en su madurez umbria.",
       "dimensions": {
-        "width": 178,
-        "height": 164
+        "width": 164,
+        "height": 178
       }
     },
     {
       "id": "perugino-francesco-opere",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg/1280px-Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg",
       "title": "Retrato de Francesco delle Opere",
       "year": 1494,
       "description": "Banquero florentino posa ante un paisaje apacible con manos entrelazadas. Perugino traduce la dignidad civil en un retrato de calma y precisión lineal.",
@@ -50,13 +50,13 @@
     },
     {
       "id": "perugino-crucifixion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Pietro_Perugino_-_The_Crucifixion_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Crucifixion_of_Christ_by_Pietro_Perugino.jpg/1280px-Crucifixion_of_Christ_by_Pietro_Perugino.jpg",
       "title": "La Crucifixión",
       "year": 1496,
       "description": "Cristo en la cruz flanqueado por santos y donantes en un paisaje umbrio. Perugino organiza la escena con la serenidad compositiva que influyó en el joven Rafael.",
       "dimensions": {
-        "width": 185,
-        "height": 165
+        "width": 165,
+        "height": 185
       }
     }
   ]

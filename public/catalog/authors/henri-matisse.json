@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "matisse-danza",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/La_Danse_II%2C_par_Henri_Matisse.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/La_Danse_II%2C_par_Henri_Matisse.jpg/1920px-La_Danse_II%2C_par_Henri_Matisse.jpg",
       "title": "La danza",
       "year": 1910,
       "description": "Círculo de figuras rojas que giran en un prado verde. Matisse condensa movimiento, ritual y armonía cromática en un emblema moderno.",
@@ -20,51 +20,51 @@
     },
     {
       "id": "matisse-musica",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Henri_Matisse_-_The_Music_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/La_Musique%2C_par_Henri_Matisse_%281910%29.jpg/1920px-La_Musique%2C_par_Henri_Matisse_%281910%29.jpg",
       "title": "La música",
       "year": 1910,
       "description": "Figuras azules y rojas tocan instrumentos en paisaje simplificado. Pareja complementaria de La danza en clave de serenidad fauve.",
       "dimensions": {
-        "width": 260,
-        "height": 391
+        "width": 389,
+        "height": 260
       }
     },
     {
       "id": "matisse-armonia-rojo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Henri_Matisse_-_The_Red_Room_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Henri_Matisse_-_The_Dessert%2C_Harmony_in_Red_%28The_Red_Room%29_1908.jpg/1280px-Henri_Matisse_-_The_Dessert%2C_Harmony_in_Red_%28The_Red_Room%29_1908.jpg",
       "title": "Armonía en rojo",
       "year": 1908,
       "description": "Interior rojo con mesa, figura y ventana al jardín. Matisse demuestra que el color puede construir espacio sin perspectiva tradicional.",
       "dimensions": {
-        "width": 180,
-        "height": 221
+        "width": 221,
+        "height": 180.5
       }
     },
     {
       "id": "matisse-ventana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Henri_Matisse_-_The_Open_Window_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Fen%C3%AAtre_ouverte%2C_Collioure%2C_par_Henri_Matisse.jpg/1280px-Fen%C3%AAtre_ouverte%2C_Collioure%2C_par_Henri_Matisse.jpg",
       "title": "La ventana abierta",
       "year": 1905,
       "description": "Ventana sobre puerto con barcos y banderas de color puro. Obra fauve que disuelve forma en vibración cromática.",
       "dimensions": {
-        "width": 55,
-        "height": 46
+        "width": 46,
+        "height": 55.3
       }
     },
     {
       "id": "matisse-lujo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Henri_Matisse_-_Luxury%2C_Calm_and_Pleasure_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Luxe%2C_calme_et_volupt%C3%A9%2C_par_Henri_Matisse.jpg",
       "title": "Lujo, calma y voluptuosidad",
       "year": 1904,
       "description": "Bañistas en isla de color tropical y ritmo decorativo. Matisse imagina paraíso sensual antes del fauvismo pleno.",
       "dimensions": {
-        "width": 98,
-        "height": 135
+        "width": 118.5,
+        "height": 98.5
       }
     },
     {
       "id": "matisse-bailarina",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Henri_Matisse_-_Dance_(II)_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/First_panel.jpg",
       "title": "La danza II",
       "year": 1932,
       "description": "Versión mural de figuras rojas en movimiento circular. Matisse simplifica cuerpo y fondo hasta la esencia decorativa.",
@@ -74,63 +74,30 @@
       }
     },
     {
-      "id": "matisse-moriscos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Henri_Matisse_-_Moroccan_Landscape_-_Google_Art_Project.jpg",
-      "title": "Paisaje marroquí",
-      "year": 1912,
-      "description": "Arquitectura y figuras en Tánger con color plano y contorno marcado. El viaje a Marruecos transforma la paleta de Matisse.",
-      "dimensions": {
-        "width": 60,
-        "height": 80
-      }
-    },
-    {
-      "id": "matisse-odalisque",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Henri_Matisse_-_Odalisque_with_Red_Culottes_-_Google_Art_Project.jpg",
-      "title": "Odalisca con calzones rojos",
-      "year": 1921,
-      "description": "Mujer reclinada en interior exótico de patrones y color. Matisse explora orientalismo decorativo con línea serena.",
-      "dimensions": {
-        "width": 54,
-        "height": 65
-      }
-    },
-    {
       "id": "matisse-goldfish",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Henri_Matisse_-_Goldfish_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Les_Poissons_rouges%2C_par_Henri_Matisse.jpg",
       "title": "Peces rojos",
       "year": 1912,
       "description": "Acuario y mesa en interior verde de contornos sinuosos. Matisse convierte objeto doméstico en meditación colorista.",
       "dimensions": {
-        "width": 147,
-        "height": 119
+        "width": 98,
+        "height": 140
       }
     },
     {
       "id": "matisse-bajo-sol",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Henri_Matisse_-_Joy_of_Life_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/La_Joie_de_vivre%2C_par_Henri_Matisse.jpg/1280px-La_Joie_de_vivre%2C_par_Henri_Matisse.jpg",
       "title": "Alegría de vivir",
       "year": 1905,
       "description": "Bañistas y músicos en paisaje arcadiano de color intenso. Manifiesto fauve de placer, luz y simplificación formal.",
       "dimensions": {
-        "width": 176,
-        "height": 241
-      }
-    },
-    {
-      "id": "matisse-icaros",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Henri_Matisse_-_Icarus_-_Google_Art_Project.jpg",
-      "title": "Ícaro",
-      "year": 1947,
-      "description": "Figura roja con estrellas en recorte de papel coloreado. Obra tardía donde Matisse esculpe con color y silueta.",
-      "dimensions": {
-        "width": 42,
-        "height": 34
+        "width": 240.7,
+        "height": 176.5
       }
     },
     {
       "id": "matisse-balanza",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Henri_Matisse_-_The_Snail_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/7d/Matissesnail.jpg",
       "title": "El caracol",
       "year": 1953,
       "description": "Composición de papeles recortados en espiral cromática. Síntesis final de su búsqueda de equilibrio y decoración pura.",
@@ -141,29 +108,29 @@
     },
     {
       "id": "matisse-bauhaus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Henri_Matisse_-_Portrait_of_Madame_Matisse_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Portrait_de_la_femme_de_l%27artiste%2C_par_Henri_Matisse.jpg",
       "title": "Retrato de madame Matisse",
       "year": 1905,
       "description": "Amélie Matisse con sombrero verde y rostro de color discordante. Retrato fauve que escandalizó por su libertad cromática.",
       "dimensions": {
-        "width": 40,
-        "height": 32
+        "width": 97.7,
+        "height": 146
       }
     },
     {
       "id": "matisse-piano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Henri_Matisse_-_The_Piano_Lesson_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_Le%C3%A7on_de_piano%2C_par_Henri_Matisse.jpg/1280px-La_Le%C3%A7on_de_piano%2C_par_Henri_Matisse.jpg",
       "title": "La lección de piano",
       "year": 1916,
       "description": "Interior geométrico con niño al piano y figura maternal. Matisse equilibra disciplina cubista y intimidad doméstica.",
       "dimensions": {
-        "width": 245,
-        "height": 212
+        "width": 212.7,
+        "height": 245.1
       }
     },
     {
       "id": "matisse-bajo-viento",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Henri_Matisse_-_Blue_Nude_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Nu_bleu_%28souvenir_de_Biskra%29%2C_par_Henri_Matisse.jpg/1280px-Nu_bleu_%28souvenir_de_Biskra%29%2C_par_Henri_Matisse.jpg",
       "title": "Desnudo azul",
       "year": 1952,
       "description": "Silueta femenina recortada en azul sobre fondo claro. Recorte tardío que resume décadas de búsqueda de línea esencial.",

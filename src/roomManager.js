@@ -1,5 +1,6 @@
 import { buildAuthorRoom } from './museum.js';
 import { buildHub } from './hub.js';
+import { buildCategoryGallery } from './galleryHall.js';
 import { placePaintings } from './paintings.js';
 import { retainTextures, releaseTextures } from './textureUtils.js';
 
@@ -15,6 +16,7 @@ export function createRoomManager({
   renderer,
   catalog,
   onRoomChanged,
+  onRoomBounds,
   onTransitionStart,
   onTransitionProgress,
   onTransitionEnd,
@@ -39,12 +41,12 @@ export function createRoomManager({
       if (!hubCache.room) {
         hubCache.room = buildHub(scene, {
           id: 'hub',
-          title: 'Hall principal',
           items: catalog.categories.map((category) => {
             const catAuthors = catalog.authorsByCategory[category.id] || [];
             return {
               id: category.id,
               label: category.label,
+              subtitle: `${catAuthors.length} ${catAuthors.length === 1 ? 'artista' : 'artistas'}`,
               colorKey: category.id,
               destination: { kind: 'category', categoryId: category.id },
               doorInfo: {
@@ -83,38 +85,13 @@ export function createRoomManager({
     try {
       let cached = categoryCache.get(categoryId);
       if (!cached) {
-        const room = buildHub(scene, {
-          id: `category:${categoryId}`,
-          title: category.label,
-          colorKey: category.id,
-          items: [
-            {
-              id: 'hub',
-              label: 'Hall principal',
-              arrow: '←',
-              signShape: 'return',
-              textColor: '#9ee7ff',
-              borderColor: '#4fb6d8',
-              destination: { kind: 'hub' },
-              doorInfo: null,
-            },
-            ...authors.map((author) => {
-              const authorPaintings = catalog.paintingsByAuthor[author.id] || [];
-              return {
-                id: author.id,
-                label: author.name,
-                colorKey: author.name,
-                destination: { kind: 'author', authorId: author.id },
-                doorInfo: {
-                  id: `door:author:${author.id}`,
-                  title: author.name,
-                  subtitle: [author.years, author.origin].filter(Boolean).join(' · '),
-                  description: author.bio ?? null,
-                  items: authorPaintings.map((p) => p.title),
-                },
-              };
-            }),
-          ],
+        const paintCountsByAuthor = Object.fromEntries(
+          authors.map((a) => [a.id, (catalog.paintingsByAuthor[a.id] || []).length]),
+        );
+        const room = buildCategoryGallery(scene, {
+          category,
+          authors,
+          paintCountsByAuthor,
         });
         scene.remove(room.group);
         cached = { room, interactables: room.doorInteractables || [] };
@@ -156,13 +133,15 @@ export function createRoomManager({
       let cached = authorCache.get(author.id);
       if (!cached) {
         const categoryAuthors = catalog.authorsByCategory[author.category] || [];
-        const exitDoorInfo = category ? {
-          id: `door:category:${category.id}`,
-          title: category.label,
-          subtitle: `${categoryAuthors.length} ${categoryAuthors.length === 1 ? 'artista' : 'artistas'}`,
-          description: category.description ?? null,
-          items: categoryAuthors.map((a) => a.name),
-        } : null;
+        const exitDoorInfo = category
+          ? {
+              id: `door:category:${category.id}`,
+              title: category.label,
+              subtitle: `${categoryAuthors.length} ${categoryAuthors.length === 1 ? 'artista' : 'artistas'}`,
+              description: category.description ?? null,
+              items: categoryAuthors.map((a) => a.name),
+            }
+          : null;
 
         const room = buildAuthorRoom(scene, {
           author: author.name,
@@ -194,7 +173,6 @@ export function createRoomManager({
         };
         authorCache.set(author.id, cached);
       } else {
-        // cache hit: move to most-recently-used position
         authorCache.delete(author.id);
         authorCache.set(author.id, cached);
       }
@@ -223,11 +201,10 @@ export function createRoomManager({
     interactables = newInteractables;
     scene.add(room.group);
     controls.setSegments(room.segments);
+    onRoomBounds?.(room.dimensions);
     triggerCooldown = 0.5;
   }
 
-  // Evict least-recently-used author rooms beyond the cap, never the current one.
-  // authorCache iteration order is LRU (we re-insert on hit / on build).
   function enforceAuthorCacheLimit() {
     if (authorCache.size <= MAX_AUTHOR_ROOMS) return;
     for (const id of [...authorCache.keys()]) {
@@ -252,13 +229,18 @@ export function createRoomManager({
     });
   }
 
-  // Dispose a material and its per-room textures. Shared materials/textures (walls,
-  // trim, door assets, and painting textures owned by textureUtils — all flagged
-  // userData.shared) are left alone; only per-room label/placeholder textures and
-  // per-painting frame/canvas materials are freed here.
   function disposeMaterial(mat) {
     if (!mat || mat.userData?.shared) return;
-    const mapKeys = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap', 'bumpMap', 'alphaMap'];
+    const mapKeys = [
+      'map',
+      'normalMap',
+      'roughnessMap',
+      'metalnessMap',
+      'emissiveMap',
+      'aoMap',
+      'bumpMap',
+      'alphaMap',
+    ];
     for (const key of mapKeys) {
       const tex = mat[key];
       if (tex && !tex.userData?.shared) tex.dispose();
@@ -285,12 +267,10 @@ export function createRoomManager({
     if (!currentRoom || transitioning) return;
     const pos = camera.position;
     for (const t of currentRoom.triggers) {
-      if (
-        pos.x >= t.minX &&
-        pos.x <= t.maxX &&
-        pos.z >= t.minZ &&
-        pos.z <= t.maxZ
-      ) {
+      const hit = t.contains
+        ? t.contains(pos.x, pos.z)
+        : pos.x >= t.minX && pos.x <= t.maxX && pos.z >= t.minZ && pos.z <= t.maxZ;
+      if (hit) {
         handleDestination(t.destination);
         return;
       }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "david-juramento-horacios",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Jacques-Louis_David%2C_Le_Serment_des_Horaces.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Jacques-Louis_David%2C_Le_Serment_des_Horaces.jpg/1920px-Jacques-Louis_David%2C_Le_Serment_des_Horaces.jpg",
       "title": "El juramento de los Horacios",
       "year": 1784,
       "description": "Obra cumbre del neoclasicismo encargada por Luis XVI. Tres hermanos romanos juran defender la República ante sus padres, mientras las mujeres lloran el destino incierto de sus esposos y hermanos.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "david-muerte-marat",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Death_of_Marat_by_David.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Death_of_Marat_by_David.jpg/1280px-Death_of_Marat_by_David.jpg",
       "title": "La muerte de Marat",
       "year": 1793,
       "description": "Retrato póstumo del revolucionario asesinado en su bañera por Charlotte Corday. David transforma el crimen político en icono mártir de la Revolución, con un realismo sobrio y didáctico.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "david-bonaparte-san-bernardo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Napoleon_at_the_Great_St._Bernard_-_Jacques-Louis_David_-_Google_Cultural_Institute.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Napoleon_at_the_Great_St._Bernard_-_Jacques-Louis_David_-_Google_Cultural_Institute.jpg/1280px-Napoleon_at_the_Great_St._Bernard_-_Jacques-Louis_David_-_Google_Cultural_Institute.jpg",
       "title": "Bonaparte cruzando el Gran San Bernardo",
       "year": 1801,
       "description": "Retrato ecuestre en el que Napoleón aparece sereno y majestuoso tras cruzar los Alpes. David lo idealiza como sucesor de Aníbal y Carlomagno en una propaganda visual encargada por el propio Bonaparte.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "david-madame-recamier",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Louis_david%2C_madame_r%C3%A9camier%2C_1800%2C_01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Louis_david%2C_madame_r%C3%A9camier%2C_1800%2C_01.jpg/1280px-Louis_david%2C_madame_r%C3%A9camier%2C_1800%2C_01.jpg",
       "title": "Madame Récamier",
       "year": 1800,
       "description": "Retrato sin terminar de Juliette Récamier, celebridad intelectual del Directorio, recostada en un diván al estilo antiguo. Quedó inconcluso por desacuerdos entre pintor y modelo, pero se convirtió en una de sus imágenes más evocadoras.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "david-sabinas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/F0440_Louvre_JL_David_Sabines_INV3691_rwk.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/F0440_Louvre_JL_David_Sabines_INV3691_rwk.jpg/1920px-F0440_Louvre_JL_David_Sabines_INV3691_rwk.jpg",
       "title": "Las sabinas",
       "year": 1799,
       "description": "Episodio legendario en el que las sabinas interponen su cuerpo para detener la batalla entre sus esposos romanos y sus padres. Pintado tras la caída de Robespierre como llamada a la reconciliación nacional.",
@@ -64,7 +64,7 @@
     },
     {
       "id": "david-consagracion-napoleon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Jacques-Louis_David%2C_The_Coronation_of_Napoleon.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Jacques-Louis_David%2C_The_Coronation_of_Napoleon.jpg/1920px-Jacques-Louis_David%2C_The_Coronation_of_Napoleon.jpg",
       "title": "La consagración de Napoleón",
       "year": 1807,
       "description": "Monumental registro de la coronación imperial en Notre-Dame: Napoleón corona a Josefina mientras el papa Pío VII presencia. Encargo oficial de tres años con más de doscientas figuras, documento histórico y propaganda imperial por excelencia.",
@@ -75,7 +75,7 @@
     },
     {
       "id": "david-muerte-socrates",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg/1280px-Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg",
       "title": "La muerte de Sócrates",
       "year": 1787,
       "description": "Sócrates bebe la cicuta rodeado de discípulos conmovidos. David convierte la escena filosófica en ejemplo cívico de integridad moral.",
@@ -86,7 +86,7 @@
     },
     {
       "id": "david-napoleon-despacho",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg/1280px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
       "title": "Napoleón en su despacho de las Tullerías",
       "year": 1812,
       "description": "Napoleón trabaja de madrugada entre mapas y documentos bajo luz concentrada. David idealiza al emperador como líder incansable y pensador.",
@@ -97,7 +97,7 @@
     },
     {
       "id": "david-despedida-telemaco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Jacques-Louis_David_-_The_Farewell_of_Telemachus_and_Eucharis_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Jacques-Louis_David_-_The_Farewell_of_Telemachus_and_Eucharis_-_Google_Art_Project.jpg/1280px-Jacques-Louis_David_-_The_Farewell_of_Telemachus_and_Eucharis_-_Google_Art_Project.jpg",
       "title": "Despedida de Telémaco y Eucaris",
       "year": 1818,
       "description": "Pareja mítica se separa en un paisaje idealizado de gran ternura. David combina erudición clásica y emoción romántica en clave neoclásica tardía.",
@@ -108,7 +108,7 @@
     },
     {
       "id": "david-ira-aquiles",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg/1280px-Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg",
       "title": "La ira de Aquiles",
       "year": 1819,
       "description": "Aquiles desenvaina la espada ante Agamenón en un episodio homérico. La escena enfatiza el conflicto entre honor, autoridad y pasión guerrera.",

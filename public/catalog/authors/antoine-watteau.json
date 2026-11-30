@@ -17,13 +17,13 @@
     },
     {
       "id": "watteau-peregrinacion-citera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg/1280px-L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
       "title": "La peregrinación a la isla de Citera",
       "year": 1717,
       "description": "Parejas galantes se dirigen hacia la isla del amor en un paisaje dorado. Watteau inventa el fête galante mezclando teatro, música y melancolía rococó.",
       "dimensions": {
-        "width": 129,
-        "height": 194
+        "width": 194,
+        "height": 129
       }
     },
     {
@@ -33,13 +33,13 @@
       "year": 1718,
       "description": "Comediante de teatro aislado en el centro del lienzo con traje blanco. Retrato melancólico que traslada la escena italiana al silencio introspectivo.",
       "dimensions": {
-        "width": 184,
-        "height": 149
+        "width": 149,
+        "height": 184
       }
     },
     {
       "id": "watteau-comediantes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg/1280px-Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg",
       "title": "Los comediantes italianos",
       "year": 1720,
       "description": "Actores de la commedia dell'arte posan en un paisaje abierto con Pierrot al centro. Watteau funde teatro, música y melancolía en la despedida de su estilo galante.",
@@ -50,13 +50,13 @@
     },
     {
       "id": "watteau-mezzetin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Mezzetin_MET_DP170811.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Mezzetin_MET_DP170811.jpg/1280px-Mezzetin_MET_DP170811.jpg",
       "title": "El Mezzetino",
       "year": 1718,
       "description": "Músico de teatro toca la guitarra con gesto melancólico en un parque crepuscular. Watteau retrata la soledad del personaje cómico con pincelada ligera y color poético.",
       "dimensions": {
-        "width": 55,
-        "height": 43
+        "width": 43,
+        "height": 55
       }
     },
     {
@@ -72,13 +72,13 @@
     },
     {
       "id": "watteau-fetes-venitiennes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg/1280px-Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg",
       "title": "Fiestas venecianas",
       "year": 1717,
       "description": "Figuras disfrazadas conversan y bailan en un parque de fiesta galante. Watteau mezcla teatro, música y melancolía en una escena de ocio aristocrático.",
       "dimensions": {
-        "width": 55,
-        "height": 45
+        "width": 46,
+        "height": 56
       }
     }
   ]

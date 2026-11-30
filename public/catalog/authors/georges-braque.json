@@ -8,63 +8,8 @@
   "bio": "Cofundador del cubismo junto a Picasso. Braque desarrolló un lenguaje de planos superpuestos, paletas sobrias y collage que transformó la representación moderna del espacio y el objeto.",
   "paintings": [
     {
-      "id": "braque-hombre-guitarra",
-      "url": "https://www.moma.org/wp-content/uploads/2019/10/braquemanwithaguitar-300x208.jpg",
-      "title": "Hombre con guitarra",
-      "year": 1911,
-      "description": "Figura e instrumento descompuestos en planos grises y ocres. Cubismo analítico que funde música y cuerpo en facetas geométricas.",
-      "dimensions": {
-        "width": 100,
-        "height": 81
-      }
-    },
-    {
-      "id": "braque-violin",
-      "url": "https://www.guggenheim.org/wp-content/uploads/2020/02/2000.25.2_ph_web-400x333.jpg",
-      "title": "Violín y candelabro",
-      "year": 1910,
-      "description": "Objetos de mesa fragmentados en composición casi monocroma. Braque analiza volumen y superficie desde múltiples ángulos.",
-      "dimensions": {
-        "width": 60,
-        "height": 50
-      }
-    },
-    {
-      "id": "braque-cartas",
-      "url": "https://www.museoreinasofia.es/sites/default/files/2020-03/11584.jpg?height=400",
-      "title": "El portugués",
-      "year": 1911,
-      "description": "Hombre en café con letras y formas geométricas superpuestas. Obra clave que introduce palabra y señal al cubismo.",
-      "dimensions": {
-        "width": 117,
-        "height": 81
-      }
-    },
-    {
-      "id": "braque-estudio",
-      "url": "https://www.guggenheim.org/wp-content/uploads/2020/02/2000.25.1_ph_web-300x224.jpg",
-      "title": "Estudio VIII",
-      "year": 1954,
-      "description": "Interior de taller con objetos y aves en paleta clara. Braque revisita cubismo en etapa madura de calma y síntesis.",
-      "dimensions": {
-        "width": 130,
-        "height": 97
-      }
-    },
-    {
-      "id": "braque-pajaros",
-      "url": "https://www.moma.org/wp-content/uploads/2019/10/birds-400x307.jpg",
-      "title": "Los pájaros",
-      "year": 1960,
-      "description": "Aves en vuelo sobre fondo azul de formas simplificadas. Motivo recurrente en la obra tardía de Braque.",
-      "dimensions": {
-        "width": 130,
-        "height": 97
-      }
-    },
-    {
       "id": "braque-mesa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Georges_Braque_-_The_Table_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/BRAQUE_PHILLIPS_THE_ROUND_TABLE.jpg",
       "title": "La mesa",
       "year": 1918,
       "description": "Naturaleza muerta cubista con pipe y fruta en tonos grises. Braque reorganiza lo cotidiano en arquitectura silenciosa de planos.",
@@ -74,25 +19,47 @@
       }
     },
     {
-      "id": "braque-roche",
-      "url": "https://collections.artsmia.org/art/4583/rocks-at-l-estaque-georges-braque.jpg?width=400",
-      "title": "Rocas en L'Estaque",
+      "id": "braque-viaducto-estaque",
+      "url": "https://upload.wikimedia.org/wikipedia/en/thumb/2/2d/Georges_Braque%2C_1907-08%2C_The_Viaduct_at_L%27Estaque_%28Viaduc_de_l%27Estaque%29%2C_oil_on_canvas%2C_65.1_x_80.6_cm%2C_Minneapolis_Institute_of_Arts.jpg/1280px-Georges_Braque%2C_1907-08%2C_The_Viaduct_at_L%27Estaque_%28Viaduc_de_l%27Estaque%29%2C_oil_on_canvas%2C_65.1_x_80.6_cm%2C_Minneapolis_Institute_of_Arts.jpg",
+      "title": "El viaducto de L'Estaque",
       "year": 1908,
-      "description": "Paisaje provenzal simplificado en bloques geométricos. Obra temprana que anticipa el cubismo desde Cézanne.",
+      "description": "Casas y arcos geométricos comprimidos en planos ocres y verdes bajo la influencia de Cézanne. Obra bisagra en el nacimiento del cubismo analítico.",
       "dimensions": {
-        "width": 73,
-        "height": 60
+        "width": 80.6,
+        "height": 65.1
       }
     },
     {
-      "id": "braque-soprano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Georges_Braque_-_Woman_with_a_Guitar_%28Woman_with_Mandolin%29_-_Musee_National_d%27Art_Moderne.jpg/400px-Georges_Braque_-_Woman_with_a_Guitar_%28Woman_with_Mandolin%29_-_Musee_National_d%27Art_Moderne.jpg",
-      "title": "Mujer con guitarra",
-      "year": 1913,
-      "description": "Figura femenina e instrumento en collage y planos de papel. Cubismo sintético que incorpora materia real al lienzo.",
+      "id": "braque-gran-desnudo",
+      "url": "https://upload.wikimedia.org/wikipedia/en/thumb/b/b1/Georges_Braque%2C_1908%2C_Baigneuse_%28Le_Grand_Nu%2C_Large_Nude%29%2C_oil_on_canvas%2C_140_%C3%97_100_cm%2C_Mus%C3%A9e_National_d%27Art_Moderne%2C_Centre_Pompidou%2C_Paris.jpg/1280px-Georges_Braque%2C_1908%2C_Baigneuse_%28Le_Grand_Nu%2C_Large_Nude%29%2C_oil_on_canvas%2C_140_%C3%97_100_cm%2C_Mus%C3%A9e_National_d%27Art_Moderne%2C_Centre_Pompidou%2C_Paris.jpg",
+      "title": "Gran desnudo",
+      "year": 1908,
+      "description": "Figura monumental construida mediante facetas angulosas y tonos terrosos y grisáceos. Braque abandona la anatomía clásica para explorar la arquitectura del volumen.",
       "dimensions": {
-        "width": 130,
-        "height": 97
+        "width": 100,
+        "height": 140
+      }
+    },
+    {
+      "id": "braque-arboles-estaque",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/GeorgesBraqueTreesAtEstaque.jpg/1280px-GeorgesBraqueTreesAtEstaque.jpg",
+      "title": "Árboles en L'Estaque",
+      "year": 1908,
+      "description": "Paisaje provenzal reducido a prismas, troncos inclinados y volúmenes facetados. Anticipa el lenguaje cubista que Braque desarrollaría junto a Picasso.",
+      "dimensions": {
+        "width": 65,
+        "height": 81
+      }
+    },
+    {
+      "id": "braque-platanos-peras",
+      "url": "https://upload.wikimedia.org/wikipedia/en/4/47/Georges_Braque%2C_1908%2C_Cinq_bananes_et_deux_poires_%28Five_Bananas_and_Two_Pears%29%2C_oil_on_canvas%2C_24_x_33_cm%2C_Mus%C3%A9e_National_d%27Art_Moderne.jpg",
+      "title": "Cinco plátanos y dos peras",
+      "year": 1908,
+      "description": "Bodegón austero de frutas dispuestas en planos facetados sobre una mesa inclinada. Muestra la transición hacia la paleta sobria del primer cubismo.",
+      "dimensions": {
+        "width": 33,
+        "height": 24
       }
     }
   ]

@@ -13,14 +13,14 @@
       "year": 1614,
       "description": "Tríptico de la catedral de Amberes. Cuerpos en tensión diagonal y carne luminosa definen el barroco flamenco en su máxima intensidad devocional.",
       "dimensions": {
-        "width": 311,
-        "height": 421
+        "width": 421,
+        "height": 246.5
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg/1920px-Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg"
     },
     {
       "id": "peter-paul-rubens-las-tres-gracias",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg/1280px-The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg",
       "title": "Las tres Gracias",
       "year": 1630,
       "description": "Las diosas aparecen enlazadas en una composición circular de cuerpos luminosos. Rubens celebra la abundancia, la sensualidad y el ideal barroco de belleza viva.",
@@ -31,7 +31,7 @@
     },
     {
       "id": "rubens-juicio-de-paris",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Rubens_-_Judgement_of_Paris.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Rubens_-_Judgement_of_Paris.jpg/1280px-Rubens_-_Judgement_of_Paris.jpg",
       "title": "El juicio de Paris",
       "year": 1636,
       "description": "Rubens convierte el certamen mitológico entre las diosas en un despliegue de cuerpos, telas y paisaje. La escena resume su gusto tardío por la sensualidad clásica y el movimiento teatral.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "rubens-jardin-del-amor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/El_Jard%C3%ADn_del_Amor_(Rubens)_(alta_resoluci%C3%B3n).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/El_Jard%C3%ADn_del_Amor_%28Rubens%29_%28alta_resoluci%C3%B3n%29.jpg/1920px-El_Jard%C3%ADn_del_Amor_%28Rubens%29_%28alta_resoluci%C3%B3n%29.jpg",
       "title": "El jardín del amor",
       "year": 1633,
       "description": "Escena cortesana y festiva en la que parejas, amorcillos y arquitectura se funden en una celebración del deseo. Su atmósfera luminosa anticipa la elegancia galante del siglo XVIII.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "rubens-caida-de-faeton",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Peter_Paul_Rubens_-_The_Fall_of_Phaeton_(National_Gallery_of_Art).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg/1280px-Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg",
       "title": "La caída de Faetón",
       "year": 1604,
       "description": "El mito de Faetón se transforma en una escena de vértigo, con caballos desbocados y figuras precipitándose en diagonal. La obra muestra el dramatismo que Rubens desarrolló tras su contacto con Italia.",
@@ -64,7 +64,7 @@
     },
     {
       "id": "rubens-abundancia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Peter_Paul_Rubens_-_Abundance_(Abundantia)_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Peter_Paul_Rubens_-_Abundance_%28Abundantia%29_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_Abundance_%28Abundantia%29_-_Google_Art_Project.jpg",
       "title": "La Abundancia",
       "year": 1630,
       "description": "Figura femenina alegórica derrama frutos y flores en un paisaje fecundo. Rubens celebra la opulencia barroca con carnaciones luminosas y movimiento circular.",
@@ -75,7 +75,7 @@
     },
     {
       "id": "rubens-daniel-leones",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg/1920px-Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg",
       "title": "Daniel en el foso de los leones",
       "year": 1615,
       "description": "El profeta ora impávido mientras los leones lo rodean en la penumbra. Rubens dramatiza la fe con claroscuro teatral y anatomías poderosas.",
@@ -86,7 +86,7 @@
     },
     {
       "id": "rubens-jabali-calydon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg",
       "title": "La caza del jabalí de Calidón",
       "year": 1612,
       "description": "Héroes y amazonas caen sobre el jabalí en una espiral de cuerpos y lanza. Obra apoteósica del barroco flamenco que convierte el mito en espectáculo dinámico.",
@@ -97,7 +97,7 @@
     },
     {
       "id": "rubens-venus-adonis",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg",
       "title": "Venus y Adonis",
       "year": 1635,
       "description": "Venus intenta retener a Adonis antes de la caza fatal. Rubens funde erotismo mitológico y paisaje boscoso en una escena de despedida apasionada.",
@@ -108,7 +108,7 @@
     },
     {
       "id": "rubens-bacanal",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg",
       "title": "Bacanal",
       "year": 1615,
       "description": "Sátiros y ninfas danzan en un bosque de celebración pagana. Rubens despliega su energía carnavalesca y su dominio del cuerpo en movimiento.",
@@ -119,7 +119,7 @@
     },
     {
       "id": "rubens-marte-venus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Peter_Paul_Rubens_(Flemish)_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg",
       "title": "Marte desarmado por Venus",
       "year": 1610,
       "description": "Venus desarma a Marte mientras amorcillos juegan con sus armas. Rubens alegoriza la paz amorosa con carnaciones sensuales y composición dinámica.",

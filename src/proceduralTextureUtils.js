@@ -42,15 +42,13 @@ function lerp(a, b, t) {
 
 export function createTileableNoise2D(periodX, periodY, seed) {
   const rand = createSeededRandom(seed);
-  const gridW = periodX + 1;
-  const gridH = periodY + 1;
-  const grid = new Float32Array(gridW * gridH);
+  const grid = new Float32Array(periodX * periodY);
   for (let i = 0; i < grid.length; i++) grid[i] = rand();
 
   function sampleGrid(gx, gy) {
     const x = ((gx % periodX) + periodX) % periodX;
     const y = ((gy % periodY) + periodY) % periodY;
-    return grid[y * gridW + x];
+    return grid[y * periodX + x];
   }
 
   return (x, y) => {
@@ -93,12 +91,13 @@ export function configureCanvasTexture(texture, renderer = materialRenderer, opt
     wrapT = THREE.RepeatWrapping,
     repeat = null,
     generateMipmaps = true,
+    colorSpace = THREE.SRGBColorSpace,
   } = options;
 
   texture.wrapS = wrapS;
   texture.wrapT = wrapT;
   if (repeat) texture.repeat.set(repeat[0], repeat[1]);
-  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.colorSpace = colorSpace;
   texture.generateMipmaps = generateMipmaps;
   texture.minFilter = generateMipmaps
     ? THREE.LinearMipmapLinearFilter
@@ -125,7 +124,12 @@ export function sampleHeight(heightBuf, width, height, x, y, wrapX, wrapY) {
   return heightBuf[py * width + px];
 }
 
-export function heightBufferToNormalTexture(heightBuf, width, height, { strength = 2, wrapX = true, wrapY = true } = {}) {
+export function heightBufferToNormalTexture(
+  heightBuf,
+  width,
+  height,
+  { strength = 2, wrapX = true, wrapY = true } = {},
+) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -158,7 +162,44 @@ export function heightBufferToNormalTexture(heightBuf, width, height, { strength
 
   ctx.putImageData(img, 0, 0);
   const tex = new THREE.CanvasTexture(canvas);
-  configureCanvasTexture(tex, materialRenderer, { generateMipmaps: true });
-  tex.colorSpace = THREE.NoColorSpace;
+  configureCanvasTexture(tex, materialRenderer, {
+    generateMipmaps: true,
+    wrapS: wrapX ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping,
+    wrapT: wrapY ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping,
+    colorSpace: THREE.NoColorSpace,
+  });
+  return tex;
+}
+
+export function valueBufferToRoughnessTexture(
+  roughBuf,
+  width,
+  height,
+  { wrapX = true, wrapY = true } = {},
+) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(width, height);
+  const d = img.data;
+
+  for (let i = 0; i < width * height; i++) {
+    const v = Math.max(0, Math.min(255, Math.round(roughBuf[i] * 255)));
+    const p = i * 4;
+    d[p] = v;
+    d[p + 1] = v;
+    d[p + 2] = v;
+    d[p + 3] = 255;
+  }
+
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  configureCanvasTexture(tex, materialRenderer, {
+    generateMipmaps: true,
+    wrapS: wrapX ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping,
+    wrapT: wrapY ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping,
+    colorSpace: THREE.NoColorSpace,
+  });
   return tex;
 }

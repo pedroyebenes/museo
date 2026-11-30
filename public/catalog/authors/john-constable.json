@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "constable-carro-heno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/John_Constable_-_The_Hay_Wain_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/John_Constable_-_The_Hay_Wain_%281821%29.jpg/1280px-John_Constable_-_The_Hay_Wain_%281821%29.jpg",
       "title": "El carro de heno",
       "year": 1821,
       "description": "Carro atravesando un vado del río Stour con un molino al fondo. Obra emblemática del paisaje inglés que Constable presentó en París y que influyó en los románticos franceses.",
@@ -20,18 +20,18 @@
     },
     {
       "id": "constable-valle-dedham",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg/1280px-John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg",
       "title": "Valle de Dedham",
       "year": 1828,
       "description": "Vista panorámica del valle natal con campos, árboles y la torre de la iglesia al fondo. Constable captura la atmósfera húmeda del Suffolk con nubes cargadas de lluvia.",
       "dimensions": {
-        "width": 122,
-        "height": 145
+        "width": 145,
+        "height": 122
       }
     },
     {
       "id": "constable-campo-maiz",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/John_Constable_-_The_Cornfield_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Constable_-_The_Cornfield.jpg",
       "title": "El campo de maíz",
       "year": 1826,
       "description": "Pastor con rebaño avanza por un sendero entre campos de trigo y un arroyo. Constable idealiza el campo inglés con naturalismo poético y detalle botánico.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "constable-salisbury",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg/1280px-John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg",
       "title": "Catedral de Salisbury desde los prados",
       "year": 1831,
       "description": "La catedral gótica surge tras un prado mojado bajo un arcoíris tormentoso. Constable combina topografía precisa y drama romántico del cielo.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "constable-wivenhoe",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg/1920px-John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg",
       "title": "Parque de Wivenhoe, Essex",
       "year": 1816,
       "description": "Lago, árboles y figuras dispersas en un paisaje veraniego apacible. Constable observa la luz campestre con naturalismo poético.",
@@ -64,7 +64,7 @@
     },
     {
       "id": "constable-hadleigh",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg/1280px-John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg",
       "title": "Castillo de Hadleigh",
       "year": 1829,
       "description": "Ruinas medievales sobre acantilados frente a un cielo tormentoso. Constable une topografía precisa y drama romántico del clima inglés.",
@@ -74,19 +74,8 @@
       }
     },
     {
-      "id": "constable-dedham-vale",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Constable_-_Dedham_Vale%2C_1802%2C_124-1888.jpg",
-      "title": "Valle de Dedham",
-      "year": 1802,
-      "description": "Panorama del valle natal con campos, árboles y la torre de la iglesia al fondo. Obra temprana que funda su poética del Suffolk.",
-      "dimensions": {
-        "width": 34,
-        "height": 44
-      }
-    },
-    {
       "id": "constable-paisaje-ingles",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/John_Constable_-_English_Landscape_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/John_Constable_-_English_Landscape_-_Google_Art_Project.jpg/1280px-John_Constable_-_English_Landscape_-_Google_Art_Project.jpg",
       "title": "Paisaje inglés",
       "year": 1809,
       "description": "Escena rural con camino, árboles y cielo cambiante en tonos verdes y grises. Constable captura la atmósfera húmeda del campo británico.",

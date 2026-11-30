@@ -9,57 +9,57 @@
   "paintings": [
     {
       "id": "tiepolo-rosario",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Giovanni_Battista_Tiepolo_-_The_Institution_of_the_Rosary_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Giovanni_Battista_Tiepolo_-_The_Institution_of_the_Rosary_-_WGA22275.jpg",
       "title": "La institución del Rosario",
       "year": 1739,
       "description": "La Virgen entrega el rosario a santo Domingo entre nubes de ángeles. Tiepolo despliega su frescura cromática y composiciones abiertas al cielo.",
       "dimensions": {
-        "width": 520,
-        "height": 450
+        "width": 359.1,
+        "height": 520
       }
     },
     {
       "id": "tiepolo-moises",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Giovanni_Battista_Tiepolo_-_The_Finding_of_Moses_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Giovanni_Battista_Tiepolo_011.jpg/1280px-Giovanni_Battista_Tiepolo_011.jpg",
       "title": "El hallazgo de Moisés",
       "year": 1740,
       "description": "La hija del faraón descubre al infante en la cesta entre el Nilo y la arquitectura clásica. Tiepolo narra el episodio con elegancia teatral y color veneciano.",
       "dimensions": {
-        "width": 135,
-        "height": 120
+        "width": 342,
+        "height": 202
       }
     },
     {
       "id": "tiepolo-banquete-cleopatra",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Giovanni_Battista_Tiepolo_-_The_Banquet_of_Cleopatra_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg/1920px-Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg",
       "title": "El banquete de Cleopatra",
       "year": 1744,
       "description": "Cleopatra disuelve una perla en vinagre ante Antonio. Escena de opulencia orientalisante pintada con pincelada ligera y humor narrativo.",
       "dimensions": {
-        "width": 250,
-        "height": 300
+        "width": 69,
+        "height": 50.5
       }
     },
     {
       "id": "tiepolo-apolo-dafne",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Giovanni_Battista_Tiepolo_-_Apollo_and_Daphne_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Giovanni_Battista_Tiepolo_-_Apollo_and_Daphne_-_WGA22293.jpg",
       "title": "Apolo y Dafne",
       "year": 1755,
       "description": "Apolo persigue a la ninfa que comienza su transformación en laurel. Tiepolo captura el instante del mito con arabescos de color y figuras etéreas.",
       "dimensions": {
-        "width": 96,
-        "height": 79
+        "width": 79,
+        "height": 96
       }
     },
     {
       "id": "tiepolo-inmaculada",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Giovanni_Battista_Tiepolo_-_The_Immaculate_Conception_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg/1920px-The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg",
       "title": "La Inmaculada Concepción",
       "year": 1767,
       "description": "María se eleva entre nubes y símbolos marianos en un cielo de azul pálido. Obra tardía de devoción luminosa y movimiento ascendente.",
       "dimensions": {
-        "width": 400,
-        "height": 200
+        "width": 155,
+        "height": 281
       }
     }
   ]

@@ -16,7 +16,7 @@
         "width": 322,
         "height": 340
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg/1920px-The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg"
     },
     {
       "id": "caravaggio-david-goliat",
@@ -27,7 +27,7 @@
         "width": 101,
         "height": 125
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg/1280px-David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg"
     },
     {
       "id": "caravaggio-baco",
@@ -38,44 +38,44 @@
         "width": 85,
         "height": 95
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Bacchus-Caravaggio_(1598).jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bacchus-Caravaggio_%281598%29.jpg/1280px-Bacchus-Caravaggio_%281598%29.jpg"
     },
     {
       "id": "caravaggio-judith-holofernes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg/1280px-Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg",
       "title": "Judith decapitando a Holofernes",
       "year": 1599,
       "description": "Judith y su criada decapitan al general dormido con una crudeza que escandalizó a Roma. Caravaggio convierte el episodio bíblico en teatro de violencia y claroscuro extremo.",
       "dimensions": {
-        "width": 145,
-        "height": 195
+        "width": 195,
+        "height": 145
       }
     },
     {
       "id": "caravaggio-narciso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Narcissus-Caravaggio_%281594-96%29_edited.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Narcissus-Caravaggio_%281594-96%29_edited.jpg/1280px-Narcissus-Caravaggio_%281594-96%29_edited.jpg",
       "title": "Narciso",
       "year": 1597,
       "description": "El joven contempla su reflejo en el agua en una composición circular casi perfecta. Caravaggio fusiona mitología clásica y naturalismo obsesivo en una meditación sobre la vanidad.",
       "dimensions": {
-        "width": 114,
-        "height": 92
+        "width": 92,
+        "height": 114
       }
     },
     {
       "id": "caravaggio-cena-emmaus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg/1280px-1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg",
       "title": "La cena de Emaús",
       "year": 1601,
       "description": "Cristo revelado entre dos discípulos en el instante del reconocimiento. Gestos teatrales y frutas precarias sobre la mesa condensan la fe barroca en una escena de taverna.",
       "dimensions": {
-        "width": 141,
-        "height": 196
+        "width": 196,
+        "height": 141
       }
     },
     {
       "id": "caravaggio-martirio-mateo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg/1920px-Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg",
       "title": "El martirio de san Mateo",
       "year": 1600,
       "description": "El apóstol cae bajo la espada del asesino en una iglesia llena de testigos. Caravaggio dramatiza la violencia sagrada con teatralidad y luz que cae desde lo alto.",
@@ -86,13 +86,13 @@
     },
     {
       "id": "caravaggio-conversione-saulo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg/1280px-The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg",
       "title": "La conversión de san Pablo",
       "year": 1601,
       "description": "Saulo cae de su caballo bajo un rayo divino mientras un criado observa. Caravaggio reduce el milagro a un cuerpo pesado en el suelo y una luz sobrenatural.",
       "dimensions": {
-        "width": 230,
-        "height": 175
+        "width": 175,
+        "height": 230
       }
     }
   ]

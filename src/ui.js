@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { formatPaintingDimensions } from './paintings.js';
 
-const MAX_VIEW_DISTANCE = 4.0;
+const MAX_VIEW_DISTANCE = 8.5;
 const FOCUS_INTERVAL_MS = 120;
 
 export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}) {
@@ -193,8 +193,8 @@ export function createTransitionOverlay() {
   return { show, setProgress, hide };
 }
 
-const FRAME_EMISSIVE_BASE = 0.08;
-const FRAME_EMISSIVE_FOCUS = 0.45;
+const FRAME_EMISSIVE_BASE = 0.04;
+const FRAME_EMISSIVE_FOCUS = 0.32;
 
 export function createFocusTracker({ camera, getInteractables, overlay }) {
   const raycaster = new THREE.Raycaster();

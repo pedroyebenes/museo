@@ -1,28 +1,45 @@
 #!/usr/bin/env node
 /**
- * check-urls.mjs — HEAD-check every painting URL in the catalog.
+ * check-urls.mjs — Verify catalog image URLs, Wikimedia MD5/redirects/thumbs, CORS, file size, and aspect ratio.
  *
  * Usage:
- *   node scripts/check-urls.mjs                     # check all authors
- *   node scripts/check-urls.mjs van-gogh            # check one author by id
- *   node scripts/check-urls.mjs --concurrency 3     # parallel requests (default: 2)
- *   node scripts/check-urls.mjs --json [path]       # write a machine-readable report
- *                                                   # (default: scripts/data/url-report.json)
+ *   node scripts/check-urls.mjs                        # API batch check all + HEAD sample (15)
+ *   node scripts/check-urls.mjs van-gogh               # check one author (with HEAD on all its URLs)
+ *   node scripts/check-urls.mjs --head-all             # HEAD check every URL in catalog
+ *   node scripts/check-urls.mjs --json [path]          # write machine-readable report
  *   node scripts/check-urls.mjs --authors-from r.json  # re-check only authors broken in r.json
  *
- * Exits 0 if all URLs are reachable, 1 if any fail.
+ * Exits 0 if all URLs pass, 1 if any fail.
  */
-import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
+import crypto from 'node:crypto';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const authorsDir = path.join(root, 'public', 'catalog', 'authors');
 
-const args = process.argv.slice(2);
+const USER_AGENT = 'MuseoVirtual/1.0 (https://github.com/pedroyebenes/museo)';
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_ASPECT_LOG_DIFF = 0.22;
+const STANDARD_THUMB_MAX_W = 1920;
+const RETRY_DELAYS_MS = [0, 2000, 5000, 12000];
+const HEAD_CONCURRENCY = 2;
+const HEAD_GAP_MS = 250;
 
-// Flags that consume a value; collect them so their values aren't mistaken for author ids.
+const WIKI_API_BASES = {
+  commons: 'https://commons.wikimedia.org/w/api.php',
+  en: 'https://en.wikipedia.org/w/api.php',
+  ru: 'https://ru.wikipedia.org/w/api.php',
+  es: 'https://es.wikipedia.org/w/api.php',
+  fr: 'https://fr.wikipedia.org/w/api.php',
+  de: 'https://de.wikipedia.org/w/api.php',
+  it: 'https://it.wikipedia.org/w/api.php',
+};
+
+const args = process.argv.slice(2);
 const consumed = new Set();
+
 function readFlag(name) {
   const i = args.indexOf(name);
   if (i === -1) return undefined;
@@ -32,51 +49,186 @@ function readFlag(name) {
     consumed.add(i + 1);
     return value;
   }
-  return ''; // present without a value
+  return '';
 }
 
-const concurrencyValue = readFlag('--concurrency');
-const CONCURRENCY = concurrencyValue ? parseInt(concurrencyValue, 10) : 2;
-
+const headAllFlag = args.includes('--head-all');
 const jsonValue = readFlag('--json');
-const JSON_PATH = jsonValue === undefined
-  ? null
-  : path.resolve(root, jsonValue || 'scripts/data/url-report.json');
+const JSON_PATH =
+  jsonValue === undefined
+    ? null
+    : path.resolve(root, jsonValue || 'scripts/data/url-report.json');
 
 const authorsFromValue = readFlag('--authors-from');
+readFlag('--concurrency');
 
 const authorFilter = args.filter(
   (a, i) => !consumed.has(i) && !a.startsWith('--') && !/^\d+$/.test(a),
 );
 
-const RETRY_DELAYS = [0, 3000, 8000, 15000];
-const BETWEEN_REQUESTS_MS = 1200;
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
 
-async function headUrl(url) {
-  for (let attempt = 0; attempt < RETRY_DELAYS.length; attempt++) {
-    if (RETRY_DELAYS[attempt]) await sleep(RETRY_DELAYS[attempt]);
+async function fetchJsonWithRetry(url) {
+  for (let attempt = 0; attempt < RETRY_DELAYS_MS.length; attempt++) {
+    if (RETRY_DELAYS_MS[attempt]) await sleep(RETRY_DELAYS_MS[attempt]);
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': USER_AGENT },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (res.status === 429) {
+        const ra = Number(res.headers.get('retry-after') || '0');
+        if (ra > 0) await sleep(Math.min(20000, (ra + 1) * 1000));
+        continue;
+      }
+      if (res.status >= 500) continue;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      if (attempt === RETRY_DELAYS_MS.length - 1) throw err;
+    }
+  }
+  throw new Error('Wikimedia API rate-limited');
+}
+
+async function headCheck(url) {
+  for (let attempt = 0; attempt < RETRY_DELAYS_MS.length; attempt++) {
+    if (RETRY_DELAYS_MS[attempt]) await sleep(RETRY_DELAYS_MS[attempt]);
     try {
       const res = await fetch(url, {
         method: 'HEAD',
         redirect: 'follow',
+        headers: {
+          'User-Agent': USER_AGENT,
+          Origin: 'https://example.com',
+        },
         signal: AbortSignal.timeout(15000),
       });
-      if (res.status === 429) continue;
+      if (res.status === 429) {
+        const ra = Number(res.headers.get('retry-after') || '12');
+        await sleep(Math.min(20000, (ra + 1) * 1000));
+        continue;
+      }
+      if (res.status >= 500) continue;
       const type = res.headers.get('content-type') || '';
+      const acao = res.headers.get('access-control-allow-origin') || '';
+      const contentLength = Number(res.headers.get('content-length') || '0');
       return {
         ok: res.ok && type.startsWith('image/'),
         status: res.status,
         type,
+        acao,
+        contentLength: Number.isFinite(contentLength) ? contentLength : 0,
       };
     } catch (err) {
-      if (attempt === RETRY_DELAYS.length - 1) return { ok: false, status: 0, type: err.message };
+      if (attempt === RETRY_DELAYS_MS.length - 1) {
+        return { ok: false, status: 0, type: err.message, acao: '', contentLength: 0 };
+      }
     }
   }
-  return { ok: false, status: 429, type: 'rate-limited' };
+  return { ok: false, status: 429, type: 'rate-limited', acao: '', contentLength: 0 };
 }
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
+function normalizeWikiThumbUrl(rawUrl) {
+  if (!rawUrl) return null;
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname === 'thumb.wikimedia.org') {
+      u.hostname = 'upload.wikimedia.org';
+    }
+    u.search = '';
+    u.hash = '';
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+function parseWikimediaUrl(rawUrl) {
+  let u;
+  try {
+    u = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' || u.hostname !== 'upload.wikimedia.org') {
+    return null;
+  }
+  const m = u.pathname.match(
+    /^\/wikipedia\/([^/]+)\/(?:thumb\/)?([0-9a-f])\/([0-9a-f]{2})\/([^/]+)(?:\/([^/]+))?$/,
+  );
+  if (!m) return null;
+  const [, wiki, h1, h2, encName, thumbFile] = m;
+  let file;
+  try {
+    file = decodeURIComponent(encName);
+  } catch {
+    file = encName;
+  }
+  const isThumb = u.pathname.includes('/thumb/');
+  let thumbWidth = null;
+  if (isThumb && thumbFile) {
+    const wm = thumbFile.match(/^(\d+)px-/);
+    if (wm) thumbWidth = Number(wm[1]);
+  }
+  const md5 = crypto.createHash('md5').update(file).digest('hex');
+  const md5Ok = md5[0] === h1 && md5.slice(0, 2) === h2;
+  return {
+    wiki,
+    h1,
+    h2,
+    file,
+    isThumb,
+    thumbWidth,
+    md5Ok,
+    expectedHash: `${md5[0]}/${md5.slice(0, 2)}`,
+  };
+}
+
+async function queryWikiBatch(wiki, files, iiurlwidth = null) {
+  const apiBase = WIKI_API_BASES[wiki];
+  const map = new Map();
+  if (!apiBase || !files.length) return map;
+
+  const uniqueFiles = [...new Set(files)];
+  for (let i = 0; i < uniqueFiles.length; i += 50) {
+    const batch = uniqueFiles.slice(i, i + 50);
+    const params = new URLSearchParams({
+      action: 'query',
+      titles: batch.map((f) => `File:${f}`).join('|'),
+      prop: 'imageinfo',
+      iiprop: 'url|size|mime',
+      redirects: '1',
+      format: 'json',
+      formatversion: '2',
+    });
+    if (iiurlwidth) params.set('iiurlwidth', String(iiurlwidth));
+    const json = await fetchJsonWithRetry(`${apiBase}?${params}`);
+    const normMap = new Map(
+      (json.query?.normalized || []).map((n) => [n.from, n.to]),
+    );
+    const redirMap = new Map(
+      (json.query?.redirects || []).map((r) => [r.from, r.to]),
+    );
+    const pagesByTitle = new Map(
+      (json.query?.pages || []).map((pg) => [pg.title, pg]),
+    );
+
+    for (const f of batch) {
+      let title = `File:${f}`;
+      if (normMap.has(title)) title = normMap.get(title);
+      let redirected = false;
+      if (redirMap.has(title)) {
+        title = redirMap.get(title);
+        redirected = true;
+      }
+      const page = pagesByTitle.get(title);
+      map.set(f, { page, redirected });
+    }
+  }
+  return map;
 }
 
 async function authorsFromReport(reportPath) {
@@ -85,7 +237,7 @@ async function authorsFromReport(reportPath) {
 }
 
 async function loadPaintings() {
-  const files = (await readdir(authorsDir)).filter((f) => f.endsWith('.json'));
+  const files = (await readdir(authorsDir)).filter((f) => f.endsWith('.json')).sort();
   const fromReport = authorsFromValue ? await authorsFromReport(authorsFromValue) : null;
   const paintings = [];
   for (const file of files) {
@@ -100,78 +252,313 @@ async function loadPaintings() {
   return paintings;
 }
 
+async function runPoolPaced(tasks, concurrency, gapMs) {
+  const results = new Array(tasks.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < tasks.length) {
+      const current = idx++;
+      results[current] = await tasks[current]();
+      if (gapMs > 0 && idx < tasks.length) await sleep(gapMs);
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, Math.max(1, tasks.length)) }, worker),
+  );
+  return results;
+}
+
 async function writeReport(reportPath, totalChecked, broken) {
   await mkdir(path.dirname(reportPath), { recursive: true });
   const report = {
     generated: new Date().toISOString(),
     totalChecked,
     brokenCount: broken.length,
-    broken: broken.map(({ authorId, paintingId, title, url, status }) => ({
-      authorId,
-      paintingId,
-      title,
-      url,
-      status,
-    })),
+    broken,
   };
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`\nReport written to ${path.relative(root, reportPath)}`);
 }
 
-async function runPool(tasks, concurrency) {
-  const results = [];
-  let i = 0;
-
-  async function worker() {
-    while (i < tasks.length) {
-      const idx = i++;
-      results[idx] = await tasks[idx]();
-      await sleep(BETWEEN_REQUESTS_MS);
-    }
+function checkAspectRatio(painting, imgWidth, imgHeight) {
+  const w = painting.dimensions?.width;
+  const h = painting.dimensions?.height;
+  if (!(w > 0 && h > 0 && imgWidth > 0 && imgHeight > 0)) {
+    return 'Dimensiones faltantes o inválidas';
   }
+  const imgRatio = imgWidth / imgHeight;
+  const dimRatio = w / h;
+  const swappedRatio = h / w;
+  const logDiff = Math.abs(Math.log(imgRatio / dimRatio));
+  const swappedDiff = Math.abs(Math.log(imgRatio / swappedRatio));
+  const orientOpposite =
+    (imgRatio > 1.06 && dimRatio < 0.94) ||
+    (imgRatio < 0.94 && dimRatio > 1.06);
 
-  await Promise.all(Array.from({ length: concurrency }, worker));
-  return results;
+  if (orientOpposite && swappedDiff < logDiff * 0.6) {
+    return `Dimensiones invertidas (${w}×${h} cm vs imagen ${imgWidth}×${imgHeight} px)`;
+  }
+  if (logDiff > MAX_ASPECT_LOG_DIFF) {
+    return `Proporción distorsionada (${w}×${h} cm [r=${dimRatio.toFixed(2)}] vs imagen ${imgWidth}×${imgHeight} px [r=${imgRatio.toFixed(2)}])`;
+  }
+  return null;
+}
+
+function pickHeadSample(validEntries, maxSamples = 15) {
+  const buckets = new Map();
+  for (const e of validEntries) {
+    const key = e.parsed.isThumb
+      ? `${e.parsed.wiki}:thumb:${e.parsed.thumbWidth || 'other'}`
+      : `${e.parsed.wiki}:orig`;
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(e);
+  }
+  const selected = [];
+  const used = new Set();
+  while (selected.length < maxSamples && used.size < validEntries.length) {
+    let added = false;
+    for (const list of buckets.values()) {
+      if (selected.length >= maxSamples) break;
+      const idx = Math.floor((list.length * (selected.length % 5)) / 5);
+      const item = list.find((it) => !used.has(it)) || list[idx];
+      if (item && !used.has(item)) {
+        used.add(item);
+        selected.push(item);
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return selected;
 }
 
 async function main() {
   const paintings = await loadPaintings();
   if (!paintings.length) {
-    console.error('No paintings found (check --author filter or catalog path).');
+    console.error('No paintings found (check author filter or catalog path).');
     process.exit(1);
   }
 
-  console.log(`Checking ${paintings.length} URLs (concurrency: ${CONCURRENCY})…\n`);
+  console.log(`Checking ${paintings.length} paintings via Wikimedia API…\n`);
 
-  let checked = 0;
-  const broken = [];
-
-  const tasks = paintings.map((p) => async () => {
-    const result = await headUrl(p.url);
-    checked++;
-    const pct = ((checked / paintings.length) * 100).toFixed(0);
-    if (result.ok) {
-      process.stdout.write(`\r[${pct}%] ${checked}/${paintings.length} checked…`);
-    } else {
-      process.stdout.write('\n');
-      console.error(`  FAIL [${result.status}] ${p.authorId} / ${p.id} — ${p.url}`);
-      broken.push({ authorId: p.authorId, authorName: p.authorName, paintingId: p.id, title: p.title, url: p.url, status: result.status });
+  // Group queries by (wiki, thumbWidth || 0) so we can verify official thumburls in batches of 50
+  const batchGroups = new Map();
+  const parsedList = paintings.map((p) => {
+    const parsed = parseWikimediaUrl(p.url);
+    if (parsed && WIKI_API_BASES[parsed.wiki]) {
+      const widthKey = parsed.isThumb && parsed.thumbWidth ? parsed.thumbWidth : 0;
+      const gKey = `${parsed.wiki}|${widthKey}`;
+      if (!batchGroups.has(gKey)) {
+        batchGroups.set(gKey, { wiki: parsed.wiki, width: widthKey, files: [] });
+      }
+      batchGroups.get(gKey).files.push(parsed.file);
     }
-    return result;
+    return { painting: p, parsed };
   });
 
-  await runPool(tasks, CONCURRENCY);
+  const groupResults = new Map();
+  for (const [gKey, grp] of batchGroups) {
+    groupResults.set(
+      gKey,
+      await queryWikiBatch(grp.wiki, grp.files, grp.width || null),
+    );
+  }
 
-  process.stdout.write('\n\n');
-  console.log(`Done. ${checked - broken.length}/${checked} OK, ${broken.length} broken.`);
+  const broken = [];
+  const validEntries = [];
+  const urlSeen = new Map();
 
-  if (JSON_PATH) await writeReport(JSON_PATH, checked, broken);
+  for (const entry of parsedList) {
+    const { painting: p, parsed } = entry;
 
-  if (broken.length) {
-    console.log('\nBroken URLs:');
-    for (const b of broken) {
-      console.log(`  [${b.status}] ${b.authorName} / "${b.title}"`);
-      console.log(`         ${b.url}`);
+    if (urlSeen.has(p.url)) {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 'DUP',
+        reason: `URL duplicada con ${urlSeen.get(p.url)}`,
+      });
+      continue;
+    }
+    urlSeen.set(p.url, p.id);
+
+    if (!parsed) {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 'HOST',
+        reason: 'URL no pertenece a upload.wikimedia.org/wikipedia/<wiki>/...',
+      });
+      continue;
+    }
+
+    if (!parsed.md5Ok) {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 'MD5',
+        reason: `Hash MD5 incorrecto (${parsed.h1}/${parsed.h2}, esperado ${parsed.expectedHash})`,
+      });
+      continue;
+    }
+
+    const widthKey = parsed.isThumb && parsed.thumbWidth ? parsed.thumbWidth : 0;
+    const gKey = `${parsed.wiki}|${widthKey}`;
+    const infoObj = groupResults.get(gKey)?.get(parsed.file);
+    const pg = infoObj?.page;
+    const ii = pg?.imageinfo?.[0];
+
+    if (!pg || pg.missing || !ii) {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 404,
+        reason: 'Archivo inexistente en Wikimedia',
+      });
+      continue;
+    }
+
+    if (infoObj.redirected) {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 404,
+        reason: `Nombre de archivo redirigido en Wikimedia (${pg.title})`,
+      });
+      continue;
+    }
+
+    if (ii.mime !== 'image/jpeg' && ii.mime !== 'image/png') {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 'MIME',
+        reason: `MIME inválido: ${ii.mime}`,
+      });
+      continue;
+    }
+
+    if (parsed.isThumb) {
+      if (!parsed.thumbWidth || parsed.thumbWidth > STANDARD_THUMB_MAX_W) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.url,
+          status: 'THUMB',
+          reason: `Ancho de thumbnail inválido o > ${STANDARD_THUMB_MAX_W} px`,
+        });
+        continue;
+      }
+      const expectedThumb = normalizeWikiThumbUrl(ii.thumburl);
+      if (!expectedThumb || expectedThumb !== p.url) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.url,
+          status: 'THUMB',
+          reason: `URL de thumbnail no coincide con thumburl oficial (${expectedThumb || 'null'})`,
+        });
+        continue;
+      }
+    } else if (ii.size > MAX_FILE_BYTES) {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 'SIZE',
+        reason: `Archivo original demasiado grande (${(ii.size / 1048576).toFixed(1)} MB > 5 MB)`,
+      });
+      continue;
+    }
+
+    const aspectIssue = checkAspectRatio(p, ii.width, ii.height);
+    if (aspectIssue) {
+      broken.push({
+        authorId: p.authorId,
+        paintingId: p.id,
+        title: p.title,
+        url: p.url,
+        status: 'DIMS',
+        reason: aspectIssue,
+      });
+      continue;
+    }
+
+    validEntries.push({ p, parsed, ii });
+  }
+
+  const headTargets =
+    authorFilter.length > 0 || headAllFlag
+      ? validEntries
+      : pickHeadSample(validEntries, 15);
+
+  if (headTargets.length > 0) {
+    const modeLabel =
+      authorFilter.length > 0 || headAllFlag ? 'all filtered URLs' : '15-URL representative sample';
+    console.log(
+      `Running HEAD + CORS checks on ${headTargets.length} URLs (${modeLabel}, concurrency: ${HEAD_CONCURRENCY}, gap: ${HEAD_GAP_MS}ms)…`,
+    );
+    const tasks = headTargets.map(({ p }) => async () => {
+      const head = await headCheck(p.url);
+      if (!head.ok) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.url,
+          status: head.status,
+          reason: `HEAD falló (${head.status} ${head.type})`,
+        });
+      } else if (!head.acao) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.url,
+          status: 'CORS',
+          reason: 'Falta cabecera Access-Control-Allow-Origin',
+        });
+      } else if (head.contentLength > MAX_FILE_BYTES) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.url,
+          status: 'SIZE',
+          reason: `Archivo excede 5 MB (${(head.contentLength / 1048576).toFixed(1)} MB)`,
+        });
+      }
+    });
+    await runPoolPaced(tasks, HEAD_CONCURRENCY, HEAD_GAP_MS);
+  }
+
+  const okCount = paintings.length - broken.length;
+  console.log(`\nDone. ${okCount}/${paintings.length} OK, ${broken.length} issues.`);
+
+  if (JSON_PATH) await writeReport(JSON_PATH, paintings.length, broken);
+
+  if (broken.length > 0) {
+    console.log('\nIssues found (first 50):');
+    for (const b of broken.slice(0, 50)) {
+      console.log(`  [${b.status}] ${b.authorId} / ${b.paintingId} — ${b.reason}`);
+    }
+    if (broken.length > 50) {
+      console.log(`  … and ${broken.length - 50} more.`);
     }
     process.exit(1);
   }

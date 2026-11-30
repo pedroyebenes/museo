@@ -2,19 +2,17 @@ import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
 import { buildRoomShell } from './wallBuilder.js';
 import { getAuthorRoomMaterials } from './materials.js';
+import { createMuseumBench, createWallTrackLighting } from './museumProps.js';
 import {
   getPaintingLayoutExtents,
   computePaintingCenterY,
   PAINTING_LAYOUT,
 } from './paintings.js';
 
-const MIN_HEIGHT = 4;
-const MIN_SIDE = 6;
+const MIN_HEIGHT = 4.4;
+const MIN_SIDE = 6.8;
 const DEFAULT_PAINTING_Y = 1.6;
-const PAINTING_VIEW_DISTANCE = 2.0;
 
-// Builds an author room: paintings on N/E/W walls, one door on the S wall
-// that leads back to the hub. Returns slots/segments/triggers/spawn.
 export function buildAuthorRoom(scene, config) {
   const {
     author,
@@ -28,10 +26,7 @@ export function buildAuthorRoom(scene, config) {
 
   const walls = partitionPaintings(paintings);
 
-  const width = Math.max(
-    MIN_SIDE,
-    wallSpanNeeded(walls.N),
-  );
+  const width = Math.max(MIN_SIDE, wallSpanNeeded(walls.N));
   const depth = Math.max(
     MIN_SIDE,
     wallSpanNeeded(walls.W),
@@ -45,12 +40,14 @@ export function buildAuthorRoom(scene, config) {
     ? { kind: 'category', categoryId }
     : { kind: 'hub' };
 
+  const materials = getAuthorRoomMaterials(author, categoryId);
+
   const { segments, triggers, doorInteractables } = buildRoomShell(group, {
     width,
     depth,
     height,
-    materials: getAuthorRoomMaterials(author),
-    domeCeiling: true,
+    materials,
+    skylightCeiling: true,
     walls: [
       { side: 'N', doors: [] },
       { side: 'E', doors: [] },
@@ -60,11 +57,9 @@ export function buildAuthorRoom(scene, config) {
         doors: [
           {
             position: 0,
-            label: categoryId ? categoryLabel : 'Hall principal',
+            label: categoryId ? categoryLabel : 'Gran Atrio',
             arrow: '←',
             signShape: 'return',
-            textColor: '#9ee7ff',
-            borderColor: '#4fb6d8',
             destination: exitDestination,
             doorInfo: exitDoorInfo,
           },
@@ -74,54 +69,98 @@ export function buildAuthorRoom(scene, config) {
   });
 
   const slots = [];
+  const slotsBySide = { N: [], E: [], W: [] };
+
   if (walls.N.length > 0) {
-    layoutSlots(slots, {
+    layoutSlots(slots, slotsBySide.N, {
       paintings: walls.N,
-      wallLength: width,
       fixedAxis: 'z',
-      fixedValue: -depth / 2 + 0.05,
+      fixedValue: -depth / 2 + 0.06,
       normal: new THREE.Vector3(0, 0, 1),
       rotY: 0,
     });
+    createWallTrackLighting(group, {
+      axis: 'x',
+      fixed: -depth / 2,
+      normalIn: new THREE.Vector3(0, 0, 1),
+      length: width,
+      height,
+      slots: slotsBySide.N,
+      materials,
+    });
   }
+
   if (walls.E.length > 0) {
-    layoutSlots(slots, {
+    layoutSlots(slots, slotsBySide.E, {
       paintings: walls.E,
-      wallLength: depth,
       fixedAxis: 'x',
-      fixedValue: width / 2 - 0.05,
+      fixedValue: width / 2 - 0.06,
       normal: new THREE.Vector3(-1, 0, 0),
       rotY: -Math.PI / 2,
     });
+    createWallTrackLighting(group, {
+      axis: 'z',
+      fixed: width / 2,
+      normalIn: new THREE.Vector3(-1, 0, 0),
+      length: depth,
+      height,
+      slots: slotsBySide.E,
+      materials,
+    });
   }
+
   if (walls.W.length > 0) {
-    layoutSlots(slots, {
+    layoutSlots(slots, slotsBySide.W, {
       paintings: walls.W,
-      wallLength: depth,
       fixedAxis: 'x',
-      fixedValue: -width / 2 + 0.05,
+      fixedValue: -width / 2 + 0.06,
       normal: new THREE.Vector3(1, 0, 0),
       rotY: Math.PI / 2,
     });
+    createWallTrackLighting(group, {
+      axis: 'z',
+      fixed: -width / 2,
+      normalIn: new THREE.Vector3(1, 0, 0),
+      length: depth,
+      height,
+      slots: slotsBySide.W,
+      materials,
+    });
   }
-  addAuthorPlaque(group, author, depth);
-  if (bio) addAuthorBioPlaque(group, author, bio, depth);
-  addRoomLights(group, width, depth, height);
+
+  if (bio) {
+    addAuthorBioPlaque(group, author, bio, width, depth, materials);
+  }
+
+  const hasBench = width >= 7.2 && depth >= 7.2;
+  if (hasBench) {
+    const bench = createMuseumBench({
+      length: 2.2,
+      depth: 0.72,
+      materials,
+      x: 0,
+      z: 0,
+      rotationY: 0,
+    });
+    group.add(bench.group);
+    segments.push(...bench.colliderSegments);
+  }
 
   scene.add(group);
 
-  const spawnZ = depth / 2 - Math.min(2.8, depth * 0.22);
+  const spawnZ = depth / 2 - Math.min(2.8, depth * 0.24);
   const defaultSpawn = {
     position: new THREE.Vector3(0, DEFAULT_PAINTING_Y, spawnZ),
     yaw: 0,
   };
+
   return {
     group,
     slots,
     segments,
     triggers,
     doorInteractables,
-    dimensions: { width, depth, height },
+    dimensions: { width, depth, height: height + 0.6 },
     author,
     authorId,
     categoryId,
@@ -130,21 +169,40 @@ export function buildAuthorRoom(scene, config) {
       fromCategory: defaultSpawn,
       fromHub: defaultSpawn,
       initial: defaultSpawn,
-      ...buildPaintingSpawns(slots, paintings),
+      ...buildPaintingSpawns(slots, paintings, width, depth, hasBench),
     },
   };
 }
 
-function buildPaintingSpawns(slots, paintings) {
+function buildPaintingSpawns(slots, paintings, roomWidth, roomDepth, hasBench) {
   const spawns = {};
+  const maxX = roomWidth / 2 - 0.85;
+  const maxZ = roomDepth / 2 - 0.85;
+
   for (let i = 0; i < paintings.length; i++) {
     const slot = slots[i];
     if (!slot) continue;
+    const dims = paintings[i].dimensions;
+    const maxSpanM = dims ? Math.max(dims.width, dims.height) * 0.01 : 2.0;
+    const viewDist = Math.max(2.0, Math.min(6.0, maxSpanM * 1.15));
+
     const pos = slot.position
       .clone()
-      .add(slot.normal.clone().multiplyScalar(PAINTING_VIEW_DISTANCE));
+      .add(slot.normal.clone().multiplyScalar(viewDist));
     pos.y = DEFAULT_PAINTING_Y;
-    const yaw = Math.atan2(-slot.normal.x, -slot.normal.z);
+    pos.x = Math.max(-maxX, Math.min(maxX, pos.x));
+    pos.z = Math.max(-maxZ, Math.min(maxZ, pos.z));
+
+    // Keep spawn out of central bench footprint if present
+    if (hasBench && Math.abs(pos.x) < 1.5 && Math.abs(pos.z) < 0.82) {
+      if (Math.abs(slot.normal.z) > 0.5) {
+        pos.z = -0.92;
+      } else {
+        pos.x = Math.sign(pos.x || -slot.normal.x) * 1.56;
+      }
+    }
+
+    const yaw = Math.atan2(slot.normal.x, slot.normal.z);
     spawns[`atPainting:${paintings[i].id}`] = { position: pos, yaw };
   }
   return spawns;
@@ -228,8 +286,8 @@ function roomHeightNeeded(paintings) {
   return maxTop;
 }
 
-function layoutSlots(slots, opts) {
-  const { paintings, wallLength, fixedAxis, fixedValue, normal, rotY } = opts;
+function layoutSlots(slots, sideList, opts) {
+  const { paintings, fixedAxis, fixedValue, normal, rotY } = opts;
   const { paintingGap } = PAINTING_LAYOUT;
 
   const sizes = paintings.map((entry) => {
@@ -250,116 +308,91 @@ function layoutSlots(slots, opts) {
       fixedAxis === 'x'
         ? new THREE.Vector3(fixedValue, y, along)
         : new THREE.Vector3(along, y, fixedValue);
-    slots[index] = { position, normal: normal.clone(), rotationY: rotY };
+    const slot = { position, normal: normal.clone(), rotationY: rotY };
+    slots[index] = slot;
+    sideList.push(slot);
     along += w / 2 + paintingGap;
   }
 }
 
-function addAuthorPlaque(group, author, depth) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 192;
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#c7a060';
-  ctx.font = 'italic 600 110px Georgia, "Times New Roman", serif';
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'center';
-  ctx.fillText(author, canvas.width / 2, canvas.height / 2);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-
-  const w = 6;
-  const h = w * (canvas.height / canvas.width);
-  const mat = new THREE.MeshBasicMaterial({
-    map: tex,
-    transparent: true,
-    depthWrite: false,
-  });
-  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-  plaque.rotation.x = -Math.PI / 2;
-  plaque.position.set(0, 0.012, 0.5);
-  plaque.rotation.z = Math.PI;
-  group.add(plaque);
-}
-
-function addRoomLights(group, width, depth, height) {
-  const point = new THREE.PointLight(
-    0xfff1d8,
-    0.45,
-    Math.max(width, depth) * 1.4,
-    1.6,
-  );
-  point.position.set(0, height - 0.4, 0);
-  group.add(point);
-}
-
-function addAuthorBioPlaque(group, author, bio, depth) {
+function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   const { isMobile } = getQualityProfile();
-  const W_PX = isMobile ? 560 : 820;
-  const H_PX = isMobile ? 740 : 1080;
+  const W_PX = isMobile ? 640 : 900;
+  const H_PX = isMobile ? 480 : 680;
   const c = document.createElement('canvas');
   c.width = W_PX;
   c.height = H_PX;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = '#0c0907';
+  ctx.fillStyle = '#f8f4eb';
   ctx.fillRect(0, 0, W_PX, H_PX);
-  ctx.strokeStyle = '#c7a060';
-  ctx.lineWidth = 10;
-  ctx.strokeRect(12, 12, W_PX - 24, H_PX - 24);
+  ctx.strokeStyle = '#c9a66b';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(14, 14, W_PX - 28, H_PX - 28);
   ctx.lineWidth = 2;
-  ctx.strokeRect(34, 34, W_PX - 68, H_PX - 68);
+  ctx.strokeRect(30, 30, W_PX - 60, H_PX - 60);
 
-  let y = 100;
-  ctx.fillStyle = '#f0dca0';
-  ctx.font = 'italic 600 56px Georgia, "Times New Roman", serif';
+  let y = 66;
+  ctx.fillStyle = '#1c1814';
+  ctx.font = 'italic 600 48px Georgia, "Times New Roman", serif';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
   const title = bio.fullName || author;
-  y = drawWrappedText(ctx, title, W_PX / 2, y, W_PX - 120, 64);
+  y = drawWrappedText(ctx, title, W_PX / 2, y, W_PX - 120, 56);
 
-  ctx.fillStyle = '#c9a067';
-  ctx.font = '400 34px Georgia, serif';
-  y += 24;
+  ctx.fillStyle = '#8b6d3f';
+  ctx.font = '600 30px Georgia, serif';
+  y += 14;
   ctx.fillText(bio.years || '', W_PX / 2, y);
-  y += 50;
+  y += 42;
 
   if (bio.origin) {
-    ctx.fillStyle = '#a98a52';
-    ctx.font = 'italic 26px Georgia, serif';
-    y = drawWrappedText(ctx, bio.origin, W_PX / 2, y, W_PX - 140, 36);
-    y += 12;
+    ctx.fillStyle = '#6c5838';
+    ctx.font = 'italic 25px Georgia, serif';
+    y = drawWrappedText(ctx, bio.origin, W_PX / 2, y, W_PX - 140, 34);
+    y += 10;
   }
 
-  ctx.strokeStyle = '#c7a060';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#c9a66b';
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(180, y + 16);
-  ctx.lineTo(W_PX - 180, y + 16);
+  ctx.moveTo(180, y + 12);
+  ctx.lineTo(W_PX - 180, y + 12);
   ctx.stroke();
-  y += 48;
+  y += 38;
 
   if (bio.bio) {
-    ctx.fillStyle = '#ebe4d2';
-    ctx.font = '400 26px Georgia, serif';
+    ctx.fillStyle = '#332d25';
+    ctx.font = '400 27px Georgia, serif';
     ctx.textAlign = 'left';
-    drawWrappedText(ctx, bio.bio, 80, y, W_PX - 160, 38);
+    drawWrappedText(ctx, bio.bio, 76, y, W_PX - 152, 38);
   }
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
 
-  const w = 1.3;
+  const w = 1.32;
   const h = w * (H_PX / W_PX);
+  const plaqueY = 1.88;
+
+  // Position cleanly between the South return doorway pilaster (-1.25) and the SW corner (-roomWidth/2)
+  const leftBound = -roomWidth / 2 + 0.35 + w / 2;
+  const rightBound = -1.35 - w / 2;
+  const plaqueX = Math.max(-2.4, Math.min(rightBound, (leftBound + rightBound) / 2));
+
   const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: false });
   const plaque = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-  plaque.position.set(-1.85, h / 2 + 0.25, depth / 2 - 0.07);
+  plaque.position.set(plaqueX, plaqueY, depth / 2 - 0.065);
   plaque.rotation.y = Math.PI;
   group.add(plaque);
+
+  const frame = new THREE.Mesh(
+    new THREE.BoxGeometry(w + 0.07, h + 0.07, 0.03),
+    materials.darkBronzeMat,
+  );
+  frame.position.set(plaqueX, plaqueY, depth / 2 - 0.045);
+  group.add(frame);
 }
 
 function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {

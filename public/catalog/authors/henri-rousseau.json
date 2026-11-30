@@ -16,7 +16,7 @@
         "width": 299,
         "height": 204
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg/1920px-Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg",
       "collection": "Museum of Modern Art, Nueva York",
       "medium": "Óleo sobre lienzo",
       "movement": "Postimpresionismo / arte naíf",
@@ -25,40 +25,40 @@
     },
     {
       "id": "rousseau-guerra",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Henri_Rousseau_-_The_Tropical_Storm_with_Tiger_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Henri_Rousseau_-_Surprise%21.jpg/1280px-Henri_Rousseau_-_Surprise%21.jpg",
       "title": "Tormenta tropical con tigre",
       "year": 1891,
       "description": "Felino aterrorizado bajo la lluvia en una vegetación exótica imaginada. Primer cuadro selvático de Rousseau, pintado desde recortes y el Jardín de Plantas.",
       "dimensions": {
-        "width": 130,
-        "height": 162
+        "width": 162,
+        "height": 130
       }
     },
     {
       "id": "rousseau-leones",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Henri_Rousseau_-_The_Hungry_Lion_Throws_Itself_on_the_Antelope_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Henri_Rousseau_%E2%80%94_The_Hungry_Lion_Throws_Itself_on_the_Antelope.jpg/1280px-Henri_Rousseau_%E2%80%94_The_Hungry_Lion_Throws_Itself_on_the_Antelope.jpg",
       "title": "El león hambriento se abalanza sobre el antílope",
       "year": 1905,
       "description": "Escena de depredación en la selva con plantas gigantes y animales congelados en el instante del ataque. Rousseau inventa un mundo tropical sin salir de París.",
       "dimensions": {
-        "width": 200,
-        "height": 301
+        "width": 301.5,
+        "height": 201.5
       }
     },
     {
       "id": "rousseau-futbolistas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Henri_Rousseau_-_The_Football_Players_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Henri_Rousseau_-_The_Football_Players.jpg",
       "title": "Los futbolistas",
       "year": 1908,
       "description": "Jugadores de rugby o fútbol saltan entre árboles en un parque parisino. Rousseau pinta el deporte moderno con ingenuidad deliberada y vegetación imaginaria.",
       "dimensions": {
-        "width": 100,
-        "height": 80
+        "width": 80.3,
+        "height": 100.5
       }
     },
     {
       "id": "rousseau-autorretrato",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Henri_Rousseau_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Henri_Rousseau_-_Myself%2C_Portrait%E2%80%93Landscape.jpg/1280px-Henri_Rousseau_-_Myself%2C_Portrait%E2%80%93Landscape.jpg",
       "title": "Autorretrato",
       "year": 1890,
       "description": "El pintor con paleta y pincel ante la Torre Eiffel en construcción. Rousseau se presenta como artista autodidacta orgulloso de su lugar en la París moderna.",
@@ -69,7 +69,7 @@
     },
     {
       "id": "rouseau-gitana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Henri_Rousseau_-_The_Sleeping_Gypsy_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/La_Boh%C3%A9mienne_endormie.jpg/1280px-La_Boh%C3%A9mienne_endormie.jpg",
       "title": "La gitana dormida",
       "year": 1897,
       "description": "Mujer y laúd bajo la luna mientras un león la olfatea en un desierto irreal. Poema visual de misterio que sedujo a las vanguardias parisinas.",
@@ -80,18 +80,18 @@
     },
     {
       "id": "rouseau-nino-roca",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Henri_Rousseau_-_Boy_on_the_Rocks_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Henri_Rousseau%2C_Boy_on_the_Rocks%2C_1895-1897%2C_NGA_46538.jpg/1280px-Henri_Rousseau%2C_Boy_on_the_Rocks%2C_1895-1897%2C_NGA_46538.jpg",
       "title": "Niño sobre las rocas",
       "year": 1895,
       "description": "Infante sentado en un paisaje rocoso de frontalidad ingenua. Rousseau mezcla retrato familiar y naturaleza imaginada con tonos intensos.",
       "dimensions": {
-        "width": 100,
-        "height": 81
+        "width": 45.7,
+        "height": 55.4
       }
     },
     {
       "id": "rouseau-selva-simios",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Henri_Rousseau_-_Tropical_Forest_with_Apes_and_Snake_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Henri_Rousseau%2C_Tropical_Forest_with_Monkeys%2C_1910%2C_NGA_61253.jpg/1280px-Henri_Rousseau%2C_Tropical_Forest_with_Monkeys%2C_1910%2C_NGA_61253.jpg",
       "title": "Selva tropical con monos y serpiente",
       "year": 1910,
       "description": "Primates y reptil en vegetación densa inventada desde París. Rousseau construye la selva desde jardines botánicos y fantasía minuciosa.",
@@ -102,35 +102,24 @@
     },
     {
       "id": "rouseau-banquete-leon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Henri_Rousseau_-_The_Repast_of_the_Lion_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/The_Repast_of_the_Lion_MET_DT50.jpg/1280px-The_Repast_of_the_Lion_MET_DT50.jpg",
       "title": "El banquete del león",
       "year": 1907,
       "description": "Felino majestuoso en un paisaje exótico de hojas gigantes. Escena de calma animal que contrasta con la violencia de otros cuadros selváticos.",
       "dimensions": {
-        "width": 114,
-        "height": 160
+        "width": 160,
+        "height": 113.7
       }
     },
     {
       "id": "rouseau-boda",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Henri_Rousseau_-_The_Wedding_Party_-_Google_Art_Project.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Henri_Rousseau%2C_dit_le_Douanier_-_The_Wedding_Party_-_Google_Art_Project.jpg/1280px-Henri_Rousseau%2C_dit_le_Douanier_-_The_Wedding_Party_-_Google_Art_Project.jpg",
       "title": "La fiesta de bodas",
       "year": 1905,
       "description": "Grupo de invitados en un parque suburbano con árboles recortados. Rousseau pinta la vida burguesa con ingenuidad deliberada y color plano.",
       "dimensions": {
         "width": 114,
         "height": 163
-      }
-    },
-    {
-      "id": "rouseau-puente",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Henri_Rousseau_-_The_Bridge_at_Nanterre_-_Google_Art_Project.jpg",
-      "title": "El puente de Nanterre",
-      "year": 1876,
-      "description": "Paisaje suburbano parisino con figuras diminutas y cielo amplio. Obra temprana que anticipa su mirada frontal y distante de la periferia moderna.",
-      "dimensions": {
-        "width": 46,
-        "height": 37
       }
     }
   ]
