@@ -56,6 +56,7 @@ export function buildRoomShell(group, opts) {
   const segments = [];
   const triggers = [];
   const doorInteractables = [];
+  const doorControllers = [];
 
   for (const wallSpec of walls) {
     buildWall(
@@ -66,13 +67,23 @@ export function buildRoomShell(group, opts) {
       segments,
       triggers,
       doorInteractables,
+      doorControllers,
     );
   }
 
-  return { segments, triggers, doorInteractables };
+  return { segments, triggers, doorInteractables, doorControllers };
 }
 
-function buildWall(group, wallSpec, dims, mats, segments, triggers, doorInteractables) {
+function buildWall(
+  group,
+  wallSpec,
+  dims,
+  mats,
+  segments,
+  triggers,
+  doorInteractables,
+  doorControllers,
+) {
   const { side, doors = [] } = wallSpec;
   const { width, depth, height } = dims;
   const cfg = wallGeometry(side, width, depth);
@@ -114,7 +125,7 @@ function buildWall(group, wallSpec, dims, mats, segments, triggers, doorInteract
     addLintel(group, mats, d, axis, fixed, height, rotY, length);
 
     const doorCenter = placeAlong(axis, fixed, d.position, 0);
-    buildRecessedPortal(group, {
+    const portal = buildRecessedPortal(group, {
       position: doorCenter,
       rotationY: rotY,
       width: DOOR_W,
@@ -131,6 +142,9 @@ function buildWall(group, wallSpec, dims, mats, segments, triggers, doorInteract
       borderColor: d.borderColor || '#c9a66b',
       materials: mats,
     });
+    if (doorControllers && portal?.userData?.doorController) {
+      doorControllers.push(portal.userData.doorController);
+    }
 
     addVestibuleColliders(segments, axis, fixed, d.position, normalIn);
     triggers.push(makeTrigger(d, axis, fixed, normalIn));

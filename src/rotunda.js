@@ -61,6 +61,7 @@ export function buildRotundaShell(group, opts) {
   addFloorInlays(group, radius, mats, quality);
   addClerestoryAndDome(group, radius, height, mats, quality);
   addColumns(group, radius, height, doors, mats, quality, segments);
+  const doorControllers = [];
   const doorInteractables = buildCurvedWalls(
     group,
     mats,
@@ -69,9 +70,10 @@ export function buildRotundaShell(group, opts) {
     doors,
     segments,
     triggers,
+    doorControllers,
   );
 
-  return { segments, triggers, doorInteractables };
+  return { segments, triggers, doorInteractables, doorControllers };
 }
 
 function addFloor(group, radius, mats, quality) {
@@ -336,7 +338,7 @@ function addColumns(group, radius, height, doors, mats, quality, segments) {
   }
 }
 
-function buildCurvedWalls(group, mats, radius, height, doors, segments, triggers) {
+function buildCurvedWalls(group, mats, radius, height, doors, segments, triggers, doorControllers) {
   const sorted = [...doors].sort((a, b) => a.angle - b.angle);
   const n = sorted.length;
   const wallR = radius - 0.05;
@@ -345,7 +347,16 @@ function buildCurvedWalls(group, mats, radius, height, doors, segments, triggers
 
   for (let i = 0; i < n; i++) {
     const door = sorted[i];
-    const hitbox = addOrientedDoor(group, mats, door, wallR, height, triggers, segments);
+    const hitbox = addOrientedDoor(
+      group,
+      mats,
+      door,
+      wallR,
+      height,
+      triggers,
+      segments,
+      doorControllers,
+    );
     if (hitbox) doorInteractables.push(hitbox);
 
     const next = sorted[(i + 1) % n];
@@ -406,7 +417,7 @@ function buildWallPanel(group, mats, angle, radius, panelW, height, offsetU = 0)
   addBar(group, mats.limestoneMat, center, panelW, CROWN_H, CROWN_PROUD, height - CROWN_H / 2, normalIn, rotY);
 }
 
-function addOrientedDoor(group, mats, door, radius, height, triggers, segments) {
+function addOrientedDoor(group, mats, door, radius, height, triggers, segments, doorControllers) {
   const {
     angle,
     label,
@@ -438,7 +449,7 @@ function addOrientedDoor(group, mats, door, radius, height, triggers, segments) 
 
   addBar(group, mats.limestoneMat, wallCenter, DOOR_W, CROWN_H, CROWN_PROUD, height - CROWN_H / 2, normalIn, rotY);
 
-  buildRecessedPortal(group, {
+  const portal = buildRecessedPortal(group, {
     position: wallCenter,
     rotationY: rotY,
     width: DOOR_W,
@@ -455,6 +466,9 @@ function addOrientedDoor(group, mats, door, radius, height, triggers, segments) 
     borderColor: borderColor || '#c9a66b',
     materials: mats,
   });
+  if (doorControllers && portal?.userData?.doorController) {
+    doorControllers.push(portal.userData.doorController);
+  }
 
   // Side collision segments inside the recessed vestibule
   for (const dir of [-1, 1]) {

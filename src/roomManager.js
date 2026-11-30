@@ -2,6 +2,7 @@ import { buildAuthorRoom } from './museum.js';
 import { buildHub } from './hub.js';
 import { buildCategoryGallery } from './galleryHall.js';
 import { placePaintingsProgressive } from './paintings.js';
+import { updateDoorControllers } from './doorAssets.js';
 import {
   retainTextures,
   releaseTextures,
@@ -260,6 +261,7 @@ export function createRoomManager({
     currentRoom = room;
     currentCachedAuthor = cachedAuthor;
     interactables = newInteractables;
+    for (const c of room.doorControllers || []) c.reset();
     scene.add(room.group);
     controls.setSegments(room.segments);
     onRoomBounds?.(room.dimensions);
@@ -326,6 +328,9 @@ export function createRoomManager({
 
   function update(dt) {
     currentCachedAuthor?.streamer?.updateFadeIns(dt);
+    if (currentRoom?.doorControllers?.length) {
+      updateDoorControllers(currentRoom.doorControllers, camera, dt);
+    }
     if (triggerCooldown > 0) {
       triggerCooldown -= dt;
       return;

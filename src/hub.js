@@ -32,7 +32,7 @@ export function buildHub(scene, config) {
 
   const materials = getHubMaterials();
 
-  const { segments, triggers, doorInteractables } = buildRotundaShell(group, {
+  const { segments, triggers, doorInteractables, doorControllers } = buildRotundaShell(group, {
     radius: RADIUS,
     height: HEIGHT,
     doors,
@@ -56,6 +56,7 @@ export function buildHub(scene, config) {
     segments,
     triggers,
     doorInteractables,
+    doorControllers,
     dimensions: { width: RADIUS * 2, depth: RADIUS * 2, height: HEIGHT + 6.5, ceilingHeight: HEIGHT + 1.8 },
     author: null,
     kind: 'hub',

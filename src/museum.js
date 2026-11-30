@@ -42,7 +42,7 @@ export function buildAuthorRoom(scene, config) {
 
   const materials = getAuthorRoomMaterials(author, categoryId);
 
-  const { segments, triggers, doorInteractables } = buildRoomShell(group, {
+  const { segments, triggers, doorInteractables, doorControllers } = buildRoomShell(group, {
     width,
     depth,
     height,
@@ -163,6 +163,7 @@ export function buildAuthorRoom(scene, config) {
     segments,
     triggers,
     doorInteractables,
+    doorControllers,
     dimensions: { width, depth, height: height + 0.6, ceilingHeight: height },
     author,
     authorId,

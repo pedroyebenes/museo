@@ -46,6 +46,7 @@ export function buildCategoryGallery(scene, config) {
   const segments = [];
   const triggers = [];
   const doorInteractables = [];
+  const doorControllers = [];
 
   addGalleryFloor(group, width, depth, materials);
   addVaultAndSkylight(group, width, depth, bayCount, materials);
@@ -93,6 +94,7 @@ export function buildCategoryGallery(scene, config) {
     segments,
     triggers,
     doorInteractables,
+    doorControllers,
   });
 
   buildLongWall(group, {
@@ -105,6 +107,7 @@ export function buildCategoryGallery(scene, config) {
     segments,
     triggers,
     doorInteractables,
+    doorControllers,
   });
 
   for (const nicheZ of emptyEastBays) {
@@ -121,6 +124,7 @@ export function buildCategoryGallery(scene, config) {
     segments,
     triggers,
     doorInteractables,
+    doorControllers,
   });
 
   // North wall: Focal architectural niche, pedestal, and lunette skylight
@@ -165,6 +169,7 @@ export function buildCategoryGallery(scene, config) {
     segments,
     triggers,
     doorInteractables,
+    doorControllers,
     dimensions: { width, depth, height: WALL_H + VAULT_RISE, ceilingHeight: WALL_H },
     author: null,
     kind: 'category',
@@ -335,7 +340,18 @@ function buildVaultHaunchGeometry(halfW, skylightHalfW, vaultRise, depth, steps)
 
 function buildLongWall(
   group,
-  { side, width, depth, doors, bayCount, materials, segments, triggers, doorInteractables },
+  {
+    side,
+    width,
+    depth,
+    doors,
+    bayCount,
+    materials,
+    segments,
+    triggers,
+    doorInteractables,
+    doorControllers,
+  },
 ) {
   const isWest = side === 'W';
   const fixedX = isWest ? -width / 2 : width / 2;
@@ -400,7 +416,7 @@ function buildLongWall(
     lintel.receiveShadow = true;
     group.add(lintel);
 
-    buildRecessedPortal(group, {
+    const portal = buildRecessedPortal(group, {
       position: new THREE.Vector3(fixedX, 0, d.position),
       rotationY: rotY,
       width: DOOR_W,
@@ -415,6 +431,9 @@ function buildLongWall(
       borderColor: d.borderColor,
       materials,
     });
+    if (doorControllers && portal?.userData?.doorController) {
+      doorControllers.push(portal.userData.doorController);
+    }
 
     // Side collision segments inside the recessed vestibule
     for (const dir of [-1, 1]) {
@@ -455,7 +474,17 @@ function buildLongWall(
 
 function buildSouthWall(
   group,
-  { width, depth, category, authorCount, materials, segments, triggers, doorInteractables },
+  {
+    width,
+    depth,
+    category,
+    authorCount,
+    materials,
+    segments,
+    triggers,
+    doorInteractables,
+    doorControllers,
+  },
 ) {
   const fixedZ = depth / 2;
   const rotY = Math.PI;
@@ -498,7 +527,7 @@ function buildSouthWall(
   lintel.rotation.y = rotY;
   group.add(lintel);
 
-  buildRecessedPortal(group, {
+  const portal = buildRecessedPortal(group, {
     position: new THREE.Vector3(0, 0, fixedZ),
     rotationY: rotY,
     width: RETURN_DOOR_W,
@@ -512,6 +541,9 @@ function buildSouthWall(
     signShape: 'return',
     materials,
   });
+  if (doorControllers && portal?.userData?.doorController) {
+    doorControllers.push(portal.userData.doorController);
+  }
 
   // Vestibule side colliders & trigger
   for (const dir of [-1, 1]) {

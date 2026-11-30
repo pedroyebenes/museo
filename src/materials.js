@@ -507,13 +507,27 @@ function build() {
   });
   darkBronzeMat.userData = { shared: true };
 
+  const {
+    colorTex: walnutTex,
+    normalTex: walnutNormal,
+    roughTex: walnutRough,
+  } = makeWalnutWoodTextures(quality);
   const walnutMat = new THREE.MeshStandardMaterial({
-    color: 0x4a3222,
-    roughness: 0.48,
-    metalness: 0.05,
-    envMapIntensity: 0.45,
+    color: 0xffffff,
+    map: walnutTex,
+    normalMap: walnutNormal,
+    normalScale: new THREE.Vector2(0.32, 0.32),
+    roughnessMap: walnutRough,
+    roughness: 1.0,
+    metalness: 0.04,
+    envMapIntensity: 0.48,
   });
   walnutMat.userData = { shared: true };
+
+  const walnutDarkMat = walnutMat.clone();
+  walnutDarkMat.color = new THREE.Color(0x78685c);
+  walnutDarkMat.envMapIntensity = 0.24;
+  walnutDarkMat.userData = { shared: true };
 
   const leatherMat = new THREE.MeshStandardMaterial({
     color: 0x3b251b,
@@ -549,6 +563,7 @@ function build() {
     baseboardMat,
     darkBronzeMat,
     walnutMat,
+    walnutDarkMat,
     leatherMat,
     skylightGlassMat,
     frameMat,
@@ -866,6 +881,59 @@ function makeWainscotTextures(quality = getQualityProfile()) {
   const roughTex = valueBufferToRoughnessTexture(roughBuf, width, height, {
     wrapX: true,
     wrapY: false,
+  });
+  return { colorTex, normalTex, roughTex };
+}
+
+function makeWalnutWoodTextures(quality = getQualityProfile()) {
+  const size = quality.isMobile ? 256 : 512;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  const d = img.data;
+
+  const heightBuf = createHeightBuffer(size, size, 0.52);
+  const roughBuf = new Float32Array(size * size).fill(0.45);
+  const grainNoise = createTileableNoise2D(16, 4, 'walnut-grain');
+  const poreNoise = createTileableNoise2D(32, 8, 'walnut-pores');
+
+  for (let py = 0; py < size; py++) {
+    const v = py / size;
+    for (let px = 0; px < size; px++) {
+      const u = px / size;
+      const n1 = fbmNoise2D(grainNoise, u * 16, v * 4, 3, 2, 0.5);
+      const n2 = fbmNoise2D(poreNoise, u * 32, v * 8, 2, 2, 0.5);
+
+      const ringArg = (u * 5 + Math.sin(v * Math.PI * 2) * 0.35 + n1 * 2.2) * Math.PI * 2;
+      const ring = Math.pow(Math.sin(ringArg) * 0.5 + 0.5, 0.72);
+      const streak = n1 - 0.5;
+      const pore = n2 - 0.5;
+
+      const delta = (ring - 0.5) * 32 + streak * 24 + pore * 12;
+      const idx = py * size + px;
+      const i = idx * 4;
+      d[i] = Math.round(Math.max(52, Math.min(108, 82 + delta)));
+      d[i + 1] = Math.round(Math.max(33, Math.min(74, 54 + delta * 0.7)));
+      d[i + 2] = Math.round(Math.max(20, Math.min(50, 36 + delta * 0.5)));
+      d[i + 3] = 255;
+
+      heightBuf[idx] = 0.52 + (ring - 0.5) * 0.05 + pore * 0.08;
+      roughBuf[idx] = Math.max(0.38, Math.min(0.56, 0.45 - (ring - 0.5) * 0.08 - pore * 0.1));
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
+  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
+    strength: 1.6,
+    wrapX: true,
+    wrapY: true,
+  });
+  const roughTex = valueBufferToRoughnessTexture(roughBuf, size, size, {
+    wrapX: true,
+    wrapY: true,
   });
   return { colorTex, normalTex, roughTex };
 }
