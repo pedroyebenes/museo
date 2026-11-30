@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadPaintingTexture } from './textureUtils.js';
+import { loadPaintingTexture, getCachedTexture } from './textureUtils.js';
 import { getQualityProfile } from './qualityProfile.js';
 import {
   getCanvasWeaveNormalMap,
@@ -27,22 +27,23 @@ export const PAINTING_LAYOUT = {
   eyeHeight: 1.6,
 };
 
-function labelBelowExtent() {
-  return (
-    PAINTING_LAYOUT.labelHeight +
-    PAINTING_LAYOUT.labelGap +
-    PAINTING_LAYOUT.labelHeight / 2
-  );
+function labelBelowExtent(labelScale = 1) {
+  const labelH = PAINTING_LAYOUT.labelHeight * labelScale;
+  return labelH + PAINTING_LAYOUT.labelGap + labelH / 2;
 }
 
-export function computePaintingCenterY(canvasHeight) {
-  const { frameThickness, floorClearance, eyeHeight } = PAINTING_LAYOUT;
-  const labelBelow = labelBelowExtent();
+export function computePaintingCenterY(
+  canvasHeight,
+  framePad = PAINTING_LAYOUT.frameThickness,
+  labelScale = 1,
+) {
+  const { floorClearance, eyeHeight } = PAINTING_LAYOUT;
+  const labelBelow = labelBelowExtent(labelScale);
   const bottomIfCentered = eyeHeight - canvasHeight / 2 - labelBelow;
   if (bottomIfCentered >= floorClearance) {
     return eyeHeight;
   }
-  return floorClearance + canvasHeight / 2 + frameThickness + labelBelow;
+  return floorClearance + canvasHeight / 2 + framePad + labelBelow;
 }
 
 export function getPaintingDimensionsMeters(data) {
@@ -66,12 +67,247 @@ export function getPaintingLayoutExtents(data) {
     w: FALLBACK_LONG_SIDE,
     h: FALLBACK_LONG_SIDE,
   };
-  const framedWidth = dims.w + FRAME_THICKNESS * 2;
-  const labelBelow = labelBelowExtent();
+  const categoryId = data.categoryId ?? data.category;
+  const style = getScaledFrameStyle(categoryId, dims.w, dims.h);
+  const labelScale = getLabelScale(dims.w, style.totalPad);
+  const framedWidth = dims.w + style.totalPad * 2;
+  const labelWidth = LABEL_WIDTH * labelScale;
+  const labelBelow = labelBelowExtent(labelScale);
   return {
-    width: Math.max(framedWidth, LABEL_WIDTH),
-    height: dims.h + FRAME_THICKNESS * 2 + labelBelow,
+    width: Math.max(framedWidth, labelWidth),
+    height: dims.h + style.totalPad * 2 + labelBelow,
     canvasH: dims.h,
+    framePad: style.totalPad,
+    labelScale,
+  };
+}
+
+export function placePaintingsProgressive(
+  container,
+  slots,
+  paintings,
+  {
+    renderer,
+    priorityPaintingId = null,
+    onProgress,
+    onPaintingReady,
+    onPaintingError,
+    onReplaceInteractable,
+    concurrency = PAINTING_LOAD_CONCURRENCY,
+  } = {},
+) {
+  const interactables = [];
+  const pending = [];
+  const fading = new Set();
+  let total = 0;
+  let loadedCount = 0;
+  let paused = true;
+  let disposed = false;
+  let activeWorkers = 0;
+
+  for (let i = 0; i < paintings.length; i++) {
+    const slot = slots[i];
+    if (!slot) continue;
+    total += 1;
+    const data = paintings[i];
+    const cachedTex = getCachedTexture(data.url);
+    delete data.imageBroken;
+    delete data.imageErrorCode;
+
+    if (cachedTex) {
+      const group = buildPaintingMesh(cachedTex, data);
+      group.position.copy(slot.position);
+      group.rotation.y = slot.rotationY;
+      group.userData.painting = data;
+      group.userData.slot = slot;
+      container.add(group);
+      interactables.push(group);
+      loadedCount += 1;
+    } else {
+      const group = buildPaintingMesh(null, data, { loading: true });
+      group.position.copy(slot.position);
+      group.rotation.y = slot.rotationY;
+      group.userData.painting = data;
+      group.userData.slot = slot;
+      container.add(group);
+      interactables.push(group);
+      pending.push({ index: i, data, slot, group });
+    }
+  }
+
+  function sortPending(targetId) {
+    const sideRank = (side) => (side === 'N' ? 0 : 1);
+    pending.sort((a, b) => {
+      const ap = targetId && a.data.id === targetId ? 0 : 1;
+      const bp = targetId && b.data.id === targetId ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      const ar = sideRank(a.slot.side);
+      const br = sideRank(b.slot.side);
+      if (ar !== br) return ar - br;
+      return a.index - b.index;
+    });
+  }
+
+  sortPending(priorityPaintingId);
+
+  function startFadeIn(group) {
+    const mat = group.userData.canvasMesh?.material;
+    if (!mat) return;
+    group.userData.fadeProgress = 0;
+    mat.color.setHex(0x888074);
+    mat.emissiveIntensity = 0.06;
+    fading.add(group);
+  }
+
+  function updateFadeIns(dt) {
+    if (fading.size === 0 || disposed) return;
+    const step = dt / 0.22;
+    for (const group of fading) {
+      const mat = group.userData.canvasMesh?.material;
+      if (!mat) {
+        fading.delete(group);
+        continue;
+      }
+      const p = Math.min(1, (group.userData.fadeProgress ?? 0) + step);
+      group.userData.fadeProgress = p;
+      const ease = p * (2 - p);
+      const c = 0.53 + 0.47 * ease;
+      mat.color.setRGB(c, c * 0.99 + 0.01 * ease, c * 0.96 + 0.04 * ease);
+      mat.emissiveIntensity = 0.06 + 0.19 * ease;
+      if (p >= 1) {
+        mat.color.setHex(0xffffff);
+        mat.emissiveIntensity = 0.25;
+        fading.delete(group);
+      }
+    }
+  }
+
+  async function processEntry(entry) {
+    const { data, slot } = entry;
+    const group = entry.group;
+    try {
+      const texture = await loadPaintingTexture(data.url, renderer);
+      if (disposed) return;
+
+      delete data.imageBroken;
+      delete data.imageErrorCode;
+
+      const builtSize = group.userData.builtSize;
+      const nextSize = getPaintingSize(data, texture);
+      const aspectMismatch =
+        !builtSize ||
+        Math.abs(Math.log((nextSize.w / nextSize.h) / (builtSize.w / builtSize.h))) > 0.14;
+
+      if (aspectMismatch) {
+        const newGroup = buildPaintingMesh(texture, data);
+        newGroup.position.copy(slot.position);
+        newGroup.rotation.y = slot.rotationY;
+        newGroup.userData.painting = data;
+        newGroup.userData.slot = slot;
+        if (group.userData.frameMaterial && newGroup.userData.frameMaterial) {
+          newGroup.userData.frameMaterial.emissiveIntensity =
+            group.userData.frameMaterial.emissiveIntensity;
+        }
+        container.remove(group);
+        disposePaintingGroup(group);
+        container.add(newGroup);
+        entry.group = newGroup;
+        const idx = interactables.indexOf(group);
+        if (idx !== -1) interactables[idx] = newGroup;
+        onReplaceInteractable?.(group, newGroup);
+        startFadeIn(newGroup);
+      } else {
+        const canvasMesh = group.userData.canvasMesh;
+        if (canvasMesh?.material) {
+          canvasMesh.material.map = texture;
+          canvasMesh.material.emissiveMap = texture;
+          canvasMesh.material.needsUpdate = true;
+        }
+        delete group.userData.imageBroken;
+        delete group.userData.imageErrorCode;
+        group.userData.loadState = 'loaded';
+        startFadeIn(group);
+      }
+
+      loadedCount += 1;
+      onProgress?.(loadedCount, total);
+      onPaintingReady?.(data);
+    } catch (err) {
+      if (disposed) return;
+      console.error(`No pude cargar el cuadro "${data.title}":`, err);
+      data.imageErrorCode = imageErrorCode(err);
+      data.imageBroken = true;
+      const built = group.userData.builtSize ?? { w: FALLBACK_LONG_SIDE, h: FALLBACK_LONG_SIDE };
+      const placeholderTex = buildPlaceholderTexture(data, built.w, built.h);
+      const canvasMesh = group.userData.canvasMesh;
+      if (canvasMesh?.material) {
+        canvasMesh.material.map = placeholderTex;
+        canvasMesh.material.emissiveMap = placeholderTex;
+        canvasMesh.material.needsUpdate = true;
+      }
+      group.userData.imageBroken = true;
+      group.userData.imageErrorCode = data.imageErrorCode;
+      group.userData.loadState = 'error';
+
+      loadedCount += 1;
+      onProgress?.(loadedCount, total);
+      onPaintingError?.(data);
+    }
+  }
+
+  async function runWorker() {
+    while (!paused && !disposed && pending.length > 0) {
+      const entry = pending.shift();
+      if (!entry) break;
+      await processEntry(entry);
+    }
+  }
+
+  function launchWorkers() {
+    if (paused || disposed || pending.length === 0) return;
+    const limit = Math.max(1, Math.min(pending.length + activeWorkers, Math.floor(concurrency) || 1));
+    while (activeWorkers < limit && pending.length > 0) {
+      activeWorkers += 1;
+      runWorker().finally(() => {
+        activeWorkers -= 1;
+        if (!paused && !disposed && pending.length > 0) {
+          launchWorkers();
+        }
+      });
+    }
+  }
+
+  function start(newPriorityId) {
+    resume(newPriorityId);
+  }
+
+  function resume(newPriorityId) {
+    if (disposed || pending.length === 0) return;
+    paused = false;
+    if (newPriorityId) sortPending(newPriorityId);
+    launchWorkers();
+  }
+
+  function pause() {
+    paused = true;
+  }
+
+  function dispose() {
+    disposed = true;
+    paused = true;
+    pending.length = 0;
+    fading.clear();
+  }
+
+  return {
+    interactables,
+    total,
+    getLoadedCount: () => loadedCount,
+    start,
+    pause,
+    resume,
+    updateFadeIns,
+    dispose,
   };
 }
 
@@ -190,16 +426,46 @@ function getFrameStyle(categoryId) {
   }
 }
 
-function buildPaintingMesh(texture, data) {
+function getFrameScale(w, h) {
+  const minSide = Math.min(w, h);
+  if (minSide < 0.55) return Math.max(0.32, minSide / 0.55);
+  if (minSide > 2.2) return Math.min(1.45, 1 + (minSide - 2.2) * 0.12);
+  return 1.0;
+}
+
+function getScaledFrameStyle(categoryId, w, h) {
+  const base = getFrameStyle(categoryId);
+  const scale = getFrameScale(w, h);
+  const outerW = base.outerW * scale;
+  const innerW = base.innerW * scale;
+  const depth = base.depth * scale;
+  return {
+    ...base,
+    outerW,
+    innerW,
+    depth,
+    totalPad: outerW + innerW,
+  };
+}
+
+function getLabelScale(w, totalPad) {
+  if (w < 0.42) {
+    return Math.max(0.58, Math.min(1.0, (w + totalPad * 2) / 0.45));
+  }
+  return 1.0;
+}
+
+function buildPaintingMesh(texture, data, { loading = false } = {}) {
   const { w, h } = getPaintingSize(data, texture);
-  const style = getFrameStyle(data.categoryId);
+  const style = getScaledFrameStyle(data.categoryId ?? data.category, w, h);
 
   const group = new THREE.Group();
 
   const innerW = style.innerW;
   const outerW = style.outerW;
   const frameDepth = style.depth;
-  const totalPad = innerW + outerW;
+  const totalPad = style.totalPad;
+  const labelScale = getLabelScale(w, totalPad);
 
   // Soft baked wall spotlight wash behind & above painting
   const washMat = new THREE.MeshBasicMaterial({
@@ -302,7 +568,9 @@ function buildPaintingMesh(texture, data) {
   group.add(backing);
 
   // Painting canvas with subtle linen weave normal & luminous gallery lighting integration
-  const displayTex = texture ?? buildPlaceholderTexture(data, w, h);
+  const displayTex =
+    texture ??
+    (loading ? getLoadingPlaceholderTexture() : buildPlaceholderTexture(data, w, h));
   const canvasMaterial = new THREE.MeshStandardMaterial({
     map: displayTex,
     normalMap: getCanvasWeaveNormalMap(),
@@ -319,17 +587,74 @@ function buildPaintingMesh(texture, data) {
   canvas.userData.painting = data;
   group.add(canvas);
 
-  const label = buildLabel(data);
-  label.position.set(0, -h / 2 - totalPad - (LABEL_HEIGHT / 2 + 0.065), 0.004);
+  const label = buildLabel(data, labelScale);
+  const scaledLabelH = LABEL_HEIGHT * labelScale;
+  label.position.set(0, -h / 2 - totalPad - (scaledLabelH / 2 + 0.065), 0.004);
   group.add(label);
 
   group.userData.painting = data;
-  if (!texture) {
+  group.userData.canvasMesh = canvas;
+  group.userData.builtSize = { w, h };
+  group.userData.maxSpanM = Math.max(w, h);
+  if (texture) {
+    group.userData.loadState = 'loaded';
+  } else if (loading) {
+    group.userData.loadState = 'loading';
+  } else {
+    group.userData.loadState = 'error';
     group.userData.imageBroken = true;
     data.imageBroken = true;
     group.userData.imageErrorCode = data.imageErrorCode;
   }
   return group;
+}
+
+function disposePaintingGroup(group) {
+  group.traverse((obj) => {
+    if (obj.geometry && !obj.geometry.userData?.shared) obj.geometry.dispose();
+    const materials = Array.isArray(obj.material)
+      ? obj.material
+      : obj.material
+        ? [obj.material]
+        : [];
+    for (const mat of materials) {
+      if (!mat || mat.userData?.shared) continue;
+      for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
+        const tex = mat[key];
+        if (tex && !tex.userData?.shared) tex.dispose();
+      }
+      mat.dispose();
+    }
+  });
+}
+
+let loadingPlaceholderTexCached = null;
+
+function getLoadingPlaceholderTexture() {
+  if (loadingPlaceholderTexCached) return loadingPlaceholderTexCached;
+  const size = 512;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#ede7dc';
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = 'rgba(180, 148, 92, 0.45)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(14, 14, size - 28, size - 28);
+
+  ctx.fillStyle = '#8b775a';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'italic 500 24px Georgia, "Times New Roman", serif';
+  ctx.fillText('Cargando obra…', size / 2, size / 2);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.userData.shared = true;
+  loadingPlaceholderTexCached = tex;
+  return tex;
 }
 
 function imageErrorCode(err) {
@@ -432,7 +757,7 @@ function getLabelBacking() {
   return { geometry: labelBackingGeo, material: labelBackingMat };
 }
 
-function buildLabel(data) {
+function buildLabel(data, labelScale = 1) {
   const c = document.createElement('canvas');
   c.width = 768;
   c.height = 256;
@@ -487,20 +812,24 @@ function buildLabel(data) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = getQualityProfile().anisotropy;
 
+  const labelW = LABEL_WIDTH * labelScale;
+  const labelH = LABEL_HEIGHT * labelScale;
+
   const group = new THREE.Group();
   const card = new THREE.Mesh(
-    new THREE.PlaneGeometry(LABEL_WIDTH, LABEL_HEIGHT),
+    new THREE.PlaneGeometry(labelW, labelH),
     new THREE.MeshBasicMaterial({ map: tex }),
   );
   group.add(card);
 
   const backingSpec = getLabelBacking();
   const backing = new THREE.Mesh(backingSpec.geometry, backingSpec.material);
+  backing.scale.set(labelScale, labelScale, 1);
   backing.position.z = -0.007;
   group.add(backing);
 
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(LABEL_WIDTH + 0.04, LABEL_HEIGHT + 0.04),
+    new THREE.PlaneGeometry(labelW + 0.04, labelH + 0.04),
     new THREE.MeshBasicMaterial({
       map: getSoftShadowTexture(),
       transparent: true,

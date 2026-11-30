@@ -486,7 +486,8 @@ function buildSouthWall(group, { width, depth, category, authorCount, materials,
   // Lintel above return portal
   const lintelH = WALL_H - RETURN_DOOR_H;
   const lintelGeo = new THREE.PlaneGeometry(RETURN_DOOR_W, lintelH);
-  applyWorldUVs(lintelGeo, RETURN_DOOR_W, lintelH, PLASTER_TILE, PLASTER_TILE);
+  const offsetU = (-RETURN_DOOR_W / 2 + width / 2) / PLASTER_TILE;
+  applyWorldUVs(lintelGeo, RETURN_DOOR_W, lintelH, PLASTER_TILE, PLASTER_TILE, offsetU, 0);
   const lintel = new THREE.Mesh(lintelGeo, materials.wallMat);
   lintel.position.set(0, RETURN_DOOR_H + lintelH / 2, fixedZ);
   lintel.rotation.y = rotY;

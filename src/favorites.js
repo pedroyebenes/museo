@@ -1,8 +1,17 @@
 const STORAGE_KEY = 'museo:favorites:v1';
 
-export function createFavoritesStore(storage = window.localStorage) {
-  let ids = readIds(storage);
+export function createFavoritesStore(
+  storage = window.localStorage,
+  { validIds = null } = {},
+) {
+  let ids = readIds(storage, validIds);
   const listeners = new Set();
+
+  function isAllowedId(id) {
+    if (typeof id !== 'string' || !id || id.startsWith('door:')) return false;
+    if (validIds && !validIds.has(id)) return false;
+    return true;
+  }
 
   function has(id) {
     return ids.has(id);
@@ -13,7 +22,7 @@ export function createFavoritesStore(storage = window.localStorage) {
   }
 
   function toggle(id) {
-    if (!id) return false;
+    if (!isAllowedId(id)) return false;
     const next = new Set(ids);
     const active = !next.has(id);
     if (active) next.add(id);
@@ -37,11 +46,28 @@ export function createFavoritesStore(storage = window.localStorage) {
   return { has, all, toggle, subscribe };
 }
 
-function readIds(storage) {
+function readIds(storage, validIds) {
   try {
     const raw = storage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed.filter(Boolean) : []);
+    if (!Array.isArray(parsed)) return new Set();
+    const cleaned = new Set();
+    let changed = false;
+    for (const id of parsed) {
+      if (
+        typeof id !== 'string' ||
+        !id ||
+        id.startsWith('door:') ||
+        (validIds && !validIds.has(id))
+      ) {
+        changed = true;
+        continue;
+      }
+      if (cleaned.has(id)) changed = true;
+      cleaned.add(id);
+    }
+    if (changed) writeIds(storage, cleaned);
+    return cleaned;
   } catch {
     return new Set();
   }

@@ -40,6 +40,7 @@ export function createCatalog({
     authorsById,
     authorsByCategory,
     paintingsByAuthor,
+    paintingsById,
   } = catalog;
 
   let open = false;
@@ -413,7 +414,9 @@ export function createCatalog({
     if (!favoritesFilterBtn) return;
     favoritesFilterBtn.classList.toggle('active', favoriteOnly);
     favoritesFilterBtn.setAttribute('aria-pressed', favoriteOnly ? 'true' : 'false');
-    const count = favorites?.all().size ?? 0;
+    const count = [...(favorites?.all() || [])].filter((id) =>
+      paintingsById ? Boolean(paintingsById[id]) : !String(id).startsWith('door:'),
+    ).length;
     const labelEl = favoritesFilterBtn.querySelector('.catalog-favorites-label');
     if (labelEl) labelEl.textContent = count ? `Favoritos (${count})` : 'Favoritos';
   }

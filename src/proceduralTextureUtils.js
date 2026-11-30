@@ -32,41 +32,39 @@ export function createSeededRandom(seed) {
   };
 }
 
-function smoothstep(t) {
-  return t * t * (3 - 2 * t);
-}
-
-function lerp(a, b, t) {
-  return a + (b - a) * t;
-}
-
 export function createTileableNoise2D(periodX, periodY, seed) {
   const rand = createSeededRandom(seed);
   const grid = new Float32Array(periodX * periodY);
   for (let i = 0; i < grid.length; i++) grid[i] = rand();
 
-  function sampleGrid(gx, gy) {
-    const x = ((gx % periodX) + periodX) % periodX;
-    const y = ((gy % periodY) + periodY) % periodY;
-    return grid[y * periodX + x];
-  }
+  const pow2X = periodX > 0 && (periodX & (periodX - 1)) === 0;
+  const pow2Y = periodY > 0 && (periodY & (periodY - 1)) === 0;
+  const maskX = periodX - 1;
+  const maskY = periodY - 1;
 
   return (x, y) => {
-    const fx = x - Math.floor(x);
-    const fy = y - Math.floor(y);
     const ix = Math.floor(x);
     const iy = Math.floor(y);
+    const fx = x - ix;
+    const fy = y - iy;
 
-    const v00 = sampleGrid(ix, iy);
-    const v10 = sampleGrid(ix + 1, iy);
-    const v01 = sampleGrid(ix, iy + 1);
-    const v11 = sampleGrid(ix + 1, iy + 1);
+    const gx0 = pow2X ? ix & maskX : ((ix % periodX) + periodX) % periodX;
+    const gx1 = pow2X ? (ix + 1) & maskX : (((ix + 1) % periodX) + periodX) % periodX;
+    const gy0 = pow2Y ? iy & maskY : ((iy % periodY) + periodY) % periodY;
+    const gy1 = pow2Y ? (iy + 1) & maskY : (((iy + 1) % periodY) + periodY) % periodY;
 
-    const sx = smoothstep(fx);
-    const sy = smoothstep(fy);
-    const top = lerp(v00, v10, sx);
-    const bottom = lerp(v01, v11, sx);
-    return lerp(top, bottom, sy);
+    const row0 = gy0 * periodX;
+    const row1 = gy1 * periodX;
+    const v00 = grid[row0 + gx0];
+    const v10 = grid[row0 + gx1];
+    const v01 = grid[row1 + gx0];
+    const v11 = grid[row1 + gx1];
+
+    const sx = fx * fx * (3 - 2 * fx);
+    const sy = fy * fy * (3 - 2 * fy);
+    const top = v00 + (v10 - v00) * sx;
+    const bottom = v01 + (v11 - v01) * sx;
+    return top + (bottom - top) * sy;
   };
 }
 
@@ -137,27 +135,45 @@ export function heightBufferToNormalTexture(
   const img = ctx.createImageData(width, height);
   const d = img.data;
 
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const hL = sampleHeight(heightBuf, width, height, x - 1, y, wrapX, wrapY);
-      const hR = sampleHeight(heightBuf, width, height, x + 1, y, wrapX, wrapY);
-      const hD = sampleHeight(heightBuf, width, height, x, y - 1, wrapX, wrapY);
-      const hU = sampleHeight(heightBuf, width, height, x, y + 1, wrapX, wrapY);
-
-      let nx = (hL - hR) * strength;
-      let ny = (hD - hU) * strength;
-      let nz = 1;
-      const len = Math.hypot(nx, ny, nz) || 1;
-      nx /= len;
-      ny /= len;
-      nz /= len;
-
-      const i = (y * width + x) * 4;
-      d[i] = Math.round((nx * 0.5 + 0.5) * 255);
-      d[i + 1] = Math.round((ny * 0.5 + 0.5) * 255);
-      d[i + 2] = Math.round((nz * 0.5 + 0.5) * 255);
-      d[i + 3] = 255;
+  // Interior pixels fast path (no boundary checks/wrapping)
+  for (let y = 1; y < height - 1; y++) {
+    const rowOffset = y * width;
+    for (let x = 1; x < width - 1; x++) {
+      const idx = rowOffset + x;
+      const nx = (heightBuf[idx - 1] - heightBuf[idx + 1]) * strength;
+      const ny = (heightBuf[idx - width] - heightBuf[idx + width]) * strength;
+      const invLen = 1 / (Math.hypot(nx, ny, 1) || 1);
+      const p = idx * 4;
+      d[p] = Math.round((nx * invLen * 0.5 + 0.5) * 255);
+      d[p + 1] = Math.round((ny * invLen * 0.5 + 0.5) * 255);
+      d[p + 2] = Math.round((invLen * 0.5 + 0.5) * 255);
+      d[p + 3] = 255;
     }
+  }
+
+  // Border pixels
+  const writeBorder = (x, y) => {
+    const hL = sampleHeight(heightBuf, width, height, x - 1, y, wrapX, wrapY);
+    const hR = sampleHeight(heightBuf, width, height, x + 1, y, wrapX, wrapY);
+    const hD = sampleHeight(heightBuf, width, height, x, y - 1, wrapX, wrapY);
+    const hU = sampleHeight(heightBuf, width, height, x, y + 1, wrapX, wrapY);
+    const nx = (hL - hR) * strength;
+    const ny = (hD - hU) * strength;
+    const invLen = 1 / (Math.hypot(nx, ny, 1) || 1);
+    const p = (y * width + x) * 4;
+    d[p] = Math.round((nx * invLen * 0.5 + 0.5) * 255);
+    d[p + 1] = Math.round((ny * invLen * 0.5 + 0.5) * 255);
+    d[p + 2] = Math.round((invLen * 0.5 + 0.5) * 255);
+    d[p + 3] = 255;
+  };
+
+  for (let x = 0; x < width; x++) {
+    writeBorder(x, 0);
+    if (height > 1) writeBorder(x, height - 1);
+  }
+  for (let y = 1; y < height - 1; y++) {
+    writeBorder(0, y);
+    if (width > 1) writeBorder(width - 1, y);
   }
 
   ctx.putImageData(img, 0, 0);

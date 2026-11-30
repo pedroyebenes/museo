@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { formatPaintingDimensions } from './paintings.js';
 
 const MAX_VIEW_DISTANCE = 8.5;
+const MAX_RAYCAST_DISTANCE = 22;
 const FOCUS_INTERVAL_MS = 120;
 
-export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}) {
+export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onInspect } = {}) {
   const panel = document.getElementById('info-panel');
   const titleEl = document.getElementById('info-title');
   const authorEl = document.getElementById('info-author');
@@ -13,8 +14,10 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}
   const itemsEl = document.getElementById('info-items');
   const favoriteBtn = document.getElementById('info-favorite');
   const reportBtn = document.getElementById('info-report');
+  const inspectBtn = document.getElementById('info-inspect');
 
   let current = null;
+  let currentKind = null;
   let suppressed = false;
 
   reportBtn?.addEventListener('click', (e) => {
@@ -24,20 +27,28 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}
   reportBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
   favoriteBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (!current?.id) return;
+    if (currentKind !== 'painting' || !current?.id) return;
     const active = favorites?.toggle(current.id) ?? false;
     updateFavoriteButton();
     onFavoriteChange?.(active, current);
   });
   favoriteBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  inspectBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (currentKind !== 'painting' || !current) return;
+    onInspect?.(current);
+  });
+  inspectBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
 
-  function show(data) {
-    if (suppressed) return;
-    if (current && current.id === data.id) return;
-    current = data;
+  function renderCurrent() {
+    if (!current) return;
+    const data = current;
+    const isPainting = currentKind === 'painting';
+
     titleEl.textContent = data.title;
 
-    const subtitle = data.subtitle ?? (data.author && data.year ? `${data.author} · ${data.year}` : null);
+    const subtitle =
+      data.subtitle ?? (data.author && data.year ? `${data.author} · ${data.year}` : null);
     authorEl.textContent = subtitle ?? '';
     authorEl.style.display = subtitle ? '' : 'none';
 
@@ -45,9 +56,7 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}
     const imageStatus = data.imageBroken
       ? `(imagen no disponible${data.imageErrorCode ? `: ${data.imageErrorCode}` : ''})`
       : null;
-    const sizeText = [size, imageStatus]
-      .filter(Boolean)
-      .join('  ');
+    const sizeText = [size, imageStatus].filter(Boolean).join('  ');
     sizeEl.textContent = sizeText;
     sizeEl.style.display = sizeText ? '' : 'none';
 
@@ -68,26 +77,44 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}
       }
     }
 
+    if (isPainting) updateFavoriteButton();
+    favoriteBtn?.classList.toggle('hidden', !isPainting);
+    reportBtn?.classList.toggle('hidden', !isPainting);
+    inspectBtn?.classList.toggle('hidden', !isPainting);
     panel.classList.remove('hidden');
-    updateFavoriteButton();
-    favoriteBtn?.classList.remove('hidden');
-    reportBtn?.classList.remove('hidden');
   }
 
-  function hide() {
-    if (!current) return;
-    current = null;
+  function hideDom() {
     authorEl.style.display = '';
     sizeEl.style.display = '';
     descEl.style.display = '';
     if (itemsEl) itemsEl.classList.add('hidden');
     favoriteBtn?.classList.add('hidden');
     reportBtn?.classList.add('hidden');
+    inspectBtn?.classList.add('hidden');
     panel.classList.add('hidden');
   }
 
+  function show(data, { kind } = {}) {
+    if (!data) return;
+    const resolvedKind =
+      kind || (String(data.id || '').startsWith('door:') ? 'door' : 'painting');
+    const changed = !current || current.id !== data.id || currentKind !== resolvedKind;
+    current = data;
+    currentKind = resolvedKind;
+    if (suppressed || !changed) return;
+    renderCurrent();
+  }
+
+  function hide() {
+    if (!current && panel.classList.contains('hidden')) return;
+    current = null;
+    currentKind = null;
+    hideDom();
+  }
+
   function updateFavoriteButton() {
-    if (!favoriteBtn || !current?.id) return;
+    if (!favoriteBtn || currentKind !== 'painting' || !current?.id) return;
     const active = favorites?.has(current.id) ?? false;
     favoriteBtn.classList.toggle('active', active);
     favoriteBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -99,7 +126,11 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}
 
   function toggleSuppressed() {
     suppressed = !suppressed;
-    if (suppressed) hide();
+    if (suppressed) {
+      hideDom();
+    } else if (current) {
+      renderCurrent();
+    }
     return suppressed;
   }
 
@@ -111,41 +142,134 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport } = {}
     return current;
   }
 
-  return { show, hide, toggleSuppressed, isSuppressed, getCurrent, refresh: updateFavoriteButton };
+  function getCurrentPainting() {
+    return currentKind === 'painting' ? current : null;
+  }
+
+  function refresh() {
+    if (!current || suppressed) return;
+    renderCurrent();
+  }
+
+  return {
+    show,
+    hide,
+    toggleSuppressed,
+    isSuppressed,
+    getCurrent,
+    getCurrentPainting,
+    refresh,
+  };
 }
 
-export function createRoomHUD() {
+export function createRoomHUD({ onPrevAuthor, onNextAuthor } = {}) {
   const el = document.getElementById('room-hud');
+  const textEl = document.getElementById('room-hud-text');
+  const prevBtn = document.getElementById('hud-prev-author');
+  const nextBtn = document.getElementById('hud-next-author');
+  const bioBtn = document.getElementById('hud-bio-btn');
+  const bioCard = document.getElementById('author-bio-card');
+  const bioNameEl = document.getElementById('author-bio-name');
+  const bioMetaEl = document.getElementById('author-bio-meta');
+  const bioTextEl = document.getElementById('author-bio-text');
+  const bioCloseBtn = document.getElementById('author-bio-close');
+
   let baseText = '';
   let flashTimer = null;
+  let bioAvailable = false;
+
+  function stopEvents(btn, handler) {
+    btn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handler?.();
+    });
+  }
+
+  stopEvents(prevBtn, onPrevAuthor);
+  stopEvents(nextBtn, onNextAuthor);
+  stopEvents(bioBtn, () => toggleBio());
+  stopEvents(bioCloseBtn, () => closeBio());
+
+  function setLabel(text) {
+    if (textEl) textEl.textContent = text;
+    else if (el) el.textContent = text;
+  }
+
+  function closeBio() {
+    bioCard?.classList.add('hidden');
+    bioBtn?.setAttribute('aria-expanded', 'false');
+    bioBtn?.classList.remove('active');
+  }
+
+  function toggleBio() {
+    if (!bioAvailable || !bioCard) return false;
+    const willOpen = bioCard.classList.contains('hidden');
+    bioCard.classList.toggle('hidden', !willOpen);
+    bioBtn?.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    bioBtn?.classList.toggle('active', willOpen);
+    return willOpen;
+  }
+
+  function setAuthorContext({ author = null, prevAuthor = null, nextAuthor = null } = {}) {
+    closeBio();
+    const hasNav = Boolean(author && prevAuthor && nextAuthor);
+    prevBtn?.classList.toggle('hidden', !hasNav);
+    nextBtn?.classList.toggle('hidden', !hasNav);
+    if (hasNav) {
+      if (prevBtn) {
+        prevBtn.title = `Sala anterior: ${prevAuthor.name} (P)`;
+        prevBtn.setAttribute('aria-label', `Sala anterior: ${prevAuthor.name}`);
+      }
+      if (nextBtn) {
+        nextBtn.title = `Sala siguiente: ${nextAuthor.name} (N)`;
+        nextBtn.setAttribute('aria-label', `Sala siguiente: ${nextAuthor.name}`);
+      }
+    }
+
+    bioAvailable = Boolean(author?.bio);
+    bioBtn?.classList.toggle('hidden', !bioAvailable);
+    if (bioAvailable) {
+      if (bioNameEl) bioNameEl.textContent = author.fullName || author.name || '';
+      if (bioMetaEl) {
+        bioMetaEl.textContent = [author.years, author.origin].filter(Boolean).join(' · ');
+      }
+      if (bioTextEl) bioTextEl.textContent = author.bio || '';
+    }
+  }
+
   return {
     set(text) {
       baseText = text;
       if (flashTimer || !el) {
         if (!flashTimer && el) {
-          el.textContent = text;
+          setLabel(text);
           el.classList.remove('hidden');
         }
         return;
       }
-      el.textContent = text;
+      setLabel(text);
       el.classList.remove('hidden');
     },
     flash(text, ms = 1400) {
       if (!el) return;
       if (flashTimer) clearTimeout(flashTimer);
-      el.textContent = text;
+      setLabel(text);
       el.classList.add('toast');
       el.classList.remove('hidden');
       flashTimer = setTimeout(() => {
         flashTimer = null;
         el.classList.remove('toast');
-        if (baseText) el.textContent = baseText;
+        if (baseText) setLabel(baseText);
       }, ms);
     },
     hide() {
       el?.classList.add('hidden');
+      closeBio();
     },
+    setAuthorContext,
+    toggleBio,
+    closeBio,
   };
 }
 
@@ -193,27 +317,86 @@ export function createTransitionOverlay() {
   return { show, setProgress, hide };
 }
 
+export function createStreamIndicator() {
+  const el = document.getElementById('stream-indicator');
+
+  function update(loaded, total) {
+    if (!el) return;
+    if (!total || loaded >= total) {
+      el.classList.add('hidden');
+      el.textContent = '';
+      return;
+    }
+    el.textContent = `Cargando obras ${loaded}/${total}…`;
+    el.classList.remove('hidden');
+  }
+
+  function hide() {
+    if (!el) return;
+    el.classList.add('hidden');
+    el.textContent = '';
+  }
+
+  return { update, hide };
+}
+
+export function createRoomFade() {
+  const el = document.getElementById('room-fade');
+  let rafId = null;
+
+  function pulse() {
+    if (!el) return;
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    el.classList.add('active');
+    void el.offsetWidth;
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      el.classList.remove('active');
+    });
+  }
+
+  return { pulse };
+}
+
 const FRAME_EMISSIVE_BASE = 0.04;
 const FRAME_EMISSIVE_FOCUS = 0.32;
+const DOOR_HOVER_PREFETCH_MS = 650;
 
-export function createFocusTracker({ camera, getInteractables, overlay }) {
+function maxViewDistanceFor(obj) {
+  if (obj?.userData?.painting) {
+    const span = obj.userData.maxSpanM ?? 2.0;
+    return Math.max(MAX_VIEW_DISTANCE, Math.min(20, span * 1.9 + 2.5));
+  }
+  return MAX_VIEW_DISTANCE;
+}
+
+export function createFocusTracker({ camera, getInteractables, overlay, onDoorHover }) {
   const raycaster = new THREE.Raycaster();
-  raycaster.far = MAX_VIEW_DISTANCE;
+  raycaster.far = MAX_RAYCAST_DISTANCE;
   const center = new THREE.Vector2(0, 0);
   let lastCheck = 0;
   let lastCamPos = new THREE.Vector3();
   let lastCamRot = new THREE.Euler();
   let highlighted = null;
+  let hoveredAuthorId = null;
+  let hoverStartMs = 0;
+  let hoverFired = false;
 
   function setHighlight(group) {
     if (highlighted === group) return;
-    if (highlighted?.userData?.frameMaterial) {
+    if (highlighted?.parent && highlighted?.userData?.frameMaterial) {
       highlighted.userData.frameMaterial.emissiveIntensity = FRAME_EMISSIVE_BASE;
     }
     highlighted = group;
     if (group?.userData?.frameMaterial) {
       group.userData.frameMaterial.emissiveIntensity = FRAME_EMISSIVE_FOCUS;
     }
+  }
+
+  function clearDoorHover() {
+    hoveredAuthorId = null;
+    hoverStartMs = 0;
+    hoverFired = false;
   }
 
   function shouldUpdate(now) {
@@ -237,20 +420,36 @@ export function createFocusTracker({ camera, getInteractables, overlay }) {
     if (!interactables || interactables.length === 0) {
       overlay.hide();
       setHighlight(null);
+      clearDoorHover();
       return;
     }
     raycaster.setFromCamera(center, camera);
     const hits = raycaster.intersectObjects(interactables, true);
-    if (hits.length > 0) {
-      const obj = findInteractable(hits[0].object);
-      if (obj) {
-        overlay.show(obj.userData.door ?? obj.userData.painting);
-        setHighlight(obj.userData.painting ? obj : null);
-        return;
+    for (const hit of hits) {
+      const obj = findInteractable(hit.object);
+      if (!obj || hit.distance > maxViewDistanceFor(obj)) continue;
+      const kind = obj.userData.painting ? 'painting' : 'door';
+      const data = obj.userData.door ?? obj.userData.painting;
+      overlay.show(data, { kind });
+      setHighlight(obj.userData.painting ? obj : null);
+      if (kind === 'door' && data?.id?.startsWith('door:author:')) {
+        const authorId = data.id.slice('door:author:'.length);
+        if (authorId !== hoveredAuthorId) {
+          hoveredAuthorId = authorId;
+          hoverStartMs = now;
+          hoverFired = false;
+        } else if (!hoverFired && now - hoverStartMs >= DOOR_HOVER_PREFETCH_MS) {
+          hoverFired = true;
+          onDoorHover?.(authorId);
+        }
+      } else {
+        clearDoorHover();
       }
+      return;
     }
     overlay.hide();
     setHighlight(null);
+    clearDoorHover();
   }
 
   return { update };

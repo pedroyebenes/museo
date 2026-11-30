@@ -210,7 +210,7 @@ body.catalog-open #crosshair { display: none !important; }
   outline: none;
 }
 
-body.playing .catalog-btn:not(.hidden) { display: block; }
+body.playing .catalog-btn:not(.hidden) { display: inline-flex; }
 
 .catalog-panel {
   position: fixed;
@@ -531,14 +531,17 @@ body.playing .catalog-btn:not(.hidden) { display: block; }
 
 body.catalog-open #touch-controls { display: none !important; }
 body.report-open #touch-controls { display: none !important; }
+body.inspect-open #touch-controls { display: none !important; }
 body.catalog-open #touch-report { display: none !important; }
+body.inspect-open #crosshair { display: none !important; }
 
 #room-hud {
   position: fixed;
   top: max(1rem, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
-  padding: 0.45rem 1rem;
+  max-width: calc(100vw - 8.5rem);
+  padding: 0.38rem 0.85rem;
   background: rgba(12, 9, 7, 0.72);
   border: 1px solid var(--museum-border);
   border-radius: 999px;
@@ -549,10 +552,96 @@ body.catalog-open #touch-report { display: none !important; }
   pointer-events: none;
   z-index: 6;
   display: none;
+  align-items: center;
+  gap: 0.35rem;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-body.playing #room-hud:not(.hidden) { display: block; }
+body.playing #room-hud:not(.hidden) { display: inline-flex; }
+
+#room-hud-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-nav-btn {
+  flex-shrink: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(199, 160, 96, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--museum-cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-bio-btn {
+  font-style: italic;
+  font-size: 0.82rem;
+}
+
+.hud-nav-btn:hover,
+.hud-nav-btn:focus-visible,
+.hud-nav-btn.active {
+  background: rgba(199, 160, 96, 0.24);
+  border-color: var(--museum-gold);
+  outline: none;
+}
+
+.author-bio-card {
+  position: fixed;
+  top: max(4rem, calc(env(safe-area-inset-top) + 3.1rem));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 90vw);
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 0.95rem 1.15rem;
+  background: rgba(12, 9, 7, 0.92);
+  border: 1px solid var(--museum-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 8;
+}
+
+.author-bio-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.author-bio-header h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--museum-gold);
+}
+
+.author-bio-header p {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--museum-muted);
+  font-style: italic;
+}
+
+.author-bio-text {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: #ddd;
+}
 
 #room-hud.toast {
   transform: translateX(-50%) scale(1.04);
@@ -621,12 +710,19 @@ body.playing #room-hud:not(.hidden) { display: block; }
   white-space: nowrap;
 }
 
+.info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.info-inspect-btn,
 .info-favorite-btn,
 .info-report-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin-top: 0.75rem;
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--museum-border);
   border-radius: 999px;
@@ -639,6 +735,7 @@ body.playing #room-hud:not(.hidden) { display: block; }
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
+.info-inspect-btn svg,
 .info-favorite-btn svg,
 .info-report-btn svg {
   width: 1rem;
@@ -646,6 +743,8 @@ body.playing #room-hud:not(.hidden) { display: block; }
   flex-shrink: 0;
 }
 
+.info-inspect-btn:hover,
+.info-inspect-btn:focus-visible,
 .info-favorite-btn:hover,
 .info-favorite-btn:focus-visible,
 .info-favorite-btn.active,
@@ -709,24 +808,27 @@ body.playing #room-hud:not(.hidden) { display: block; }
 #touch-controls {
   position: fixed;
   inset: 0;
-  z-index: 7;
+  z-index: auto;
   pointer-events: none;
 }
 
 #touch-move-zone {
-  position: absolute;
+  position: fixed;
   inset: 0 52% 0 0;
+  z-index: 5;
   pointer-events: auto;
 }
 
 #touch-look-zone {
-  position: absolute;
+  position: fixed;
   inset: 0 0 0 48%;
+  z-index: 5;
   pointer-events: auto;
 }
 
 #touch-stick {
   position: fixed;
+  z-index: 6;
   left: 0;
   top: 0;
   width: 148px;
@@ -759,6 +861,7 @@ body.playing #room-hud:not(.hidden) { display: block; }
 #touch-report,
 .touch-action-btn {
   position: fixed;
+  z-index: 8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -798,16 +901,28 @@ body.playing #room-hud:not(.hidden) { display: block; }
 }
 
 #touch-run {
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 4.5rem));
+  right: max(4.35rem, calc(env(safe-area-inset-right) + 3.35rem));
+  bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 #touch-info {
   right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1.2rem, env(safe-area-inset-bottom));
+  bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
-#touch-run.active {
+#touch-float-up {
+  right: max(4.35rem, calc(env(safe-area-inset-right) + 3.35rem));
+  bottom: max(4.35rem, calc(env(safe-area-inset-bottom) + 3.35rem));
+}
+
+#touch-float-down {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(4.35rem, calc(env(safe-area-inset-bottom) + 3.35rem));
+}
+
+#touch-run.active,
+#touch-float-up.active,
+#touch-float-down.active {
   background: rgba(199, 160, 96, 0.22);
   border-color: var(--museum-gold);
 }
@@ -819,7 +934,9 @@ body.playing #room-hud:not(.hidden) { display: block; }
 
 @media (pointer: coarse) {
   #info-panel {
-    bottom: max(6.5rem, calc(env(safe-area-inset-bottom) + 5.5rem));
+    bottom: max(8rem, calc(env(safe-area-inset-bottom) + 7rem));
+    max-height: 45vh;
+    overflow-y: auto;
   }
 
   .catalog-btn-label {
@@ -842,7 +959,8 @@ body.playing #room-hud:not(.hidden) { display: block; }
   }
 
   .controls-desktop,
-  .hint-desktop {
+  .hint-desktop,
+  .shortcut-hint {
     display: none;
   }
 }
@@ -1051,11 +1169,197 @@ body.is-touch .help-btn {
   height: 1.2rem;
 }
 
+/* ---- Room crossfade & non-blocking painting stream pill ---- */
+.room-fade {
+  position: fixed;
+  inset: 0;
+  background: var(--museum-bg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.16s ease-out;
+}
+
+.room-fade.active {
+  opacity: 0.48;
+  transition: none;
+}
+
+.stream-indicator {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  z-index: 6;
+  padding: 0.35rem 0.78rem;
+  border: 1px solid var(--museum-border);
+  border-radius: 999px;
+  background: rgba(12, 9, 7, 0.78);
+  color: var(--museum-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .stream-indicator {
+    top: max(4.25rem, calc(env(safe-area-inset-top) + 3.25rem));
+    bottom: auto;
+  }
+}
+
+/* ---- 2D High-Res Artwork Inspection Modal ---- */
+.inspect-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  cursor: default;
+}
+
+.inspect-card {
+  width: min(1040px, 96vw);
+  height: min(90vh, 840px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(12, 9, 7, 0.97);
+  border: 1px solid var(--museum-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.inspect-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid rgba(199, 160, 96, 0.18);
+  flex-shrink: 0;
+}
+
+.inspect-title-wrap {
+  min-width: 0;
+}
+
+.inspect-title-wrap h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--museum-gold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspect-title-wrap p {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--museum-muted);
+}
+
+.inspect-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.inspect-tool-btn {
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--museum-border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--museum-cream);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.inspect-tool-btn:hover,
+.inspect-tool-btn:focus-visible {
+  background: rgba(199, 160, 96, 0.2);
+  border-color: var(--museum-gold);
+  outline: none;
+}
+
+.inspect-zoom-label {
+  min-width: 3.4rem;
+}
+
+.inspect-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080605;
+  touch-action: none;
+}
+
+.inspect-stage.is-zoomed {
+  cursor: grab;
+}
+
+.inspect-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.inspect-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
+}
+
+.inspect-stage.is-dragging .inspect-img {
+  transition: none;
+}
+
+.inspect-error {
+  color: var(--museum-muted);
+  font-size: 0.95rem;
+}
+
+.inspect-footer {
+  padding: 0.8rem 1.1rem 0.95rem;
+  border-top: 1px solid rgba(199, 160, 96, 0.18);
+  flex-shrink: 0;
+}
+
+.inspect-description {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #ddd;
+  max-height: 4.5rem;
+  overflow-y: auto;
+}
+
+.inspect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
 /* Item 5: keep the painting info card clear of the touch buttons in landscape. */
 @media (pointer: coarse) and (orientation: landscape) {
   #info-panel {
     bottom: max(1rem, env(safe-area-inset-bottom));
-    max-width: min(440px, 70vw);
+    max-width: min(440px, calc(100vw - 18rem));
     max-height: 60vh;
     overflow-y: auto;
   }

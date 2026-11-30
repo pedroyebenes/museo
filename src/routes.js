@@ -1,11 +1,22 @@
 const CATEGORY_PARAM = 'categoria';
 const AUTHOR_PARAM = 'sala';
+const PAINTING_PARAM = 'cuadro';
 
 export function resolveRoomRoute(catalog, locationLike = window.location) {
   const params = collectRouteParams(locationLike);
+  const paintingId =
+    params.get(PAINTING_PARAM) || params.get('obra') || params.get('painting');
   const authorId =
     params.get(AUTHOR_PARAM) || params.get('room') || params.get('author');
   const categoryId = params.get(CATEGORY_PARAM) || params.get('category');
+
+  if (paintingId && catalog.paintingsById?.[paintingId]) {
+    return {
+      kind: 'author',
+      authorId: catalog.paintingsById[paintingId].authorId,
+      paintingId,
+    };
+  }
 
   if (authorId && catalog.authorsById[authorId]) {
     return { kind: 'author', authorId };
@@ -20,7 +31,11 @@ export function resolveRoomRoute(catalog, locationLike = window.location) {
 
 export function routeFromRoomInfo(info) {
   if (info.kind === 'author' && info.author?.id) {
-    return { kind: 'author', authorId: info.author.id };
+    return {
+      kind: 'author',
+      authorId: info.author.id,
+      paintingId: info.paintingId || null,
+    };
   }
 
   if (info.kind === 'category' && info.category?.id) {
@@ -37,6 +52,9 @@ export function buildRoomUrl(route, locationLike = window.location) {
 
   if (route.kind === 'author') {
     url.searchParams.set(AUTHOR_PARAM, route.authorId);
+    if (route.paintingId) {
+      url.searchParams.set(PAINTING_PARAM, route.paintingId);
+    }
   } else if (route.kind === 'category') {
     url.searchParams.set(CATEGORY_PARAM, route.categoryId);
   }

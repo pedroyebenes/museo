@@ -242,6 +242,7 @@ const CATEGORY_THEMES = {
 
 let cached = null;
 let hubCached = null;
+let parquetMatCached = null;
 let canvasWeaveNormalCached = null;
 let softShadowTexCached = null;
 let galleryWashTexCached = null;
@@ -267,13 +268,37 @@ function cloneTinted(mat, colorHex, shared = false) {
   return cloned;
 }
 
+function getParquetFloorMat() {
+  if (parquetMatCached) return parquetMatCached;
+  const {
+    colorTex: parquetTex,
+    normalTex: parquetNormal,
+    roughTex: parquetRough,
+  } = makeHerringboneParquetTextures(getQualityProfile());
+  parquetMatCached = new THREE.MeshStandardMaterial({
+    map: parquetTex,
+    normalMap: parquetNormal,
+    normalScale: new THREE.Vector2(0.32, 0.32),
+    roughnessMap: parquetRough,
+    roughness: 1.0,
+    metalness: 0.04,
+    envMapIntensity: 0.45,
+  });
+  parquetMatCached.userData = { shared: true };
+  return parquetMatCached;
+}
+
+export function warmAuthorMaterials() {
+  getParquetFloorMat();
+}
+
 function buildThemedMaterials(
   base,
   theme,
   { wallColor = theme.wall, isGallery = false, shared = false } = {},
 ) {
   const floorBase =
-    isGallery || theme.useStoneAuthorFloor ? base.travertineFloorMat : base.floorMat;
+    isGallery || theme.useStoneAuthorFloor ? base.travertineFloorMat : getParquetFloorMat();
   const floorTint = isGallery ? theme.floorGallery : theme.floorAuthor;
 
   const skylightGlassMat = base.skylightGlassMat.clone();
@@ -387,22 +412,6 @@ function relativeLuminance(color) {
 
 function build() {
   const quality = getQualityProfile();
-
-  const {
-    colorTex: parquetTex,
-    normalTex: parquetNormal,
-    roughTex: parquetRough,
-  } = makeHerringboneParquetTextures(quality);
-  const floorMat = new THREE.MeshStandardMaterial({
-    map: parquetTex,
-    normalMap: parquetNormal,
-    normalScale: new THREE.Vector2(0.32, 0.32),
-    roughnessMap: parquetRough,
-    roughness: 1.0,
-    metalness: 0.04,
-    envMapIntensity: 0.45,
-  });
-  floorMat.userData = { shared: true };
 
   const {
     colorTex: travTex,
@@ -528,8 +537,7 @@ function build() {
   const frameMat = darkBronzeMat.clone();
   frameMat.userData = { shared: true };
 
-  return {
-    floorMat,
+  const result = {
     travertineFloorMat,
     wallMat,
     wainscotMat,
@@ -545,6 +553,11 @@ function build() {
     skylightGlassMat,
     frameMat,
   };
+  Object.defineProperty(result, 'floorMat', {
+    get: getParquetFloorMat,
+    enumerable: false,
+  });
+  return result;
 }
 
 function makeHerringboneParquetTextures(quality = getQualityProfile()) {
@@ -743,23 +756,17 @@ function makePlasterWallTextures(quality = getQualityProfile()) {
   const img = ctx.createImageData(size, size);
   const d = img.data;
 
-  const P1 = 12;
-  const P2 = 36;
+  const P1 = 16;
+  const P2 = 32;
   const coarse = createTileableNoise2D(P1, P1, 'plaster-coarse');
   const fine = createTileableNoise2D(P2, P2, 'plaster-fine');
   const heightBuf = createHeightBuffer(size, size, 0.5);
 
   for (let py = 0; py < size; py++) {
-    const vNorm = py / size; // 0 = top, 1 = bottom in canvas imageData
-    // Subtle baked architectural AO near cornice (top) and chair rail (bottom)
-    const topAo = vNorm < 0.14 ? (1 - vNorm / 0.14) * 9 : 0;
-    const botAo = vNorm > 0.86 ? ((vNorm - 0.86) / 0.14) * 11 : 0;
-    const ao = topAo + botAo;
-
     for (let px = 0; px < size; px++) {
       const n1 = fbmNoise2D(coarse, (px / size) * P1, (py / size) * P1, 3, 2, 0.5);
       const n2 = fbmNoise2D(fine, (px / size) * P2, (py / size) * P2, 2, 2, 0.45);
-      const varTint = (n1 - 0.5) * 8 + (n2 - 0.5) * 4 - ao;
+      const varTint = (n1 - 0.5) * 8 + (n2 - 0.5) * 4;
 
       const idx = py * size + px;
       const i = idx * 4;
@@ -847,7 +854,7 @@ function makeWainscotTextures(quality = getQualityProfile()) {
   }
 
   ctx.putImageData(img, 0, 0);
-  const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c), null, {
+  const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c), undefined, {
     wrapS: THREE.RepeatWrapping,
     wrapT: THREE.ClampToEdgeWrapping,
   });

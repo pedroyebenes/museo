@@ -2,7 +2,7 @@ export function canOpenReport({ playing, catalogOpen, overlay, roomManager }) {
   if (!playing) return false;
   if (catalogOpen) return false;
 
-  const painting = overlay.getCurrent();
+  const painting = overlay.getCurrentPainting?.() ?? null;
   if (painting) return true;
 
   const { kind, authorId } = roomManager.getRoomState();
@@ -10,7 +10,7 @@ export function canOpenReport({ playing, catalogOpen, overlay, roomManager }) {
 }
 
 export function buildReportContext({ overlay, roomManager, catalogData }) {
-  const painting = overlay.getCurrent();
+  const painting = overlay.getCurrentPainting?.() ?? null;
   const { kind, authorId } = roomManager.getRoomState();
 
   if (painting) {

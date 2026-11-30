@@ -1,8 +1,13 @@
 import { buildAuthorRoom } from './museum.js';
 import { buildHub } from './hub.js';
 import { buildCategoryGallery } from './galleryHall.js';
-import { placePaintings } from './paintings.js';
-import { retainTextures, releaseTextures } from './textureUtils.js';
+import { placePaintingsProgressive } from './paintings.js';
+import {
+  retainTextures,
+  releaseTextures,
+  loadPaintingTexture,
+  getCachedTexture,
+} from './textureUtils.js';
 
 // Author rooms hold many painting meshes, so the cache that makes revisits instant is
 // bounded; least-recently-used rooms beyond this are disposed. Hub/category rooms are
@@ -17,11 +22,12 @@ export function createRoomManager({
   catalog,
   onRoomChanged,
   onRoomBounds,
-  onTransitionStart,
-  onTransitionProgress,
-  onTransitionEnd,
+  onRoomSwapped,
+  onStreamProgress,
+  onPaintingStateChange,
 }) {
   let currentRoom = null;
+  let currentCachedAuthor = null;
   let currentKind = null;
   let currentCategoryId = null;
   let currentAuthorId = null;
@@ -32,11 +38,11 @@ export function createRoomManager({
   const hubCache = { room: null, interactables: [] };
   const categoryCache = new Map();
   const authorCache = new Map();
+  const prefetchedAuthors = new Set();
 
   async function loadHub(spawnKey = 'initial') {
     if (transitioning) return;
     transitioning = true;
-    onTransitionStart?.({ kind: 'hub', author: null });
     try {
       if (!hubCache.room) {
         hubCache.room = buildHub(scene, {
@@ -62,15 +68,15 @@ export function createRoomManager({
         scene.remove(hubCache.room.group);
         hubCache.interactables = hubCache.room.doorInteractables || [];
       }
-      swapRoom(hubCache.room, hubCache.interactables);
+      swapRoom(hubCache.room, hubCache.interactables, null);
       currentKind = 'hub';
       currentCategoryId = null;
       currentAuthorId = null;
       placeAtSpawn(spawnKey, hubCache.room);
+      onStreamProgress?.({ loaded: 0, total: 0, authorId: null });
       announce({ kind: 'hub', author: null });
     } finally {
       transitioning = false;
-      onTransitionEnd?.();
     }
   }
 
@@ -81,7 +87,6 @@ export function createRoomManager({
     const authors = catalog.authorsByCategory[categoryId] || [];
 
     transitioning = true;
-    onTransitionStart?.({ kind: 'category', category, authorCount: authors.length });
     try {
       let cached = categoryCache.get(categoryId);
       if (!cached) {
@@ -97,11 +102,12 @@ export function createRoomManager({
         cached = { room, interactables: room.doorInteractables || [] };
         categoryCache.set(categoryId, cached);
       }
-      swapRoom(cached.room, cached.interactables);
+      swapRoom(cached.room, cached.interactables, null);
       currentKind = 'category';
       currentCategoryId = categoryId;
       currentAuthorId = null;
       placeAtSpawn(spawnKey, cached.room);
+      onStreamProgress?.({ loaded: 0, total: 0, authorId: null });
       announce({
         kind: 'category',
         category,
@@ -109,7 +115,6 @@ export function createRoomManager({
       });
     } finally {
       transitioning = false;
-      onTransitionEnd?.();
     }
   }
 
@@ -126,9 +131,11 @@ export function createRoomManager({
 
     transitioning = true;
     const spawnKey = resolveAuthorSpawnKey(options);
+    const priorityPaintingId =
+      typeof options === 'object' ? options?.paintingId ?? null : null;
     const category = catalog.categoriesById[author.category];
     const paintings = catalog.paintingsByAuthor[author.id] || [];
-    onTransitionStart?.({ kind: 'author', author, paintingCount: paintings.length });
+
     try {
       let cached = authorCache.get(author.id);
       if (!cached) {
@@ -153,56 +160,111 @@ export function createRoomManager({
           exitDoorInfo,
         });
         scene.remove(room.group);
-        const newInteractables = await placePaintings(
+
+        const entry = {
+          room,
+          interactables: [],
+          urls: paintings.map((p) => p.url),
+          streamer: null,
+          disposed: false,
+        };
+
+        const streamer = placePaintingsProgressive(
           room.group,
           room.slots,
           paintings,
           {
             renderer,
+            priorityPaintingId,
             onProgress: (loaded, total) => {
-              onTransitionProgress?.({ loaded, total, author });
+              if (currentAuthorId === author.id && !entry.disposed) {
+                onStreamProgress?.({ loaded, total, authorId: author.id });
+              }
+            },
+            onPaintingReady: (p) => {
+              if (currentAuthorId === author.id && !entry.disposed) {
+                onPaintingStateChange?.(p);
+              }
+            },
+            onPaintingError: (p) => {
+              if (currentAuthorId === author.id && !entry.disposed) {
+                onPaintingStateChange?.(p);
+              }
+            },
+            onReplaceInteractable: (oldGroup, newGroup) => {
+              const idx = entry.interactables.indexOf(oldGroup);
+              if (idx !== -1) entry.interactables[idx] = newGroup;
             },
           },
         );
-        const urls = paintings.map((p) => p.url);
-        retainTextures(urls);
-        cached = {
-          room,
-          interactables: [...newInteractables, ...(room.doorInteractables || [])],
-          urls,
-        };
+
+        entry.streamer = streamer;
+        entry.interactables = [
+          ...streamer.interactables,
+          ...(room.doorInteractables || []),
+        ];
+        retainTextures(entry.urls);
+        cached = entry;
         authorCache.set(author.id, cached);
       } else {
         authorCache.delete(author.id);
         authorCache.set(author.id, cached);
       }
-      swapRoom(cached.room, cached.interactables);
+
+      swapRoom(cached.room, cached.interactables, cached);
       currentKind = 'author';
       currentCategoryId = author.category;
       currentAuthorId = author.id;
       placeAtSpawn(spawnKey, cached.room);
       enforceAuthorCacheLimit();
+
+      const loadedNow = cached.streamer.getLoadedCount();
+      const totalNow = cached.streamer.total;
+      onStreamProgress?.({ loaded: loadedNow, total: totalNow, authorId: author.id });
+      cached.streamer.resume(priorityPaintingId);
+
       announce({
         kind: 'author',
         author,
         paintingCount: paintings.length,
+        paintingId: priorityPaintingId,
       });
     } finally {
       transitioning = false;
-      onTransitionEnd?.();
     }
   }
 
-  function swapRoom(room, newInteractables) {
+  async function prefetchAuthor(authorId) {
+    if (!authorId || authorCache.has(authorId) || prefetchedAuthors.has(authorId)) return;
+    const paintings = catalog.paintingsByAuthor[authorId] || [];
+    if (paintings.length === 0) return;
+    prefetchedAuthors.add(authorId);
+
+    for (const p of paintings.slice(0, 2)) {
+      if (getCachedTexture(p.url)) continue;
+      try {
+        await loadPaintingTexture(p.url, renderer);
+      } catch {
+        // Ignore prefetch errors; real room entry manages retries and placeholders.
+      }
+    }
+  }
+
+  function swapRoom(room, newInteractables, cachedAuthor = null) {
+    if (currentCachedAuthor && currentCachedAuthor !== cachedAuthor) {
+      currentCachedAuthor.streamer?.pause();
+    }
     if (currentRoom?.group) {
       scene.remove(currentRoom.group);
     }
     currentRoom = room;
+    currentCachedAuthor = cachedAuthor;
     interactables = newInteractables;
     scene.add(room.group);
     controls.setSegments(room.segments);
     onRoomBounds?.(room.dimensions);
     triggerCooldown = 0.5;
+    onRoomSwapped?.(room);
   }
 
   function enforceAuthorCacheLimit() {
@@ -217,8 +279,11 @@ export function createRoomManager({
   }
 
   function disposeRoom(cached) {
-    if (cached?.urls) releaseTextures(cached.urls);
-    cached?.room?.group?.traverse((obj) => {
+    if (!cached) return;
+    cached.disposed = true;
+    cached.streamer?.dispose();
+    if (cached.urls) releaseTextures(cached.urls);
+    cached.room?.group?.traverse((obj) => {
       if (obj.geometry && !obj.geometry.userData?.shared) obj.geometry.dispose();
       const materials = Array.isArray(obj.material)
         ? obj.material
@@ -260,6 +325,7 @@ export function createRoomManager({
   }
 
   function update(dt) {
+    currentCachedAuthor?.streamer?.updateFadeIns(dt);
     if (triggerCooldown > 0) {
       triggerCooldown -= dt;
       return;
@@ -309,6 +375,7 @@ export function createRoomManager({
     loadHub,
     loadCategory,
     loadAuthor,
+    prefetchAuthor,
     update,
     getInteractables,
     isTransitioning,

@@ -2,16 +2,36 @@ const CATALOG_BASE_URL = `${import.meta.env.BASE_URL}catalog`;
 const DEFAULT_INDEX_URL = `${CATALOG_BASE_URL}/index.json`;
 
 export async function loadCatalogData(indexUrl = DEFAULT_INDEX_URL) {
-  const index = await fetchJson(indexUrl);
+  let index = null;
+  let bundledAuthors = null;
+
+  if (indexUrl === DEFAULT_INDEX_URL) {
+    try {
+      const bundle = await fetchJson(`${CATALOG_BASE_URL}/bundle.json`);
+      if (bundle?.index?.categories && bundle?.authors) {
+        index = bundle.index;
+        bundledAuthors = bundle.authors;
+      }
+    } catch {
+      // Fallback to individual index.json + authors/*.json requests below.
+    }
+  }
+
+  if (!index) {
+    index = await fetchJson(indexUrl);
+  }
   const categories = normalizeCategories(index.categories);
   const categoryIds = new Set(categories.map((category) => category.id));
   const orderedAuthorIds = categories.flatMap((category) => category.authorIds);
 
-  const rawAuthors = await Promise.all(
-    orderedAuthorIds.map((authorId) =>
-      fetchJson(`${CATALOG_BASE_URL}/authors/${authorId}.json`),
-    ),
-  );
+  const rawAuthors =
+    bundledAuthors && orderedAuthorIds.every((authorId) => bundledAuthors[authorId])
+      ? orderedAuthorIds.map((authorId) => bundledAuthors[authorId])
+      : await Promise.all(
+          orderedAuthorIds.map((authorId) =>
+            fetchJson(`${CATALOG_BASE_URL}/authors/${authorId}.json`),
+          ),
+        );
   const authors = [];
 
   const categoriesById = Object.fromEntries(

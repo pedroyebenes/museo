@@ -73,6 +73,7 @@ export function buildAuthorRoom(scene, config) {
 
   if (walls.N.length > 0) {
     layoutSlots(slots, slotsBySide.N, {
+      side: 'N',
       paintings: walls.N,
       fixedAxis: 'z',
       fixedValue: -depth / 2 + 0.06,
@@ -92,6 +93,7 @@ export function buildAuthorRoom(scene, config) {
 
   if (walls.E.length > 0) {
     layoutSlots(slots, slotsBySide.E, {
+      side: 'E',
       paintings: walls.E,
       fixedAxis: 'x',
       fixedValue: width / 2 - 0.06,
@@ -111,6 +113,7 @@ export function buildAuthorRoom(scene, config) {
 
   if (walls.W.length > 0) {
     layoutSlots(slots, slotsBySide.W, {
+      side: 'W',
       paintings: walls.W,
       fixedAxis: 'x',
       fixedValue: -width / 2 + 0.06,
@@ -178,13 +181,20 @@ function buildPaintingSpawns(slots, paintings, roomWidth, roomDepth, hasBench) {
   const spawns = {};
   const maxX = roomWidth / 2 - 0.85;
   const maxZ = roomDepth / 2 - 0.85;
+  const tanHalfV = Math.tan((68 * Math.PI) / 360);
+  const tanHalfH = tanHalfV * 1.45;
 
   for (let i = 0; i < paintings.length; i++) {
     const slot = slots[i];
     if (!slot) continue;
     const dims = paintings[i].dimensions;
-    const maxSpanM = dims ? Math.max(dims.width, dims.height) * 0.01 : 2.0;
-    const viewDist = Math.max(2.0, Math.min(6.0, maxSpanM * 1.15));
+    const w = dims?.width > 0 ? dims.width * 0.01 : 2.0;
+    const h = dims?.height > 0 ? dims.height * 0.01 : 2.0;
+    const idealDist = Math.max(
+      (h * 0.5) / (tanHalfV * 0.72),
+      (w * 0.5) / (tanHalfH * 0.76),
+    );
+    const viewDist = Math.max(0.95, Math.min(12.5, idealDist));
 
     const pos = slot.position
       .clone()
@@ -202,8 +212,15 @@ function buildPaintingSpawns(slots, paintings, roomWidth, roomDepth, hasBench) {
       }
     }
 
+    const actualDist = Math.hypot(pos.x - slot.position.x, pos.z - slot.position.z);
+    const dy = slot.position.y - pos.y;
+    const pitch =
+      Math.abs(dy) > 0.35
+        ? Math.max(-0.35, Math.min(Math.PI / 4, Math.atan2(dy, Math.max(0.8, actualDist))))
+        : 0;
+
     const yaw = Math.atan2(slot.normal.x, slot.normal.z);
-    spawns[`atPainting:${paintings[i].id}`] = { position: pos, yaw };
+    spawns[`atPainting:${paintings[i].id}`] = { position: pos, yaw, pitch };
   }
   return spawns;
 }
@@ -276,10 +293,9 @@ function roomHeightNeeded(paintings) {
   let maxTop = MIN_HEIGHT;
 
   for (const painting of paintings) {
-    const { canvasH } = getPaintingLayoutExtents(painting);
-    const y = computePaintingCenterY(canvasH);
-    const top =
-      y + canvasH / 2 + PAINTING_LAYOUT.frameThickness + ceilingClearance;
+    const { canvasH, framePad, labelScale } = getPaintingLayoutExtents(painting);
+    const y = computePaintingCenterY(canvasH, framePad, labelScale);
+    const top = y + canvasH / 2 + framePad + ceilingClearance;
     maxTop = Math.max(maxTop, top);
   }
 
@@ -287,12 +303,12 @@ function roomHeightNeeded(paintings) {
 }
 
 function layoutSlots(slots, sideList, opts) {
-  const { paintings, fixedAxis, fixedValue, normal, rotY } = opts;
+  const { side, paintings, fixedAxis, fixedValue, normal, rotY } = opts;
   const { paintingGap } = PAINTING_LAYOUT;
 
   const sizes = paintings.map((entry) => {
-    const { width, canvasH } = getPaintingLayoutExtents(entry.painting);
-    return { w: width, h: canvasH, index: entry.index };
+    const { width, canvasH, framePad, labelScale } = getPaintingLayoutExtents(entry.painting);
+    return { w: width, h: canvasH, framePad, labelScale, index: entry.index };
   });
 
   const totalWidth =
@@ -301,14 +317,14 @@ function layoutSlots(slots, sideList, opts) {
   let along = -totalWidth / 2;
 
   for (let i = 0; i < paintings.length; i++) {
-    const { w, h, index } = sizes[i];
+    const { w, h, framePad, labelScale, index } = sizes[i];
     along += w / 2;
-    const y = computePaintingCenterY(h);
+    const y = computePaintingCenterY(h, framePad, labelScale);
     const position =
       fixedAxis === 'x'
         ? new THREE.Vector3(fixedValue, y, along)
         : new THREE.Vector3(along, y, fixedValue);
-    const slot = { position, normal: normal.clone(), rotationY: rotY };
+    const slot = { side, position, normal: normal.clone(), rotationY: rotY };
     slots[index] = slot;
     sideList.push(slot);
     along += w / 2 + paintingGap;
@@ -316,26 +332,28 @@ function layoutSlots(slots, sideList, opts) {
 }
 
 function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
-  const { isMobile } = getQualityProfile();
-  const W_PX = isMobile ? 640 : 900;
-  const H_PX = isMobile ? 480 : 680;
+  const { isMobile, anisotropy } = getQualityProfile();
+  const LW = 900;
+  const LH = 680;
+  const scale = isMobile ? 0.72 : 1;
   const c = document.createElement('canvas');
-  c.width = W_PX;
-  c.height = H_PX;
+  c.width = Math.round(LW * scale);
+  c.height = Math.round(LH * scale);
   const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
 
-  const bg = ctx.createLinearGradient(0, 0, 0, H_PX);
+  const bg = ctx.createLinearGradient(0, 0, 0, LH);
   bg.addColorStop(0, '#211c18');
   bg.addColorStop(1, '#161310');
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W_PX, H_PX);
+  ctx.fillRect(0, 0, LW, LH);
 
   ctx.strokeStyle = '#c9a66b';
   ctx.lineWidth = 8;
-  ctx.strokeRect(12, 12, W_PX - 24, H_PX - 24);
+  ctx.strokeRect(12, 12, LW - 24, LH - 24);
   ctx.strokeStyle = 'rgba(245, 238, 220, 0.22)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(28, 28, W_PX - 56, H_PX - 56);
+  ctx.strokeRect(28, 28, LW - 56, LH - 56);
 
   let y = 66;
   ctx.fillStyle = '#f7f1e3';
@@ -343,18 +361,18 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
   const title = bio.fullName || author;
-  y = drawWrappedText(ctx, title, W_PX / 2, y, W_PX - 120, 56);
+  y = drawWrappedText(ctx, title, LW / 2, y, LW - 120, 56);
 
   ctx.fillStyle = '#d8b980';
   ctx.font = '600 30px Georgia, serif';
   y += 14;
-  ctx.fillText(bio.years || '', W_PX / 2, y);
+  ctx.fillText(bio.years || '', LW / 2, y);
   y += 42;
 
   if (bio.origin) {
     ctx.fillStyle = '#c8baa2';
     ctx.font = 'italic 25px Georgia, serif';
-    y = drawWrappedText(ctx, bio.origin, W_PX / 2, y, W_PX - 140, 34);
+    y = drawWrappedText(ctx, bio.origin, LW / 2, y, LW - 140, 34);
     y += 10;
   }
 
@@ -362,23 +380,53 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(180, y + 12);
-  ctx.lineTo(W_PX - 180, y + 12);
+  ctx.lineTo(LW - 180, y + 12);
   ctx.stroke();
   y += 38;
 
   if (bio.bio) {
+    const bioMaxW = LW - 152;
+    const availH = Math.max(60, LH - 44 - y);
+    const presets = [
+      { size: 27, lineHeight: 38 },
+      { size: 25, lineHeight: 34 },
+      { size: 23, lineHeight: 31 },
+      { size: 21, lineHeight: 28 },
+    ];
+    let chosen = presets[presets.length - 1];
+    let lines = [];
+    for (const preset of presets) {
+      ctx.font = `400 ${preset.size}px Georgia, serif`;
+      lines = wrapLines(ctx, bio.bio, bioMaxW);
+      if (lines.length * preset.lineHeight <= availH) {
+        chosen = preset;
+        break;
+      }
+    }
     ctx.fillStyle = '#e6dfd0';
-    ctx.font = '400 27px Georgia, serif';
+    ctx.font = `400 ${chosen.size}px Georgia, serif`;
     ctx.textAlign = 'left';
-    drawWrappedText(ctx, bio.bio, 76, y, W_PX - 152, 38);
+    const maxLines = Math.max(1, Math.floor(availH / chosen.lineHeight));
+    const displayLines = lines.slice(0, maxLines);
+    if (lines.length > maxLines) {
+      displayLines[maxLines - 1] = ellipsizeText(
+        ctx,
+        `${displayLines[maxLines - 1]} ${lines.slice(maxLines).join(' ')}`,
+        bioMaxW,
+      );
+    }
+    for (const line of displayLines) {
+      ctx.fillText(line, 76, y);
+      y += chosen.lineHeight;
+    }
   }
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = anisotropy;
 
   const w = 1.32;
-  const h = w * (H_PX / W_PX);
+  const h = w * (LH / LW);
   const plaqueY = 1.88;
 
   // Position cleanly between the South return doorway pilaster (-1.25) and the SW corner (-roomWidth/2)
@@ -400,21 +448,39 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   group.add(frame);
 }
 
-function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
-  const words = String(text).split(/\s+/);
+function wrapLines(ctx, text, maxWidth) {
+  const words = String(text ?? '').split(/\s+/).filter(Boolean);
+  const lines = [];
   let line = '';
-  let curY = y;
   for (const word of words) {
-    const test = line ? line + ' ' + word : word;
+    const test = line ? `${line} ${word}` : word;
     if (ctx.measureText(test).width > maxWidth && line) {
-      ctx.fillText(line, x, curY);
+      lines.push(line);
       line = word;
-      curY += lineHeight;
     } else {
       line = test;
     }
   }
-  if (line) {
+  if (line) lines.push(line);
+  return lines;
+}
+
+function ellipsizeText(ctx, text, maxWidth) {
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  const ell = '…';
+  let lo = 0;
+  let hi = text.length;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (ctx.measureText(text.slice(0, mid) + ell).width <= maxWidth) lo = mid;
+    else hi = mid - 1;
+  }
+  return text.slice(0, lo) + ell;
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+  let curY = y;
+  for (const line of wrapLines(ctx, text, maxWidth)) {
     ctx.fillText(line, x, curY);
     curY += lineHeight;
   }

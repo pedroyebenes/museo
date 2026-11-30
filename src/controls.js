@@ -13,10 +13,16 @@ const TOUCH_LOOK_SPEED = 0.0045;
 const TOUCH_STICK_RADIUS = 68;
 const TOUCH_DEAD_ZONE = 0.14;
 const STICK_VISUAL_SIZE = 148;
+const DEFAULT_FOV = 68;
+const MIN_FOV = 22;
+const TOGGLE_ZOOM_FOV = 28;
+const FOV_DAMPING = 12;
 
 const ICON_RUN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.5 3.8 2.4 2.4V19h2v-7.2l-2.4-2.4 1.4-1.4L16 12l-4.6 4.6-1.4-1.4 2.4-2.4H5v-2h7z"/></svg>';
 const ICON_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-1.25 4h2.5v7.5h-2.5V11z"/></svg>';
 const ICON_REPORT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 1 21h22L12 2zm0 4.2 7.53 13.3H4.47L12 6.2zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>';
+const ICON_FLOAT_UP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 6-6 6h4v6h4v-6h4l-6-6z"/></svg>';
+const ICON_FLOAT_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 18 6-6h-4V6h-4v6H6l6 6z"/></svg>';
 
 export function createControls({ camera, renderer, onLock, onUnlock, onToggleInfo, onReport }) {
   const controls = new PointerLockControls(camera, renderer.domElement);
@@ -32,10 +38,13 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
   let stickBaseX = 0;
   let stickBaseY = 0;
   let mobileRun = false;
+  let mobileUp = false;
+  let mobileDown = false;
   let suspended = false;
   let currentEyeY = EYE_HEIGHT;
   let verticalVel = 0;
   let maxEyeY = 6.0;
+  let targetFov = DEFAULT_FOV;
   let stickPointerId = null;
   let lookPointerId = null;
   let lastLookX = 0;
@@ -128,9 +137,19 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     }
   };
 
+  const onWheel = (e) => {
+    if (!isActive() || mobileActive) return;
+    e.preventDefault();
+    targetFov = Math.max(
+      MIN_FOV,
+      Math.min(DEFAULT_FOV, targetFov + Math.sign(e.deltaY) * 6),
+    );
+  };
+
   document.addEventListener('keydown', onKeyDown);
   document.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', clearKeys);
+  renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
 
   controls.addEventListener('lock', () => onLock && onLock());
   controls.addEventListener('unlock', () => {
@@ -173,7 +192,7 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       resolveCollisions(camera.position);
     }
 
-    const targetVertDir = (keys.up ? 1 : 0) - (keys.down ? 1 : 0);
+    const targetVertDir = (keys.up || mobileUp ? 1 : 0) - (keys.down || mobileDown ? 1 : 0);
     const floatMult = keys.run || mobileRun ? FLOAT_RUN_MULT : 1;
     const targetVy = targetVertDir * FLOAT_SPEED * floatMult;
     const blend = 1 - Math.exp(-FLOAT_DAMPING * dt);
@@ -186,6 +205,16 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       Math.min(maxEyeY, currentEyeY + verticalVel * dt),
     );
     camera.position.y = currentEyeY;
+
+    if (Math.abs(camera.fov - targetFov) > 0.02) {
+      const fovBlend = 1 - Math.exp(-FOV_DAMPING * dt);
+      camera.fov += (targetFov - camera.fov) * fovBlend;
+      if (Math.abs(camera.fov - targetFov) <= 0.02) {
+        camera.fov = targetFov;
+      }
+      camera.updateProjectionMatrix();
+      controls.pointerSpeed = camera.fov / DEFAULT_FOV;
+    }
   }
 
   function resolveCollisions(pos) {
@@ -219,7 +248,22 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     segments = newSegments;
   }
 
-  function setPose({ position, yaw }) {
+  function toggleZoom() {
+    const zoomingIn = targetFov > TOGGLE_ZOOM_FOV + 4;
+    targetFov = zoomingIn ? TOGGLE_ZOOM_FOV : DEFAULT_FOV;
+    return zoomingIn;
+  }
+
+  function resetZoom(immediate = false) {
+    targetFov = DEFAULT_FOV;
+    if (immediate && Math.abs(camera.fov - DEFAULT_FOV) > 0.01) {
+      camera.fov = DEFAULT_FOV;
+      camera.updateProjectionMatrix();
+      controls.pointerSpeed = 1;
+    }
+  }
+
+  function setPose({ position, yaw, pitch = 0 }) {
     currentEyeY = Math.max(
       EYE_HEIGHT,
       Math.min(maxEyeY, position.y ?? EYE_HEIGHT),
@@ -227,10 +271,15 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     verticalVel = 0;
     camera.position.copy(position);
     camera.position.y = currentEyeY;
+    resetZoom(true);
     if (typeof yaw === 'number') {
-      camera.rotation.set(0, yaw, 0, 'YXZ');
+      const safePitch = Math.max(
+        -Math.PI / 2 + 0.05,
+        Math.min(Math.PI / 2 - 0.05, Number.isFinite(pitch) ? pitch : 0),
+      );
+      camera.rotation.set(safePitch, yaw, 0, 'YXZ');
       touchYaw = yaw;
-      touchPitch = 0;
+      touchPitch = safePitch;
     }
   }
 
@@ -296,10 +345,13 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
   function resetTouchState() {
     mobileMoveX = 0;
     mobileMoveZ = 0;
+    mobileUp = false;
+    mobileDown = false;
     stickPointerId = null;
     lookPointerId = null;
     touchUi.hideStick();
     touchUi.setRunActive(false);
+    touchUi.clearFloatButtons();
   }
 
   function applyStickDeadZone(value) {
@@ -319,6 +371,8 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
         <div id="touch-stick-knob"></div>
       </div>
       <button type="button" id="touch-report" class="touch-action-btn inactive" aria-label="Reportar error" aria-disabled="true">${ICON_REPORT}</button>
+      <button type="button" id="touch-float-up" class="touch-action-btn" aria-label="Subir">${ICON_FLOAT_UP}</button>
+      <button type="button" id="touch-float-down" class="touch-action-btn" aria-label="Bajar">${ICON_FLOAT_DOWN}</button>
       <button type="button" id="touch-run" class="touch-action-btn" aria-label="Correr">${ICON_RUN}</button>
       <button type="button" id="touch-info" class="touch-action-btn" aria-label="Mostrar u ocultar ficha">${ICON_INFO}</button>
     `;
@@ -329,6 +383,8 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     const stick = root.querySelector('#touch-stick');
     const knob = root.querySelector('#touch-stick-knob');
     const reportBtn = root.querySelector('#touch-report');
+    const upBtn = root.querySelector('#touch-float-up');
+    const downBtn = root.querySelector('#touch-float-down');
     const runBtn = root.querySelector('#touch-run');
     const infoBtn = root.querySelector('#touch-info');
 
@@ -408,8 +464,9 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       const dy = e.clientY - lastLookY;
       lastLookX = e.clientX;
       lastLookY = e.clientY;
-      touchYaw -= dx * TOUCH_LOOK_SPEED;
-      touchPitch -= dy * TOUCH_LOOK_SPEED;
+      const zoomScale = camera.fov / DEFAULT_FOV;
+      touchYaw -= dx * TOUCH_LOOK_SPEED * zoomScale;
+      touchPitch -= dy * TOUCH_LOOK_SPEED * zoomScale;
       touchPitch = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, touchPitch));
       camera.rotation.set(touchPitch, touchYaw, 0, 'YXZ');
     };
@@ -421,6 +478,40 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       reportBtn.setAttribute('aria-disabled', available ? 'false' : 'true');
       reportBtn.classList.toggle('inactive', !available);
     }
+
+    function clearFloatButtons() {
+      upBtn.classList.remove('active');
+      downBtn.classList.remove('active');
+    }
+
+    function bindHoldButton(btn, setter) {
+      const onDown = (e) => {
+        if (!mobileActive) return;
+        e.stopPropagation();
+        e.preventDefault();
+        setter(true);
+        btn.classList.add('active');
+        try {
+          btn.setPointerCapture(e.pointerId);
+        } catch {}
+      };
+      const onUp = (e) => {
+        e.stopPropagation();
+        setter(false);
+        btn.classList.remove('active');
+      };
+      btn.addEventListener('pointerdown', onDown);
+      btn.addEventListener('pointerup', onUp);
+      btn.addEventListener('pointercancel', onUp);
+      btn.addEventListener('lostpointercapture', onUp);
+    }
+
+    bindHoldButton(upBtn, (val) => {
+      mobileUp = val;
+    });
+    bindHoldButton(downBtn, (val) => {
+      mobileDown = val;
+    });
 
     reportBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -460,13 +551,21 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
       root.remove();
     }
 
-    return { root, hideStick, setRunActive, setReportAvailable, dispose };
+    return {
+      root,
+      hideStick,
+      setRunActive,
+      setReportAvailable,
+      clearFloatButtons,
+      dispose,
+    };
   }
 
   function dispose() {
     document.removeEventListener('keydown', onKeyDown);
     document.removeEventListener('keyup', onKeyUp);
     window.removeEventListener('blur', clearKeys);
+    renderer.domElement.removeEventListener('wheel', onWheel);
     document.removeEventListener('touchmove', preventTouchScroll);
     clearKeys();
     resetTouchState();
@@ -487,6 +586,8 @@ export function createControls({ camera, renderer, onLock, onUnlock, onToggleInf
     setSegments,
     setPose,
     setCeilingHeight,
+    toggleZoom,
+    resetZoom,
     lockOnClick,
     suspend,
     resume,
