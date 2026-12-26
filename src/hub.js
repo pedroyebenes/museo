@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { buildRotundaShell } from './rotunda.js';
+import { freezeStaticRoom } from './architecture.js';
 import { getHubMaterials, getReadableHashTextColor } from './materials.js';
 import { createArmillaryCenterpiece } from './museumProps.js';
 
@@ -42,6 +43,7 @@ export function buildHub(scene, config) {
   const centerpiece = createArmillaryCenterpiece({ materials });
   group.add(centerpiece.group);
 
+  freezeStaticRoom(group, doorControllers);
   scene.add(group);
 
   const spawnFromItem = {};

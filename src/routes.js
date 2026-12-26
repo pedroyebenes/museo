@@ -47,8 +47,17 @@ export function routeFromRoomInfo(info) {
 
 export function buildRoomUrl(route, locationLike = window.location) {
   const url = new URL(locationLike.href);
+  const prevParams = new URLSearchParams(locationLike.search);
+  const calidad = prevParams.get('calidad');
+  const quality = prevParams.get('quality');
   url.search = '';
   url.hash = '';
+
+  if (calidad) {
+    url.searchParams.set('calidad', calidad);
+  } else if (quality) {
+    url.searchParams.set('quality', quality);
+  }
 
   if (route.kind === 'author') {
     url.searchParams.set(AUTHOR_PARAM, route.authorId);

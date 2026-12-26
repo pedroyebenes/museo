@@ -1,22 +1,18 @@
+import { addWallBay, plaster, TrimBatch, cofferedSurface, batchArchitecture, getHiddenHitboxMaterial } from './architecture.js';
 import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
 import {
   buildRecessedPortal,
+  batchDoorLeaves,
 } from './doorAssets.js';
+import { addSconces, addVelvetBarrier } from './museumProps.js';
+import { mountInstancedModels } from './modelLoader.js';
 
 const DOOR_W = 2.1;
 const DOOR_H = 3.0;
 const RECESS_DEPTH = 1.35;
-const BASEBOARD_H = 0.16;
-const BASEBOARD_PROUD = 0.045;
 const WAINSCOT_H = 1.15;
-const CHAIR_RAIL_H = 0.065;
-const CHAIR_RAIL_PROUD = 0.05;
-const CROWN_H = 0.16;
-const CROWN_PROUD = 0.065;
 const PLASTER_TILE_W = 1.6;
-const PLASTER_TILE_H = 1.6;
-const WAINSCOT_TILE_W = 1.6;
 const TRAVERTINE_TILE = 2.4;
 const MAX_WALL_PANEL_ARC = 0.22;
 
@@ -59,11 +55,22 @@ export function buildRotundaShell(group, opts) {
 
   const floorMesh = addFloor(group, radius, mats, quality);
   addFloorInlays(group, radius, mats, quality);
-  addClerestoryAndDome(group, radius, height, mats, quality);
+  const staticArch = new THREE.Group();
+  staticArch.name = 'static-arch';
+  group.add(staticArch);
+
+  const posts = Array.from({ length: 10 }, (_, i) => {
+    const a = i * Math.PI / 5;
+    return [1.93 * Math.cos(a), 1.93 * Math.sin(a)];
+  });
+  addVelvetBarrier(group, posts, mats, true);
+  addClerestoryAndDome(group, staticArch, radius, height, mats, quality);
   addColumns(group, radius, height, doors, mats, quality);
   const doorControllers = [];
+  const sconceSpecs = [];
   const doorInteractables = buildCurvedWalls(
     group,
+    staticArch,
     mats,
     radius,
     height,
@@ -71,8 +78,12 @@ export function buildRotundaShell(group, opts) {
     segments,
     triggers,
     doorControllers,
+    sconceSpecs,
   );
+  addSconces(group, sconceSpecs);
 
+  batchArchitecture(group);
+  batchDoorLeaves(group, doorControllers);
   return { floorMesh, segments, triggers, doorInteractables, doorControllers };
 }
 
@@ -94,21 +105,32 @@ function addFloor(group, radius, mats, quality) {
 }
 
 function addFloorInlays(group, radius, mats, quality) {
-  const brassMat = mats.brassMat || mats.trimMat;
-  const ringSegs = Math.max(48, quality.torusSegments);
-  for (const r of [2.1, 4.7, radius - 2.3]) {
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(r - 0.035, r + 0.035, ringSegs),
-      brassMat,
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.004;
-    ring.receiveShadow = true;
-    group.add(ring);
+  const ringSegs = Math.max(36, quality.torusSegments);
+  const border = new TrimBatch();
+  const metal = mats.brassMat;
+  const stone = mats.columnMat.clone();
+  stone.userData = { shared: false };
+  stone.color.lerp(mats.baseboardMat.color, .85);
+  border.add(metal, new THREE.RingGeometry(2.1, 2.145, ringSegs));
+  for (const radiusOfBand of [4.76, radius - 2.39]) {
+    const r = radiusOfBand;
+    border.add(stone, new THREE.RingGeometry(r - .128, r + .128, ringSegs));
+    for (const side of [-1, 1]) {
+      const edge = r + .145 * side;
+      border.add(metal, new THREE.RingGeometry(edge - .017, edge + .017, ringSegs));
+    }
+    const count = r < 5 ? 24 : 48;
+    for (let i = 0; i < count; i++) {
+      const a = i * Math.PI * 2 / count;
+      border.box(metal, .128, .128, .003, r * Math.cos(a), r * Math.sin(a), .001, a + Math.PI / 4);
+    }
   }
+  const inlays = border.finish(group, 'marble-inlays');
+  inlays.rotation.x = -Math.PI / 2;
+  inlays.position.y = .004;
 }
 
-function addClerestoryAndDome(group, radius, height, mats, quality) {
+function addClerestoryAndDome(group, staticArch, radius, height, mats, quality) {
   const stoneMat = mats.limestoneMat;
   const columnMat = mats.columnMat;
   const brassMat = mats.brassMat || mats.trimMat;
@@ -119,23 +141,19 @@ function addClerestoryAndDome(group, radius, height, mats, quality) {
   const drumTopY = drumBaseY + drumH;
   const drumR = radius - 0.06;
 
-  // Main entablature cornice ring at wall top
-  const cornice = new THREE.Mesh(
-    new THREE.TorusGeometry(radius - 0.12, 0.14, 12, quality.torusSegments),
-    stoneMat,
-  );
-  cornice.rotation.x = Math.PI / 2;
-  cornice.position.y = drumBaseY - 0.02;
-  cornice.receiveShadow = true;
-  group.add(cornice);
-
-  const brassFrieze = new THREE.Mesh(
-    new THREE.TorusGeometry(radius - 0.14, 0.032, 8, quality.torusSegments),
-    brassMat,
-  );
-  brassFrieze.rotation.x = Math.PI / 2;
-  brassFrieze.position.y = drumBaseY - 0.16;
-  group.add(brassFrieze);
+  // Annular entablature seated on the abaci, spanning all the way to the wall.
+  const beamTrim = new TrimBatch();
+  for (const [r, h, y, mat] of [
+    [radius - 1.41, .072, -.204, stoneMat], [radius - 1.37, .112, -.112, columnMat],
+    [radius - 1.408, .029, -.069, brassMat], [radius - 1.46, .092, -.009, stoneMat],
+    [radius - 1.53, .048, .06, columnMat],
+  ]) {
+    const section = [[r, y - h / 2], [radius + .08, y - h / 2],
+      [radius + .08, y + h / 2], [r, y + h / 2], [r, y - h / 2]];
+    beamTrim.add(mat, new THREE.LatheGeometry(section.map(([x, y]) => new THREE.Vector2(x, y)),
+      quality.torusSegments));
+  }
+  beamTrim.finish(group, 'entablature', new THREE.Vector3(0, height, 0));
 
   // Outer opaque limestone drum band (sill + upper header)
   const drumShell = new THREE.Mesh(
@@ -157,21 +175,25 @@ function addClerestoryAndDome(group, radius, height, mats, quality) {
   for (let i = 0; i < BAYS; i++) {
     const angle = (i / BAYS) * Math.PI * 2;
     const rotY = facingYaw(angle);
-    const pos = wallPoint(angle, drumR - 0.03, winY);
+    const pos = wallPoint(angle, drumR - .21, winY);
+    const window = new TrimBatch();
+    window.add(glassMat, new THREE.PlaneGeometry(winW, winH));
+    window.frame(columnMat, winW, winH, .131, .13, 0, 0, -.014);
+    window.frame(brassMat, winW - .13, winH - .13, .033, .04, 0, 0, -.003, true);
+    for (const x of [-.25, 0, .25]) {
+      window.box(mats.darkBronzeMat, .035, winH, .055, winW * x, 0, .023);
+    }
+    window.box(mats.darkBronzeMat, winW, .036, .043, 0, winH * .15, .024);
+    window.box(stoneMat, winW + .42, .11, .37, 0, -winH / 2 - .135, -.02);
+    window.finish(group, 'clerestory', pos, rotY);
 
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(winW, winH), glassMat);
-    glass.position.copy(pos);
-    glass.rotation.y = rotY;
-    group.add(glass);
-
-    // Subtle stone frame around each clerestory window
     const pierAngle = ((i + 0.5) / BAYS) * Math.PI * 2;
     const pierPos = wallPoint(pierAngle, drumR - 0.12, drumBaseY + drumH / 2);
     const pier = new THREE.Mesh(new THREE.BoxGeometry(0.38, drumH, 0.24), columnMat);
     pier.position.copy(pierPos);
     pier.rotation.y = facingYaw(pierAngle);
     pier.receiveShadow = true;
-    group.add(pier);
+    staticArch.add(pier);
   }
 
   // Upper drum cornice ring
@@ -181,36 +203,28 @@ function addClerestoryAndDome(group, radius, height, mats, quality) {
   );
   upperCornice.rotation.x = Math.PI / 2;
   upperCornice.position.y = drumTopY;
-  group.add(upperCornice);
+  staticArch.add(upperCornice);
 
   // Coffered stone dome with open central oculus
   const domeR = radius * 0.98;
   const domeScaleY = 0.58;
   const oculusTheta = 0.24;
 
-  const domeMat = stoneMat.clone();
-  domeMat.side = THREE.BackSide;
+  const domeMat = mats.ceilMat.clone();
   domeMat.userData = { shared: false };
-
-  const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(
-      domeR,
-      quality.domeWidthSegments,
-      quality.domeHeightSegments,
-      0,
-      Math.PI * 2,
-      oculusTheta,
-      Math.PI * 0.5 - oculusTheta,
-    ),
-    domeMat,
-  );
-  dome.scale.y = domeScaleY;
+  domeMat.vertexColors = true;
+  const RIBS = 16;
+  const meridians = Array.from({ length: RIBS + 1 }, (_, i) => i * Math.PI * 2 / RIBS);
+  const parallels = [oculusTheta, .55, .92, 1.26, Math.PI / 2];
+  const shell = cofferedSurface(meridians, parallels, (a, phi, recess) => {
+    const r = (domeR + recess) * Math.sin(phi);
+    return [r * Math.cos(a), (domeR * domeScaleY + recess) * Math.cos(phi), -r * Math.sin(a)];
+  }, quality.compactCoffers);
+  const dome = new THREE.Mesh(shell, domeMat);
   dome.position.y = drumTopY;
-  dome.receiveShadow = true;
+  dome.receiveShadow = false;
   group.add(dome);
 
-  // 16 real 3D meridional ribs climbing from drum cornice to oculus collar
-  const RIBS = 16;
   const ribGeo = new THREE.TorusGeometry(
     domeR - 0.06,
     0.09,
@@ -224,11 +238,11 @@ function addClerestoryAndDome(group, radius, height, mats, quality) {
     rib.position.y = drumTopY;
     rib.rotation.y = a;
     rib.scale.y = domeScaleY;
-    group.add(rib);
+    staticArch.add(rib);
   }
 
   // Horizontal coffer rings inside the dome
-  for (const phi of [0.55, 0.92, 1.26]) {
+  for (const phi of parallels.slice(1, -1)) {
     const ringR = (domeR - 0.06) * Math.sin(phi);
     const ringY = drumTopY + (domeR - 0.06) * Math.cos(phi) * domeScaleY;
     const hRing = new THREE.Mesh(
@@ -237,32 +251,49 @@ function addClerestoryAndDome(group, radius, height, mats, quality) {
     );
     hRing.rotation.x = Math.PI / 2;
     hRing.position.y = ringY;
-    group.add(hRing);
+    staticArch.add(hRing);
   }
 
   // Oculus collar + luminous sky cap + subtle volumetric daylight cone
   const oculusR = domeR * Math.sin(oculusTheta);
   const oculusY = drumTopY + domeR * Math.cos(oculusTheta) * domeScaleY;
 
+  const oculusSegs = Math.max(24, Math.round(quality.torusSegments * 0.5));
+
   const oculusRing = new THREE.Mesh(
-    new THREE.TorusGeometry(oculusR, 0.12, 12, 48),
+    new THREE.TorusGeometry(oculusR, 0.12, 12, oculusSegs),
     brassMat,
   );
   oculusRing.rotation.x = Math.PI / 2;
   oculusRing.position.y = oculusY;
-  group.add(oculusRing);
+  staticArch.add(oculusRing);
 
-  const skyCap = new THREE.Mesh(new THREE.CircleGeometry(oculusR + 0.1, 48), glassMat);
+  const skyCap = new THREE.Mesh(new THREE.CircleGeometry(oculusR + 0.1, oculusSegs), glassMat);
   skyCap.rotation.x = Math.PI / 2;
   skyCap.position.y = oculusY + 0.12;
-  group.add(skyCap);
+  staticArch.add(skyCap);
+
+  const rose = new TrimBatch();
+  for (const factor of [.29, .81, .97]) {
+    rose.add(mats.darkBronzeMat, new THREE.TorusGeometry(oculusR * factor, .045, 6, quality.torusSegments));
+  }
+  for (let i = 0; i < RIBS; i++) {
+    const a = i * 2 * Math.PI / RIBS;
+    rose.box(mats.darkBronzeMat, oculusR * .7, .049, .055,
+      Math.cos(a) * oculusR * .64, Math.sin(a) * oculusR * .64, 0, a);
+    rose.box(brassMat, .16, .16, .083, Math.cos(a) * oculusR * .81,
+      Math.sin(a) * oculusR * .81, .017, a + Math.PI / 4);
+  }
+  rose.finish(group, 'oculus', new THREE.Vector3(0, oculusY + .046, 0)).rotation.x = Math.PI / 2;
 
   const beamH = 10.5;
   const beam = new THREE.Mesh(
-    new THREE.CylinderGeometry(oculusR * 0.92, oculusR * 2.5, beamH, 32, 1, true),
+    new THREE.CylinderGeometry(oculusR * 0.92, oculusR * 2.5, beamH, Math.max(16, Math.round(oculusSegs * 0.67)), 1, true),
     getLightBeamMaterial(),
   );
   beam.position.y = oculusY - beamH / 2;
+  beam.userData.qualityFeature = 'volumetricBeam';
+  beam.visible = quality.enableVolumetricBeam;
   group.add(beam);
 }
 
@@ -279,6 +310,11 @@ function addColumns(group, radius, height, doors, mats, quality) {
   const sorted = [...doors].sort((a, b) => a.angle - b.angle);
 
   // Place paired classical marble columns centered on every pier between portals
+  const colPlacements = [];
+  const colMatrices = [];
+  const tmpObj = new THREE.Object3D();
+  const scaleY = (height - 0.24) / 6.56;
+
   for (let i = 0; i < n; i++) {
     const a1 = sorted[i].angle;
     const a2 = sorted[(i + 1) % n].angle + (i === n - 1 ? Math.PI * 2 : 0);
@@ -288,59 +324,80 @@ function addColumns(group, radius, height, doors, mats, quality) {
 
     for (const angle of pairAngles) {
       const pos = wallPoint(angle, colR, 0);
-
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.76), stoneMat);
-      plinth.position.set(pos.x, 0.11, pos.z);
-      plinth.rotation.y = facingYaw(angle);
-      plinth.castShadow = true;
-      plinth.receiveShadow = true;
-      group.add(plinth);
-
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.37, 0.14, segs), brassMat);
-      base.position.set(pos.x, 0.29, pos.z);
-      group.add(base);
-
-      const shaft = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.26, 0.31, colH - 0.46, segs),
-        shaftMat,
-      );
-      shaft.position.set(pos.x, 0.36 + (colH - 0.46) / 2, pos.z);
-      shaft.castShadow = true;
-      shaft.receiveShadow = true;
-      group.add(shaft);
-
-      const neckRing = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.022, 8, segs), brassMat);
-      neckRing.rotation.x = Math.PI / 2;
-      neckRing.position.set(pos.x, colH - 0.12, pos.z);
-      group.add(neckRing);
-
-      const capital = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.4, 0.27, 0.2, segs),
-        stoneMat,
-      );
-      capital.position.set(pos.x, colH - 0.02, pos.z);
-      capital.castShadow = true;
-      group.add(capital);
-
-      const abacus = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.1, 0.84), stoneMat);
-      abacus.position.set(pos.x, colH + 0.12, pos.z);
-      abacus.rotation.y = facingYaw(angle);
-      group.add(abacus);
+      const yaw = facingYaw(angle);
+      tmpObj.position.set(pos.x, 0, pos.z);
+      tmpObj.rotation.set(0, yaw, 0);
+      tmpObj.scale.set(1, scaleY, 1);
+      tmpObj.updateMatrix();
+      colMatrices.push(tmpObj.matrix.clone());
+      colPlacements.push({ pos, yaw });
     }
   }
+
+  mountInstancedModels(group, 'column_rotonda', colMatrices, {
+    preferFallback: !quality.enableSecondaryDecor,
+    fallbackBuilder: () => {
+      const fbAll = new THREE.Group();
+      for (const { pos, yaw } of colPlacements) {
+        const fb = new THREE.Group();
+        fb.position.set(pos.x, 0, pos.z);
+        fb.rotation.y = yaw;
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.76), stoneMat);
+        plinth.position.set(0, 0.11, 0);
+        plinth.castShadow = true;
+        plinth.receiveShadow = true;
+        fb.add(plinth);
+
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.37, 0.14, segs), brassMat);
+        base.position.set(0, 0.29, 0);
+        fb.add(base);
+
+        const shaft = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.26, 0.31, colH - 0.46, segs),
+          shaftMat,
+        );
+        shaft.position.set(0, 0.36 + (colH - 0.46) / 2, 0);
+        shaft.castShadow = true;
+        shaft.receiveShadow = true;
+        fb.add(shaft);
+
+        const neckRing = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.022, 8, segs), brassMat);
+        neckRing.rotation.x = Math.PI / 2;
+        neckRing.position.set(0, colH - 0.12, 0);
+        fb.add(neckRing);
+
+        const capital = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.4, 0.27, 0.2, segs),
+          stoneMat,
+        );
+        capital.position.set(0, colH - 0.02, 0);
+        capital.castShadow = true;
+        fb.add(capital);
+
+        const abacus = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.1, 0.84), stoneMat);
+        abacus.position.set(0, colH + 0.12, 0);
+        fb.add(abacus);
+        fbAll.add(fb);
+      }
+      return fbAll;
+    },
+  });
 }
 
-function buildCurvedWalls(group, mats, radius, height, doors, segments, triggers, doorControllers) {
+function buildCurvedWalls(group, staticArch, mats, radius, height, doors, segments, triggers, doorControllers, sconceSpecs) {
   const sorted = [...doors].sort((a, b) => a.angle - b.angle);
   const n = sorted.length;
   const wallR = radius - 0.05;
-  const halfDoor = (DOOR_W / 2) / wallR;
+  // Adjacent facets share endpoints with the tangent plane of each doorway.
+  const halfDoor = Math.atan2(DOOR_W / 2, wallR);
+  const vertexR = Math.hypot(wallR, DOOR_W / 2);
   const doorInteractables = [];
 
   for (let i = 0; i < n; i++) {
     const door = sorted[i];
     const hitbox = addOrientedDoor(
       group,
+      staticArch,
       mats,
       door,
       wallR,
@@ -364,52 +421,31 @@ function buildCurvedWalls(group, mats, radius, height, doors, segments, triggers
       const panelStart = arcStart + j * panelArc;
       const panelEnd = panelStart + panelArc;
       const mid = panelStart + panelArc / 2;
-      const panelW = wallR * panelArc;
+      const panelW = 2 * vertexR * Math.sin(panelArc / 2);
+      const centerR = vertexR * Math.cos(panelArc / 2);
       const offsetU = (panelStart * wallR) / PLASTER_TILE_W;
-      buildWallPanel(group, mats, mid, wallR, panelW, height, offsetU);
-
-      const p1 = wallPoint(panelStart, wallR, 0);
-      const p2 = wallPoint(panelEnd, wallR, 0);
+      const bayYaw = facingYaw(mid);
+      const bay = addWallBay(group, mats, wallPoint(mid, centerR, 0), bayYaw,
+        panelW, height, WAINSCOT_H, offsetU, .12);
+      if (j === 0 || j === panelCount - 1) {
+        const panel = new TrimBatch();
+        panel.frame(mats.limestoneMat, panelW - .52, height - 2.45, .076, .045,
+          0, height / 2 + .44, -.001);
+        panel.frame(mats.trimMat, panelW - .64, height - 2.57, .013, .013,
+          0, height / 2 + .44, -.001, true);
+        panel.finish(bay, 'wall-relief');
+        const sp = wallPoint(mid, centerR - 0.002, 2.78);
+        sconceSpecs.push({ x: sp.x, y: sp.y, z: sp.z, yaw: bayYaw, scale: 1.35 });
+      }
+      const p1 = wallPoint(panelStart, vertexR, 0);
+      const p2 = wallPoint(panelEnd, vertexR, 0);
       segments.push({ ax: p1.x, az: p1.z, bx: p2.x, bz: p2.z });
     }
   }
   return doorInteractables;
 }
 
-function buildWallPanel(group, mats, angle, radius, panelW, height, offsetU = 0) {
-  const rotY = facingYaw(angle);
-  const normalIn = inwardNormal(angle);
-  const center = wallPoint(angle, radius, 0);
-
-  const wainscot = new THREE.Mesh(
-    new THREE.PlaneGeometry(panelW, WAINSCOT_H),
-    mats.wainscotMat,
-  );
-  applyWorldUVs(wainscot.geometry, panelW, WAINSCOT_H, WAINSCOT_TILE_W, WAINSCOT_H, offsetU, 0);
-  wainscot.position.copy(center);
-  wainscot.position.y = WAINSCOT_H / 2;
-  wainscot.rotation.y = rotY;
-  wainscot.receiveShadow = true;
-  group.add(wainscot);
-
-  const upperH = height - WAINSCOT_H;
-  const upper = new THREE.Mesh(
-    new THREE.PlaneGeometry(panelW, upperH),
-    mats.wallMat,
-  );
-  applyWorldUVs(upper.geometry, panelW, upperH, PLASTER_TILE_W, PLASTER_TILE_H, offsetU, 0);
-  upper.position.copy(center);
-  upper.position.y = WAINSCOT_H + upperH / 2;
-  upper.rotation.y = rotY;
-  upper.receiveShadow = true;
-  group.add(upper);
-
-  addBar(group, mats.baseboardMat, center, panelW, BASEBOARD_H, BASEBOARD_PROUD, BASEBOARD_H / 2, normalIn, rotY);
-  addBar(group, mats.trimMat, center, panelW, CHAIR_RAIL_H, CHAIR_RAIL_PROUD, WAINSCOT_H + CHAIR_RAIL_H / 2, normalIn, rotY);
-  addBar(group, mats.limestoneMat, center, panelW, CROWN_H, CROWN_PROUD, height - CROWN_H / 2, normalIn, rotY);
-}
-
-function addOrientedDoor(group, mats, door, radius, height, triggers, segments, doorControllers) {
+function addOrientedDoor(group, staticArch, mats, door, radius, height, triggers, segments, doorControllers) {
   const {
     angle,
     label,
@@ -427,19 +463,13 @@ function addOrientedDoor(group, mats, door, radius, height, triggers, segments, 
   const wallCenter = wallPoint(angle, radius, 0);
   const lintelH = height - DOOR_H;
 
-  const lintel = new THREE.Mesh(
-    new THREE.PlaneGeometry(DOOR_W, lintelH),
-    mats.wallMat,
-  );
   const offsetU = (angle * radius - DOOR_W / 2) / PLASTER_TILE_W;
-  applyWorldUVs(lintel.geometry, DOOR_W, lintelH, PLASTER_TILE_W, PLASTER_TILE_H, offsetU, 0);
+  const lintel = new THREE.Mesh(plaster(DOOR_W, DOOR_H, height, WAINSCOT_H, offsetU), mats.plasterMat);
   lintel.position.copy(wallCenter);
   lintel.position.y = DOOR_H + lintelH / 2;
   lintel.rotation.y = rotY;
   lintel.receiveShadow = true;
-  group.add(lintel);
-
-  addBar(group, mats.limestoneMat, wallCenter, DOOR_W, CROWN_H, CROWN_PROUD, height - CROWN_H / 2, normalIn, rotY);
+  staticArch.add(lintel);
 
   const portal = buildRecessedPortal(group, {
     position: wallCenter,
@@ -474,7 +504,7 @@ function addOrientedDoor(group, mats, door, radius, height, triggers, segments, 
   if (door.doorInfo) {
     const hitbox = new THREE.Mesh(
       new THREE.PlaneGeometry(DOOR_W, DOOR_H),
-      new THREE.MeshBasicMaterial({ visible: false }),
+      getHiddenHitboxMaterial(),
     );
     hitbox.position.copy(wallCenter);
     hitbox.position.y = DOOR_H / 2;
@@ -486,15 +516,6 @@ function addOrientedDoor(group, mats, door, radius, height, triggers, segments, 
     return hitbox;
   }
   return null;
-}
-
-function addBar(group, material, center, length, barH, proud, yCenter, normalIn, rotY) {
-  const bar = new THREE.Mesh(new THREE.BoxGeometry(length, barH, proud), material);
-  bar.position.copy(center);
-  bar.position.y = yCenter;
-  bar.position.add(normalIn.clone().multiplyScalar(proud / 2));
-  bar.rotation.y = rotY;
-  group.add(bar);
 }
 
 function makeRadialTrigger(wallCenter, normalIn, tangent, destination) {
@@ -532,14 +553,4 @@ function tangentVector(angle) {
 
 function facingYaw(angle) {
   return Math.atan2(-Math.sin(angle), Math.cos(angle));
-}
-
-function applyWorldUVs(geo, worldW, worldH, tileW, tileH, offsetU = 0, offsetV = 0) {
-  const sX = worldW / tileW;
-  const sY = worldH / tileH;
-  const uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i++) {
-    uv.setXY(i, uv.getX(i) * sX + offsetU, uv.getY(i) * sY + offsetV);
-  }
-  uv.needsUpdate = true;
 }

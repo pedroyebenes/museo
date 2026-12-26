@@ -1146,6 +1146,68 @@ body.is-touch.mobile-mode-tap .touch-dock {
   color: var(--museum-cream);
 }
 
+.quality-setting {
+  margin: 0.45rem 0 0.85rem;
+  text-align: left;
+}
+
+.quality-setting-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0 0 0.35rem;
+  padding: 0 0.25rem;
+}
+
+.quality-setting-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--museum-gold);
+}
+
+.quality-setting-status {
+  font-size: 0.76rem;
+  color: var(--museum-muted);
+}
+
+.quality-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.32rem;
+  padding: 0.25rem;
+  border: 1px solid var(--museum-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.quality-btn {
+  min-height: 2.2rem;
+  padding: 0.32rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--museum-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.quality-btn:hover,
+.quality-btn:focus-visible {
+  color: var(--museum-cream);
+  outline: none;
+}
+
+.quality-btn.active {
+  background: rgba(199, 160, 96, 0.22);
+  border-color: var(--museum-gold);
+  color: var(--museum-cream);
+}
+
 .control-guide-subheading {
   margin: 0.6rem 0 0.25rem;
   font-size: 0.76rem;

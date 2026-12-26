@@ -1,7 +1,23 @@
+import { getQualityProfile } from './qualityProfile.js';
+import { addWallBay, plaster, TrimBatch, addCornice, addGlazing, cofferedSurface, batchArchitecture, addRectangularFloor, getHiddenHitboxMaterial, freezeStaticRoom } from './architecture.js';
 import * as THREE from 'three';
-import { getCategoryRoomMaterials, getReadableHashTextColor } from './materials.js';
-import { buildRecessedPortal } from './doorAssets.js';
-import { createMuseumBench } from './museumProps.js';
+import {
+  getCategoryRoomMaterials,
+  getReadableHashTextColor,
+} from './materials.js';
+import { buildRecessedPortal, batchDoorLeaves } from './doorAssets.js';
+import { addMuseumBenches, addSconces, addConsoles, addVelvetBarrier, getContactShadowMaterial, getUnitPlaneGeometry } from './museumProps.js';
+import { mountAsyncModel } from './modelLoader.js';
+
+const WING_SCULPTURE_MAP = {
+  'renacimiento-manierismo': 'sculpture_renacimiento',
+  barroco: 'sculpture_barroco',
+  'neoclasicismo-romanticismo': 'sculpture_neoclasicismo',
+  'impresionismo-postimpresionismo': 'sculpture_impresionismo',
+  'simbolismo-modernismo-naif': 'sculpture_simbolismo',
+  'arte-moderno-siglo-xx': 'sculpture_moderno',
+  'arte-japones': 'sculpture_japones',
+};
 
 const GALLERY_WIDTH = 11.2;
 const WALL_H = 5.6;
@@ -15,16 +31,10 @@ const RETURN_DOOR_H = 3.0;
 const RECESS_DEPTH = 1.3;
 const PLAYER_Y = 1.6;
 
-const BASEBOARD_H = 0.16;
-const BASEBOARD_PROUD = 0.045;
 const WAINSCOT_H = 1.12;
 const CHAIR_RAIL_H = 0.06;
-const CHAIR_RAIL_PROUD = 0.048;
-const CROWN_H = 0.15;
-const CROWN_PROUD = 0.06;
 
 const PLASTER_TILE = 1.6;
-const WAINSCOT_TILE_W = 1.6;
 const TRAVERTINE_TILE = 2.4;
 
 /**
@@ -47,9 +57,14 @@ export function buildCategoryGallery(scene, config) {
   const triggers = [];
   const doorInteractables = [];
   const doorControllers = [];
+  const sconceSpecs = [];
 
-  const floorMesh = addGalleryFloor(group, width, depth, materials);
-  addVaultAndSkylight(group, width, depth, bayCount, materials);
+  const staticArch = new THREE.Group();
+  staticArch.name = 'static-arch';
+  group.add(staticArch);
+
+  const floorMesh = addRectangularFloor(group, materials, width, depth, TRAVERTINE_TILE, true);
+  addVaultAndSkylight(group, staticArch, width, depth, bayCount, materials);
 
   // Pair authors along W and E walls from South to North
   const westDoors = [];
@@ -95,6 +110,8 @@ export function buildCategoryGallery(scene, config) {
     triggers,
     doorInteractables,
     doorControllers,
+    staticArch,
+    sconceSpecs,
   });
 
   buildLongWall(group, {
@@ -108,10 +125,12 @@ export function buildCategoryGallery(scene, config) {
     triggers,
     doorInteractables,
     doorControllers,
+    staticArch,
+    sconceSpecs,
   });
 
   for (const nicheZ of emptyEastBays) {
-    addBlindNiche(group, width / 2, nicheZ, -Math.PI / 2, new THREE.Vector3(-1, 0, 0), materials);
+    addNiche(group, new THREE.Vector3(width / 2, 0, nicheZ), -Math.PI / 2, materials);
   }
 
   // South wall: Return portal to Gran Atrio + Category title/era plaque
@@ -125,15 +144,22 @@ export function buildCategoryGallery(scene, config) {
     triggers,
     doorInteractables,
     doorControllers,
+    staticArch,
+    sconceSpecs,
   });
 
   // North wall: Focal architectural niche, pedestal, and lunette skylight
   buildNorthFocalWall(group, {
     width,
     depth,
+    categoryId: category.id,
     materials,
     segments,
+    staticArch,
+    sconceSpecs,
   });
+
+  addSconces(group, sconceSpecs);
 
   // Central benches spaced gracefully down long galleries
   if (depth >= 16) {
@@ -141,20 +167,23 @@ export function buildCategoryGallery(scene, config) {
     const endZ = -depth / 2 + 7.2;
     const span = startZ - endZ;
     const benchCount = Math.max(1, Math.floor(span / 13) + 1);
+    const benchSpecs = [];
     for (let i = 0; i < benchCount; i++) {
       const bz = benchCount === 1 ? 0 : startZ - (i / (benchCount - 1)) * span;
-      const bench = createMuseumBench({
+      benchSpecs.push({
         length: 2.4,
         depth: 0.74,
-        materials,
         x: 0,
         z: bz,
         rotationY: 0,
       });
-      group.add(bench.group);
     }
+    addMuseumBenches(group, benchSpecs, materials);
   }
 
+  batchArchitecture(group);
+  batchDoorLeaves(group, doorControllers);
+  freezeStaticRoom(group, doorControllers);
   scene.add(group);
 
   const initialSpawn = {
@@ -203,32 +232,9 @@ function makeAuthorDoorSpec(author, zPos, paintingCount) {
   };
 }
 
-function addGalleryFloor(group, width, depth, materials) {
-  const floorGeo = new THREE.PlaneGeometry(width, depth);
-  applyWorldUVs(floorGeo, width, depth, TRAVERTINE_TILE, TRAVERTINE_TILE);
-  const floor = new THREE.Mesh(floorGeo, materials.floorMat);
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  group.add(floor);
-
-  // Brass inlay borders running down the gallery aisle
-  const brassMat = materials.brassMat || materials.trimMat;
-  for (const bx of [-width * 0.36, width * 0.36]) {
-    const strip = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.06, depth - 1.4),
-      brassMat,
-    );
-    strip.rotation.x = -Math.PI / 2;
-    strip.position.set(bx, 0.004, 0);
-    group.add(strip);
-  }
-  return floor;
-}
-
-function addVaultAndSkylight(group, width, depth, bayCount, materials) {
+function addVaultAndSkylight(group, staticArch, width, depth, bayCount, materials) {
   const stoneMat = materials.limestoneMat;
   const glassMat = materials.skylightGlassMat;
-  const bronzeMat = materials.darkBronzeMat;
 
   const halfW = width / 2;
   const skylightHalfW = 2.05;
@@ -236,16 +242,22 @@ function addVaultAndSkylight(group, width, depth, bayCount, materials) {
   const glassY = WALL_H + Math.sin(endAngle) * VAULT_RISE;
 
   // Vault side haunches: curved stone plaster curves from walls up to skylight edge
-  const haunchGeo = buildVaultHaunchGeometry(halfW, skylightHalfW, VAULT_RISE, depth, 14);
-  const haunchMatDouble = stoneMat.clone();
-  haunchMatDouble.side = THREE.DoubleSide;
-  haunchMatDouble.userData = { shared: false };
+  const bays = [-depth / 2];
+  for (let i = 0; i <= bayCount; i++) bays.push(-depth / 2 + HEADER_MARGIN + i * BAY_SPACING);
+  bays.push(depth / 2);
+  const compact = getQualityProfile().compactCoffers;
+  const haunchGeo = cofferedSurface([0, endAngle * .56, endAngle], bays,
+    (a, z, recess) => [-(halfW + recess) * Math.cos(a),
+      (VAULT_RISE + recess) * Math.sin(a), z], compact);
+  const vaultMat = materials.ceilMat.clone();
+  vaultMat.vertexColors = true;
+  vaultMat.userData = { shared: false };
 
   for (const dir of [-1, 1]) {
-    const mesh = new THREE.Mesh(haunchGeo, haunchMatDouble);
+    const mesh = new THREE.Mesh(haunchGeo, vaultMat);
     mesh.position.y = WALL_H;
     if (dir === 1) mesh.scale.x = -1;
-    mesh.receiveShadow = true;
+    mesh.receiveShadow = false;
     group.add(mesh);
   }
 
@@ -256,25 +268,9 @@ function addVaultAndSkylight(group, width, depth, bayCount, materials) {
   );
   skylight.rotation.x = Math.PI / 2;
   skylight.position.y = glassY;
-  group.add(skylight);
+  staticArch.add(skylight);
 
-  // Dark bronze longitudinal mullions framing the skylight
-  for (const mx of [-skylightHalfW, 0, skylightHalfW]) {
-    const mul = new THREE.Mesh(
-      new THREE.BoxGeometry(0.07, 0.08, depth),
-      bronzeMat,
-    );
-    mul.position.set(mx, glassY - 0.03, 0);
-    group.add(mul);
-  }
-
-  // Transverse bronze mullions every 2.4 m
-  const crossGeo = new THREE.BoxGeometry(skylightHalfW * 2, 0.055, 0.055);
-  for (let z = -depth / 2 + 1.2; z <= depth / 2 - 1.2; z += 2.4) {
-    const cross = new THREE.Mesh(crossGeo, bronzeMat);
-    cross.position.set(0, glassY - 0.03, z);
-    group.add(cross);
-  }
+  addGlazing(group, materials, skylightHalfW * 2, depth, glassY, 2, Math.round(depth / 2.4));
 
   // Symmetric vault half-ribs from bay pilasters to skylight edge + flat transverse tie-beam
   const halfRibGeos = [-1, 1].map((dir) => {
@@ -286,7 +282,13 @@ function addVaultAndSkylight(group, width, depth, bayCount, materials) {
       const yOffset = Math.sin(angle) * VAULT_RISE - 0.04 * t;
       pts.push(new THREE.Vector3(dir * Math.cos(angle) * rX, yOffset, 0));
     }
-    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, 0.095, 8, false);
+    return new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(pts),
+      compact ? 10 : 14,
+      0.095,
+      compact ? 6 : 8,
+      false,
+    );
   });
   const tieBeamGeo = new THREE.BoxGeometry(skylightHalfW * 2 + 0.16, 0.12, 0.16);
 
@@ -295,48 +297,14 @@ function addVaultAndSkylight(group, width, depth, bayCount, materials) {
     for (const halfRibGeo of halfRibGeos) {
       const rib = new THREE.Mesh(halfRibGeo, stoneMat);
       rib.position.set(0, WALL_H, z);
-      rib.castShadow = true;
-      group.add(rib);
+      rib.castShadow = false;
+      staticArch.add(rib);
     }
     const tieBeam = new THREE.Mesh(tieBeamGeo, stoneMat);
     tieBeam.position.set(0, glassY - 0.04, z);
-    tieBeam.castShadow = true;
-    group.add(tieBeam);
+    tieBeam.castShadow = false;
+    staticArch.add(tieBeam);
   }
-}
-
-function buildVaultHaunchGeometry(halfW, skylightHalfW, vaultRise, depth, steps) {
-  const positions = [];
-  const uvs = [];
-  const indices = [];
-  const z0 = -depth / 2;
-  const z1 = depth / 2;
-  const startAngle = Math.PI;
-  const endAngle = Math.PI - Math.acos(skylightHalfW / halfW);
-
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const a = startAngle + (endAngle - startAngle) * t;
-    const x = Math.cos(a) * halfW;
-    const y = Math.sin(a) * vaultRise;
-    positions.push(x, y, z0, x, y, z1);
-    uvs.push(t, 0, t, depth / 4);
-  }
-
-  for (let i = 0; i < steps; i++) {
-    const a = i * 2;
-    const b = a + 1;
-    const c = a + 2;
-    const d = a + 3;
-    indices.push(a, b, c, b, d, c);
-  }
-
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  return geo;
 }
 
 function buildLongWall(
@@ -352,6 +320,8 @@ function buildLongWall(
     triggers,
     doorInteractables,
     doorControllers,
+    staticArch,
+    sconceSpecs,
   },
 ) {
   const isWest = side === 'W';
@@ -371,51 +341,49 @@ function buildLongWall(
   }
   if (cursor < depth / 2 - 0.01) spans.push({ from: cursor, to: depth / 2 });
 
-  for (const span of spans) {
-    const panelW = span.to - span.from;
-    const centerZ = (span.to + span.from) / 2;
-    const offsetU = (span.from + depth / 2) / PLASTER_TILE;
-    addWallPanel(group, materials, 'z', fixedX, centerZ, panelW, WALL_H, rotY, normalIn, offsetU);
-    segments.push({ ax: fixedX, az: span.from, bx: fixedX, bz: span.to });
+  const piers = Array.from({ length: bayCount + 1 },
+    (_, i) => -depth / 2 + HEADER_MARGIN + i * BAY_SPACING);
+  for (const { from, to } of spans) {
+    // Split at piers so no relief panel disappears behind a pilaster.
+    const cuts = [from, ...piers.filter(z => z > from && z < to), to];
+    for (let i = 1; i < cuts.length; i++) {
+      const a = cuts[i - 1], b = cuts[i];
+      const offsetU = (depth / 2 + (isWest ? -b : a)) / PLASTER_TILE;
+      addWallBay(group, materials, new THREE.Vector3(fixedX, 0, (a + b) / 2),
+        rotY, b - a, WALL_H, WAINSCOT_H, offsetU, .31);
+    }
+    segments.push({ ax: fixedX, az: from, bx: fixedX, bz: to });
   }
 
-  // Pilasters dividing each bay cleanly along the wall
+  // Pilasters dividing each bay cleanly along the wall with plinth base & capital
   for (let b = 0; b <= bayCount; b++) {
     const pz = depth / 2 - HEADER_MARGIN - b * BAY_SPACING;
-    const pilaster = new THREE.Mesh(
-      new THREE.BoxGeometry(0.2, WALL_H, 0.42),
-      materials.limestoneMat,
-    );
-    pilaster.position.set(fixedX + normalIn.x * 0.1, WALL_H / 2, pz);
-    pilaster.castShadow = true;
-    pilaster.receiveShadow = true;
-    group.add(pilaster);
+    const pier = new TrimBatch();
+    const stone = materials.limestoneMat;
+    pier.box(stone, .42, WALL_H - .53, .2, 0, WALL_H / 2 - .025, .1);
+    for (const [w, h, d, y] of [[.56, .17, .27, .085], [.51, .08, .245, .21],
+      [.46, .06, .23, .28], [.48, .09, .24, WALL_H - .28],
+      [.54, .09, .28, WALL_H - .19], [.61, .15, .32, WALL_H - .075]]) {
+      pier.box(stone, w, h, d, 0, y, d / 2);
+    }
+    for (const y of [.29, WALL_H - .32]) {
+      pier.box(materials.trimMat, .495, .022, .25, 0, y, .125);
+    }
+    pier.frame(materials.columnMat, .235, WALL_H - 1, .034, .024, 0, WALL_H / 2, .199, true);
+    pier.finish(group, 'pilaster', new THREE.Vector3(fixedX, 0, pz), rotY);
+    sconceSpecs.push({ x: fixedX + normalIn.x * 0.205, y: 2.51, z: pz, yaw: rotY, scale: 1 });
   }
-
-  // Continuous crown cornice along wall top
-  addProudBar(
-    group,
-    materials.limestoneMat,
-    'z',
-    fixedX,
-    0,
-    depth,
-    CROWN_H,
-    CROWN_PROUD,
-    WALL_H - CROWN_H / 2,
-    normalIn,
-  );
+  addCornice(group, materials, new THREE.Vector3(fixedX, 0, 0), rotY, depth, WALL_H);
 
   for (const d of sortedDoors) {
     const lintelH = WALL_H - DOOR_H;
-    const lintelGeo = new THREE.PlaneGeometry(DOOR_W, lintelH);
-    const offsetU = (d.position - DOOR_W / 2 + depth / 2) / PLASTER_TILE;
-    applyWorldUVs(lintelGeo, DOOR_W, lintelH, PLASTER_TILE, PLASTER_TILE, offsetU, 0);
-    const lintel = new THREE.Mesh(lintelGeo, materials.wallMat);
+    const offsetU = ((isWest ? -d.position : d.position) - DOOR_W / 2 + depth / 2) / PLASTER_TILE;
+    const lintelGeo = plaster(DOOR_W, DOOR_H, WALL_H, WAINSCOT_H, offsetU);
+    const lintel = new THREE.Mesh(lintelGeo, materials.plasterMat);
     lintel.position.set(fixedX, DOOR_H + lintelH / 2, d.position);
     lintel.rotation.y = rotY;
     lintel.receiveShadow = true;
-    group.add(lintel);
+    staticArch.add(lintel);
 
     const portal = buildRecessedPortal(group, {
       position: new THREE.Vector3(fixedX, 0, d.position),
@@ -461,7 +429,7 @@ function buildLongWall(
     if (d.doorInfo) {
       const hitbox = new THREE.Mesh(
         new THREE.PlaneGeometry(DOOR_W, DOOR_H),
-        new THREE.MeshBasicMaterial({ visible: false }),
+        getHiddenHitboxMaterial(),
       );
       hitbox.position.set(fixedX + normalIn.x * 0.18, DOOR_H / 2, d.position);
       hitbox.rotation.y = rotY;
@@ -485,11 +453,12 @@ function buildSouthWall(
     triggers,
     doorInteractables,
     doorControllers,
+    staticArch,
+    sconceSpecs,
   },
 ) {
   const fixedZ = depth / 2;
   const rotY = Math.PI;
-  const normalIn = new THREE.Vector3(0, 0, -1);
 
   const halfDoor = RETURN_DOOR_W / 2;
   const spans = [
@@ -500,33 +469,22 @@ function buildSouthWall(
   for (const span of spans) {
     const panelW = span.to - span.from;
     const centerX = (span.to + span.from) / 2;
-    const offsetU = (span.from + width / 2) / PLASTER_TILE;
-    addWallPanel(group, materials, 'x', fixedZ, centerX, panelW, WALL_H, rotY, normalIn, offsetU);
+    const offsetU = (width / 2 - span.to) / PLASTER_TILE;
+    addWallBay(group, materials, new THREE.Vector3(centerX, 0, fixedZ),
+      rotY, panelW, WALL_H, WAINSCOT_H, offsetU, .32);
     segments.push({ ax: span.from, az: fixedZ, bx: span.to, bz: fixedZ });
   }
 
-  addProudBar(
-    group,
-    materials.limestoneMat,
-    'x',
-    fixedZ,
-    0,
-    width,
-    CROWN_H,
-    CROWN_PROUD,
-    WALL_H - CROWN_H / 2,
-    normalIn,
-  );
+  addCornice(group, materials, new THREE.Vector3(0, 0, fixedZ), rotY, width, WALL_H);
 
   // Lintel above return portal
   const lintelH = WALL_H - RETURN_DOOR_H;
-  const lintelGeo = new THREE.PlaneGeometry(RETURN_DOOR_W, lintelH);
-  const offsetU = (-RETURN_DOOR_W / 2 + width / 2) / PLASTER_TILE;
-  applyWorldUVs(lintelGeo, RETURN_DOOR_W, lintelH, PLASTER_TILE, PLASTER_TILE, offsetU, 0);
-  const lintel = new THREE.Mesh(lintelGeo, materials.wallMat);
+  const offsetU = (width - RETURN_DOOR_W) / (2 * PLASTER_TILE);
+  const lintelGeo = plaster(RETURN_DOOR_W, RETURN_DOOR_H, WALL_H, WAINSCOT_H, offsetU);
+  const lintel = new THREE.Mesh(lintelGeo, materials.plasterMat);
   lintel.position.set(0, RETURN_DOOR_H + lintelH / 2, fixedZ);
   lintel.rotation.y = rotY;
-  group.add(lintel);
+  staticArch.add(lintel);
 
   const portal = buildRecessedPortal(group, {
     position: new THREE.Vector3(0, 0, fixedZ),
@@ -562,7 +520,7 @@ function buildSouthWall(
   if (doorInteractables) {
     const hitbox = new THREE.Mesh(
       new THREE.PlaneGeometry(RETURN_DOOR_W, RETURN_DOOR_H),
-      new THREE.MeshBasicMaterial({ visible: false }),
+      getHiddenHitboxMaterial(),
     );
     hitbox.position.set(0, RETURN_DOOR_H / 2, fixedZ - 0.18);
     hitbox.rotation.y = rotY;
@@ -578,9 +536,14 @@ function buildSouthWall(
   }
 
   // South wall lunette filler above WALL_H
-  addEndLunette(group, width, fixedZ, rotY, materials, false);
+  addEndLunette(group, staticArch, width, fixedZ, rotY, materials, false);
 
   // Category period plaque flanking the South exit on the left side when entering (x = 3.4)
+  addConsoles(group, [
+    { x: 3.35, wallZ: fixedZ },
+    { x: -3.35, wallZ: fixedZ },
+  ]);
+  sconceSpecs.push({ x: -3.35, y: 2.23, z: fixedZ - 0.003, yaw: Math.PI, scale: 1.18 });
   addCategoryIntroPlaque(group, {
     category,
     authorCount,
@@ -591,89 +554,113 @@ function buildSouthWall(
   });
 }
 
-function buildNorthFocalWall(group, { width, depth, materials, segments }) {
+function buildNorthFocalWall(group, { width, depth, categoryId, materials, segments, staticArch, sconceSpecs }) {
   const fixedZ = -depth / 2;
   const rotY = 0;
-  const normalIn = new THREE.Vector3(0, 0, 1);
 
-  addWallPanel(group, materials, 'x', fixedZ, 0, width, WALL_H, rotY, normalIn, 0);
-  addProudBar(
-    group,
-    materials.limestoneMat,
-    'x',
-    fixedZ,
-    0,
-    width,
-    CROWN_H,
-    CROWN_PROUD,
-    WALL_H - CROWN_H / 2,
-    normalIn,
-  );
+  const origin = new THREE.Vector3(0, 0, fixedZ);
+  addWallBay(group, materials, origin, rotY, width, WALL_H, WAINSCOT_H, 0);
+  addCornice(group, materials, origin, rotY, width, WALL_H);
   segments.push({ ax: -width / 2, az: fixedZ, bx: width / 2, bz: fixedZ });
 
-  // Grand focal blind arch + stepped marble pedestal & classical bronze urn at North termination
-  addBlindNiche(group, fixedZ, 0, rotY, normalIn, materials, true);
+  // Grand focal blind arch + classical pedestal & curated wing sculpture at North termination
+  addNiche(group, origin, rotY, materials, true);
 
-  const pedZ = fixedZ + 0.72;
-  const plinth = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.56, 0.62, 0.16, 28),
-    materials.columnMat,
-  );
-  plinth.position.set(0, 0.08, pedZ);
-  plinth.castShadow = true;
-  plinth.receiveShadow = true;
-  group.add(plinth);
+  const pedZ = fixedZ + 0.92;
+  addVelvetBarrier(group, [[-1.08, pedZ], [-.81, pedZ + .97],
+    [.81, pedZ + .97], [1.08, pedZ]], materials);
+  for (const x of [-3.61, 3.61]) {
+    sconceSpecs.push({ x, y: 2.46, z: fixedZ + 0.003, yaw: 0, scale: 1.18 });
+  }
+  const pedContainer = new THREE.Group();
+  pedContainer.position.set(0, 0, pedZ);
+  group.add(pedContainer);
 
-  const shaft = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.36, 0.42, 0.86, 28),
-    materials.columnMat,
-  );
-  shaft.position.set(0, 0.59, pedZ);
-  shaft.castShadow = true;
-  shaft.receiveShadow = true;
-  group.add(shaft);
+  const pedShadow = new THREE.Mesh(getUnitPlaneGeometry(), getContactShadowMaterial(0.36));
+  pedShadow.scale.set(1.9, 1.9, 1);
+  pedShadow.rotation.x = -Math.PI / 2;
+  pedShadow.position.y = 0.006;
+  pedContainer.add(pedShadow);
 
-  const brassCollar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.41, 0.41, 0.04, 28),
-    materials.brassMat || materials.trimMat,
-  );
-  brassCollar.position.set(0, 1.03, pedZ);
-  group.add(brassCollar);
+  mountAsyncModel(pedContainer, 'pedestal', {
+    fallbackBuilder: () => {
+      const fb = new THREE.Group();
+      const plinth = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.56, 0.62, 0.16, 28),
+        materials.columnMat,
+      );
+      plinth.position.y = 0.08;
+      plinth.castShadow = true;
+      plinth.receiveShadow = true;
+      fb.add(plinth);
 
-  const abacus = new THREE.Mesh(
-    new THREE.BoxGeometry(0.92, 0.12, 0.92),
-    materials.columnMat,
-  );
-  abacus.position.set(0, 1.08, pedZ);
-  abacus.castShadow = true;
-  abacus.receiveShadow = true;
-  group.add(abacus);
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.36, 0.42, 0.86, 28),
+        materials.columnMat,
+      );
+      shaft.position.y = 0.59;
+      shaft.castShadow = true;
+      shaft.receiveShadow = true;
+      fb.add(shaft);
 
-  const urnProfile = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.22, 0.0),
-    new THREE.Vector2(0.18, 0.06),
-    new THREE.Vector2(0.11, 0.15),
-    new THREE.Vector2(0.28, 0.36),
-    new THREE.Vector2(0.26, 0.52),
-    new THREE.Vector2(0.14, 0.64),
-    new THREE.Vector2(0.21, 0.72),
-    new THREE.Vector2(0.16, 0.75),
-    new THREE.Vector2(0.0, 0.82),
-  ];
-  const urn = new THREE.Mesh(
-    new THREE.LatheGeometry(urnProfile, 28),
-    materials.brassMat || materials.trimMat,
-  );
-  urn.position.set(0, 1.14, pedZ);
-  urn.castShadow = true;
-  group.add(urn);
+      const brassCollar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.41, 0.41, 0.04, 28),
+        materials.brassMat || materials.trimMat,
+      );
+      brassCollar.position.y = 1.03;
+      fb.add(brassCollar);
+
+      const abacus = new THREE.Mesh(
+        new THREE.BoxGeometry(0.92, 0.12, 0.92),
+        materials.columnMat,
+      );
+      abacus.position.y = 1.08;
+      abacus.castShadow = true;
+      abacus.receiveShadow = true;
+      fb.add(abacus);
+      return fb;
+    },
+  });
+
+  const sculptureKey = WING_SCULPTURE_MAP[categoryId] || null;
+  const sculptureAnchor = new THREE.Group();
+  sculptureAnchor.position.set(0, 1.16, pedZ);
+  group.add(sculptureAnchor);
+
+  const buildFallbackUrn = () => {
+    const urnProfile = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.22, 0.0),
+      new THREE.Vector2(0.18, 0.06),
+      new THREE.Vector2(0.11, 0.15),
+      new THREE.Vector2(0.28, 0.36),
+      new THREE.Vector2(0.26, 0.52),
+      new THREE.Vector2(0.14, 0.64),
+      new THREE.Vector2(0.21, 0.72),
+      new THREE.Vector2(0.16, 0.75),
+      new THREE.Vector2(0.0, 0.82),
+    ];
+    const urn = new THREE.Mesh(
+      new THREE.LatheGeometry(urnProfile, 28),
+      materials.brassMat || materials.trimMat,
+    );
+    urn.castShadow = true;
+    return urn;
+  };
+
+  if (sculptureKey) {
+    mountAsyncModel(sculptureAnchor, sculptureKey, {
+      fallbackBuilder: buildFallbackUrn,
+    });
+  } else {
+    sculptureAnchor.add(buildFallbackUrn());
+  }
 
   // Luminous glazed North lunette window above WALL_H
-  addEndLunette(group, width, fixedZ, rotY, materials, true);
+  addEndLunette(group, staticArch, width, fixedZ, rotY, materials, true);
 }
 
-function addEndLunette(group, width, zPos, rotY, materials, glazed) {
+function addEndLunette(group, staticArch, width, zPos, rotY, materials, glazed) {
   const halfW = width / 2;
   const scaleY = VAULT_RISE / halfW;
 
@@ -685,74 +672,75 @@ function addEndLunette(group, width, zPos, rotY, materials, glazed) {
   semi.scale.set(1, scaleY, 1);
   semi.position.set(0, WALL_H, zPos);
   semi.rotation.y = rotY;
-  group.add(semi);
+  staticArch.add(semi);
 
+  const frame = new TrimBatch();
+  const metal = materials.darkBronzeMat;
+  const arc = (r, tube) => new THREE.TorusGeometry(r, tube, 8, 56, Math.PI).scale(1, scaleY, 1);
+  frame.add(materials.columnMat, arc(halfW - .08, .116), 0, 0, .068);
+  frame.add(materials.trimMat, arc(halfW - .24, .038), 0, 0, .059);
   if (glazed) {
-    // Horizontal bronze sill at vault springing line + radial mullions clipped to ellipse perimeter
-    const sill = new THREE.Mesh(
-      new THREE.BoxGeometry(width - 0.1, 0.06, 0.06),
-      materials.darkBronzeMat,
-    );
-    sill.position.set(0, WALL_H + 0.03, zPos + 0.03);
-    group.add(sill);
-
-    for (let i = 1; i < 4; i++) {
-      const a = (i / 4) * Math.PI;
-      const ex = Math.cos(a) * (halfW - 0.08);
-      const ey = Math.sin(a) * (VAULT_RISE - 0.08);
-      const barLen = Math.hypot(ex, ey);
-      const bar = new THREE.Mesh(
-        new THREE.BoxGeometry(0.05, barLen, 0.05),
-        materials.darkBronzeMat,
-      );
-      bar.position.set(
-        ex * 0.5,
-        WALL_H + ey * 0.5,
-        zPos + 0.03,
-      );
-      bar.rotation.z = Math.atan2(ey, ex) - Math.PI / 2;
-      group.add(bar);
+    frame.box(metal, width, .085, .092, 0, .041, .048);
+    for (const r of [.32, .77]) frame.add(metal, arc(halfW * r, .038), 0, 0, .049);
+    for (let i = 1; i < 12; i++) {
+      const a = i * Math.PI / 12;
+      const ex = Math.cos(a) * (halfW - .19);
+      const ey = Math.sin(a) * (VAULT_RISE - .095);
+      frame.box(metal, Math.hypot(ex, ey), .04, .052,
+        ex / 2, ey / 2, .037, Math.atan2(ey, ex));
     }
+    frame.add(materials.trimMat, new THREE.CircleGeometry(.33, 24, 0, Math.PI), 0, 0, .098);
   }
+  frame.finish(group, 'lunette', new THREE.Vector3(0, WALL_H, zPos), rotY);
 }
 
-function addBlindNiche(group, fixedCoord, alongCoord, rotY, normalIn, materials, isZWall = false) {
-  const nicheGroup = new THREE.Group();
-  if (isZWall) {
-    nicheGroup.position.set(alongCoord, 0, fixedCoord);
+function addNiche(group, origin, yaw, mats, focal = false) {
+  const b = new TrimBatch();
+  const w = focal ? 2.55 : 1.78;
+  const bottom = WAINSCOT_H + CHAIR_RAIL_H + .16;
+  const h = focal ? 3.32 : 2.58;
+  const center = bottom + h / 2;
+  const linear = mats.categoryPalette.joinery;
+  const field = mats.wallMat.clone();
+  field.userData = { shared: false };
+  field.color.lerp(mats.accentColor, .68).multiplyScalar(.64);
+  if (linear) {
+    b.add(field, new THREE.PlaneGeometry(w, h), 0, center, .018);
+    b.frame(mats.columnMat, w, h, .132, .119, 0, center, 0, true);
+    b.frame(mats.trimMat, w - .12, h - .12, .021, .04, 0, center, .017, true);
+    if (linear === 'lattice') {
+      for (let i = -3; i <= 3; i++) {
+        b.box(mats.walnutDarkMat, .016, h - .14, .022, w * i / 8, center, .036);
+      }
+    }
   } else {
-    nicheGroup.position.set(fixedCoord, 0, alongCoord);
+    const r = w / 2;
+    const spring = bottom + h - r;
+    b.add(field, new THREE.PlaneGeometry(w, h - r), 0, bottom + (h - r) / 2, .018);
+    b.add(field, new THREE.CircleGeometry(r, 48, 0, Math.PI), 0, spring, .018);
+    for (const [radius, tube, material] of [
+      [r + .076, .105, mats.limestoneMat], [r - .031, .024, mats.trimMat],
+      [r + .19, .035, mats.columnMat],
+    ]) {
+      b.add(material, new THREE.TorusGeometry(radius, tube, 10, 48, Math.PI), 0, spring, .067);
+      for (const sign of [-1, 1]) {
+        b.add(material, new THREE.CylinderGeometry(tube, tube, h - r, 10),
+          sign * radius, (bottom + spring) / 2, .067);
+      }
+    }
+    for (const sign of [-1, 1]) {
+      b.box(mats.columnMat, .32, .089, .23, sign * (r + .079), spring, .072);
+    }
+    b.box(mats.columnMat, .19, .34, .24, 0, bottom + h + .09, .069);
   }
-  nicheGroup.rotation.y = rotY;
-
-  const w = isZWall ? 2.6 : 1.7;
-  const baseY = WAINSCOT_H + CHAIR_RAIL_H + 0.16;
-  const h = isZWall ? 3.2 : 2.55;
-
-  const frame = new THREE.Mesh(
-    new THREE.BoxGeometry(w + 0.28, h + 0.2, 0.12),
-    materials.limestoneMat,
-  );
-  frame.position.set(0, baseY + h / 2, 0.04);
-  frame.castShadow = true;
-  frame.receiveShadow = true;
-  nicheGroup.add(frame);
-
-  const panel = new THREE.Mesh(
-    new THREE.PlaneGeometry(w - 0.12, h - 0.16),
-    materials.wallMat,
-  );
-  panel.position.set(0, baseY + h / 2, 0.11);
-  nicheGroup.add(panel);
-
-  const trim = new THREE.Mesh(
-    new THREE.BoxGeometry(w, 0.04, 0.15),
-    materials.brassMat || materials.trimMat,
-  );
-  trim.position.set(0, baseY + h + 0.08, 0.05);
-  nicheGroup.add(trim);
-
-  group.add(nicheGroup);
+  b.box(mats.columnMat, w + .54, .112, .256, 0, bottom - .052, .08);
+  b.box(mats.trimMat, w + .51, .021, .267, 0, bottom - .092, .08);
+  if (focal) {
+    for (const sign of [-1, 1]) {
+      b.frame(mats.limestoneMat, 2.66, 3.23, .08, .052, sign * 3.61, 3.22, 0, linear);
+    }
+  }
+  b.finish(group, 'niche', origin, yaw);
 }
 
 function addCategoryIntroPlaque(group, { category, authorCount, x, z, rotationY, materials }) {
@@ -802,7 +790,7 @@ function addCategoryIntroPlaque(group, { category, authorCount, x, z, rotationY,
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = getQualityProfile().anisotropy;
 
   const plaqueW = 2.0;
   const plaqueH = plaqueW * (H / W);
@@ -842,55 +830,4 @@ function drawWrappedText(ctx, text, cx, startY, maxWidth, lineHeight) {
     y += lineHeight;
   }
   return y;
-}
-
-function addWallPanel(group, mats, axis, fixed, centerAlong, panelW, height, rotY, normalIn, offsetU) {
-  const wainscotGeo = new THREE.PlaneGeometry(panelW, WAINSCOT_H);
-  applyWorldUVs(wainscotGeo, panelW, WAINSCOT_H, WAINSCOT_TILE_W, WAINSCOT_H, offsetU, 0);
-  const wainscot = new THREE.Mesh(wainscotGeo, mats.wainscotMat);
-  wainscot.position.copy(placeAlong(axis, fixed, centerAlong, WAINSCOT_H / 2));
-  wainscot.rotation.y = rotY;
-  wainscot.receiveShadow = true;
-  group.add(wainscot);
-
-  const upperH = height - WAINSCOT_H;
-  const upperGeo = new THREE.PlaneGeometry(panelW, upperH);
-  applyWorldUVs(upperGeo, panelW, upperH, PLASTER_TILE, PLASTER_TILE, offsetU, 0);
-  const upper = new THREE.Mesh(upperGeo, mats.wallMat);
-  upper.position.copy(placeAlong(axis, fixed, centerAlong, WAINSCOT_H + upperH / 2));
-  upper.rotation.y = rotY;
-  upper.receiveShadow = true;
-  group.add(upper);
-
-  addProudBar(group, mats.baseboardMat, axis, fixed, centerAlong, panelW, BASEBOARD_H, BASEBOARD_PROUD, BASEBOARD_H / 2, normalIn);
-  addProudBar(group, mats.trimMat, axis, fixed, centerAlong, panelW, CHAIR_RAIL_H, CHAIR_RAIL_PROUD, WAINSCOT_H + CHAIR_RAIL_H / 2, normalIn);
-}
-
-function addProudBar(group, material, axis, fixed, centerAlong, length, barH, proud, yCenter, normalIn) {
-  const geo =
-    axis === 'x'
-      ? new THREE.BoxGeometry(length, barH, proud)
-      : new THREE.BoxGeometry(proud, barH, length);
-  const mesh = new THREE.Mesh(geo, material);
-  if (axis === 'x') {
-    mesh.position.set(centerAlong, yCenter, fixed + normalIn.z * (proud / 2));
-  } else {
-    mesh.position.set(fixed + normalIn.x * (proud / 2), yCenter, centerAlong);
-  }
-  mesh.receiveShadow = true;
-  group.add(mesh);
-}
-
-function placeAlong(axis, fixed, along, y) {
-  return axis === 'x' ? new THREE.Vector3(along, y, fixed) : new THREE.Vector3(fixed, y, along);
-}
-
-function applyWorldUVs(geo, worldW, worldH, tileW, tileH, offsetU = 0, offsetV = 0) {
-  const sX = worldW / tileW;
-  const sY = worldH / tileH;
-  const uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i++) {
-    uv.setXY(i, uv.getX(i) * sX + offsetU, uv.getY(i) * sY + offsetV);
-  }
-  uv.needsUpdate = true;
 }

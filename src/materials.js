@@ -5,6 +5,7 @@ import {
   createHeightBuffer,
   createTileableNoise2D,
   fbmNoise2D,
+  getMaterialRenderer,
   hashString,
   heightBufferToNormalTexture,
   valueBufferToRoughnessTexture,
@@ -182,6 +183,7 @@ const CATEGORY_THEMES = {
     },
   },
   'arte-moderno-siglo-xx': {
+    joinery: 'linear',
     wall: '#f6f7f8',
     wainscot: '#e6e8eb',
     limestone: '#eef0f2',
@@ -211,6 +213,7 @@ const CATEGORY_THEMES = {
     },
   },
   'arte-japones': {
+    joinery: 'lattice',
     wall: '#ece8da',
     wainscot: '#d7cfb8',
     limestone: '#e8e0ce',
@@ -240,12 +243,156 @@ const CATEGORY_THEMES = {
   },
 };
 
+const TIER_RANK = { low: 0, medium: 1, high: 2 };
+const QUALITY_TEX_SLOTS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap'];
+const materialQualityMeta = new WeakMap();
+
 let cached = null;
 let hubCached = null;
 let parquetMatCached = null;
+let builtMaterialTier = null;
+let builtParquetTier = null;
 let canvasWeaveNormalCached = null;
 let softShadowTexCached = null;
 let galleryWashTexCached = null;
+
+export function registerQualityMaterial(mat, { fallbackRoughness = null } = {}) {
+  if (!mat || !(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial)) return mat;
+  if (!materialQualityMeta.has(mat)) {
+    const inferredFallback =
+      fallbackRoughness !== null
+        ? fallbackRoughness
+        : mat.roughnessMap
+          ? Math.max(0.32, Math.min(0.88, mat.roughness * 0.65))
+          : mat.roughness;
+    materialQualityMeta.set(mat, {
+      normalMap: mat.normalMap || null,
+      roughnessMap: mat.roughnessMap || null,
+      roughness: mat.roughness,
+      metalness: mat.metalness,
+      envMapIntensity: mat.envMapIntensity ?? 1,
+      fallbackRoughness: inferredFallback,
+    });
+  }
+  return mat;
+}
+
+export function applyQualityToMaterial(
+  mat,
+  quality = getQualityProfile(),
+  renderer = getMaterialRenderer(),
+  { forceNeedsUpdate = false } = {},
+) {
+  if (!mat || !(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial)) return;
+  registerQualityMaterial(mat);
+  const meta = materialQualityMeta.get(mat);
+  if (!meta) return;
+
+  const nextNormal = quality.enableNormalMaps ? meta.normalMap : null;
+  const nextRoughMap = quality.enableRoughnessMaps ? meta.roughnessMap : null;
+  const nextRoughness = quality.enableRoughnessMaps ? meta.roughness : meta.fallbackRoughness;
+  const nextMetalness = quality.enableEnvironmentMap
+    ? meta.metalness
+    : Math.min(meta.metalness, 0.28);
+  const nextEnvIntensity = quality.enableEnvironmentMap
+    ? meta.envMapIntensity * quality.envMapIntensityScale
+    : 0;
+
+  let needsUpdate = forceNeedsUpdate;
+  if (mat.normalMap !== nextNormal) {
+    mat.normalMap = nextNormal;
+    needsUpdate = true;
+  }
+  if (mat.roughnessMap !== nextRoughMap) {
+    mat.roughnessMap = nextRoughMap;
+    needsUpdate = true;
+  }
+  mat.roughness = nextRoughness;
+  mat.metalness = nextMetalness;
+  mat.envMapIntensity = nextEnvIntensity;
+
+  const maxAniso = renderer?.capabilities?.getMaxAnisotropy?.() ?? quality.anisotropy;
+  const targetAniso = Math.max(1, Math.min(quality.anisotropy, maxAniso));
+  for (const slot of QUALITY_TEX_SLOTS) {
+    const tex = mat[slot];
+    if (!tex) continue;
+    if (tex.anisotropy !== targetAniso) {
+      tex.anisotropy = targetAniso;
+      tex.needsUpdate = true;
+    }
+  }
+
+  if (needsUpdate) mat.needsUpdate = true;
+}
+
+export function needsMaterialRebuild(quality = getQualityProfile()) {
+  const targetRank = TIER_RANK[quality.tier] ?? 0;
+  if (cached && targetRank > (TIER_RANK[builtMaterialTier] ?? 0)) return true;
+  if (parquetMatCached && targetRank > (TIER_RANK[builtParquetTier] ?? 0)) return true;
+  return false;
+}
+
+export function applyQualityToAllSharedMaterials(
+  quality = getQualityProfile(),
+  { forceNeedsUpdate = false } = {},
+) {
+  const renderer = getMaterialRenderer();
+  const seen = new Set();
+  const visit = (bucket) => {
+    if (!bucket) return;
+    for (const val of Object.values(bucket)) {
+      if (val?.isMaterial && !seen.has(val)) {
+        seen.add(val);
+        applyQualityToMaterial(val, quality, renderer, { forceNeedsUpdate });
+      }
+    }
+  };
+  visit(cached);
+  visit(hubCached);
+  if (parquetMatCached && !seen.has(parquetMatCached)) {
+    applyQualityToMaterial(parquetMatCached, quality, renderer, { forceNeedsUpdate });
+  }
+}
+
+export function invalidateSharedMaterials() {
+  const mats = new Set();
+  const texs = new Set();
+
+  const collectMat = (mat) => {
+    if (!mat?.isMaterial || mats.has(mat)) return;
+    mats.add(mat);
+    const meta = materialQualityMeta.get(mat);
+    if (meta) {
+      if (meta.normalMap) texs.add(meta.normalMap);
+      if (meta.roughnessMap) texs.add(meta.roughnessMap);
+    }
+    for (const slot of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
+      if (mat[slot]) texs.add(mat[slot]);
+    }
+  };
+
+  const collectBucket = (bucket) => {
+    if (!bucket) return;
+    for (const val of Object.values(bucket)) {
+      if (val?.isMaterial) collectMat(val);
+    }
+  };
+
+  collectBucket(cached);
+  collectBucket(hubCached);
+  collectMat(parquetMatCached);
+  if (canvasWeaveNormalCached) texs.add(canvasWeaveNormalCached);
+
+  for (const tex of texs) tex.dispose();
+  for (const mat of mats) mat.dispose();
+
+  cached = null;
+  hubCached = null;
+  parquetMatCached = null;
+  builtMaterialTier = null;
+  builtParquetTier = null;
+  canvasWeaveNormalCached = null;
+}
 
 export function getCategoryTheme(categoryId) {
   return CATEGORY_THEMES[categoryId] || CATEGORY_THEMES.hub;
@@ -265,16 +412,22 @@ function cloneTinted(mat, colorHex, shared = false) {
   const cloned = mat.clone();
   if (colorHex) cloned.color = new THREE.Color(colorHex);
   cloned.userData = { shared };
+  const meta = materialQualityMeta.get(mat);
+  if (meta) {
+    materialQualityMeta.set(cloned, { ...meta });
+  }
+  applyQualityToMaterial(cloned, getQualityProfile());
   return cloned;
 }
 
 function getParquetFloorMat() {
   if (parquetMatCached) return parquetMatCached;
+  const quality = getQualityProfile();
   const {
     colorTex: parquetTex,
     normalTex: parquetNormal,
     roughTex: parquetRough,
-  } = makeHerringboneParquetTextures(getQualityProfile());
+  } = makeHerringboneParquetTextures(quality);
   parquetMatCached = new THREE.MeshStandardMaterial({
     map: parquetTex,
     normalMap: parquetNormal,
@@ -285,6 +438,9 @@ function getParquetFloorMat() {
     envMapIntensity: 0.45,
   });
   parquetMatCached.userData = { shared: true };
+  registerQualityMaterial(parquetMatCached, { fallbackRoughness: 0.48 });
+  applyQualityToMaterial(parquetMatCached, quality);
+  builtParquetTier = quality.tier;
   return parquetMatCached;
 }
 
@@ -309,10 +465,13 @@ function buildThemedMaterials(
   }
   skylightGlassMat.userData = { shared };
 
+  const plaster = cloneTinted(base.wallMat, wallColor, shared);
+  plaster.vertexColors = true;
   return {
     ...base,
     floorMat: cloneTinted(floorBase, floorTint, shared),
     travertineFloorMat: cloneTinted(base.travertineFloorMat, theme.floorGallery, shared),
+    plasterMat: plaster,
     wallMat: cloneTinted(base.wallMat, wallColor, shared),
     wainscotMat: cloneTinted(base.wainscotMat, theme.wainscot, shared),
     ceilMat: cloneTinted(base.ceilMat, theme.ceil || theme.wall, shared),
@@ -410,8 +569,38 @@ function relativeLuminance(color) {
   return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
 }
 
+function loadSharedPBRTexture(url, { isColor = false, repeat = [1, 1] } = {}) {
+  const quality = getQualityProfile();
+  const loader = new THREE.TextureLoader();
+  const tex = loader.load(url);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeat[0], repeat[1]);
+  tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.anisotropy = quality.anisotropy || 4;
+  tex.userData = { shared: true };
+  return tex;
+}
+
 function build() {
   const quality = getQualityProfile();
+  const useNormal = quality.enableNormalMaps;
+  const useRough = quality.enableRoughnessMaps;
+
+  const limeColor = loadSharedPBRTexture('./textures/limestone_color.webp', { isColor: true, repeat: [1.5, 1.5] });
+  const limeNormal = useNormal ? loadSharedPBRTexture('./textures/limestone_normal.webp', { repeat: [1.5, 1.5] }) : null;
+  const limeRough = useRough ? loadSharedPBRTexture('./textures/limestone_rough.webp', { repeat: [1.5, 1.5] }) : null;
+
+  const marbleColor = loadSharedPBRTexture('./textures/marble_color.webp', { isColor: true, repeat: [1.2, 1.2] });
+  const marbleNormal = useNormal ? loadSharedPBRTexture('./textures/marble_normal.webp', { repeat: [1.2, 1.2] }) : null;
+  const marbleRough = useRough ? loadSharedPBRTexture('./textures/marble_rough.webp', { repeat: [1.2, 1.2] }) : null;
+
+  const brassNormal = useNormal ? loadSharedPBRTexture('./textures/brass_normal.webp', { repeat: [2, 2] }) : null;
+  const brassRough = useRough ? loadSharedPBRTexture('./textures/brass_rough.webp', { repeat: [2, 2] }) : null;
+
+  const leatherColor = loadSharedPBRTexture('./textures/leather_color.webp', { isColor: true, repeat: [2, 2] });
+  const leatherNormal = useNormal ? loadSharedPBRTexture('./textures/leather_normal.webp', { repeat: [2, 2] }) : null;
+  const leatherRough = useRough ? loadSharedPBRTexture('./textures/leather_rough.webp', { repeat: [2, 2] }) : null;
 
   const {
     colorTex: travTex,
@@ -428,6 +617,8 @@ function build() {
     envMapIntensity: 0.65,
   });
   travertineFloorMat.userData = { shared: true };
+  registerQualityMaterial(travertineFloorMat, { fallbackRoughness: 0.38 });
+  applyQualityToMaterial(travertineFloorMat, quality);
 
   const { colorTex: wallTex, normalTex: wallNormal } = makePlasterWallTextures(quality);
   const wallMat = new THREE.MeshStandardMaterial({
@@ -439,57 +630,76 @@ function build() {
     envMapIntensity: 0.32,
   });
   wallMat.userData = { shared: true };
+  registerQualityMaterial(wallMat, { fallbackRoughness: 0.88 });
+  applyQualityToMaterial(wallMat, quality);
 
-  const {
-    colorTex: wainscotTex,
-    normalTex: wainscotNormal,
-    roughTex: wainscotRough,
-  } = makeWainscotTextures(quality);
+  // Real mouldings define the panels, so the stone grain can run continuously.
   const wainscotMat = new THREE.MeshStandardMaterial({
-    map: wainscotTex,
-    normalMap: wainscotNormal,
-    normalScale: new THREE.Vector2(0.45, 0.45),
-    roughnessMap: wainscotRough,
-    roughness: 1.0,
-    metalness: 0.03,
+    map: limeColor,
+    normalMap: limeNormal,
+    normalScale: new THREE.Vector2(0.24, 0.24),
+    roughnessMap: limeRough,
     envMapIntensity: 0.38,
   });
   wainscotMat.userData = { shared: true };
+  registerQualityMaterial(wainscotMat, { fallbackRoughness: 0.78 });
+  applyQualityToMaterial(wainscotMat, quality);
 
   const ceilMat = new THREE.MeshStandardMaterial({
     color: 0xf2eee5,
+    map: wallTex,
+    normalMap: wallNormal,
+    normalScale: new THREE.Vector2(0.15, 0.15),
     roughness: 0.92,
     metalness: 0.0,
     envMapIntensity: 0.25,
   });
   ceilMat.userData = { shared: true };
+  registerQualityMaterial(ceilMat, { fallbackRoughness: 0.92 });
+  applyQualityToMaterial(ceilMat, quality);
 
   const limestoneMat = new THREE.MeshStandardMaterial({
     color: 0xeae2d4,
-    roughness: 0.68,
+    map: limeColor,
+    normalMap: limeNormal,
+    normalScale: new THREE.Vector2(0.32, 0.32),
+    roughnessMap: limeRough,
+    roughness: 1.0,
     metalness: 0.02,
     envMapIntensity: 0.45,
   });
   limestoneMat.userData = { shared: true };
+  registerQualityMaterial(limestoneMat, { fallbackRoughness: 0.82 });
+  applyQualityToMaterial(limestoneMat, quality);
 
   const columnMat = new THREE.MeshStandardMaterial({
     color: 0xf2ece0,
-    roughness: 0.42,
+    map: marbleColor,
+    normalMap: marbleNormal,
+    normalScale: new THREE.Vector2(0.22, 0.22),
+    roughnessMap: marbleRough,
+    roughness: 1.0,
     metalness: 0.04,
-    envMapIntensity: 0.6,
+    envMapIntensity: 0.65,
   });
   columnMat.userData = { shared: true };
+  registerQualityMaterial(columnMat, { fallbackRoughness: 0.44 });
+  applyQualityToMaterial(columnMat, quality);
 
   const brassMat = new THREE.MeshStandardMaterial({
     color: 0xc9a66b,
-    roughness: 0.32,
-    metalness: 0.78,
-    envMapIntensity: 0.9,
+    normalMap: brassNormal,
+    normalScale: new THREE.Vector2(0.18, 0.18),
+    roughnessMap: brassRough,
+    roughness: 1.0,
+    metalness: 0.84,
+    envMapIntensity: 0.95,
   });
   brassMat.userData = { shared: true };
+  registerQualityMaterial(brassMat, { fallbackRoughness: 0.34 });
+  applyQualityToMaterial(brassMat, quality);
 
-  const trimMat = brassMat.clone();
-  trimMat.userData = { shared: true };
+  const trimMat = cloneTinted(brassMat, null, true);
 
   const baseboardMat = new THREE.MeshStandardMaterial({
     color: 0x5a5046,
@@ -498,14 +708,21 @@ function build() {
     envMapIntensity: 0.35,
   });
   baseboardMat.userData = { shared: true };
+  registerQualityMaterial(baseboardMat, { fallbackRoughness: 0.62 });
+  applyQualityToMaterial(baseboardMat, quality);
 
   const darkBronzeMat = new THREE.MeshStandardMaterial({
     color: 0x2a2520,
-    roughness: 0.42,
-    metalness: 0.65,
-    envMapIntensity: 0.75,
+    normalMap: brassNormal,
+    normalScale: new THREE.Vector2(0.16, 0.16),
+    roughnessMap: brassRough,
+    roughness: 1.0,
+    metalness: 0.72,
+    envMapIntensity: 0.82,
   });
   darkBronzeMat.userData = { shared: true };
+  registerQualityMaterial(darkBronzeMat, { fallbackRoughness: 0.4 });
+  applyQualityToMaterial(darkBronzeMat, quality);
 
   const {
     colorTex: walnutTex,
@@ -523,19 +740,31 @@ function build() {
     envMapIntensity: 0.48,
   });
   walnutMat.userData = { shared: true };
+  registerQualityMaterial(walnutMat, { fallbackRoughness: 0.46 });
+  applyQualityToMaterial(walnutMat, quality);
 
-  const walnutDarkMat = walnutMat.clone();
-  walnutDarkMat.color = new THREE.Color(0x78685c);
-  walnutDarkMat.envMapIntensity = 0.24;
-  walnutDarkMat.userData = { shared: true };
+  const walnutDarkMat = cloneTinted(walnutMat, 0x78685c, true);
+  walnutDarkMat.envMapIntensity = quality.enableEnvironmentMap
+    ? 0.24 * quality.envMapIntensityScale
+    : 0;
+  materialQualityMeta.set(walnutDarkMat, {
+    ...materialQualityMeta.get(walnutDarkMat),
+    envMapIntensity: 0.24,
+  });
 
   const leatherMat = new THREE.MeshStandardMaterial({
-    color: 0x3b251b,
-    roughness: 0.62,
+    color: 0xffffff,
+    map: leatherColor,
+    normalMap: leatherNormal,
+    normalScale: new THREE.Vector2(0.45, 0.45),
+    roughnessMap: leatherRough,
+    roughness: 1.0,
     metalness: 0.04,
-    envMapIntensity: 0.35,
+    envMapIntensity: 0.42,
   });
   leatherMat.userData = { shared: true };
+  registerQualityMaterial(leatherMat, { fallbackRoughness: 0.56 });
+  applyQualityToMaterial(leatherMat, quality);
 
   const skylightGlassMat = new THREE.MeshStandardMaterial({
     color: 0xfffcf5,
@@ -547,9 +776,12 @@ function build() {
     side: THREE.DoubleSide,
   });
   skylightGlassMat.userData = { shared: true };
+  registerQualityMaterial(skylightGlassMat, { fallbackRoughness: 0.25 });
+  applyQualityToMaterial(skylightGlassMat, quality);
 
-  const frameMat = darkBronzeMat.clone();
-  frameMat.userData = { shared: true };
+  const frameMat = cloneTinted(darkBronzeMat, null, true);
+
+  builtMaterialTier = quality.tier;
 
   const result = {
     travertineFloorMat,
@@ -672,15 +904,19 @@ function makeHerringboneParquetTextures(quality = getQualityProfile()) {
 
   ctx.putImageData(img, 0, 0);
   const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
-  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
-    strength: 3.2,
-    wrapX: true,
-    wrapY: true,
-  });
-  const roughTex = valueBufferToRoughnessTexture(roughBuf, size, size, {
-    wrapX: true,
-    wrapY: true,
-  });
+  const normalTex = quality.enableNormalMaps
+    ? heightBufferToNormalTexture(heightBuf, size, size, {
+        strength: 3.2,
+        wrapX: true,
+        wrapY: true,
+      })
+    : null;
+  const roughTex = quality.enableRoughnessMaps
+    ? valueBufferToRoughnessTexture(roughBuf, size, size, {
+        wrapX: true,
+        wrapY: true,
+      })
+    : null;
   return { colorTex, normalTex, roughTex };
 }
 
@@ -750,15 +986,19 @@ function makeTravertineFloorTextures(quality = getQualityProfile()) {
 
   ctx.putImageData(img, 0, 0);
   const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
-  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
-    strength: 2.2,
-    wrapX: true,
-    wrapY: true,
-  });
-  const roughTex = valueBufferToRoughnessTexture(roughBuf, size, size, {
-    wrapX: true,
-    wrapY: true,
-  });
+  const normalTex = quality.enableNormalMaps
+    ? heightBufferToNormalTexture(heightBuf, size, size, {
+        strength: 2.2,
+        wrapX: true,
+        wrapY: true,
+      })
+    : null;
+  const roughTex = quality.enableRoughnessMaps
+    ? valueBufferToRoughnessTexture(roughBuf, size, size, {
+        wrapX: true,
+        wrapY: true,
+      })
+    : null;
   return { colorTex, normalTex, roughTex };
 }
 
@@ -796,97 +1036,18 @@ function makePlasterWallTextures(quality = getQualityProfile()) {
 
   ctx.putImageData(img, 0, 0);
   const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
-  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
-    strength: 1.8,
-    wrapX: true,
-    wrapY: true,
-  });
+  const normalTex = quality.enableNormalMaps
+    ? heightBufferToNormalTexture(heightBuf, size, size, {
+        strength: 1.8,
+        wrapX: true,
+        wrapY: true,
+      })
+    : null;
   return { colorTex, normalTex };
 }
 
-function makeWainscotTextures(quality = getQualityProfile()) {
-  const width = quality.architectureTextureSize.wainscotW;
-  const height = quality.architectureTextureSize.wainscotH;
-  const c = document.createElement('canvas');
-  c.width = width;
-  c.height = height;
-  const ctx = c.getContext('2d');
-  const img = ctx.createImageData(width, height);
-  const d = img.data;
-
-  const P = 8;
-  const stone = createTileableNoise2D(P, P, 'wainscot-grain');
-  const heightBuf = createHeightBuffer(width, height, 0.5);
-  const roughBuf = new Float32Array(width * height).fill(0.54);
-
-  const panels = 2; // 2 classical recessed panels per tile
-  const panelW = width / panels;
-
-  for (let py = 0; py < height; py++) {
-    const vNorm = py / height;
-    const baseGrad = (1 - vNorm) * 6 - (vNorm > 0.88 ? ((vNorm - 0.88) / 0.12) * 14 : 0);
-
-    for (let px = 0; px < width; px++) {
-      const localX = (px % panelW) / panelW;
-      const localY = vNorm;
-
-      // Recessed classical frame bounds inside each panel
-      const marginX = 0.12;
-      const marginY = 0.16;
-      const dx = Math.min(localX - marginX, 1 - marginX - localX);
-      const dy = Math.min(localY - marginY, 1 - marginY - localY);
-      const insideDist = Math.min(dx, dy);
-
-      const n = fbmNoise2D(stone, (px / width) * P, (py / height) * P, 2, 2, 0.5);
-      let shade = baseGrad + (n - 0.5) * 6;
-      let h = 0.55 + (n - 0.5) * 0.02;
-      let rough = 0.50;
-
-      if (insideDist > 0) {
-        if (insideDist < 0.035) {
-          // Bevel edge around the recessed field
-          const dir = localY < 0.5 ? -1 : 1;
-          shade += dir * 10 - 6;
-          h = 0.42;
-          rough = 0.62;
-        } else {
-          shade -= 6;
-          h = 0.36;
-          rough = 0.66;
-        }
-      }
-
-      const idx = py * width + px;
-      const i = idx * 4;
-      d[i] = Math.max(0, Math.min(255, 232 + shade));
-      d[i + 1] = Math.max(0, Math.min(255, 226 + shade));
-      d[i + 2] = Math.max(0, Math.min(255, 214 + shade * 0.94));
-      d[i + 3] = 255;
-
-      heightBuf[idx] = h;
-      roughBuf[idx] = rough;
-    }
-  }
-
-  ctx.putImageData(img, 0, 0);
-  const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c), undefined, {
-    wrapS: THREE.RepeatWrapping,
-    wrapT: THREE.ClampToEdgeWrapping,
-  });
-  const normalTex = heightBufferToNormalTexture(heightBuf, width, height, {
-    strength: 2.8,
-    wrapX: true,
-    wrapY: false,
-  });
-  const roughTex = valueBufferToRoughnessTexture(roughBuf, width, height, {
-    wrapX: true,
-    wrapY: false,
-  });
-  return { colorTex, normalTex, roughTex };
-}
-
 function makeWalnutWoodTextures(quality = getQualityProfile()) {
-  const size = quality.isMobile ? 256 : 512;
+  const size = quality.architectureTextureSize.walnut ?? (quality.isMobile ? 256 : 512);
   const c = document.createElement('canvas');
   c.width = size;
   c.height = size;
@@ -896,22 +1057,22 @@ function makeWalnutWoodTextures(quality = getQualityProfile()) {
 
   const heightBuf = createHeightBuffer(size, size, 0.52);
   const roughBuf = new Float32Array(size * size).fill(0.45);
-  const grainNoise = createTileableNoise2D(16, 4, 'walnut-grain');
-  const poreNoise = createTileableNoise2D(32, 8, 'walnut-pores');
+  const grainNoise = createTileableNoise2D(8, 2, 'walnut-grain');
+  const poreNoise = createTileableNoise2D(112, 6, 'walnut-pores');
 
   for (let py = 0; py < size; py++) {
     const v = py / size;
     for (let px = 0; px < size; px++) {
       const u = px / size;
-      const n1 = fbmNoise2D(grainNoise, u * 16, v * 4, 3, 2, 0.5);
-      const n2 = fbmNoise2D(poreNoise, u * 32, v * 8, 2, 2, 0.5);
+      const n1 = fbmNoise2D(grainNoise, u * 8, v * 2, 3, 2, 0.5);
+      const n2 = fbmNoise2D(poreNoise, u * 112, v * 6, 2, 2, 0.5);
 
-      const ringArg = (u * 5 + Math.sin(v * Math.PI * 2) * 0.35 + n1 * 2.2) * Math.PI * 2;
+      const ringArg = (u * 14 + Math.sin(v * Math.PI * 2) * 0.25 + n1 * 2.8) * Math.PI * 2;
       const ring = Math.pow(Math.sin(ringArg) * 0.5 + 0.5, 0.72);
       const streak = n1 - 0.5;
       const pore = n2 - 0.5;
 
-      const delta = (ring - 0.5) * 32 + streak * 24 + pore * 12;
+      const delta = (ring - 0.5) * 15 + streak * 30 + pore * 28;
       const idx = py * size + px;
       const i = idx * 4;
       d[i] = Math.round(Math.max(52, Math.min(108, 82 + delta)));
@@ -926,15 +1087,19 @@ function makeWalnutWoodTextures(quality = getQualityProfile()) {
 
   ctx.putImageData(img, 0, 0);
   const colorTex = configureCanvasTexture(new THREE.CanvasTexture(c));
-  const normalTex = heightBufferToNormalTexture(heightBuf, size, size, {
-    strength: 1.6,
-    wrapX: true,
-    wrapY: true,
-  });
-  const roughTex = valueBufferToRoughnessTexture(roughBuf, size, size, {
-    wrapX: true,
-    wrapY: true,
-  });
+  const normalTex = quality.enableNormalMaps
+    ? heightBufferToNormalTexture(heightBuf, size, size, {
+        strength: 1.6,
+        wrapX: true,
+        wrapY: true,
+      })
+    : null;
+  const roughTex = quality.enableRoughnessMaps
+    ? valueBufferToRoughnessTexture(roughBuf, size, size, {
+        wrapX: true,
+        wrapY: true,
+      })
+    : null;
   return { colorTex, normalTex, roughTex };
 }
 

@@ -7,3 +7,5 @@ dist/
 .vite/
 .git_agent/
 .wrangler/
+
+__pycache__/

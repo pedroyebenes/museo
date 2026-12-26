@@ -1,8 +1,11 @@
+import { moulding, TrimBatch } from './architecture.js';
+import { getQualityProfile } from './qualityProfile.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const DEFAULT_SIGN_WIDTH = 1.85;
 const _doorCamDir = new THREE.Vector3();
+const _doorLeafMat = new THREE.Matrix4();
 
 let portalBackdropMat = null;
 let returnBackdropMat = null;
@@ -174,7 +177,7 @@ export function createDoorSignMesh({
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = getQualityProfile().anisotropy;
   tex.userData.shared = true;
 
   const w = width;
@@ -315,225 +318,133 @@ export function buildRecessedPortal(parent, opts) {
   portal.position.copy(position);
   portal.rotation.y = rotationY;
 
-  const pilasterW = 0.24;
-  const pilasterD = 0.16;
-
-  // Flanking classical limestone pilasters with base plinth, capital & brass inlay
+  const joinery = materials.categoryPalette?.joinery;
+  const surround = new TrimBatch();
   for (const dir of [-1, 1]) {
-    const px = dir * (width / 2 + pilasterW / 2);
-
-    const plinth = new THREE.Mesh(
-      new THREE.BoxGeometry(pilasterW + 0.06, 0.22, pilasterD + 0.06),
-      stoneMat,
-    );
-    plinth.position.set(px, 0.11, 0.04);
-    plinth.castShadow = true;
-    plinth.receiveShadow = true;
-    portal.add(plinth);
-
-    const shaft = new THREE.Mesh(
-      new THREE.BoxGeometry(pilasterW, height - 0.38, pilasterD),
-      stoneMat,
-    );
-    shaft.position.set(px, 0.22 + (height - 0.38) / 2, 0.03);
-    shaft.castShadow = true;
-    shaft.receiveShadow = true;
-    portal.add(shaft);
-
-    const capital = new THREE.Mesh(
-      new THREE.BoxGeometry(pilasterW + 0.08, 0.16, pilasterD + 0.07),
-      stoneMat,
-    );
-    capital.position.set(px, height - 0.08, 0.04);
-    capital.castShadow = true;
-    capital.receiveShadow = true;
-    portal.add(capital);
-
-    // Inner brass fillet along jamb
-    const fillet = new THREE.Mesh(
-      new THREE.BoxGeometry(0.03, height - 0.1, 0.04),
-      trimMat,
-    );
-    fillet.position.set(dir * (width / 2 - 0.015), height / 2, 0.04);
-    portal.add(fillet);
+    const x = dir * (width / 2 + .12);
+    surround.box(stoneMat, .24, height - .44, .145, x, height / 2 + .02, .04);
+    surround.frame(materials.columnMat, .116, height - .71, .03, .025,
+      x, height / 2 + .02, .111, true);
+    for (const [w, h, d, y] of [
+      [.32, .19, .23, .095], [.285, .07, .2, .225], [.265, .038, .18, .279],
+      [.276, .067, .191, height - .176], [.315, .064, .22, height - .111],
+      [.36, .08, .257, height - .04],
+    ]) surround.box(stoneMat, w, h, d, x, y, .039);
+    for (const y of [.262, height - .144]) {
+      surround.box(trimMat, .299, .015, .212, x, y, .04);
+    }
+    surround.box(trimMat, .025, height - .12, .048, dir * (width / 2 - .012), height / 2, .04);
   }
 
-  // Lower entablature / architrave beam above opening
-  const entablature = new THREE.Mesh(
-    new THREE.BoxGeometry(width + pilasterW * 2 + 0.16, 0.16, pilasterD + 0.08),
-    stoneMat,
-  );
-  entablature.position.set(0, height + 0.08, 0.045);
-  entablature.castShadow = true;
-  entablature.receiveShadow = true;
-  portal.add(entablature);
+  surround.box(stoneMat, width + .64, .16, .24, 0, height + .08, .045);
+  surround.box(trimMat, width + .56, .023, .033, 0, height + .106, .167);
+  surround.box(bronzeMat, width + .02, .032, .09, 0, height - .017, .014);
 
-  const brassReveal = new THREE.Mesh(
-    new THREE.BoxGeometry(width + 0.04, 0.035, 0.05),
-    trimMat,
-  );
-  brassReveal.position.set(0, height - 0.018, 0.05);
-  portal.add(brassReveal);
-
-  // Classical vertical stack above entablature: frieze plaque -> upper cornice -> optional arched pediment
-  let signTop = height + 0.16;
+  let signTop = height + .16;
   if (label) {
     const sign = createDoorSignMesh({
-      label,
-      subtitle,
-      arrow,
-      lintelH: Math.max(0.6, lintelH - 0.35),
-      width: Math.min(DEFAULT_SIGN_WIDTH, width + 0.1),
-      textColor,
-      borderColor,
-      shape: signShape,
+      label, subtitle, arrow, lintelH: Math.max(.6, lintelH - .35),
+      width: Math.min(width + .05, 2.15), textColor, borderColor, shape: signShape,
     });
-    const signH = sign.geometry.parameters?.height ?? 0.48;
-    const signY = height + 0.22 + signH / 2 + signYOffset;
-    sign.position.set(0, signY, 0.08);
+    const signH = sign.geometry.parameters.height;
+    const signY = height + .22 + signH / 2 + signYOffset;
+    sign.position.set(0, signY, .131);
     portal.add(sign);
     signTop = signY + signH / 2;
-  }
-
-  const wantsArch = Boolean(arched && lintelH > (label ? 1.55 : 1.35));
-  if (wantsArch) {
-    if (label) {
-      const upperCornice = new THREE.Mesh(
-        new THREE.BoxGeometry(width + pilasterW * 2 + 0.22, 0.12, pilasterD + 0.12),
-        stoneMat,
-      );
-      upperCornice.position.set(0, signTop + 0.09, 0.05);
-      upperCornice.castShadow = true;
-      upperCornice.receiveShadow = true;
-      portal.add(upperCornice);
-    }
-
-    const archY = label ? signTop + 0.15 : height + 0.16;
-    const maxArchR = Math.max(0.28, height + lintelH - archY - 0.34);
-    const archR = label
-      ? Math.min(width * 0.34, maxArchR)
-      : Math.min(width * 0.38, lintelH - 0.5);
-
-    if (archR >= 0.32) {
-      const tympanum = new THREE.Mesh(
-        new THREE.CircleGeometry(Math.max(0.1, archR - 0.06), 24, 0, Math.PI),
-        stoneMat,
-      );
-      tympanum.position.set(0, archY, 0.015);
-      portal.add(tympanum);
-
-      const archRing = new THREE.Mesh(
-        new THREE.TorusGeometry(archR, 0.06, 10, 28, Math.PI),
-        stoneMat,
-      );
-      archRing.position.set(0, archY, 0.035);
-      archRing.castShadow = true;
-      portal.add(archRing);
-
-      const archTrim = new THREE.Mesh(
-        new THREE.TorusGeometry(Math.max(0.1, archR - 0.06), 0.018, 8, 28, Math.PI),
-        trimMat,
-      );
-      archTrim.position.set(0, archY, 0.04);
-      portal.add(archTrim);
-
-      const keystone = new THREE.Mesh(
-        new THREE.BoxGeometry(0.12, 0.18, 0.11),
-        stoneMat,
-      );
-      keystone.position.set(0, archY + archR, 0.045);
-      portal.add(keystone);
+    surround.box(materials.columnMat, width + .46, signH + .12, .15, 0, signY, .04);
+    for (const dir of [-1, 1]) {
+      surround.box(trimMat, .083, .083, .018, dir * (width / 2 + .122), signY, .119, Math.PI / 4);
     }
   }
 
-  // Recessed vestibule extending OUTWARD (-Z local) with soft architectural penumbra
-  const vestibuleStoneMat = stoneMat.clone();
-  vestibuleStoneMat.color = vestibuleStoneMat.color.clone().multiplyScalar(0.66);
-  vestibuleStoneMat.envMapIntensity = 0.25;
-  vestibuleStoneMat.userData = { shared: false };
+  const capY = signTop + .21;
+  surround.box(stoneMat, width + .56, .074, .26, 0, signTop + .095, .04);
+  surround.box(stoneMat, width + .74, .079, .323, 0, capY - .039, .04);
+  surround.box(trimMat, width + .65, .015, .28, 0, capY - .079, .04);
 
-  const sideWallGeo = new THREE.BoxGeometry(0.08, height, recessDepth);
-  for (const dir of [-1, 1]) {
-    const side = new THREE.Mesh(sideWallGeo, vestibuleStoneMat);
-    side.position.set(dir * (width / 2 + 0.04), height / 2, -recessDepth / 2);
-    side.receiveShadow = true;
-    portal.add(side);
+  if (arched && lintelH > 2.05) {
+    const r = width * .48;
+    if (joinery) {
+      // Square transom, with timber lattice or slim metal glazing bars.
+      const transomH = .52;
+      const y = capY + transomH / 2;
+      const bars = joinery === 'lattice' ? leafDarkMat : bronzeMat;
+      surround.box(materials.skylightGlassMat, 2 * r, transomH, .05, 0, y, .046);
+      surround.frame(bars, 2 * r, transomH, .048, .09, 0, y, .02, true);
+      const n = joinery === 'lattice' ? 8 : 3;
+      for (let i = 1; i < n; i++) {
+        surround.box(bars, .027, transomH, .039, (2 * i / n - 1) * r, y, .083);
+      }
+      if (joinery === 'lattice') surround.box(bars, 2 * r, .023, .05, 0, y, .084);
+    } else {
+      const rise = r * .74;
+      const fan = new THREE.CircleGeometry(r, 36, 0, Math.PI).scale(1, .74, 1);
+      surround.add(materials.skylightGlassMat, fan, 0, capY, .049);
+      const arc = (radius, tube) => new THREE.TorusGeometry(radius, tube, 8, 36, Math.PI).scale(1, .74, 1);
+      surround.add(stoneMat, arc(r + .04, .087), 0, capY, .064);
+      surround.add(trimMat, arc(r - .052, .022), 0, capY, .086);
+      surround.add(bronzeMat, arc(r * .38, .017), 0, capY, .084);
+      for (let i = 1; i < 10; i++) {
+        const angle = Math.PI * i / 10;
+        const x = r * Math.cos(angle), y = rise * Math.sin(angle);
+        surround.box(bronzeMat, Math.hypot(x, y) * .93, .024, .027,
+          x * .49, capY + y * .49, .077, Math.atan2(y, x));
+      }
+      surround.add(trimMat, new THREE.CircleGeometry(.15, 20, 0, Math.PI), 0, capY, .108);
+      surround.box(materials.columnMat, .15, .195, .185, 0, capY + rise + .021, .083);
+    }
   }
-
-  // Vestibule ceiling (soffit)
-  const soffit = new THREE.Mesh(
-    new THREE.PlaneGeometry(width + 0.08, recessDepth),
-    vestibuleStoneMat,
-  );
-  soffit.rotation.x = Math.PI / 2;
-  soffit.position.set(0, height, -recessDepth / 2);
-  portal.add(soffit);
-
-  // Vestibule floor, shadow fade & marble/brass threshold
-  const vestibuleFloor = new THREE.Mesh(
-    new THREE.PlaneGeometry(width + 0.04, recessDepth),
-    materials.travertineFloorMat || materials.floorMat,
-  );
-  vestibuleFloor.rotation.x = -Math.PI / 2;
-  vestibuleFloor.position.set(0, 0.005, -recessDepth / 2);
-  vestibuleFloor.receiveShadow = true;
-  portal.add(vestibuleFloor);
-
-  const vestibuleFloorShadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(width + 0.04, recessDepth),
-    getVestibuleFloorShadowMaterial(),
-  );
-  vestibuleFloorShadow.rotation.x = -Math.PI / 2;
-  vestibuleFloorShadow.position.set(0, 0.0085, -recessDepth / 2);
-  portal.add(vestibuleFloorShadow);
-
-  const threshold = new THREE.Mesh(
-    new THREE.BoxGeometry(width + 0.12, 0.016, 0.24),
-    trimMat,
-  );
-  threshold.position.set(0, 0.008, 0.02);
-  portal.add(threshold);
-
-  // Soft architectural penumbra backdrop at the far end of the vestibule (-recessDepth)
-  const baseBackdropMat = isReturn ? getReturnPortalGlowMaterial() : getPortalGlowMaterial();
-  const backdropMat = baseBackdropMat.clone();
-  backdropMat.color.copy(stoneMat.color).lerp(new THREE.Color('#d8cfc2'), 0.35);
-  backdropMat.emissive.copy(stoneMat.color).multiplyScalar(0.24);
-  backdropMat.emissiveIntensity = 0.26;
-  backdropMat.userData = { shared: false };
-
-  const backdrop = new THREE.Mesh(
-    new THREE.PlaneGeometry(width, height),
-    backdropMat,
-  );
-  backdrop.position.set(0, height / 2, -recessDepth + 0.02);
-  portal.add(backdrop);
-
-  // Inner rabbeted walnut door casing sealing the reveal
-  const doorZ = -0.14;
-  const frameW = 0.045;
-  const frameD = 0.13;
-  const headerH = 0.056;
+  // The reveal stays visible with the doors shut. The deeper passage
+  // is only drawn when its moving leaves can expose it.
+  const doorZ = -.14;
+  const frameW = .045;
+  const frameD = .13;
+  const headerH = .056;
   const jambH = height - headerH;
-  const jambGeo = makeWoodBoxGeo(frameW, jambH, frameD, 0, 0, 0);
-  jambGeo.userData.shared = false;
   for (const dir of [-1, 1]) {
-    const jamb = new THREE.Mesh(jambGeo, leafDarkMat);
-    jamb.position.set(dir * (width / 2 - frameW / 2), jambH / 2, doorZ);
-    jamb.receiveShadow = true;
-    portal.add(jamb);
+    const x = dir * (width - frameW) / 2;
+    surround.add(leafDarkMat, makeWoodBoxGeo(frameW, jambH, frameD, x, jambH / 2, doorZ));
+    surround.box(stoneMat, .08, height, .16, dir * (width / 2 + .04), height / 2, -.08);
   }
-  const headerGeo = makeWoodBoxGeo(width, headerH, frameD, 0, 0, 0, { rotateGrain: true });
-  headerGeo.userData.shared = false;
-  const innerHeader = new THREE.Mesh(headerGeo, leafDarkMat);
-  innerHeader.position.set(0, height - headerH / 2, doorZ);
-  innerHeader.receiveShadow = true;
-  portal.add(innerHeader);
+  surround.add(leafDarkMat, makeWoodBoxGeo(width, headerH, frameD, 0,
+    height - headerH / 2, doorZ, { rotateGrain: true }));
+  surround.box(stoneMat, width, .06, .16, 0, height + .03, -.08);
+  surround.box(trimMat, width + .12, .016, .32, 0, .008, -.02);
+  surround.finish(portal, 'portal-surround');
+
+  const passage = new TrimBatch();
+  const depth = recessDepth + 2.4;
+  const stone = stoneMat.clone();
+  stone.color.multiplyScalar(.71);
+  stone.envMapIntensity = .25;
+  stone.userData = { shared: false };
+  for (const dir of [-1, 1]) {
+    passage.box(stone, .08, height, depth - .16, dir * (width / 2 + .04),
+      height / 2, -(depth + .16) / 2);
+    passage.box(materials.wainscotMat, .05, 1.07, depth - .28,
+      dir * width / 2, .535, -(depth + .28) / 2);
+    passage.box(trimMat, .064, .027, depth - .28, dir * width / 2, 1.07, -(depth + .28) / 2);
+  }
+  passage.box(stone, width, .06, depth - .16, 0, height + .03, -(depth + .16) / 2);
+  passage.add(materials.travertineFloorMat || materials.floorMat,
+    new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2), 0, .005, -depth / 2);
+  passage.add(getVestibuleFloorShadowMaterial(),
+    new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2), 0, .0085, -depth / 2);
+  passage.box(materials.skylightGlassMat, width * .7, .036, 1.6, 0, height, -depth * .6);
+  const backdrop = (isReturn ? getReturnPortalGlowMaterial() : getPortalGlowMaterial()).clone();
+  backdrop.color.copy(stoneMat.color).lerp(new THREE.Color('#d8cfc2'), .35);
+  backdrop.emissive.copy(stoneMat.color).multiplyScalar(.24);
+  backdrop.emissiveIntensity = .26;
+  backdrop.userData = { shared: false };
+  passage.add(backdrop, new THREE.PlaneGeometry(width, height), 0, height / 2, -depth + .02);
+  passage.frame(stoneMat, width - .24, height - .21, .14, .09, 0, height / 2 - .09, -depth + .31);
+  const interior = passage.finish(portal, 'passage');
+  interior.visible = false;
 
   // Stately closed double walnut doors with 3D coffered panels, astragal & brass pulls
   const innerW = width - frameW * 2;
   const leafW = innerW / 2 - 0.003;
-  const leafH = height - 0.06;
+  const leafH = height - headerH - .012;
   const leafD = 0.064;
   const leafBaseY = 0.012;
 
@@ -548,23 +459,31 @@ export function buildRecessedPortal(parent, opts) {
       leafH,
       leafD,
       dir,
+      joinery,
     );
 
     const leafMesh = new THREE.Mesh(walnutGeo, leafMat);
     leafMesh.castShadow = true;
     leafMesh.receiveShadow = true;
+    leafMesh.userData.isDoorLeafPart = true;
     hinge.add(leafMesh);
 
     const recessMesh = new THREE.Mesh(walnutDarkGeo, leafDarkMat);
+    recessMesh.castShadow = false;
     recessMesh.receiveShadow = true;
+    recessMesh.userData.isDoorLeafPart = true;
     hinge.add(recessMesh);
 
     const brassMesh = new THREE.Mesh(brassGeo, trimMat);
-    brassMesh.castShadow = true;
+    brassMesh.castShadow = false;
+    brassMesh.receiveShadow = false;
+    brassMesh.userData.isDoorLeafPart = true;
     hinge.add(brassMesh);
 
     const bronzeMesh = new THREE.Mesh(bronzeGeo, bronzeMat);
+    bronzeMesh.castShadow = false;
     bronzeMesh.receiveShadow = true;
+    bronzeMesh.userData.isDoorLeafPart = true;
     hinge.add(bronzeMesh);
 
     portal.add(hinge);
@@ -580,14 +499,35 @@ export function buildRecessedPortal(parent, opts) {
     tangentZ: -Math.sin(rotationY),
     width,
     height,
+    portal,
     leftHinge: hinges.left,
     rightHinge: hinges.right,
+    interior,
+    leafBindings: null,
     openProgress: 0,
     maxAngle: 1.15,
+    syncLeaves() {
+      if (!this.leafBindings) return;
+      this.leftHinge.updateMatrix();
+      this.rightHinge.updateMatrix();
+      for (let i = 0; i < this.leafBindings.length; i++) {
+        const b = this.leafBindings[i];
+        _doorLeafMat.multiplyMatrices(b.portalRootMatrix, b.hinge.matrix);
+        b.im.setMatrixAt(b.idx, _doorLeafMat);
+        b.im.instanceMatrix.needsUpdate = true;
+      }
+    },
     reset() {
+      const wasDirty =
+        this.openProgress !== 0 ||
+        this.leftHinge.rotation.y !== 0 ||
+        this.rightHinge.rotation.y !== 0 ||
+        this.interior.visible;
       this.openProgress = 0;
+      this.interior.visible = false;
       this.leftHinge.rotation.y = 0;
       this.rightHinge.rotation.y = 0;
+      if (wasDirty) this.syncLeaves();
     },
   };
 
@@ -595,9 +535,101 @@ export function buildRecessedPortal(parent, opts) {
   return portal;
 }
 
+/**
+ * Converts repeated double-door leaf parts across a room into THREE.InstancedMesh
+ * batches while preserving exact hinge transforms and proximity swing animations.
+ */
+export function batchDoorLeaves(root, doorControllers, getClusterKey = null) {
+  if (!root || !doorControllers || doorControllers.length < 2) return;
+
+  root.updateMatrixWorld(true);
+  const rootInv = root.matrixWorld.clone().invert();
+  const buckets = [];
+  const bucketLookup = new Map();
+
+  for (const controller of doorControllers) {
+    if (!controller?.portal) continue;
+    const clusterKey = getClusterKey ? getClusterKey(controller) : 'all';
+    const portalRootMatrix = rootInv.clone().multiply(controller.portal.matrixWorld);
+    for (const hinge of [controller.leftHinge, controller.rightHinge]) {
+      if (!hinge) continue;
+      for (const child of hinge.children) {
+        if (!child.isMesh || !child.userData?.isDoorLeafPart) continue;
+        let byCluster = bucketLookup.get(clusterKey);
+        if (!byCluster) {
+          byCluster = new Map();
+          bucketLookup.set(clusterKey, byCluster);
+        }
+        let byMat = byCluster.get(child.geometry);
+        if (!byMat) {
+          byMat = new Map();
+          byCluster.set(child.geometry, byMat);
+        }
+        let byFlags = byMat.get(child.material);
+        if (!byFlags) {
+          byFlags = new Map();
+          byMat.set(child.material, byFlags);
+        }
+        const flagKey = (child.castShadow ? 2 : 0) | (child.receiveShadow ? 1 : 0);
+        let bucket = byFlags.get(flagKey);
+        if (!bucket) {
+          bucket = {
+            geometry: child.geometry,
+            material: child.material,
+            castShadow: child.castShadow,
+            receiveShadow: child.receiveShadow,
+            entries: [],
+          };
+          byFlags.set(flagKey, bucket);
+          buckets.push(bucket);
+        }
+        bucket.entries.push({ controller, hinge, mesh: child, portalRootMatrix });
+      }
+    }
+  }
+
+  for (const bucket of buckets) {
+    const count = bucket.entries.length;
+    if (count < 2) continue;
+
+    const im = new THREE.InstancedMesh(bucket.geometry, bucket.material, count);
+    im.name = 'batched-door-leaves';
+    im.castShadow = bucket.castShadow;
+    im.receiveShadow = bucket.receiveShadow;
+
+    for (let idx = 0; idx < count; idx++) {
+      const { controller, hinge, mesh, portalRootMatrix } = bucket.entries[idx];
+      hinge.updateMatrix();
+      _doorLeafMat.multiplyMatrices(portalRootMatrix, hinge.matrix);
+      im.setMatrixAt(idx, _doorLeafMat);
+      hinge.remove(mesh);
+      if (!controller.leafBindings) controller.leafBindings = [];
+      controller.leafBindings.push({ im, idx, hinge, portalRootMatrix });
+    }
+
+    im.instanceMatrix.needsUpdate = true;
+    im.computeBoundingBox();
+    im.computeBoundingSphere();
+    // Pad bounds so swinging leaves never get clipped by frustum culling
+    if (im.boundingBox) {
+      im.boundingBox.min.x -= 1.5;
+      im.boundingBox.min.z -= 1.5;
+      im.boundingBox.max.x += 1.5;
+      im.boundingBox.max.z += 1.5;
+    }
+    if (im.boundingSphere) {
+      im.boundingSphere.radius += 1.6;
+    }
+    im.matrixAutoUpdate = false;
+    im.updateMatrix();
+    root.add(im);
+  }
+}
+
 export function updateDoorControllers(controllers, camera, dt) {
-  if (!controllers || controllers.length === 0) return;
+  if (!controllers || controllers.length === 0) return false;
   camera.getWorldDirection(_doorCamDir);
+  let changed = false;
 
   for (const c of controllers) {
     const dx = camera.position.x - c.position.x;
@@ -612,21 +644,32 @@ export function updateDoorControllers(controllers, camera, dt) {
       alongN >= -0.6 &&
       (alongN <= 1.25 || (alongN <= 2.45 && facingDoor > 0.18));
 
+    const prevProgress = c.openProgress;
+    if (!shouldOpen && prevProgress === 0) continue;
+    if (shouldOpen && prevProgress === 1) continue;
+
     const target = shouldOpen ? 1 : 0;
     const rate = shouldOpen ? 7.0 : 4.2;
-    c.openProgress += (target - c.openProgress) * (1 - Math.exp(-rate * dt));
-    if (!shouldOpen && c.openProgress < 0.002) c.openProgress = 0;
-    if (shouldOpen && c.openProgress > 0.998) c.openProgress = 1;
+    let next = prevProgress + (target - prevProgress) * (1 - Math.exp(-rate * dt));
+    if (!shouldOpen && next < 0.002) next = 0;
+    if (shouldOpen && next > 0.998) next = 1;
+    if (next === prevProgress) continue;
 
-    const leftProgress = Math.min(1, c.openProgress * 1.1);
-    const rightProgress = Math.max(0, Math.min(1, (c.openProgress - 0.06) / 0.94));
+    c.openProgress = next;
+    changed = true;
+    c.interior.visible = next > 0;
+    const leftProgress = Math.min(1, next * 1.1);
+    const rightProgress = Math.max(0, Math.min(1, (next - 0.06) / 0.94));
     c.leftHinge.rotation.y = leftProgress * c.maxAngle;
     c.rightHinge.rotation.y = -rightProgress * c.maxAngle;
+    c.syncLeaves?.();
   }
+
+  return changed;
 }
 
-function getDoorLeafGeometries(leafW, leafH, leafD, dir) {
-  const key = `${leafW.toFixed(3)}|${leafH.toFixed(3)}|${leafD.toFixed(3)}|${dir}`;
+function getDoorLeafGeometries(leafW, leafH, leafD, dir, joinery) {
+  const key = `${leafW.toFixed(3)}|${leafH.toFixed(3)}|${leafD.toFixed(3)}|${dir}|${joinery}`;
   if (leafGeoCache.has(key)) return leafGeoCache.get(key);
 
   const cx = -dir * (leafW / 2);
@@ -643,46 +686,41 @@ function getDoorLeafGeometries(leafW, leafH, leafD, dir) {
   const walnutParts = [makeWoodBoxGeo(leafW, leafH, leafD, cx, 0, leafD / 2)];
   const walnutDarkParts = [];
 
+  const inlays = [];
   for (const { y0, y1 } of panels) {
-    const panelH = Math.max(0.24, y1 - y0);
+    const panelH = y1 - y0;
     const py = (y0 + y1) / 2;
-    const border = 0.028;
-
-    // Outer raised bolection molding frame
+    const w = panelW - .105;
+    const h = panelH - .105;
+    walnutDarkParts.push(makeWoodBoxGeo(panelW, panelH, .008, cx, py, leafD + .004));
     walnutParts.push(
-      makeWoodBoxGeo(panelW, border, 0.016, cx, py + panelH / 2 - border / 2, leafD + 0.008, {
-        rotateGrain: true,
-      }),
-      makeWoodBoxGeo(panelW, border, 0.016, cx, py - panelH / 2 + border / 2, leafD + 0.008, {
-        rotateGrain: true,
-      }),
-      makeWoodBoxGeo(
-        border,
-        panelH - border * 2,
-        0.016,
-        cx - panelW / 2 + border / 2,
-        py,
-        leafD + 0.008,
-      ),
-      makeWoodBoxGeo(
-        border,
-        panelH - border * 2,
-        0.016,
-        cx + panelW / 2 - border / 2,
-        py,
-        leafD + 0.008,
-      ),
+      moulding(w, h, .052, .041, joinery).translate(cx, py, leafD + .006),
+      makeWoodBoxGeo(w - .048, h - .048, .016, cx, py, leafD + .014),
     );
-
-    // Recessed shadow bevel groove behind the raised center field
-    walnutDarkParts.push(
-      makeWoodBoxGeo(panelW - 0.054, panelH - 0.054, 0.005, cx, py, leafD + 0.0025),
-    );
-
-    // Inner raised fielded panel
-    walnutParts.push(
-      makeWoodBoxGeo(panelW - 0.105, panelH - 0.105, 0.011, cx, py, leafD + 0.0075),
-    );
+    inlays.push(moulding(w + .114, h + .114, .009, .008, true).translate(cx, py, leafD - .001));
+    if (joinery === 'lattice') {
+      for (let j = -1; j <= 1; j++) {
+        walnutDarkParts.push(makeWoodBoxGeo(.018, h, .021, cx + j * w / 4, py, leafD + .026));
+      }
+      const rows = Math.round(h / .24);
+      for (let j = 1; j < rows; j++) {
+        walnutDarkParts.push(makeWoodBoxGeo(w, .018, .017, cx, py + h * (j / rows - .5),
+          leafD + .026, { rotateGrain: true }));
+      }
+    } else if (!joinery) {
+      const radius = Math.min(w, h) * .22;
+      inlays.push(moulding(radius, radius, .012, .008, true)
+        .rotateZ(Math.PI / 4).translate(cx, py, leafD + .021));
+      inlays.push(new THREE.SphereGeometry(.032, 12, 8)
+        .scale(1, 1, .44).translate(cx, py, leafD + .022));
+    }
+  }
+  // Cross-grain middle rail with two gilt stringers.
+  walnutParts.push(makeWoodBoxGeo(leafW - .046, .181, .014, cx, lockCenterY, leafD + .004,
+    { rotateGrain: true }));
+  for (const side of [-1, 1]) {
+    inlays.push(new THREE.BoxGeometry(leafW - .09, .008, .009)
+      .translate(cx, lockCenterY + side * .074, leafD + .013));
   }
 
   // Central astragal (batiente) on the right leaf sealing the meeting seam
@@ -695,8 +733,8 @@ function getDoorLeafGeometries(leafW, leafH, leafD, dir) {
   const hx = -dir * (leafW - 0.078);
   const hy = lockCenterY;
 
-  const escutcheon = new THREE.BoxGeometry(0.05, 0.34, 0.008);
-  escutcheon.translate(hx, hy, leafD + 0.004);
+  const escutcheon = new THREE.BoxGeometry(0.052, 0.34, 0.013);
+  escutcheon.translate(hx, hy, leafD + 0.015);
 
   const standoffTop = new THREE.CylinderGeometry(0.009, 0.009, 0.036, 8);
   standoffTop.rotateX(Math.PI / 2);
@@ -716,6 +754,11 @@ function getDoorLeafGeometries(leafW, leafH, leafD, dir) {
   finialBot.translate(hx, hy - 0.135, leafD + 0.042);
 
   const brassParts = [
+    ...inlays,
+    ...[-1, 1].map(side => new THREE.CylinderGeometry(.036, .036, .018, 16)
+      .rotateX(Math.PI / 2).translate(hx, hy + side * .161, leafD + .014)),
+    new THREE.BoxGeometry(leafW - .036, .014, .012)
+      .translate(cx, -leafH / 2 + .148, leafD + .003),
     escutcheon,
     standoffTop,
     standoffBot,

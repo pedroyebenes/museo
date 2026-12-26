@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
 import { buildRoomShell } from './wallBuilder.js';
+import { freezeStaticRoom } from './architecture.js';
 import { getAuthorRoomMaterials } from './materials.js';
-import { createMuseumBench, createWallTrackLighting } from './museumProps.js';
+import { createMuseumBench, createRoomTrackLighting, addConsole, addSconce } from './museumProps.js';
 import {
   getPaintingLayoutExtents,
   computePaintingCenterY,
@@ -70,6 +71,7 @@ export function buildAuthorRoom(scene, config) {
 
   const slots = [];
   const slotsBySide = { N: [], E: [], W: [] };
+  const trackWalls = [];
 
   if (walls.N.length > 0) {
     layoutSlots(slots, slotsBySide.N, {
@@ -80,14 +82,13 @@ export function buildAuthorRoom(scene, config) {
       normal: new THREE.Vector3(0, 0, 1),
       rotY: 0,
     });
-    createWallTrackLighting(group, {
+    trackWalls.push({
       axis: 'x',
       fixed: -depth / 2,
       normalIn: new THREE.Vector3(0, 0, 1),
       length: width,
       height,
       slots: slotsBySide.N,
-      materials,
     });
   }
 
@@ -100,14 +101,13 @@ export function buildAuthorRoom(scene, config) {
       normal: new THREE.Vector3(-1, 0, 0),
       rotY: -Math.PI / 2,
     });
-    createWallTrackLighting(group, {
+    trackWalls.push({
       axis: 'z',
       fixed: width / 2,
       normalIn: new THREE.Vector3(-1, 0, 0),
       length: depth,
       height,
       slots: slotsBySide.E,
-      materials,
     });
   }
 
@@ -120,20 +120,27 @@ export function buildAuthorRoom(scene, config) {
       normal: new THREE.Vector3(1, 0, 0),
       rotY: Math.PI / 2,
     });
-    createWallTrackLighting(group, {
+    trackWalls.push({
       axis: 'z',
       fixed: -width / 2,
       normalIn: new THREE.Vector3(1, 0, 0),
       length: depth,
       height,
       slots: slotsBySide.W,
-      materials,
     });
+  }
+
+  if (trackWalls.length > 0) {
+    createRoomTrackLighting(group, trackWalls, materials);
   }
 
   if (bio) {
     addAuthorBioPlaque(group, author, bio, width, depth, materials);
   }
+
+  const consoleX = Math.min(2.8, (width / 2 + 1.35) / 2);
+  addConsole(group, consoleX, depth / 2);
+  addSconce(group, consoleX, 2.08, depth / 2 - .003, Math.PI);
 
   const hasBench = width >= 7.2 && depth >= 7.2;
   if (hasBench) {
@@ -148,6 +155,7 @@ export function buildAuthorRoom(scene, config) {
     group.add(bench.group);
   }
 
+  freezeStaticRoom(group, doorControllers);
   scene.add(group);
 
   const spawnZ = depth / 2 - Math.min(2.8, depth * 0.24);
@@ -367,10 +375,10 @@ function layoutSlots(slots, sideList, opts) {
 }
 
 function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
-  const { isMobile, anisotropy } = getQualityProfile();
+  const { plaqueScale, anisotropy } = getQualityProfile();
   const LW = 900;
   const LH = 680;
-  const scale = isMobile ? 0.72 : 1;
+  const scale = plaqueScale;
   const c = document.createElement('canvas');
   c.width = Math.round(LW * scale);
   c.height = Math.round(LH * scale);

@@ -1,13 +1,26 @@
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   createScene,
+  applySceneQuality,
   updateRoomShadowBounds,
   applyRoomLighting,
 } from './scene.js';
+import {
+  getQualityProfile,
+  setQualityMode,
+  stepDownAutoQuality,
+  getQualityStatusText,
+  createAdaptiveQualityMonitor,
+} from './qualityProfile.js';
+import { preloadCoreModels, applyQualityToModelTemplates } from './modelLoader.js';
 import { loadCatalogData } from './catalogData.js';
 import { initMaterialRenderer } from './proceduralTextureUtils.js';
-import { getCategoryTheme, warmAuthorMaterials } from './materials.js';
+import {
+  getCategoryTheme,
+  warmAuthorMaterials,
+  applyQualityToAllSharedMaterials,
+  needsMaterialRebuild,
+} from './materials.js';
+import { applyQualityToPaintingTextures } from './textureUtils.js';
 import { createControls } from './controls.js';
 import {
   createInfoOverlay,
@@ -34,12 +47,7 @@ async function boot() {
 
   const { scene, camera, renderer } = createScene();
   initMaterialRenderer(renderer);
-
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-  envScene.dispose();
-  pmrem.dispose();
+  applySceneQuality(getQualityProfile());
 
   if (
     window.matchMedia('(pointer: coarse)').matches ||
@@ -49,6 +57,7 @@ async function boot() {
   }
 
   let catalogData = null;
+  const modelsReadyPromise = preloadCoreModels();
   try {
     catalogData = await loadCatalogData();
   } catch (err) {
@@ -56,6 +65,7 @@ async function boot() {
     console.error(err);
     return;
   }
+  await modelsReadyPromise;
 
   const favorites = createFavoritesStore(window.localStorage, {
     validIds: new Set(Object.keys(catalogData.paintingsById)),
@@ -97,6 +107,81 @@ async function boot() {
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+  }
+
+  function syncQualitySelectors(profile = getQualityProfile()) {
+    const statusText = getQualityStatusText(profile);
+    document.querySelectorAll('[data-quality-option]').forEach((btn) => {
+      const active = btn.dataset.qualityOption === profile.mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-quality-status]').forEach((el) => {
+      el.textContent = statusText;
+    });
+  }
+
+  let qualityChanging = false;
+
+  function performAutoStepDown() {
+    const res = stepDownAutoQuality();
+    if (!res.stepped) return res;
+    const quality = getQualityProfile();
+    applySceneQuality(quality);
+    applyQualityToPaintingTextures(quality, renderer);
+    applyQualityToAllSharedMaterials(quality, { forceNeedsUpdate: true });
+    applyQualityToModelTemplates(quality, { forceNeedsUpdate: true });
+    roomManager?.applyLiveQuality(quality, {
+      forceMaterialUpdate: true,
+      dropInactiveRooms: res.kind === 'tier',
+    });
+    syncQualitySelectors(quality);
+    if (document.body.classList.contains('playing')) {
+      const msg =
+        res.kind === 'dpr'
+          ? 'Resolución 3D reducida para mantener fluidez'
+          : `Calidad ajustada a ${res.label} para mantener fluidez`;
+      hud.flash(msg, 2400);
+    }
+    return res;
+  }
+
+  const adaptiveQuality = createAdaptiveQualityMonitor({
+    onStepDown: () => performAutoStepDown(),
+  });
+
+  async function handleManualQualityChange(nextMode) {
+    if (qualityChanging) return;
+    qualityChanging = true;
+    try {
+      const { profile: quality, tierChanged } = setQualityMode(nextMode, { persist: true });
+      applySceneQuality(quality);
+      applyQualityToPaintingTextures(quality, renderer);
+
+      if (tierChanged && roomManager) {
+        suppressNextRoomUrlSync = true;
+        try {
+          await roomManager.rebuildForQuality({
+            rebuildMaterials: needsMaterialRebuild(quality),
+          });
+        } finally {
+          suppressNextRoomUrlSync = false;
+        }
+      } else {
+        applyQualityToAllSharedMaterials(quality, { forceNeedsUpdate: true });
+        applyQualityToModelTemplates(quality, { forceNeedsUpdate: true });
+        roomManager?.applyLiveQuality(quality, { forceMaterialUpdate: true });
+      }
+
+      adaptiveQuality.reset();
+      syncQualitySelectors(quality);
+      if (document.body.classList.contains('playing')) {
+        hud.flash(`Calidad gráfica: ${getQualityStatusText(quality)}`, 1800);
+      }
+      return quality;
+    } finally {
+      qualityChanging = false;
+    }
   }
 
   function handleScenePointAction(clientX, clientY) {
@@ -288,6 +373,7 @@ async function boot() {
     scene,
     onLock: () => {
       hasEntered = true;
+      adaptiveQuality.reset();
       welcome.classList.add('hidden');
       document.body.classList.add('playing');
       document.getElementById('catalog-btn')?.classList.remove('hidden');
@@ -379,6 +465,17 @@ async function boot() {
     });
   });
 
+  syncQualitySelectors();
+  document.querySelectorAll('.quality-setting').forEach((group) => {
+    group.addEventListener('click', (e) => e.stopPropagation());
+  });
+  document.querySelectorAll('[data-quality-option]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleManualQualityChange(btn.dataset.qualityOption);
+    });
+  });
+
   roomManager = createRoomManager({
     scene,
     camera,
@@ -420,7 +517,10 @@ async function boot() {
       }
       pushRoomUrl(info);
     },
-    onRoomSwapped: () => roomFade.pulse(),
+    onRoomSwapped: () => {
+      adaptiveQuality.notifyRoomChange();
+      roomFade.pulse();
+    },
     onStreamProgress: ({ loaded, total }) => streamIndicator.update(loaded, total),
     onPaintingStateChange: (painting) => {
       if (overlay.getCurrentPainting()?.id === painting.id) {
@@ -631,6 +731,7 @@ async function boot() {
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(getQualityProfile().effectivePixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
@@ -747,11 +848,21 @@ async function boot() {
 
   document.addEventListener('visibilitychange', () => {
     visible = document.visibilityState !== 'hidden';
-    if (visible && rafId === null) {
-      last = performance.now();
-      rafId = requestAnimationFrame(loop);
+    if (visible) {
+      adaptiveQuality.reset();
+      if (rafId === null) {
+        last = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
     }
   });
+
+  window.__museoQuality = {
+    getProfile: () => getQualityProfile(),
+    setMode: (mode) => handleManualQualityChange(mode),
+    stepDown: () => performAutoStepDown(),
+    capabilities: () => getQualityProfile().capabilities,
+  };
 
   function loop(now) {
     if (!visible) {
@@ -760,8 +871,20 @@ async function boot() {
     }
     rafId = requestAnimationFrame(loop);
 
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const rawDtMs = now - last;
+    const dt = Math.min(0.05, rawDtMs / 1000);
     last = now;
+
+    const quality = getQualityProfile();
+    adaptiveQuality.sample(rawDtMs, {
+      active:
+        document.body.classList.contains('playing') &&
+        !anyModalOpen() &&
+        !roomManager.isTransitioning(),
+      isAuto: quality.isAuto,
+      currentTier: quality.tier,
+      now,
+    });
 
     updateControls(dt);
     roomManager.update(dt);

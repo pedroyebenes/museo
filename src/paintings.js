@@ -1,11 +1,52 @@
+import { createMiteredFrameGeometry, freezeStaticObject } from './architecture.js';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { loadPaintingTexture, getCachedTexture } from './textureUtils.js';
 import { getQualityProfile } from './qualityProfile.js';
+import { getUnitPlaneGeometry, getContactShadowMaterial } from './museumProps.js';
 import {
   getCanvasWeaveNormalMap,
   getGalleryWashTexture,
-  getSoftShadowTexture,
+  registerQualityMaterial,
+  applyQualityToMaterial,
 } from './materials.js';
+
+let sharedWashMatCached = null;
+const sharedInnerMatCache = new Map();
+const _paintSlotObj = new THREE.Object3D();
+const _paintLocalObj = new THREE.Object3D();
+const _paintTmpMat = new THREE.Matrix4();
+
+function getSharedWashMaterial() {
+  if (!sharedWashMatCached) {
+    sharedWashMatCached = new THREE.MeshBasicMaterial({
+      map: getGalleryWashTexture(),
+      transparent: true,
+      opacity: 0.15,
+      depthWrite: false,
+    });
+    sharedWashMatCached.userData.shared = true;
+  }
+  return sharedWashMatCached;
+}
+
+function getSharedInnerFrameMaterial(style) {
+  const key = `${style.innerColor}|${style.innerMetal}`;
+  if (sharedInnerMatCache.has(key)) return sharedInnerMatCache.get(key);
+  const mat = new THREE.MeshStandardMaterial({
+    color: style.innerColor,
+    roughness: style.innerMetal > 0.3 ? 0.30 : 0.78,
+    metalness: style.innerMetal,
+    envMapIntensity: style.innerMetal > 0.3 ? 0.88 : 0.45,
+  });
+  mat.userData.shared = true;
+  registerQualityMaterial(mat, {
+    fallbackRoughness: style.innerMetal > 0.3 ? 0.34 : 0.78,
+  });
+  applyQualityToMaterial(mat, getQualityProfile());
+  sharedInnerMatCache.set(key, mat);
+  return mat;
+}
 
 const CM_TO_M = 0.01;
 const FRAME_THICKNESS = 0.065;
@@ -105,33 +146,132 @@ export function placePaintingsProgressive(
   let disposed = false;
   let activeWorkers = 0;
 
+  // Count valid slots up front so wall wash, drop shadows & label backings can be
+  // rendered as 4 shared-material InstancedMeshes for the entire room.
+  for (let i = 0; i < paintings.length; i++) {
+    if (slots[i]) total += 1;
+  }
+
+  let washIM = null;
+  let frameShadowIM = null;
+  let labelShadowIM = null;
+  let labelBackingIM = null;
+  const useInstancedDecor = total > 0;
+
+  if (useInstancedDecor) {
+    const unitPlane = getUnitPlaneGeometry();
+    const backingSpec = getLabelBacking();
+    washIM = new THREE.InstancedMesh(unitPlane, getSharedWashMaterial(), total);
+    washIM.name = 'paintings:wash';
+    washIM.userData.qualityFeature = 'wallWash';
+    washIM.visible = getQualityProfile().enableWallWash;
+    frameShadowIM = new THREE.InstancedMesh(unitPlane, getContactShadowMaterial(0.34), total);
+    frameShadowIM.name = 'paintings:frame-shadows';
+    labelShadowIM = new THREE.InstancedMesh(unitPlane, getContactShadowMaterial(0.28), total);
+    labelShadowIM.name = 'paintings:label-shadows';
+    labelBackingIM = new THREE.InstancedMesh(backingSpec.geometry, backingSpec.material, total);
+    labelBackingIM.name = 'paintings:label-backings';
+
+    for (const im of [washIM, frameShadowIM, labelShadowIM, labelBackingIM]) {
+      im.castShadow = false;
+      im.receiveShadow = false;
+      container.add(im);
+    }
+  }
+
+  function setDecorInstancesForSlot(decorIndex, slot, decorSpec, updateBounds = false) {
+    if (!useInstancedDecor || !decorSpec) return;
+    const { w, h, totalPad, labelScale } = decorSpec;
+    const labelW = LABEL_WIDTH * labelScale;
+    const labelH = LABEL_HEIGHT * labelScale;
+    const labelY = -h / 2 - totalPad - (labelH / 2 + 0.065);
+
+    _paintSlotObj.position.copy(slot.position);
+    _paintSlotObj.rotation.set(0, slot.rotationY, 0);
+    _paintSlotObj.scale.set(1, 1, 1);
+    _paintSlotObj.updateMatrix();
+    const slotMat = _paintSlotObj.matrix;
+
+    _paintLocalObj.rotation.set(0, 0, 0);
+
+    _paintLocalObj.position.set(0, h * 0.16, -0.055);
+    _paintLocalObj.scale.set(Math.max(w * 1.8, 1.6), Math.max(h * 1.9, 2.2), 1);
+    _paintLocalObj.updateMatrix();
+    _paintTmpMat.multiplyMatrices(slotMat, _paintLocalObj.matrix);
+    washIM.setMatrixAt(decorIndex, _paintTmpMat);
+
+    _paintLocalObj.position.set(0.018, -0.022, -0.052);
+    _paintLocalObj.scale.set(w + totalPad * 2 + 0.18, h + totalPad * 2 + 0.18, 1);
+    _paintLocalObj.updateMatrix();
+    _paintTmpMat.multiplyMatrices(slotMat, _paintLocalObj.matrix);
+    frameShadowIM.setMatrixAt(decorIndex, _paintTmpMat);
+
+    _paintLocalObj.position.set(0.006, labelY - 0.006, -0.01);
+    _paintLocalObj.scale.set(labelW + 0.04, labelH + 0.04, 1);
+    _paintLocalObj.updateMatrix();
+    _paintTmpMat.multiplyMatrices(slotMat, _paintLocalObj.matrix);
+    labelShadowIM.setMatrixAt(decorIndex, _paintTmpMat);
+
+    _paintLocalObj.position.set(0, labelY, -0.003);
+    _paintLocalObj.scale.set(labelScale, labelScale, 1);
+    _paintLocalObj.updateMatrix();
+    _paintTmpMat.multiplyMatrices(slotMat, _paintLocalObj.matrix);
+    labelBackingIM.setMatrixAt(decorIndex, _paintTmpMat);
+
+    if (updateBounds) {
+      for (const im of [washIM, frameShadowIM, labelShadowIM, labelBackingIM]) {
+        im.instanceMatrix.needsUpdate = true;
+        im.computeBoundingBox();
+        im.computeBoundingSphere();
+      }
+    }
+  }
+
+  let decorIdx = 0;
   for (let i = 0; i < paintings.length; i++) {
     const slot = slots[i];
     if (!slot) continue;
-    total += 1;
+    const myDecorIdx = decorIdx++;
     const data = paintings[i];
     const cachedTex = getCachedTexture(data.url);
     delete data.imageBroken;
     delete data.imageErrorCode;
 
     if (cachedTex) {
-      const group = buildPaintingMesh(cachedTex, data);
+      const group = buildPaintingMesh(cachedTex, data, { externalDecor: useInstancedDecor });
       group.position.copy(slot.position);
       group.rotation.y = slot.rotationY;
       group.userData.painting = data;
       group.userData.slot = slot;
       container.add(group);
+      freezeStaticObject(group);
+      setDecorInstancesForSlot(myDecorIdx, slot, group.userData.decorSpec, false);
       interactables.push(group);
       loadedCount += 1;
     } else {
-      const group = buildPaintingMesh(null, data, { loading: true });
+      const group = buildPaintingMesh(null, data, {
+        loading: true,
+        externalDecor: useInstancedDecor,
+      });
       group.position.copy(slot.position);
       group.rotation.y = slot.rotationY;
       group.userData.painting = data;
       group.userData.slot = slot;
       container.add(group);
+      freezeStaticObject(group);
+      setDecorInstancesForSlot(myDecorIdx, slot, group.userData.decorSpec, false);
       interactables.push(group);
-      pending.push({ index: i, data, slot, group });
+      pending.push({ index: i, decorIndex: myDecorIdx, data, slot, group });
+    }
+  }
+
+  if (useInstancedDecor) {
+    for (const im of [washIM, frameShadowIM, labelShadowIM, labelBackingIM]) {
+      im.instanceMatrix.needsUpdate = true;
+      im.computeBoundingBox();
+      im.computeBoundingSphere();
+      im.matrixAutoUpdate = false;
+      im.updateMatrix();
     }
   }
 
@@ -199,7 +339,7 @@ export function placePaintingsProgressive(
         Math.abs(Math.log((nextSize.w / nextSize.h) / (builtSize.w / builtSize.h))) > 0.14;
 
       if (aspectMismatch) {
-        const newGroup = buildPaintingMesh(texture, data);
+        const newGroup = buildPaintingMesh(texture, data, { externalDecor: useInstancedDecor });
         newGroup.position.copy(slot.position);
         newGroup.rotation.y = slot.rotationY;
         newGroup.userData.painting = data;
@@ -211,6 +351,8 @@ export function placePaintingsProgressive(
         container.remove(group);
         disposePaintingGroup(group);
         container.add(newGroup);
+        freezeStaticObject(newGroup);
+        setDecorInstancesForSlot(entry.decorIndex, slot, newGroup.userData.decorSpec, true);
         entry.group = newGroup;
         const idx = interactables.indexOf(group);
         if (idx !== -1) interactables[idx] = newGroup;
@@ -380,50 +522,117 @@ function getFrameStyle(categoryId) {
     case 'arte-moderno-siglo-xx':
       return {
         outerColor: 0x2a2420,
-        outerRough: 0.45,
-        outerMetal: 0.08,
+        outerRough: 0.44,
+        outerMetal: 0.12,
         innerColor: 0xf2eee5,
         innerMetal: 0.0,
         outerW: 0.042,
         innerW: 0.014,
-        depth: 0.055,
+        depth: 0.058,
+        profileType: 'modern-box',
       };
     case 'arte-japones':
       return {
         outerColor: 0x1e1b18,
-        outerRough: 0.4,
-        outerMetal: 0.1,
+        outerRough: 0.38,
+        outerMetal: 0.12,
         innerColor: 0xf4efe2,
         innerMetal: 0.0,
         outerW: 0.036,
         innerW: 0.048,
-        depth: 0.045,
+        depth: 0.048,
+        profileType: 'japanese-chamfer',
       };
     case 'impresionismo-postimpresionismo':
     case 'simbolismo-modernismo-naif':
       return {
         outerColor: 0xcab27e,
-        outerRough: 0.36,
-        outerMetal: 0.68,
+        outerRough: 0.34,
+        outerMetal: 0.72,
         innerColor: 0xf4efe4,
         innerMetal: 0.02,
-        outerW: 0.056,
+        outerW: 0.058,
         innerW: 0.016,
-        depth: 0.068,
+        depth: 0.072,
+        profileType: 'belle-epoque-cove',
       };
     default:
-      // Renacimiento, Barroco, Neoclasicismo: antique walnut + gilded gold bevel
+      // Renacimiento, Barroco, Neoclasicismo: antique walnut + gilded gold stepped museum molding
       return {
         outerColor: 0x422d1e,
-        outerRough: 0.42,
-        outerMetal: 0.16,
+        outerRough: 0.40,
+        outerMetal: 0.18,
         innerColor: 0xc9a66b,
-        innerMetal: 0.72,
-        outerW: 0.064,
+        innerMetal: 0.78,
+        outerW: 0.066,
         innerW: 0.02,
-        depth: 0.075,
+        depth: 0.078,
+        profileType: 'classical-ogee',
       };
   }
+}
+
+/**
+ * Generates closed 2D molding profile points [uOutward, zDepth] ordered so that
+ * extruded mitered quads produce outward-facing normals around all 4 sides.
+ */
+function buildFrameProfile(profileType, innerU, outerW, depth) {
+  const zBack = -depth * 0.74;
+  const zFront = depth * 0.26;
+  const u0 = innerU;
+  const u1 = innerU + outerW;
+
+  if (profileType === 'modern-box') {
+    return [
+      [u0, zBack],
+      [u1, zBack],
+      [u1, zFront],
+      [u1 - outerW * 0.22, zFront],
+      [u1 - outerW * 0.22, zFront - depth * 0.14],
+      [u0 + outerW * 0.18, zFront - depth * 0.14],
+      [u0, zFront - depth * 0.26],
+    ];
+  }
+
+  if (profileType === 'japanese-chamfer') {
+    return [
+      [u0, zBack],
+      [u1, zBack],
+      [u1, zFront - depth * 0.28],
+      [u1 - outerW * 0.28, zFront],
+      [u0 + outerW * 0.20, zFront],
+      [u0, zFront - depth * 0.22],
+    ];
+  }
+
+  if (profileType === 'belle-epoque-cove') {
+    return [
+      [u0, zBack],
+      [u1, zBack],
+      [u1, zFront - depth * 0.06],
+      [u1 - outerW * 0.10, zFront + depth * 0.04],
+      [u1 - outerW * 0.22, zFront],
+      [u0 + outerW * 0.56, zFront - depth * 0.24],
+      [u0 + outerW * 0.34, zFront - depth * 0.30],
+      [u0 + outerW * 0.16, zFront - depth * 0.14],
+      [u0, zFront - depth * 0.20],
+    ];
+  }
+
+  // classical-ogee: stately stepped Renaissance/Baroque museum gallery profile
+  return [
+    [u0, zBack],
+    [u1, zBack],
+    [u1, zFront - depth * 0.24],
+    [u1 - outerW * 0.09, zFront - depth * 0.10],
+    [u1 - outerW * 0.19, zFront + depth * 0.04],
+    [u1 - outerW * 0.35, zFront + depth * 0.06],
+    [u1 - outerW * 0.50, zFront - depth * 0.12],
+    [u1 - outerW * 0.68, zFront - depth * 0.24],
+    [u0 + outerW * 0.17, zFront - depth * 0.26],
+    [u0 + outerW * 0.11, zFront - depth * 0.12],
+    [u0, zFront - depth * 0.18],
+  ];
 }
 
 function getFrameScale(w, h) {
@@ -455,7 +664,7 @@ function getLabelScale(w, totalPad) {
   return 1.0;
 }
 
-function buildPaintingMesh(texture, data, { loading = false } = {}) {
+function buildPaintingMesh(texture, data, { loading = false, externalDecor = false } = {}) {
   const { w, h } = getPaintingSize(data, texture);
   const style = getScaledFrameStyle(data.categoryId ?? data.category, w, h);
 
@@ -467,105 +676,66 @@ function buildPaintingMesh(texture, data, { loading = false } = {}) {
   const totalPad = style.totalPad;
   const labelScale = getLabelScale(w, totalPad);
 
-  // Soft baked wall spotlight wash behind & above painting
-  const washMat = new THREE.MeshBasicMaterial({
-    map: getGalleryWashTexture(),
-    transparent: true,
-    opacity: 0.15,
-    depthWrite: false,
-  });
-  const washPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(Math.max(w * 1.8, 1.6), Math.max(h * 1.9, 2.2)),
-    washMat,
-  );
-  washPlane.position.set(0, h * 0.16, -0.045);
-  group.add(washPlane);
+  const quality = getQualityProfile();
+  if (!externalDecor) {
+    // Soft baked wall spotlight wash behind & above painting
+    const washPlane = new THREE.Mesh(getUnitPlaneGeometry(), getSharedWashMaterial());
+    washPlane.scale.set(Math.max(w * 1.8, 1.6), Math.max(h * 1.9, 2.2), 1);
+    washPlane.position.set(0, h * 0.16, -0.055);
+    washPlane.userData.qualityFeature = 'wallWash';
+    washPlane.visible = quality.enableWallWash;
+    group.add(washPlane);
 
-  // Soft baked drop shadow directly behind frame
-  const shadowMat = new THREE.MeshBasicMaterial({
-    map: getSoftShadowTexture(),
-    transparent: true,
-    opacity: 0.34,
-    depthWrite: false,
-  });
-  const shadowPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(w + totalPad * 2 + 0.18, h + totalPad * 2 + 0.18),
-    shadowMat,
-  );
-  shadowPlane.position.set(0.018, -0.022, -0.042);
-  group.add(shadowPlane);
+    // Soft baked drop shadow directly behind frame
+    const shadowPlane = new THREE.Mesh(getUnitPlaneGeometry(), getContactShadowMaterial(0.34));
+    shadowPlane.scale.set(w + totalPad * 2 + 0.18, h + totalPad * 2 + 0.18, 1);
+    shadowPlane.position.set(0.018, -0.022, -0.052);
+    group.add(shadowPlane);
+  }
 
-  // Molded 4-bar outer frame (per-painting material so focus highlighter animates cleanly)
+  // Molded 45°-mitered outer museum frame (per-painting material so focus highlighter animates cleanly)
   const outerMat = new THREE.MeshStandardMaterial({
     color: style.outerColor,
     roughness: style.outerRough,
     metalness: style.outerMetal,
     emissive: 0x3b2d18,
     emissiveIntensity: 0.04,
-    envMapIntensity: 0.65,
+    envMapIntensity: style.outerMetal > 0.4 ? 0.92 : 0.65,
   });
+  registerQualityMaterial(outerMat, {
+    fallbackRoughness: style.outerMetal > 0.4 ? 0.34 : style.outerRough,
+  });
+  applyQualityToMaterial(outerMat, quality);
   group.userData.frameMaterial = outerMat;
 
-  const innerMat = new THREE.MeshStandardMaterial({
-    color: style.innerColor,
-    roughness: style.innerMetal > 0.3 ? 0.35 : 0.78,
-    metalness: style.innerMetal,
-    envMapIntensity: 0.55,
-  });
+  const innerMat = getSharedInnerFrameMaterial(style);
 
-  // Outer perimeter bars
-  const topBotW = w + totalPad * 2;
-  const sideH = h + innerW * 2;
-  const outerZ = -frameDepth / 2 + 0.015;
+  const outerProfile = buildFrameProfile(style.profileType, innerW, outerW, frameDepth);
+  const frameGeo = createMiteredFrameGeometry(w, h, outerProfile);
+  const backingGeo = new THREE.PlaneGeometry(w + 0.01, h + 0.01);
+  backingGeo.translate(0, 0, -0.016);
+  const outerGeo = mergeGeometries([frameGeo, backingGeo], false);
+  frameGeo.dispose();
+  backingGeo.dispose();
 
-  const topBar = new THREE.Mesh(new THREE.BoxGeometry(topBotW, outerW, frameDepth), outerMat);
-  topBar.position.set(0, h / 2 + innerW + outerW / 2, outerZ);
-  topBar.castShadow = true;
-  group.add(topBar);
+  const outerFrame = new THREE.Mesh(outerGeo, outerMat);
+  outerFrame.castShadow = false;
+  outerFrame.receiveShadow = false;
+  group.add(outerFrame);
 
-  const botBar = new THREE.Mesh(new THREE.BoxGeometry(topBotW, outerW, frameDepth), outerMat);
-  botBar.position.set(0, -(h / 2 + innerW + outerW / 2), outerZ);
-  botBar.castShadow = true;
-  group.add(botBar);
-
-  const leftBar = new THREE.Mesh(new THREE.BoxGeometry(outerW, sideH, frameDepth), outerMat);
-  leftBar.position.set(-(w / 2 + innerW + outerW / 2), 0, outerZ);
-  leftBar.castShadow = true;
-  group.add(leftBar);
-
-  const rightBar = new THREE.Mesh(new THREE.BoxGeometry(outerW, sideH, frameDepth), outerMat);
-  rightBar.position.set(w / 2 + innerW + outerW / 2, 0, outerZ);
-  rightBar.castShadow = true;
-  group.add(rightBar);
-
-  // Inner fillet / passe-partout bars
-  const innerDepth = frameDepth * 0.68;
-  const innerZ = -innerDepth / 2 + 0.008;
-  const iTopBotW = w + innerW * 2;
-
-  const iTop = new THREE.Mesh(new THREE.BoxGeometry(iTopBotW, innerW, innerDepth), innerMat);
-  iTop.position.set(0, h / 2 + innerW / 2, innerZ);
-  group.add(iTop);
-
-  const iBot = new THREE.Mesh(new THREE.BoxGeometry(iTopBotW, innerW, innerDepth), innerMat);
-  iBot.position.set(0, -(h / 2 + innerW / 2), innerZ);
-  group.add(iBot);
-
-  const iLeft = new THREE.Mesh(new THREE.BoxGeometry(innerW, h, innerDepth), innerMat);
-  iLeft.position.set(-(w / 2 + innerW / 2), 0, innerZ);
-  group.add(iLeft);
-
-  const iRight = new THREE.Mesh(new THREE.BoxGeometry(innerW, h, innerDepth), innerMat);
-  iRight.position.set(w / 2 + innerW / 2, 0, innerZ);
-  group.add(iRight);
-
-  // Backing board behind canvas so nothing is hollow
-  const backing = new THREE.Mesh(
-    new THREE.PlaneGeometry(w + 0.01, h + 0.01),
-    outerMat,
-  );
-  backing.position.z = -0.012;
-  group.add(backing);
+  // Inner gilded fillet / passe-partout with exact 45° mitered bevel
+  const innerDepth = frameDepth * 0.54;
+  const innerProfile = [
+    [0, -frameDepth * 0.52],
+    [innerW + 0.002, -frameDepth * 0.52],
+    [innerW + 0.002, frameDepth * 0.12 - innerDepth * 0.08],
+    [innerW * 0.35, frameDepth * 0.12 - innerDepth * 0.10],
+    [0, frameDepth * 0.04 - innerDepth * 0.14],
+  ];
+  const innerGeo = createMiteredFrameGeometry(w, h, innerProfile);
+  const innerFrame = new THREE.Mesh(innerGeo, innerMat);
+  innerFrame.receiveShadow = false;
+  group.add(innerFrame);
 
   // Painting canvas with subtle linen weave normal & luminous gallery lighting integration
   const displayTex =
@@ -573,7 +743,7 @@ function buildPaintingMesh(texture, data, { loading = false } = {}) {
     (loading ? getLoadingPlaceholderTexture() : buildPlaceholderTexture(data, w, h));
   const canvasMaterial = new THREE.MeshStandardMaterial({
     map: displayTex,
-    normalMap: getCanvasWeaveNormalMap(),
+    normalMap: quality.enableNormalMaps ? getCanvasWeaveNormalMap() : null,
     normalScale: new THREE.Vector2(0.05, 0.05),
     roughness: 0.84,
     metalness: 0.0,
@@ -582,12 +752,14 @@ function buildPaintingMesh(texture, data, { loading = false } = {}) {
     emissiveMap: displayTex,
     emissiveIntensity: 0.25,
   });
+  registerQualityMaterial(canvasMaterial, { fallbackRoughness: 0.84 });
+  applyQualityToMaterial(canvasMaterial, quality);
   const canvas = new THREE.Mesh(new THREE.PlaneGeometry(w, h), canvasMaterial);
   canvas.position.z = 0.002;
   canvas.userData.painting = data;
   group.add(canvas);
 
-  const label = buildLabel(data, labelScale);
+  const label = buildLabel(data, labelScale, externalDecor);
   const scaledLabelH = LABEL_HEIGHT * labelScale;
   label.position.set(0, -h / 2 - totalPad - (scaledLabelH / 2 + 0.065), 0.004);
   group.add(label);
@@ -595,6 +767,7 @@ function buildPaintingMesh(texture, data, { loading = false } = {}) {
   group.userData.painting = data;
   group.userData.canvasMesh = canvas;
   group.userData.builtSize = { w, h };
+  group.userData.decorSpec = { w, h, totalPad, labelScale };
   group.userData.maxSpanM = Math.max(w, h);
   if (texture) {
     group.userData.loadState = 'loaded';
@@ -753,11 +926,13 @@ function getLabelBacking() {
       envMapIntensity: 0.65,
     });
     labelBackingMat.userData.shared = true;
+    registerQualityMaterial(labelBackingMat, { fallbackRoughness: 0.45 });
+    applyQualityToMaterial(labelBackingMat, getQualityProfile());
   }
   return { geometry: labelBackingGeo, material: labelBackingMat };
 }
 
-function buildLabel(data, labelScale = 1) {
+function buildLabel(data, labelScale = 1, externalDecor = false) {
   const c = document.createElement('canvas');
   c.width = 768;
   c.height = 256;
@@ -815,11 +990,17 @@ function buildLabel(data, labelScale = 1) {
   const labelW = LABEL_WIDTH * labelScale;
   const labelH = LABEL_HEIGHT * labelScale;
 
-  const group = new THREE.Group();
   const card = new THREE.Mesh(
-    new THREE.PlaneGeometry(labelW, labelH),
+    getUnitPlaneGeometry(),
     new THREE.MeshBasicMaterial({ map: tex }),
   );
+  card.scale.set(labelW, labelH, 1);
+
+  if (externalDecor) {
+    return card;
+  }
+
+  const group = new THREE.Group();
   group.add(card);
 
   const backingSpec = getLabelBacking();
@@ -829,14 +1010,10 @@ function buildLabel(data, labelScale = 1) {
   group.add(backing);
 
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(labelW + 0.04, labelH + 0.04),
-    new THREE.MeshBasicMaterial({
-      map: getSoftShadowTexture(),
-      transparent: true,
-      opacity: 0.28,
-      depthWrite: false,
-    }),
+    getUnitPlaneGeometry(),
+    getContactShadowMaterial(0.28),
   );
+  shadow.scale.set(labelW + 0.04, labelH + 0.04, 1);
   shadow.position.set(0.006, -0.006, -0.014);
   group.add(shadow);
 

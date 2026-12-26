@@ -13,7 +13,6 @@ const cache = new Map(); // url -> THREE.Texture (front = least-recently-used)
 const pending = new Map();
 const refs = new Map(); // url -> number of cached rooms referencing this texture
 
-const MAX_TEXTURES = 80;
 const RETRY_DELAY_MS = 600;
 
 function touch(url) {
@@ -23,14 +22,29 @@ function touch(url) {
   cache.set(url, tex);
 }
 
-function evictIfNeeded() {
-  if (cache.size <= MAX_TEXTURES) return;
+function evictIfNeeded(maxTextures = getQualityProfile().maxPaintingTextures) {
+  if (cache.size <= maxTextures) return;
   for (const [url, tex] of cache) {
-    if (cache.size <= MAX_TEXTURES) break;
+    if (cache.size <= maxTextures) break;
     if ((refs.get(url) || 0) > 0) continue; // pinned by a live room
     tex.dispose();
     cache.delete(url);
   }
+}
+
+export function applyQualityToPaintingTextures(
+  quality = getQualityProfile(),
+  renderer = null,
+) {
+  const maxAniso = renderer?.capabilities?.getMaxAnisotropy?.() ?? quality.anisotropy;
+  const targetAniso = Math.max(1, Math.min(quality.anisotropy, maxAniso));
+  for (const tex of cache.values()) {
+    if (tex.anisotropy !== targetAniso) {
+      tex.anisotropy = targetAniso;
+      tex.needsUpdate = true;
+    }
+  }
+  evictIfNeeded(quality.maxPaintingTextures);
 }
 
 // Pin / unpin a room's textures. Called by roomManager when an author room is cached

@@ -7,6 +7,10 @@ import { buildHub } from './hub.js';
 import { buildCategoryGallery } from './galleryHall.js';
 import { placePaintingsProgressive } from './paintings.js';
 import { updateDoorControllers } from './doorAssets.js';
+import { markShadowsDirty } from './scene.js';
+import { getQualityProfile } from './qualityProfile.js';
+import { applyQualityToMaterial, invalidateSharedMaterials } from './materials.js';
+import { preloadCoreModels, applyQualityToModelTemplates } from './modelLoader.js';
 import {
   retainTextures,
   releaseTextures,
@@ -15,9 +19,8 @@ import {
 } from './textureUtils.js';
 
 // Author rooms hold many painting meshes, so the cache that makes revisits instant is
-// bounded; least-recently-used rooms beyond this are disposed. Hub/category rooms are
-// few and cheap, so they stay cached for the whole session.
-const MAX_AUTHOR_ROOMS = 6;
+// bounded by the active quality profile; least-recently-used rooms beyond this are
+// disposed. Hub/category rooms are few and cheap, so they stay cached for the session.
 
 export function createRoomManager({
   scene,
@@ -267,21 +270,138 @@ export function createRoomManager({
     interactables = newInteractables;
     for (const c of room.doorControllers || []) c.reset();
     scene.add(room.group);
+    if (renderer && !room._shadersCompiled) {
+      renderer.compile(scene, camera);
+      room._shadersCompiled = true;
+    }
+    markShadowsDirty();
     controls.setSegments(room.segments);
     onRoomBounds?.(room.dimensions);
     triggerCooldown = 0.5;
     onRoomSwapped?.(room);
   }
 
-  function enforceAuthorCacheLimit() {
-    if (authorCache.size <= MAX_AUTHOR_ROOMS) return;
+  function enforceAuthorCacheLimit(maxRooms = getQualityProfile().maxAuthorRooms) {
+    if (authorCache.size <= maxRooms) return;
     for (const id of [...authorCache.keys()]) {
-      if (authorCache.size <= MAX_AUTHOR_ROOMS) break;
+      if (authorCache.size <= maxRooms) break;
       if (id === currentAuthorId) continue;
       const cached = authorCache.get(id);
       authorCache.delete(id);
       disposeRoom(cached);
     }
+  }
+
+  function applyQualityToRoomGroup(group, quality, forceMaterialUpdate) {
+    if (!group) return;
+    const seenMats = new Set();
+    group.traverse((obj) => {
+      const feature = obj.userData?.qualityFeature;
+      if (feature === 'volumetricBeam') {
+        obj.visible = Boolean(quality.enableVolumetricBeam);
+      } else if (feature === 'wallWash') {
+        obj.visible = Boolean(quality.enableWallWash);
+      } else if (feature === 'secondaryDecor') {
+        obj.visible = Boolean(quality.enableSecondaryDecor);
+      }
+      if (!obj.isMesh || !obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const mat of mats) {
+        if (!mat || seenMats.has(mat)) continue;
+        seenMats.add(mat);
+        applyQualityToMaterial(mat, quality, renderer, {
+          forceNeedsUpdate: forceMaterialUpdate,
+        });
+      }
+    });
+  }
+
+  function applyLiveQuality(
+    quality = getQualityProfile(),
+    { forceMaterialUpdate = false, dropInactiveRooms = false } = {},
+  ) {
+    if (dropInactiveRooms) {
+      if (hubCache.room && hubCache.room !== currentRoom) {
+        disposeRoom({ room: hubCache.room });
+        hubCache.room = null;
+        hubCache.interactables = [];
+      }
+      for (const [id, entry] of [...categoryCache.entries()]) {
+        if (entry.room === currentRoom) continue;
+        categoryCache.delete(id);
+        disposeRoom(entry);
+      }
+      for (const [id, entry] of [...authorCache.entries()]) {
+        if (entry.room === currentRoom) continue;
+        authorCache.delete(id);
+        disposeRoom(entry);
+      }
+    }
+
+    if (hubCache.room) {
+      applyQualityToRoomGroup(hubCache.room.group, quality, forceMaterialUpdate);
+    }
+    for (const entry of categoryCache.values()) {
+      applyQualityToRoomGroup(entry.room?.group, quality, forceMaterialUpdate);
+    }
+    for (const entry of authorCache.values()) {
+      applyQualityToRoomGroup(entry.room?.group, quality, forceMaterialUpdate);
+    }
+
+    enforceAuthorCacheLimit(quality.maxAuthorRooms);
+    if (quality.shadows) markShadowsDirty();
+  }
+
+  async function rebuildForQuality({ rebuildMaterials = false } = {}) {
+    if (transitioning || !currentRoom) return;
+    const savedKind = currentKind;
+    const savedCategoryId = currentCategoryId;
+    const savedAuthorId = currentAuthorId;
+    const savedPose = {
+      position: camera.position.clone(),
+      yaw: camera.rotation.y,
+      pitch: camera.rotation.x,
+    };
+
+    if (currentCachedAuthor) {
+      currentCachedAuthor.streamer?.pause();
+    }
+    if (currentRoom.group) {
+      scene.remove(currentRoom.group);
+    }
+    if (hubCache.room) {
+      disposeRoom({ room: hubCache.room });
+      hubCache.room = null;
+      hubCache.interactables = [];
+    }
+    for (const entry of categoryCache.values()) {
+      disposeRoom(entry);
+    }
+    categoryCache.clear();
+    for (const entry of authorCache.values()) {
+      disposeRoom(entry);
+    }
+    authorCache.clear();
+
+    currentRoom = null;
+    currentCachedAuthor = null;
+    interactables = [];
+
+    if (rebuildMaterials) {
+      invalidateSharedMaterials();
+    }
+
+    await preloadCoreModels();
+    applyQualityToModelTemplates(getQualityProfile(), { forceNeedsUpdate: true });
+
+    if (savedKind === 'category' && savedCategoryId) {
+      await loadCategory(savedCategoryId);
+    } else if (savedKind === 'author' && savedAuthorId) {
+      await loadAuthor(savedAuthorId);
+    } else {
+      await loadHub('initial');
+    }
+    controls.setPose(savedPose);
   }
 
   function disposeRoom(cached) {
@@ -290,6 +410,8 @@ export function createRoomManager({
     cached.streamer?.dispose();
     if (cached.urls) releaseTextures(cached.urls);
     cached.room?.group?.traverse((obj) => {
+      obj.userData = { ...(obj.userData || {}), disposed: true };
+      if (obj.isInstancedMesh) obj.dispose();
       if (obj.geometry && !obj.geometry.userData?.shared) obj.geometry.dispose();
       const materials = Array.isArray(obj.material)
         ? obj.material
@@ -359,7 +481,9 @@ export function createRoomManager({
   function update(dt) {
     currentCachedAuthor?.streamer?.updateFadeIns(dt);
     if (currentRoom?.doorControllers?.length) {
-      updateDoorControllers(currentRoom.doorControllers, camera, dt);
+      if (updateDoorControllers(currentRoom.doorControllers, camera, dt)) {
+        markShadowsDirty();
+      }
     }
     if (triggerCooldown > 0) {
       triggerCooldown -= dt;
@@ -443,5 +567,7 @@ export function createRoomManager({
     getExitDestination,
     isTransitioning,
     getRoomState,
+    applyLiveQuality,
+    rebuildForQuality,
   };
 }
