@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 200,
         "height": 320
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Giotto%2C_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto%2C_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg"
     },
     {
       "id": "giotto-entierro-maria",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 75,
         "height": 31.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg/3840px-Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg"
     },
     {
       "id": "giotto-polittico-badia",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 334,
         "height": 171.9
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg/3840px-Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg"
     },
     {
       "id": "giotto-lamentacion",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 162,
         "height": 314
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg"
     },
     {
       "id": "giotto-crucifixion",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 70,
         "height": 90
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Crucifixion_of_Strasbourg_-_Giotto.jpg/3840px-Crucifixion_of_Strasbourg_-_Giotto.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Strasbourg_-_Giotto.jpg"
     }
   ]
 }

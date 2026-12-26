@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 180.2,
         "height": 199
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Judith_Beheading_Holofernes.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes.jpg"
     },
     {
       "id": "gentileschi-judith-sirvienta",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 93,
         "height": 114
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Artemisia_gentileschi%2C_giuditta_con_la_testa_di_oloferne%2C_1613-18.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_gentileschi%2C_giuditta_con_la_testa_di_oloferne%2C_1613-18.jpg"
     },
     {
       "id": "gentileschi-susana",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 119,
         "height": 170
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg/3840px-Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Susanna_and_the_Elders_(1610)%2C_Artemisia_Gentileschi.jpg"
     },
     {
       "id": "gentileschi-autorretrato-pintura",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 74,
         "height": 96
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Self-portrait_as_the_Allegory_of_Painting_(La_Pittura)_-_Artemisia_Gentileschi.jpg"
     },
     {
       "id": "gentileschi-jael",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 105,
         "height": 86
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Jael_and_Sisera_by_Artemisia_Gentileschi.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jael_and_Sisera_by_Artemisia_Gentileschi.jpg"
     },
     {
       "id": "gentileschi-lautista",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 71,
         "height": 77
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_%28ca._1615-18%29.jpg/3840px-Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_%28ca._1615-18%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_(ca._1615-18).jpg"
     },
     {
       "id": "gentileschi-danae",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 161,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Artemisia_Gentileschi_-_Dana%C3%AB.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Dana%C3%AB.jpg"
     }
   ]
 }

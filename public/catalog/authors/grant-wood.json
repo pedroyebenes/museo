@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 62,
         "height": 74
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg/3840px-Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg"
     },
     {
       "id": "wood-cena",
@@ -27,7 +29,8 @@
       "dimensions": {
         "width": 202,
         "height": 50
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_Dinner_for_Threshers.jpg"
     },
     {
       "id": "wood-virgin",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 50,
         "height": 40
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Midnight_Ride_of_Paul_Revere.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Midnight_Ride_of_Paul_Revere.jpg"
     },
     {
       "id": "wood-plow",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 50,
         "height": 40
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Grant_Wood_-_Fall_Plowing.jpg/3840px-Grant_Wood_-_Fall_Plowing.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_Fall_Plowing.jpg"
     }
   ]
 }

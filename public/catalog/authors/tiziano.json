@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 279,
         "height": 118
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Tiziano_-_Amor_Sacro_y_Amor_Profano_%28Galer%C3%ADa_Borghese%2C_Roma%2C_1514%29.jpg/3840px-Tiziano_-_Amor_Sacro_y_Amor_Profano_%28Galer%C3%ADa_Borghese%2C_Roma%2C_1514%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Amor_Sacro_y_Amor_Profano_(Galer%C3%ADa_Borghese%2C_Roma%2C_1514).jpg"
     },
     {
       "id": "tiziano-asuncion",
@@ -27,7 +29,8 @@
       "dimensions": {
         "width": 360,
         "height": 690
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tizian_041.jpg"
     },
     {
       "id": "tiziano-baco-ariadna",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 191,
         "height": 176.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Titian_Bacchus_and_Ariadne.jpg/3840px-Titian_Bacchus_and_Ariadne.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_Bacchus_and_Ariadne.jpg"
     },
     {
       "id": "tiziano-venus-urbino",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 165,
         "height": 119
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg"
     },
     {
       "id": "tiziano-carlos-v-muhlberg",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 279,
         "height": 332
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Carlos_V_en_la_Batalla_de_M%C3%BChlberg%2C_por_Tiziano.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlos_V_en_la_Batalla_de_M%C3%BChlberg%2C_por_Tiziano.jpg"
     },
     {
       "id": "tiziano-venus-espejo",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 106,
         "height": 124
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg/3840px-Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg"
     },
     {
       "id": "tiziano-tributo-cesar",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 69.2,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Titian_-_The_Tribute_Money_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_The_Tribute_Money_-_Google_Art_Project.jpg"
     },
     {
       "id": "tiziano-schiavona",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 97,
         "height": 119
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Titian_-_Portrait_of_a_Lady_%28%27La_Schiavona%27%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_a_Lady_('La_Schiavona')_-_Google_Art_Project.jpg"
     },
     {
       "id": "tiziano-bembo",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 77,
         "height": 94
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg/3840px-Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg"
     },
     {
       "id": "tiziano-venus-anadyomene",
@@ -115,7 +132,9 @@
       "dimensions": {
         "width": 57,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Titian_%28Tiziano_Vecellio%29_-_Venus_Rising_from_the_Sea_%28%27Venus_Anadyomene%27%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_(Tiziano_Vecellio)_-_Venus_Rising_from_the_Sea_('Venus_Anadyomene')_-_Google_Art_Project.jpg"
     }
   ]
 }

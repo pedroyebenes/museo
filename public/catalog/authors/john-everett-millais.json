@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 112,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/3840px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg"
     },
     {
       "id": "millais-mariana",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 50,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/John_Everett_Millais_-_Mariana_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Mariana_-_Google_Art_Project.jpg"
     },
     {
       "id": "millais-valle-descanso",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 173,
         "height": 103
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/John_Everett_Millais_-_The_Vale_of_Rest_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_Vale_of_Rest_-_Google_Art_Project.jpg"
     },
     {
       "id": "millais-isabella",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 142,
         "height": 103
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg/3840px-John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg"
     },
     {
       "id": "millais-paz-concluida",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 91,
         "height": 117
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Sir_John_Everett_Millais_-_Peace_Concluded_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_John_Everett_Millais_-_Peace_Concluded_-_Google_Art_Project.jpg"
     },
     {
       "id": "millais-martir-solway",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 57,
         "height": 71
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/John_Everett_Millais_-_The_Martyr_of_the_Solway_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_Martyr_of_the_Solway_-_Google_Art_Project.jpg"
     },
     {
       "id": "millais-rescate",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 84,
         "height": 122
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg/3840px-John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg"
     },
     {
       "id": "millais-paso-noroeste",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 222,
         "height": 177
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/John_Everett_Millais_-_The_North-West_Passage_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_North-West_Passage_-_Google_Art_Project.jpg"
     }
   ]
 }

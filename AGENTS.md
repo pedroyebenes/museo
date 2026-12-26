@@ -6,6 +6,7 @@ Agente cuidar museo. Museo come JSON. Si usuario pide catálogo, agente toca **s
 
 - `public/catalog/index.json`: orden de categorías y autores.
 - `public/catalog/authors/{autor-slug}.json`: autor, bio, categoría, cuadros.
+- `public/catalog/tours.json`: visitas guiadas temáticas (array `tours` con `id`, `title`, `description`, `durationLabel`, `stops: [{ paintingId, note }]`).
 - `dist/`: no tocar. Build lo regenera.
 - `public/paintings.json` y `public/authors.json`: no crear, no editar. Catálogo viejo muerto.
 
@@ -43,7 +44,7 @@ Y en `public/catalog/index.json`:
 3. App carga `public/catalog/authors/{id}.json` y mantiene caché LRU de salas de autor (`MAX_AUTHOR_ROOMS = 6`, con `disposeRoom` al desalojar).
 4. Sala de autor es rectángulo; cuadros van en paredes norte, este y oeste.
 5. Cargador mete `author` y `authorId` en memoria. Agente no los escribe en el JSON.
-6. Catálogo (`M`, botón Catálogo o desde menú de pausa `Esc`) salta a categoría, sala o cuadro; `Espacio` sube flotando y `C` / `Ctrl` baja al suelo.
+6. Catálogo (`M`, botón Catálogo o desde menú de pausa `Esc`) salta a categoría, sala, cuadro o visita guiada; `Espacio` sube flotando y `C` / `X` baja al suelo (no usar `Ctrl` para evitar conflictos con `Ctrl+W`/`Ctrl+F`).
 
 ## Forma de `index.json`
 
@@ -81,12 +82,17 @@ Cuadro vive dentro de `paintings`. No poner campo `author`.
 
 Campos obligatorios:
 
-- `id`: único global, kebab-case, sin tildes, con prefijo de autor.
+- `id`: único global, kebab-case ASCII, sin tildes ni `ñ`, con prefijo de autor.
 - `url`: HTTPS directo a imagen en `upload.wikimedia.org`.
 - `title`: texto visible.
-- `year`: número.
+- `year`: número (coherente con `author.years`).
 - `description`: español, 1 a 3 frases.
 - `dimensions.width` y `dimensions.height`: centímetros reales.
+
+Campos opcionales recomendados (rellenables vía `node scripts/enrich-catalog.mjs`):
+
+- `inspectUrl`: URL HTTPS oficial en `upload.wikimedia.org` de mayor resolución (hasta `2560 px`) para el visor 2D.
+- `collection`, `medium`, `movement`, `imageLicense`, `sourceUrl`: procedencia mostrada en ficha e inspección.
 
 ## URL buena y obtención de cuadros
 
@@ -192,13 +198,14 @@ Si usuario pide paredes, texturas, estilos por ala, iluminación, controles o ar
   - Three.js r160 no tiene `scene.environmentIntensity`: ajustar `envMapIntensity` por material.
   - En `PointerLockControls`, la cámara mira hacia `-Z` cuando `yaw = 0`: para enfocar de frente un cuadro con normal hacia la sala `n`, usar `Math.atan2(n.x, n.z)` (si se niega apunta `180°` al lado opuesto).
   - En `src/wallBuilder.js` y `src/rotunda.js`, paneles vecinos comparten offset UV en world space para evitar costuras.
-  - Mantener el catálogo accesible también desde el menú de pausa (`Esc` / `#welcome` / `M`) y el modo flotar vertical (`Espacio` subir, `C` o `Ctrl` bajar) acotado al `ceilingHeight` de cada sala.
-- Validar con `npm run build` y comprobación visual en navegador (salas, esquinas, puertas, teletransporte y lucernarios).
+  - Mantener el catálogo accesible también desde el menú de pausa (`Esc` / `#welcome` / `M`) y el modo flotar vertical (`Espacio` subir, `C` o `X` bajar) acotado al `ceilingHeight` de cada sala.
+- Validar con `npm test`, `npm run build`, `npm run test:rooms`, `npm run test:e2e` y comprobación visual en navegador (salas, esquinas, puertas, teletransporte y lucernarios).
 
 ## Checklist de salida
 
-- `npm run validate:catalog` pasa.
-- `npm run check:urls` pasa (`0 issues`).
+- `npm run validate:catalog` pasa (incluye `tours.json`, IDs ASCII, metadatos obligatorios de autor y coherencia de años/dimensiones).
+- `npm run check:urls` pasa (`0 issues`, incluyendo `inspectUrl`).
+- `npm test`, `npm run build`, `npm run test:rooms` y `npm run test:e2e` pasan.
 - Todo autor listado tiene archivo.
 - `author.id` igual a slug de archivo.
 - `author.category` existe y coincide con `index.json`.

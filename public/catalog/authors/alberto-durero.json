@@ -2,6 +2,9 @@
   "id": "alberto-durero",
   "name": "Alberto Durero",
   "category": "renacimiento-manierismo",
+  "fullName": "Albrecht Dürer",
+  "years": "1471 – 1528",
+  "origin": "Núremberg, Alemania",
   "bio": "Pintor y grabador alemán que integró el detalle nórdico con la teoría artística italiana. Sus autorretratos, estampas y estudios elevaron el prestigio intelectual del artista.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 48.9,
         "height": 67.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg/3840px-Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg"
     },
     {
       "id": "alberto-durero-melencolia-i",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 18.8,
         "height": 24.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project.jpg"
     },
     {
       "id": "durero-adam-eva",
@@ -35,7 +42,9 @@
       "dimensions": {
         "width": 162.5,
         "height": 209
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg/3840px-Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg"
     },
     {
       "id": "durero-caballero-muerte",
@@ -46,7 +55,8 @@
       "dimensions": {
         "width": 19,
         "height": 24
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knight%2C_Death_and_the_Devil.jpg"
     },
     {
       "id": "durero-autorretrato-26",
@@ -57,7 +67,9 @@
       "dimensions": {
         "width": 39,
         "height": 52
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Albrecht_D%C3%BCrer%27s_Self-portrait_at_26_%281498%29%2C_Prado_Museum_%28Madrid%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer's_Self-portrait_at_26_(1498)%2C_Prado_Museum_(Madrid).jpg"
     },
     {
       "id": "durero-oracion-mano",
@@ -68,7 +80,9 @@
       "dimensions": {
         "width": 20,
         "height": 29
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Albrecht_D%C3%BCrer_-_Praying_Hands%2C_1508_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Praying_Hands%2C_1508_-_Google_Art_Project.jpg"
     },
     {
       "id": "durero-cuatro-apostoles",
@@ -79,7 +93,9 @@
       "dimensions": {
         "width": 150,
         "height": 212
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Albrecht_D%C3%BCrer_-_The_Four_Apostles%2C_Saints_John%2C_Peter%2C_Mark_and_Paul.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_The_Four_Apostles%2C_Saints_John%2C_Peter%2C_Mark_and_Paul.jpg"
     }
   ]
 }

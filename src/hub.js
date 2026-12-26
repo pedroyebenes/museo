@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { buildRotundaShell } from './rotunda.js';
 import { freezeStaticRoom } from './architecture.js';
 import { getHubMaterials, getReadableHashTextColor } from './materials.js';
-import { createArmillaryCenterpiece } from './museumProps.js';
+import { createArmillaryCenterpiece, addLecterns } from './museumProps.js';
 
 const HEIGHT = 6.8;
 const RADIUS = 13.5;
@@ -42,6 +42,8 @@ export function buildHub(scene, config) {
 
   const centerpiece = createArmillaryCenterpiece({ materials });
   group.add(centerpiece.group);
+
+  addLecterns(group, [{ x: 1.55, z: 7.6, yaw: -0.22 }]);
 
   freezeStaticRoom(group, doorControllers);
   scene.add(group);

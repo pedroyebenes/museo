@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -15,15 +16,29 @@ function buildCatalogBundleJson(rootDir) {
       );
     }
   }
-  return JSON.stringify({ index, authors });
+  const toursPath = join(catalogDir, 'tours.json');
+  let tours = [];
+  if (existsSync(toursPath)) {
+    const rawTours = JSON.parse(readFileSync(toursPath, 'utf8'));
+    tours = Array.isArray(rawTours?.tours) ? rawTours.tours : Array.isArray(rawTours) ? rawTours : [];
+  }
+  return JSON.stringify({ index, authors, tours });
 }
 
 function catalogBundlePlugin() {
   let rootDir = process.cwd();
+  let bundlePayload = '';
+  let bundleFileName = 'catalog/bundle.json';
+
   return {
     name: 'museo-catalog-bundle',
     configResolved(config) {
       rootDir = config.root;
+    },
+    buildStart() {
+      bundlePayload = buildCatalogBundleJson(rootDir);
+      const hash = createHash('sha256').update(bundlePayload).digest('hex').slice(0, 8);
+      bundleFileName = `catalog/bundle.${hash}.json`;
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -39,11 +54,20 @@ function catalogBundlePlugin() {
         }
       });
     },
+    transformIndexHtml(html, ctx) {
+      if (ctx?.server) {
+        return html;
+      }
+      return html.replace(
+        '</head>',
+        `    <meta name="catalog-bundle" content="./${bundleFileName}" />\n  </head>`,
+      );
+    },
     generateBundle() {
       this.emitFile({
         type: 'asset',
-        fileName: 'catalog/bundle.json',
-        source: buildCatalogBundleJson(rootDir),
+        fileName: bundleFileName,
+        source: bundlePayload || buildCatalogBundleJson(rootDir),
       });
     },
   };

@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 121.3,
         "height": 81.9
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Christinasworld.jpg"
     },
     {
       "id": "wyeth-viento",
@@ -27,7 +28,8 @@
       "dimensions": {
         "width": 70,
         "height": 47
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Andrew-Wyeth-Wind-from-the-.png"
     }
   ]
 }

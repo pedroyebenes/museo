@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 118,
         "height": 80
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg/3840px-Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg"
     },
     {
       "id": "cranach-apolo-diana",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 57,
         "height": 84
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg/3840px-Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg"
     },
     {
       "id": "cranach-edad-oro",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 104,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg/3840px-Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg"
     },
     {
       "id": "cranach-juicio-paris",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 71,
         "height": 102
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_%28Statens_Museum_for_Kunst%29.jpg/3840px-Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_%28Statens_Museum_for_Kunst%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_(Statens_Museum_for_Kunst).jpg"
     },
     {
       "id": "cranach-corte-venus",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 54,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Lucas_Cranach_the_Elder_-_Venus_with_Cupid_Stealing_Honey_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_Venus_with_Cupid_Stealing_Honey_-_Google_Art_Project.jpg"
     },
     {
       "id": "cranach-venus-cupido",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 102,
         "height": 213
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Lucas_Cranach_d.%C3%84._-_Venus_und_Amor_%28Hermitage%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Venus_und_Amor_(Hermitage).jpg"
     }
   ]
 }

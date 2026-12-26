@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 81,
         "height": 100
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BRAQUE_PHILLIPS_THE_ROUND_TABLE.jpg"
     },
     {
       "id": "braque-viaducto-estaque",
@@ -27,7 +28,9 @@
       "dimensions": {
         "width": 80.6,
         "height": 65.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/2/2d/Georges_Braque%2C_1907-08%2C_The_Viaduct_at_L%27Estaque_%28Viaduc_de_l%27Estaque%29%2C_oil_on_canvas%2C_65.1_x_80.6_cm%2C_Minneapolis_Institute_of_Arts.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Georges_Braque%2C_1907-08%2C_The_Viaduct_at_L'Estaque_(Viaduc_de_l'Estaque)%2C_oil_on_canvas%2C_65.1_x_80.6_cm%2C_Minneapolis_Institute_of_Arts.jpg"
     },
     {
       "id": "braque-gran-desnudo",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 100,
         "height": 140
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/b/b1/Georges_Braque%2C_1908%2C_Baigneuse_%28Le_Grand_Nu%2C_Large_Nude%29%2C_oil_on_canvas%2C_140_%C3%97_100_cm%2C_Mus%C3%A9e_National_d%27Art_Moderne%2C_Centre_Pompidou%2C_Paris.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Georges_Braque%2C_1908%2C_Baigneuse_(Le_Grand_Nu%2C_Large_Nude)%2C_oil_on_canvas%2C_140_%C3%97_100_cm%2C_Mus%C3%A9e_National_d'Art_Moderne%2C_Centre_Pompidou%2C_Paris.jpg"
     },
     {
       "id": "braque-arboles-estaque",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 65,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/GeorgesBraqueTreesAtEstaque.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GeorgesBraqueTreesAtEstaque.jpg"
     },
     {
       "id": "braque-platanos-peras",
@@ -60,7 +67,8 @@
       "dimensions": {
         "width": 33,
         "height": 24
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Georges_Braque%2C_1908%2C_Cinq_bananes_et_deux_poires_(Five_Bananas_and_Two_Pears)%2C_oil_on_canvas%2C_24_x_33_cm%2C_Mus%C3%A9e_National_d'Art_Moderne.jpg"
     }
   ]
 }

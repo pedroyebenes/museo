@@ -16,7 +16,9 @@
         "width": 437,
         "height": 363
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/1920px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/1920px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/3840px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg"
     },
     {
       "id": "rembrandt-autorretrato",
@@ -27,7 +29,9 @@
         "width": 66,
         "height": 85
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg/1280px-Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg/1280px-Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg/3840px-Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg"
     },
     {
       "id": "rembrandt-sindicos",
@@ -38,7 +42,8 @@
         "width": 279,
         "height": 192
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker%27s_Guild.jpg/1920px-Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker%27s_Guild.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker%27s_Guild.jpg/1920px-Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker%27s_Guild.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker's_Guild.jpg"
     },
     {
       "id": "rembrandt-novia-judia",
@@ -49,7 +54,8 @@
       "dimensions": {
         "width": 167,
         "height": 122
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg"
     },
     {
       "id": "rembrandt-danae",
@@ -60,7 +66,9 @@
       "dimensions": {
         "width": 203,
         "height": 185
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Rembrandt_van_Rijn_-_Dana%C3%AB_1636-1643.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Dana%C3%AB_1636-1643.jpg"
     },
     {
       "id": "rembrandt-hijo-prodigo",
@@ -71,7 +79,9 @@
       "dimensions": {
         "width": 205,
         "height": 262
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg/3840px-Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg"
     },
     {
       "id": "rembrandt-rapto-europa",
@@ -82,7 +92,9 @@
       "dimensions": {
         "width": 79,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg/3840px-Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg"
     },
     {
       "id": "rembrandt-lazaro",
@@ -93,7 +105,9 @@
       "dimensions": {
         "width": 81,
         "height": 96
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg/3840px-Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg"
     },
     {
       "id": "rembrandt-jeremias",
@@ -104,7 +118,9 @@
       "dimensions": {
         "width": 47,
         "height": 58
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Rembrandt_-_Jeremiah_lamenting.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Jeremiah_lamenting.jpg"
     }
   ]
 }

@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 96,
         "height": 115
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg"
     },
     {
       "id": "bronzino-mujer-nino",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 80,
         "height": 100
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg"
     },
     {
       "id": "bronzino-cosimo-orfeo",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 67,
         "height": 93
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de%27_Medici_as_Orpheus_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de%27_Medici_as_Orpheus_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de'_Medici_as_Orpheus_-_Google_Art_Project.jpg"
     },
     {
       "id": "bronzino-depostion",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 173,
         "height": 268
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg"
     },
     {
       "id": "bronzino-cosimo-armadura",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 58,
         "height": 74
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Cosimo_I_de'_Medici_in_armour_-_Google_Art_Project.jpg"
     }
   ]
 }

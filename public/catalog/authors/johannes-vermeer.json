@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 39,
         "height": 44.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/3840px-1665_Girl_with_a_Pearl_Earring.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
     },
     {
       "id": "vermeer-lechera",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 41,
         "height": 45.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/3840px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg"
     },
     {
       "id": "vermeer-diana",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 105,
         "height": 98.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg/3840px-Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg"
     },
     {
       "id": "vermeer-arte-pintura",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 100,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg/3840px-Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg"
     },
     {
       "id": "vermeer-vista-delft",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 117,
         "height": 97
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg/3840px-Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg"
     },
     {
       "id": "vermeer-concierto",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 64,
         "height": 74
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg/3840px-Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_'The_Music_Lesson'_-_Google_Art_Project.jpg"
     }
   ]
 }

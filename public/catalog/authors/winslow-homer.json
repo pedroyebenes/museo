@@ -2,6 +2,9 @@
   "id": "winslow-homer",
   "name": "Winslow Homer",
   "category": "impresionismo-postimpresionismo",
+  "fullName": "Winslow Homer",
+  "years": "1836 – 1910",
+  "origin": "Boston, Massachusetts, EE. UU.",
   "bio": "Pintor estadounidense atento al mar, el trabajo y la vida moderna. Su lenguaje directo combina observación realista, tensión narrativa y una poderosa sensación atmosférica.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 124.8,
         "height": 71.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Winslow_Homer_-_The_Gulf_Stream_-_Metropolitan_Museum_of_Art.jpg/3840px-Winslow_Homer_-_The_Gulf_Stream_-_Metropolitan_Museum_of_Art.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Gulf_Stream_-_Metropolitan_Museum_of_Art.jpg"
     },
     {
       "id": "homer-viento-favorable",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 97,
         "height": 61
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Winslow_Homer_-_Breezing_Up_%28A_Fair_Wind%29_-_Google_Art_Project.jpg/3840px-Winslow_Homer_-_Breezing_Up_%28A_Fair_Wind%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Breezing_Up_(A_Fair_Wind)_-_Google_Art_Project.jpg"
     },
     {
       "id": "homer-campana",
@@ -35,7 +42,9 @@
       "dimensions": {
         "width": 72.7,
         "height": 113.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Winslow_Homer_-_The_Life_Line_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Life_Line_-_Google_Art_Project.jpg"
     },
     {
       "id": "homer-caza-ciervo",
@@ -46,7 +55,9 @@
       "dimensions": {
         "width": 122.3,
         "height": 71.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Winslow_Homer_-_Hound_and_Hunter_%281892%29.jpg/3840px-Winslow_Homer_-_Hound_and_Hunter_%281892%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Hound_and_Hunter_(1892).jpg"
     },
     {
       "id": "homer-juego-cuerda",
@@ -57,7 +68,9 @@
       "dimensions": {
         "width": 50.8,
         "height": 30.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Snap_the_Whip_1872_Winslow_Homer.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snap_the_Whip_1872_Winslow_Homer.jpg"
     },
     {
       "id": "homer-caza-zorro",
@@ -68,7 +81,9 @@
       "dimensions": {
         "width": 174,
         "height": 96.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Fox_Hunt_1893_Winslow_Homer.jpg/3840px-Fox_Hunt_1893_Winslow_Homer.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fox_Hunt_1893_Winslow_Homer.jpg"
     },
     {
       "id": "homer-aviso-niebla",
@@ -79,7 +94,9 @@
       "dimensions": {
         "width": 123.2,
         "height": 76.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Winslow_Homer_-_The_Fog_Warning_-_Google_Art_Project.jpg/3840px-Winslow_Homer_-_The_Fog_Warning_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Fog_Warning_-_Google_Art_Project.jpg"
     },
     {
       "id": "homer-northeaster",
@@ -90,7 +107,9 @@
       "dimensions": {
         "width": 127,
         "height": 87.6
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Northeaster_by_Winslow_Homer_1895.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northeaster_by_Winslow_Homer_1895.jpg"
     },
     {
       "id": "homer-prisioneros",
@@ -101,7 +120,9 @@
       "dimensions": {
         "width": 96.5,
         "height": 60.9
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Winslow_Homer_-_Prisoners_from_the_Front.jpg/3840px-Winslow_Homer_-_Prisoners_from_the_Front.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Prisoners_from_the_Front.jpg"
     },
     {
       "id": "homer-noche-verano",
@@ -112,7 +133,9 @@
       "dimensions": {
         "width": 102,
         "height": 76.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Winslow_Homer_-_Summer_Night%2C_1890.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Summer_Night%2C_1890.jpg"
     }
   ]
 }

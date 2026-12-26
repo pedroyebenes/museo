@@ -1,0 +1,168 @@
+{
+  "tours": [
+    {
+      "id": "imprescindibles",
+      "title": "10 obras imprescindibles",
+      "description": "Un recorrido panorámico por diez iconos universales desde el Renacimiento hasta el siglo XX.",
+      "durationLabel": "10 min",
+      "stops": [
+        {
+          "paintingId": "botticelli-nacimiento-venus",
+          "note": "El mito clásico renace en Florencia con una gracia lineal que define el primer Renacimiento."
+        },
+        {
+          "paintingId": "leonardo-gioconda",
+          "note": "El sfumato y el enigma psicológico de Leonardo convirtieron este retrato en el cuadro más célebre del mundo."
+        },
+        {
+          "paintingId": "veronese-bodas-cana",
+          "note": "A casi diez metros de anchura, observa la escala real de este monumental banquete veneciano."
+        },
+        {
+          "paintingId": "velazquez-meninas",
+          "note": "Velázquez convierte al espectador en el centro de un sofisticado juego de espejos, luz y poder."
+        },
+        {
+          "paintingId": "vermeer-joven-perla",
+          "note": "La luz de Delft acaricia la perla y el turbante en una mirada suspendida en el tiempo."
+        },
+        {
+          "paintingId": "goya-tres-de-mayo",
+          "note": "Un farol implacable ilumina la tragedia moderna y la inocencia frente a la violencia de la guerra."
+        },
+        {
+          "paintingId": "hokusai-gran-ola",
+          "note": "El azul de Prusia y la curva dinámica de la ola transformaron para siempre el paisaje occidental."
+        },
+        {
+          "paintingId": "van-gogh-noche-estrellada",
+          "note": "La pincelada vibrante convierte el cielo nocturno en un torbellino emocional y cósmico."
+        },
+        {
+          "paintingId": "klimt-el-beso",
+          "note": "Pan de oro, mosaico geométrico y erotismo simbolista en la cumbre del Modernismo vienés."
+        },
+        {
+          "paintingId": "picasso-guernica",
+          "note": "En blanco, negro y gris, el mural de Picasso condensa el horror antibelicista del siglo XX."
+        }
+      ]
+    },
+    {
+      "id": "maestros-de-la-luz",
+      "title": "Maestros de la luz y el claroscuro",
+      "description": "Cómo la luz modela el espacio, la emoción y la atmósfera desde el Barroco hasta el Impresionismo.",
+      "durationLabel": "8 min",
+      "stops": [
+        {
+          "paintingId": "caravaggio-vocacion-mateo",
+          "note": "Un haz diagonal corta la penumbra e irrumpe en la escena como un foco teatral."
+        },
+        {
+          "paintingId": "la-tour-magdalena",
+          "note": "Una sola vela basta para construir el volumen y el silencio meditativo de la escena."
+        },
+        {
+          "paintingId": "rembrandt-ronda-noche",
+          "note": "El claroscuro dinamiza un retrato colectivo y dirige la mirada hacia el corazón del desfile."
+        },
+        {
+          "paintingId": "vermeer-lechera",
+          "note": "Luz fría lateral filtrada por la ventana que convierte un gesto humilde en un momento eterno."
+        },
+        {
+          "paintingId": "turner-rain-steam-speed",
+          "note": "El vapor, la lluvia y el sol disuelven la forma en pura energía atmosférica."
+        },
+        {
+          "paintingId": "monet-impresion-sol-naciente",
+          "note": "El reflejo naranja sobre la bruma del puerto dio nombre a todo el movimiento impresionista."
+        },
+        {
+          "paintingId": "sorolla-paseo-orilla",
+          "note": "El mediodía mediterráneo vibra sobre la espuma y las muselinas blancas con pincelada rápida."
+        },
+        {
+          "paintingId": "hopper-nighthawks",
+          "note": "En la América moderna, el neón fluorescente sustituye a la vela y subraya la soledad urbana."
+        }
+      ]
+    },
+    {
+      "id": "mujeres-artistas",
+      "title": "Mujeres artistas",
+      "description": "Un recorrido por pintoras fundamentales que renovaron el relato del arte desde el siglo XVII al XX.",
+      "durationLabel": "7 min",
+      "stops": [
+        {
+          "paintingId": "gentileschi-judith-holofernes",
+          "note": "Fuerza dramática, rigor anatómico y claroscuro caravaggista al servicio de una heroína decisiva."
+        },
+        {
+          "paintingId": "gentileschi-autorretrato-pintura",
+          "note": "Una declaración audaz: la propia artista encarna la alegoría de la Pintura en pleno movimiento."
+        },
+        {
+          "paintingId": "morisot-cuna",
+          "note": "Transparencia, intimidad doméstica y pincelada aérea en una de las fundadoras del Impresionismo."
+        },
+        {
+          "paintingId": "cassatt-bano-nino",
+          "note": "Influida por la estampa japonesa, Cassatt compone un ángulo picado de enorme ternura y modernidad."
+        },
+        {
+          "paintingId": "cassatt-barco-nino",
+          "note": "Planos de color audaces y perspectiva elevada sobre el azul intenso del mar."
+        },
+        {
+          "paintingId": "kahlo-dos-fridas",
+          "note": "Doble autorretrato que entrelaza identidad, memoria, dolor físico y raíces culturales."
+        },
+        {
+          "paintingId": "okeeffe-cuernos",
+          "note": "El desierto del suroeste estadounidense transformado en un emblema monumental y depurado."
+        }
+      ]
+    },
+    {
+      "id": "del-ukiyo-e-al-modernismo",
+      "title": "Del ukiyo-e al arte moderno",
+      "description": "Sigue el rastro de la estampa japonesa —encuadres cortados, planos de color y ritmo gráfico— hasta la vanguardia europea.",
+      "durationLabel": "8 min",
+      "stops": [
+        {
+          "paintingId": "hokusai-kajikazawa-kai",
+          "note": "Triángulos rítmicos y azul de Prusia: la síntesis formal que fascinó a Europa."
+        },
+        {
+          "paintingId": "hiroshige-jardin-ciruelos",
+          "note": "Un tronco enorme cruza en primer plano el espacio; este recurso reaparecerá décadas después en París."
+        },
+        {
+          "paintingId": "utamaro-tres-bellezas",
+          "note": "Contornos limpios y fondos neutros que abrieron camino a los retratos planos modernos."
+        },
+        {
+          "paintingId": "kuniyoshi-bruja-takiyasha-esqueleto",
+          "note": "Composición en tríptico de energía cinematográfica que desafía el marco clásico."
+        },
+        {
+          "paintingId": "degas-clase-ballet",
+          "note": "Degas adopta los recortes asimétricos y los puntos de vista elevados propios del ukiyo-e."
+        },
+        {
+          "paintingId": "van-gogh-dormitorio",
+          "note": "Planos de color puro y contornos firmes, herederos declarados de la estampa japonesa."
+        },
+        {
+          "paintingId": "matisse-armonia-rojo",
+          "note": "Perspectiva aplanada y patrón ornamental continuo: la emancipación total del color."
+        },
+        {
+          "paintingId": "mondrian-rojo-azul",
+          "note": "La depuración extrema del plano y la línea cierra el arco desde la estampa hasta la abstracción."
+        }
+      ]
+    }
+  ]
+}

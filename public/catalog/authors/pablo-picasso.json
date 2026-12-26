@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 776,
         "height": 349
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:PicassoGuernica.jpg"
     },
     {
       "id": "picasso-demoiselles",
@@ -27,7 +28,9 @@
       "dimensions": {
         "width": 234,
         "height": 244
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Les_Demoiselles_d%27Avignon.jpg/3840px-Les_Demoiselles_d%27Avignon.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Les_Demoiselles_d'Avignon.jpg"
     },
     {
       "id": "picasso-vieja",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 83,
         "height": 122
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/b/bc/Old_guitarist_chicago.jpg/3840px-Old_guitarist_chicago.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Old_guitarist_chicago.jpg"
     },
     {
       "id": "picasso-senoritas-avignon",
@@ -49,7 +54,8 @@
       "dimensions": {
         "width": 130,
         "height": 162
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:GirlBeforeAMirror.jpg"
     },
     {
       "id": "picasso-sueno",
@@ -60,7 +66,8 @@
       "dimensions": {
         "width": 97,
         "height": 130
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Le-reve-1932.jpg"
     },
     {
       "id": "picasso-merengue",
@@ -71,7 +78,8 @@
       "dimensions": {
         "width": 142,
         "height": 215
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Three_Dancers_Picasso.jpg"
     },
     {
       "id": "picasso-icaro",
@@ -82,7 +90,8 @@
       "dimensions": {
         "width": 130,
         "height": 117
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Fall_of_Icarus_by_Picasso.jpg"
     }
   ]
 }

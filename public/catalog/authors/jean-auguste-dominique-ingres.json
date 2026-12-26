@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 162,
         "height": 91
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Jean_Auguste_Dominique_Ingres%2C_La_Grande_Odalisque%2C_1814.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Auguste_Dominique_Ingres%2C_La_Grande_Odalisque%2C_1814.jpg"
     },
     {
       "id": "ingres-primavera",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 85,
         "height": 171
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Jean_Auguste_Dominique_Ingres_-_The_Spring_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Auguste_Dominique_Ingres_-_The_Spring_-_Google_Art_Project.jpg"
     },
     {
       "id": "ingres-edipo",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 189,
         "height": 241
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/%C5%92dipe_explique_l%27%C3%A9nigme_du_sphinx_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_218.jpg/3840px-%C5%92dipe_explique_l%27%C3%A9nigme_du_sphinx_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_218.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%92dipe_explique_l'%C3%A9nigme_du_sphinx_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_218.jpg"
     },
     {
       "id": "ingres-napoleon-trono",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 163,
         "height": 259
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Ingres%2C_Napoleon_on_his_Imperial_throne.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ingres%2C_Napoleon_on_his_Imperial_throne.jpg"
     },
     {
       "id": "ingres-banio-turco",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 108,
         "height": 108
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Le_Bain_Turc%2C_by_Jean_Auguste_Dominique_Ingres%2C_from_C2RMFFXD.jpg/3840px-Le_Bain_Turc%2C_by_Jean_Auguste_Dominique_Ingres%2C_from_C2RMFFXD.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Bain_Turc%2C_by_Jean_Auguste_Dominique_Ingres%2C_from_C2RMFFXD.jpg"
     },
     {
       "id": "ingres-jupiter-tetis",
@@ -71,7 +81,8 @@
       "dimensions": {
         "width": 260,
         "height": 327
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:J%C3%BApiter_y_Tetis%2C_por_Dominique_Ingres.jpg"
     },
     {
       "id": "ingres-apotheosis-homer",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 512,
         "height": 386
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hom%C3%A8re_d%C3%A9ifi%C3%A9%2C_dit_aussi_L%27apoth%C3%A9ose_d%27Hom%C3%A8re_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_INV_5417_%3B_C_196.jpg/3840px-Hom%C3%A8re_d%C3%A9ifi%C3%A9%2C_dit_aussi_L%27apoth%C3%A9ose_d%27Hom%C3%A8re_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_INV_5417_%3B_C_196.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hom%C3%A8re_d%C3%A9ifi%C3%A9%2C_dit_aussi_L'apoth%C3%A9ose_d'Hom%C3%A8re_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_INV_5417_%3B_C_196.jpg"
     }
   ]
 }

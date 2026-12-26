@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { loadPaintingTexture, getCachedTexture } from './textureUtils.js';
 import { getQualityProfile } from './qualityProfile.js';
 import { getUnitPlaneGeometry, getContactShadowMaterial } from './museumProps.js';
+import { mountInstancedModels } from './modelLoader.js';
 import {
   getCanvasWeaveNormalMap,
   getGalleryWashTexture,
@@ -28,6 +29,18 @@ function getSharedWashMaterial() {
     sharedWashMatCached.userData.shared = true;
   }
   return sharedWashMatCached;
+}
+
+export function applyQualityToPaintingSharedMaterials(
+  quality = getQualityProfile(),
+  renderer = null,
+) {
+  for (const mat of sharedInnerMatCache.values()) {
+    applyQualityToMaterial(mat, quality, renderer, { forceNeedsUpdate: true });
+  }
+  if (labelBackingMat) {
+    applyQualityToMaterial(labelBackingMat, quality, renderer, { forceNeedsUpdate: true });
+  }
 }
 
 function getSharedInnerFrameMaterial(style) {
@@ -139,6 +152,7 @@ export function placePaintingsProgressive(
 ) {
   const interactables = [];
   const pending = [];
+  const failed = [];
   const fading = new Set();
   let total = 0;
   let loadedCount = 0;
@@ -156,7 +170,51 @@ export function placePaintingsProgressive(
   let frameShadowIM = null;
   let labelShadowIM = null;
   let labelBackingIM = null;
+  let cornerGroup = null;
+  const cornerMatrices = [];
+  const cornerRotations = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
+  const cornerSigns = [
+    [1, 1],
+    [-1, 1],
+    [-1, -1],
+    [1, -1],
+  ];
+  const enableFrameCorners = getQualityProfile().enableSecondaryDecor;
   const useInstancedDecor = total > 0;
+
+  function computeCornerMatrix(slot, spec, cornerIdx, outMat) {
+    const { w, h, innerW, outerW, frameDepth } = spec;
+    const hx = w / 2 + innerW + outerW * 0.52;
+    const hy = h / 2 + innerW + outerW * 0.52;
+    const [sx, sy] = cornerSigns[cornerIdx];
+    const scale = outerW / 0.066;
+
+    _paintSlotObj.position.copy(slot.position);
+    _paintSlotObj.rotation.set(0, slot.rotationY, 0);
+    _paintSlotObj.scale.set(1, 1, 1);
+    _paintSlotObj.updateMatrix();
+
+    _paintLocalObj.position.set(sx * hx, sy * hy, frameDepth * 0.27);
+    _paintLocalObj.rotation.set(0, 0, cornerRotations[cornerIdx]);
+    _paintLocalObj.scale.setScalar(scale);
+    _paintLocalObj.updateMatrix();
+    outMat.multiplyMatrices(_paintSlotObj.matrix, _paintLocalObj.matrix);
+    return outMat;
+  }
+
+  function updateCornerInstances(baseIdx, slot, ornamentSpec) {
+    if (!cornerGroup || baseIdx < 0 || !ornamentSpec?.enabled) return;
+    cornerGroup.traverse((obj) => {
+      if (!obj.isInstancedMesh) return;
+      for (let k = 0; k < 4; k++) {
+        computeCornerMatrix(slot, ornamentSpec, k, _paintTmpMat);
+        obj.setMatrixAt(baseIdx + k, _paintTmpMat);
+      }
+      obj.instanceMatrix.needsUpdate = true;
+      obj.computeBoundingBox();
+      obj.computeBoundingSphere();
+    });
+  }
 
   if (useInstancedDecor) {
     const unitPlane = getUnitPlaneGeometry();
@@ -246,6 +304,16 @@ export function placePaintingsProgressive(
       container.add(group);
       freezeStaticObject(group);
       setDecorInstancesForSlot(myDecorIdx, slot, group.userData.decorSpec, false);
+      let cornerStartIdx = -1;
+      if (enableFrameCorners && group.userData.frameOrnamentSpec?.enabled) {
+        cornerStartIdx = cornerMatrices.length;
+        for (let k = 0; k < 4; k++) {
+          cornerMatrices.push(
+            computeCornerMatrix(slot, group.userData.frameOrnamentSpec, k, new THREE.Matrix4()),
+          );
+        }
+      }
+      group.userData.cornerStartIdx = cornerStartIdx;
       interactables.push(group);
       loadedCount += 1;
     } else {
@@ -260,9 +328,38 @@ export function placePaintingsProgressive(
       container.add(group);
       freezeStaticObject(group);
       setDecorInstancesForSlot(myDecorIdx, slot, group.userData.decorSpec, false);
+      let cornerStartIdx = -1;
+      if (enableFrameCorners && group.userData.frameOrnamentSpec?.enabled) {
+        cornerStartIdx = cornerMatrices.length;
+        for (let k = 0; k < 4; k++) {
+          cornerMatrices.push(
+            computeCornerMatrix(slot, group.userData.frameOrnamentSpec, k, new THREE.Matrix4()),
+          );
+        }
+      }
+      group.userData.cornerStartIdx = cornerStartIdx;
       interactables.push(group);
-      pending.push({ index: i, decorIndex: myDecorIdx, data, slot, group });
+      pending.push({
+        index: i,
+        decorIndex: myDecorIdx,
+        cornerStartIdx,
+        data,
+        slot,
+        group,
+      });
     }
+  }
+
+  if (enableFrameCorners && cornerMatrices.length > 0) {
+    cornerGroup = mountInstancedModels(container, 'frame_corner_ornament', cornerMatrices, {
+      castShadow: false,
+      receiveShadow: false,
+      onMount(instGroup) {
+        cornerGroup = instGroup;
+        instGroup.userData.qualityFeature = 'secondaryDecor';
+        instGroup.visible = getQualityProfile().enableSecondaryDecor;
+      },
+    });
   }
 
   if (useInstancedDecor) {
@@ -353,6 +450,10 @@ export function placePaintingsProgressive(
         container.add(newGroup);
         freezeStaticObject(newGroup);
         setDecorInstancesForSlot(entry.decorIndex, slot, newGroup.userData.decorSpec, true);
+        if (entry.cornerStartIdx >= 0) {
+          newGroup.userData.cornerStartIdx = entry.cornerStartIdx;
+          updateCornerInstances(entry.cornerStartIdx, slot, newGroup.userData.frameOrnamentSpec);
+        }
         entry.group = newGroup;
         const idx = interactables.indexOf(group);
         if (idx !== -1) interactables[idx] = newGroup;
@@ -390,11 +491,89 @@ export function placePaintingsProgressive(
       group.userData.imageBroken = true;
       group.userData.imageErrorCode = data.imageErrorCode;
       group.userData.loadState = 'error';
+      if (!failed.includes(entry)) failed.push(entry);
 
       loadedCount += 1;
       onProgress?.(loadedCount, total);
       onPaintingError?.(data);
     }
+  }
+
+  function resetEntryToLoading(entry) {
+    const { data, group } = entry;
+    delete data.imageBroken;
+    delete data.imageErrorCode;
+    delete group.userData.imageBroken;
+    delete group.userData.imageErrorCode;
+    group.userData.loadState = 'loading';
+    const canvasMesh = group.userData.canvasMesh;
+    if (canvasMesh?.material) {
+      const prevMap = canvasMesh.material.map;
+      const loadingTex = getLoadingPlaceholderTexture();
+      if (prevMap && !prevMap.userData?.shared && prevMap !== loadingTex) {
+        prevMap.dispose();
+      }
+      canvasMesh.material.map = loadingTex;
+      canvasMesh.material.emissiveMap = loadingTex;
+      canvasMesh.material.needsUpdate = true;
+    }
+  }
+
+  function retryFailed() {
+    if (disposed || failed.length === 0) return 0;
+    const toRetry = failed.splice(0, failed.length);
+    for (const entry of toRetry) {
+      loadedCount = Math.max(0, loadedCount - 1);
+      resetEntryToLoading(entry);
+      pending.push(entry);
+    }
+    paused = false;
+    launchWorkers();
+    return toRetry.length;
+  }
+
+  function retryPainting(paintingId) {
+    if (disposed || !paintingId) return false;
+    const fIdx = failed.findIndex((entry) => entry.data.id === paintingId);
+    if (fIdx === -1) return false;
+    const [entry] = failed.splice(fIdx, 1);
+    loadedCount = Math.max(0, loadedCount - 1);
+    resetEntryToLoading(entry);
+    pending.unshift(entry);
+    paused = false;
+    launchWorkers();
+    return true;
+  }
+
+  function refreshQualityTextures(requiredMaxSize = getQualityProfile().maxTextureSize) {
+    if (disposed) return 0;
+    let queued = 0;
+    for (const group of interactables) {
+      const data = group.userData?.painting;
+      const slot = group.userData?.slot;
+      if (!data || !slot || group.userData?.loadState !== 'loaded') continue;
+      const curTex = group.userData.canvasMesh?.material?.map;
+      const loadedMax = curTex?.userData?.maxTextureSize ?? Infinity;
+      const natLong = curTex?.userData?.naturalLongSide ?? 0;
+      if (!(natLong > loadedMax && loadedMax < requiredMaxSize)) continue;
+      if (pending.some((e) => e.data.id === data.id)) continue;
+      const idx = paintings.indexOf(data);
+      loadedCount = Math.max(0, loadedCount - 1);
+      pending.push({
+        index: idx >= 0 ? idx : 0,
+        decorIndex: idx >= 0 ? idx : 0,
+        cornerStartIdx: group.userData.cornerStartIdx ?? -1,
+        data,
+        slot,
+        group,
+      });
+      queued += 1;
+    }
+    if (queued > 0) {
+      paused = false;
+      launchWorkers();
+    }
+    return queued;
   }
 
   async function runWorker() {
@@ -438,6 +617,7 @@ export function placePaintingsProgressive(
     disposed = true;
     paused = true;
     pending.length = 0;
+    failed.length = 0;
     fading.clear();
   }
 
@@ -448,73 +628,12 @@ export function placePaintingsProgressive(
     start,
     pause,
     resume,
+    retryFailed,
+    retryPainting,
+    refreshQualityTextures,
     updateFadeIns,
     dispose,
   };
-}
-
-export async function placePaintings(
-  container,
-  slots,
-  paintings,
-  {
-    renderer,
-    onProgress,
-    concurrency = PAINTING_LOAD_CONCURRENCY,
-  } = {},
-) {
-  const interactables = [];
-  let loaded = 0;
-  const total = paintings.filter((_, i) => slots[i]).length;
-
-  const report = () => {
-    loaded += 1;
-    onProgress?.(loaded, total);
-  };
-
-  await runLimited(paintings, concurrency, async (data, i) => {
-    const slot = slots[i];
-    if (!slot) return;
-    try {
-      const texture = await loadPaintingTexture(data.url, renderer);
-      delete data.imageBroken;
-      delete data.imageErrorCode;
-      const group = buildPaintingMesh(texture, data);
-      group.position.copy(slot.position);
-      group.rotation.y = slot.rotationY;
-      group.userData.painting = data;
-      container.add(group);
-      interactables.push(group);
-    } catch (err) {
-      console.error(`No pude cargar el cuadro "${data.title}":`, err);
-      data.imageErrorCode = imageErrorCode(err);
-      const group = buildPaintingMesh(null, data);
-      group.position.copy(slot.position);
-      group.rotation.y = slot.rotationY;
-      group.userData.painting = data;
-      container.add(group);
-      interactables.push(group);
-    } finally {
-      report();
-    }
-  });
-
-  return interactables;
-}
-
-async function runLimited(items, concurrency, worker) {
-  const limit = Math.max(1, Math.min(items.length, Math.floor(concurrency) || 1));
-  let next = 0;
-
-  await Promise.all(
-    Array.from({ length: limit }, async () => {
-      while (next < items.length) {
-        const index = next;
-        next += 1;
-        await worker(items[index], index);
-      }
-    }),
-  );
 }
 
 function getFrameStyle(categoryId) {
@@ -768,6 +887,16 @@ function buildPaintingMesh(texture, data, { loading = false, externalDecor = fal
   group.userData.canvasMesh = canvas;
   group.userData.builtSize = { w, h };
   group.userData.decorSpec = { w, h, totalPad, labelScale };
+  group.userData.frameOrnamentSpec = {
+    w,
+    h,
+    innerW,
+    outerW,
+    frameDepth,
+    enabled:
+      style.profileType === 'classical-ogee' ||
+      style.profileType === 'belle-epoque-cove',
+  };
   group.userData.maxSpanM = Math.max(w, h);
   if (texture) {
     group.userData.loadState = 'loaded';

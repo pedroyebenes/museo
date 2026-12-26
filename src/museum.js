@@ -3,7 +3,15 @@ import { getQualityProfile } from './qualityProfile.js';
 import { buildRoomShell } from './wallBuilder.js';
 import { freezeStaticRoom } from './architecture.js';
 import { getAuthorRoomMaterials } from './materials.js';
-import { createMuseumBench, createRoomTrackLighting, addConsole, addSconce } from './museumProps.js';
+import {
+  createMuseumBench,
+  createRoomTrackLighting,
+  addConsole,
+  addSconce,
+  addDisplayCases,
+  getBenchModelKey,
+  getSconceModelKey,
+} from './museumProps.js';
 import {
   getPaintingLayoutExtents,
   computePaintingCenterY,
@@ -139,18 +147,27 @@ export function buildAuthorRoom(scene, config) {
   }
 
   const consoleX = Math.min(2.8, (width / 2 + 1.35) / 2);
-  addConsole(group, consoleX, depth / 2);
-  addSconce(group, consoleX, 2.08, depth / 2 - .003, Math.PI);
+  addConsole(group, consoleX, depth / 2, {
+    ornamentKey: categoryId === 'arte-japones' ? 'bonsai_japan' : 'urn_marble',
+  });
+  addSconce(group, consoleX, 2.08, depth / 2 - .003, Math.PI, 1, {
+    modelKey: getSconceModelKey(categoryId),
+  });
 
+  const hasVitrine = width >= 9.6 && depth >= 9.6;
   const hasBench = width >= 7.2 && depth >= 7.2;
+  if (hasVitrine) {
+    addDisplayCases(group, [{ x: 0, z: -1.65, yaw: 0 }]);
+  }
   if (hasBench) {
     const bench = createMuseumBench({
       length: 2.2,
       depth: 0.72,
       materials,
       x: 0,
-      z: 0,
+      z: hasVitrine ? 1.15 : 0,
       rotationY: 0,
+      modelKey: getBenchModelKey(categoryId),
     });
     group.add(bench.group);
   }

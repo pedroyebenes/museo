@@ -1,0 +1,63 @@
+{
+  "id": "toshusai-sharaku",
+  "name": "Tōshūsai Sharaku",
+  "category": "arte-japones",
+  "fullName": "東洲斎 写楽 (Tōshūsai Sharaku)",
+  "years": "activo 1794 – 1795",
+  "origin": "Edo (actual Tokio), Japón",
+  "bio": "Misterioso grabador japonés que durante apenas diez meses revolucionó el retrato de actores kabuki (yakusha-e). Sus fondos plateados de mica y expresiones incisivas, entre el realismo y la caricatura teatral, figuran entre las cumbres del ukiyo-e.",
+  "paintings": [
+    {
+      "id": "sharaku-otani-oniji-yakko-edobei",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/%E4%B8%89%E4%BB%A3%E7%9B%AE%E5%A4%A7%E8%B0%B7%E9%AC%BC%E6%AC%A1%E3%81%AE%E5%A5%B4%E6%B1%9F%E6%88%B8%E5%85%B5%E8%A1%9B-Kabuki_Actor_%C5%8Ctani_Oniji_III_as_Yakko_Edobei_in_the_Play_The_Colored_Reins_of_a_Loving_Wife_%28Koi_ny%C5%8Db%C5%8D_somewake_tazuna%29_MET_DP130228.jpg/1280px-thumbnail.jpg",
+      "title": "El actor Ōtani Oniji III como Yakko Edobei",
+      "year": 1794,
+      "description": "Icónico retrato de medio cuerpo con manos tensas y mirada feroz recortada sobre mica oscura. Sharaku condensa toda la energía dramática de un villano del teatro kabuki.",
+      "dimensions": {
+        "width": 25.1,
+        "height": 37.5
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/%E4%B8%89%E4%BB%A3%E7%9B%AE%E5%A4%A7%E8%B0%B7%E9%AC%BC%E6%AC%A1%E3%81%AE%E5%A5%B4%E6%B1%9F%E6%88%B8%E5%85%B5%E8%A1%9B-Kabuki_Actor_%C5%8Ctani_Oniji_III_as_Yakko_Edobei_in_the_Play_The_Colored_Reins_of_a_Loving_Wife_%28Koi_ny%C5%8Db%C5%8D_somewake_tazuna%29_MET_DP130228.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BB%A3%E7%9B%AE%E5%A4%A7%E8%B0%B7%E9%AC%BC%E6%AC%A1%E3%81%AE%E5%A5%B4%E6%B1%9F%E6%88%B8%E5%85%B5%E8%A1%9B-Kabuki_Actor_%C5%8Ctani_Oniji_III_as_Yakko_Edobei_in_the_Play_The_Colored_Reins_of_a_Loving_Wife_(Koi_ny%C5%8Db%C5%8D_somewake_tazuna)_MET_DP130228.jpg"
+    },
+    {
+      "id": "sharaku-ichikawa-ebizo-sadanoshin",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sharaku_-_Ichikawa_Ebiz%C5%8D_as_Takemura_Sadanoshin.png/1280px-Sharaku_-_Ichikawa_Ebiz%C5%8D_as_Takemura_Sadanoshin.png",
+      "title": "Ichikawa Ebizō como Takemura Sadanoshin",
+      "year": 1794,
+      "description": "La máscara contenida y la profunda intensidad en los ojos del veterano actor revelan la capacidad única de Sharaku para captar la verdad psicológica bajo el maquillaje escénico.",
+      "dimensions": {
+        "width": 26.4,
+        "height": 37.5
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sharaku_-_Ichikawa_Ebiz%C5%8D_as_Takemura_Sadanoshin.png/3840px-Sharaku_-_Ichikawa_Ebiz%C5%8D_as_Takemura_Sadanoshin.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sharaku_-_Ichikawa_Ebiz%C5%8D_as_Takemura_Sadanoshin.png"
+    },
+    {
+      "id": "sharaku-arashi-ryuzo-kinkichi",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Arashi_Ry%C5%ABz%C5%8D_I_as_Ishibe_Kinkichi.jpg/1280px-Arashi_Ry%C5%ABz%C5%8D_I_as_Ishibe_Kinkichi.jpg",
+      "title": "Arashi Ryūzō I como Ishibe Kinkichi",
+      "year": 1794,
+      "description": "Busto de trazo afilado y gesto astuto en el papel de un prestamista. La simplificación audaz del kimono y el perfil anguloso anticipan la síntesis moderna del cartel.",
+      "dimensions": {
+        "width": 25.4,
+        "height": 37.5
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Arashi_Ry%C5%ABz%C5%8D_I_as_Ishibe_Kinkichi.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arashi_Ry%C5%ABz%C5%8D_I_as_Ishibe_Kinkichi.jpg"
+    },
+    {
+      "id": "sharaku-ichikawa-monnosuke-soga",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Busteportret_van_de_acteur_Ichikawa_Monnosuke_II_in_de_rol_van_Soga_no_Goro.-Rijksmuseum_RP-P-1969-5.jpeg/1280px-Busteportret_van_de_acteur_Ichikawa_Monnosuke_II_in_de_rol_van_Soga_no_Goro.-Rijksmuseum_RP-P-1969-5.jpeg",
+      "title": "Ichikawa Monnosuke II como Date no Yosaku",
+      "year": 1794,
+      "description": "Retrato teatral equilibrado por la sobriedad del negro y el bermellón sobre fondo gris plateado, donde el gesto oblicuo transmite orgullo y tensión contenida.",
+      "dimensions": {
+        "width": 25.4,
+        "height": 37.6
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Busteportret_van_de_acteur_Ichikawa_Monnosuke_II_in_de_rol_van_Soga_no_Goro.-Rijksmuseum_RP-P-1969-5.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Busteportret_van_de_acteur_Ichikawa_Monnosuke_II_in_de_rol_van_Soga_no_Goro.-Rijksmuseum_RP-P-1969-5.jpeg"
+    }
+  ]
+}

@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Pierre_Bonnard_-_Cats_on_the_Railing_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard_-_Cats_on_the_Railing_-_Google_Art_Project.jpg"
     },
     {
       "id": "bonnard-comedor-campo",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 81,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Pierre_Bonnard%2C_1934-1935_-_Grande_salle_%C3%A0_manger_dans_le_jardin.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard%2C_1934-1935_-_Grande_salle_%C3%A0_manger_dans_le_jardin.jpg"
     },
     {
       "id": "bonnard-desnudo-banera",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 50.8,
         "height": 81
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard_-_Nu_dans_le_bain.jpg"
     },
     {
       "id": "bonnard-terraza-vernonnet",
@@ -49,7 +54,8 @@
       "dimensions": {
         "width": 192,
         "height": 147
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bonnard_-_Met_Collection_-_DP318872.jpg"
     },
     {
       "id": "bonnard-desayuno",
@@ -60,7 +66,9 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Pierre_Bonnard%2C_1930-31_-_The_Breakfast_Room.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard%2C_1930-31_-_The_Breakfast_Room.jpg"
     },
     {
       "id": "bonnard-autorretrato",
@@ -71,7 +79,8 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard_Self-Portrait3.jpg"
     },
     {
       "id": "bonnard-naturaleza-frutas",
@@ -82,7 +91,9 @@
       "dimensions": {
         "width": 63.9,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Pierre_Bonnard%2C_1939_-_Table_with_Bowl_of_Fruit.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard%2C_1939_-_Table_with_Bowl_of_Fruit.jpg"
     },
     {
       "id": "bonnard-jardin",
@@ -93,7 +104,9 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Pierre_Bonnard_-_The_Garden%2C_1936.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard_-_The_Garden%2C_1936.jpg"
     },
     {
       "id": "bonnard-bano",
@@ -104,7 +117,9 @@
       "dimensions": {
         "width": 79,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Pierre_Bonnard%2C_1932_-_The_Bathroom.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard%2C_1932_-_The_Bathroom.jpg"
     },
     {
       "id": "bonnard-ventana-abierta",
@@ -115,7 +130,9 @@
       "dimensions": {
         "width": 95.9,
         "height": 118.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Pierre_Bonnard%2C_1921_-_La_fen%C3%AAtre_ouverte.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Bonnard%2C_1921_-_La_fen%C3%AAtre_ouverte.jpg"
     }
   ]
 }

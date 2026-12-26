@@ -13,7 +13,8 @@ const cache = new Map(); // url -> THREE.Texture (front = least-recently-used)
 const pending = new Map();
 const refs = new Map(); // url -> number of cached rooms referencing this texture
 
-const RETRY_DELAY_MS = 600;
+const RETRY_DELAYS_MS = [1200, 3000];
+const MAX_RETRY_AFTER_MS = 10000;
 
 function touch(url) {
   if (!cache.has(url)) return;
@@ -30,6 +31,16 @@ function evictIfNeeded(maxTextures = getQualityProfile().maxPaintingTextures) {
     tex.dispose();
     cache.delete(url);
   }
+}
+
+export function needsResolutionUpgrade(
+  tex,
+  requiredMaxSize = getQualityProfile().maxTextureSize,
+) {
+  if (!tex?.userData) return false;
+  const loadedMax = tex.userData.maxTextureSize ?? Infinity;
+  const naturalLong = tex.userData.naturalLongSide ?? 0;
+  return naturalLong > loadedMax && loadedMax < requiredMaxSize;
 }
 
 export function applyQualityToPaintingTextures(
@@ -66,32 +77,61 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-// Load once, retry a single time after a short delay. Network blips and transient
-// 429s from Wikimedia are common; one retry recovers many of them without masking
-// a genuinely dead URL (which still rejects and triggers the painting placeholder).
-async function loadWithRetry(url) {
-  try {
-    return await loader.loadAsync(url);
-  } catch (err) {
-    await sleep(RETRY_DELAY_MS);
-    try {
-      return await loader.loadAsync(url);
-    } catch (retryErr) {
-      throw await enrichImageLoadError(retryErr, url);
-    }
+function parseRetryAfterMs(headerVal) {
+  if (!headerVal) return null;
+  const seconds = Number(headerVal);
+  if (Number.isFinite(seconds) && seconds > 0) {
+    return Math.min(MAX_RETRY_AFTER_MS, Math.round(seconds * 1000));
   }
+  const dateMs = Date.parse(headerVal);
+  if (Number.isFinite(dateMs)) {
+    const delta = dateMs - Date.now();
+    if (delta > 0) return Math.min(MAX_RETRY_AFTER_MS, delta);
+  }
+  return null;
 }
 
-async function enrichImageLoadError(err, url) {
-  const status = await probeHttpStatus(url);
-  if (!status) return err;
+// Load with exponential backoff (up to 3 total attempts). Respects Retry-After on
+// Wikimedia 429s when CORS exposes it, and probes HTTP status only on final failure.
+async function loadWithRetry(url) {
+  let lastErr = null;
+  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    try {
+      return await loader.loadAsync(url);
+    } catch (err) {
+      lastErr = err;
+      if (attempt >= RETRY_DELAYS_MS.length) break;
+      let delayMs = RETRY_DELAYS_MS[attempt];
+      const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+      if (online && attempt === 0) {
+        const probe = await probeHttpStatus(url);
+        if (probe?.code === 429 && probe.retryAfterMs) {
+          delayMs = probe.retryAfterMs;
+        } else if (probe && probe.code >= 400 && probe.code < 500 && probe.code !== 429 && probe.code !== 408) {
+          throw createEnrichedError(err, url, probe);
+        }
+      }
+      await sleep(delayMs);
+    }
+  }
+  throw await enrichImageLoadError(lastErr, url);
+}
 
+function createEnrichedError(err, url, status) {
   const message = `No pude cargar la imagen (${status.code} ${status.text})`;
   const enriched = new Error(message, { cause: err });
   enriched.imageUrl = url;
   enriched.imageHttpStatus = status.code;
   enriched.imageHttpStatusText = status.text;
   return enriched;
+}
+
+async function enrichImageLoadError(err, url) {
+  const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+  if (!online) return err;
+  const status = await probeHttpStatus(url);
+  if (!status) return err;
+  return createEnrichedError(err, url, status);
 }
 
 async function probeHttpStatus(url) {
@@ -106,6 +146,7 @@ async function probeHttpStatus(url) {
     return {
       code: response.status,
       text: response.statusText || 'HTTP error',
+      retryAfterMs: parseRetryAfterMs(response.headers?.get?.('retry-after')),
     };
   } catch {
     return null;
@@ -128,7 +169,7 @@ function resizeImage(image, maxSize) {
   return canvas;
 }
 
-function configureTexture(texture, renderer) {
+function configureTexture(texture, renderer, { maxTextureSize, naturalLongSide } = {}) {
   const quality = getQualityProfile();
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.generateMipmaps = true;
@@ -143,21 +184,26 @@ function configureTexture(texture, renderer) {
     texture.anisotropy = quality.anisotropy;
   }
   texture.userData.shared = true;
+  if (Number.isFinite(maxTextureSize)) texture.userData.maxTextureSize = maxTextureSize;
+  if (Number.isFinite(naturalLongSide)) texture.userData.naturalLongSide = naturalLongSide;
   return texture;
 }
 
 export async function loadPaintingTexture(url, renderer = null) {
-  if (cache.has(url)) {
+  const { maxTextureSize } = getQualityProfile();
+  const cachedTex = cache.get(url);
+  if (cachedTex && !needsResolutionUpgrade(cachedTex, maxTextureSize)) {
     touch(url);
-    return cache.get(url);
+    return cachedTex;
   }
 
-  if (pending.has(url)) return pending.get(url);
+  const pendingKey = `${url}|${maxTextureSize}`;
+  if (pending.has(pendingKey)) return pending.get(pendingKey);
 
   const promise = (async () => {
     const raw = await loadWithRetry(url);
-    const { maxTextureSize } = getQualityProfile();
     const source = raw.image;
+    const naturalLongSide = Math.max(source?.width || 0, source?.height || 0);
     const resized = resizeImage(source, maxTextureSize);
 
     let texture;
@@ -168,20 +214,27 @@ export async function loadPaintingTexture(url, renderer = null) {
       texture = new THREE.CanvasTexture(resized);
     }
 
-    configureTexture(texture, renderer);
+    configureTexture(texture, renderer, { maxTextureSize, naturalLongSide });
+    const prev = cache.get(url);
+    if (prev && prev !== texture && (refs.get(url) || 0) <= 0) {
+      prev.dispose();
+    }
     cache.set(url, texture);
-    pending.delete(url);
+    pending.delete(pendingKey);
     evictIfNeeded();
     return texture;
   })().catch((err) => {
-    pending.delete(url);
+    pending.delete(pendingKey);
     throw err;
   });
 
-  pending.set(url, promise);
+  pending.set(pendingKey, promise);
   return promise;
 }
 
-export function getCachedTexture(url) {
-  return cache.get(url) ?? null;
+export function getCachedTexture(url, requiredMaxSize = getQualityProfile().maxTextureSize) {
+  const tex = cache.get(url);
+  if (!tex) return null;
+  if (needsResolutionUpgrade(tex, requiredMaxSize)) return null;
+  return tex;
 }

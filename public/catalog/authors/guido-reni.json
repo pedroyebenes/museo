@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 130,
         "height": 177
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Reni%2C_Guido_-_Europa_and_the_Bull_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reni%2C_Guido_-_Europa_and_the_Bull_-_Google_Art_Project.jpg"
     },
     {
       "id": "reni-atalanta",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 297,
         "height": 206
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Guido_Reni_-_Atalanta_and_Hippomenes_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Atalanta_and_Hippomenes_-_Google_Art_Project.jpg"
     },
     {
       "id": "reni-polifemo",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 64,
         "height": 52
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Guido_Reni_-_Polyphemus_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Polyphemus_-_Google_Art_Project.jpg"
     },
     {
       "id": "reni-susana",
@@ -49,7 +55,8 @@
       "dimensions": {
         "width": 145,
         "height": 120
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Susannah_and_the_Elders_NG196.jpg"
     },
     {
       "id": "reni-baptism",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 187,
         "height": 264
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg/3840px-Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg"
     }
   ]
 }

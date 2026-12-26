@@ -786,48 +786,6 @@ body.is-touch .info-expand-btn:not(.hidden) {
   outline: none;
 }
 
-#room-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-}
-
-.transition-card {
-  min-width: min(320px, 88vw);
-  padding: 1.2rem 1.4rem;
-  background: rgba(12, 9, 7, 0.92);
-  border: 1px solid var(--museum-border);
-  border-radius: 10px;
-  text-align: center;
-}
-
-#transition-label {
-  margin: 0 0 0.85rem 0;
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--museum-cream);
-  font-size: 0.95rem;
-}
-
-.transition-track {
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.transition-bar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #a9844f, var(--museum-gold));
-  border-radius: 999px;
-  transition: width 0.18s ease;
-}
-
 #loading {
   background: var(--museum-bg);
   font-size: 1.1rem;
@@ -1453,18 +1411,6 @@ body:not(.is-touch) .hint-mobile {
   border: 0;
 }
 
-/* Indeterminate progress pulse for hub/category transitions (no textures to load). */
-.transition-bar.indeterminate {
-  width: 40% !important;
-  transition: none;
-  animation: transition-pulse 1.1s ease-in-out infinite;
-}
-
-@keyframes transition-pulse {
-  0% { margin-left: -40%; }
-  100% { margin-left: 100%; }
-}
-
 /* In-play help button (top-right) + overlay. */
 .help-btn {
   position: fixed;
@@ -1872,5 +1818,410 @@ body.is-touch .stream-indicator {
     max-width: min(440px, calc(100vw - 18rem));
     max-height: 58vh;
     overflow-y: auto;
+  }
+}
+
+/* ---- WebGL fallback overlay ---- */
+.webgl-error-card h2 {
+  margin: 0 0 0.65rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: var(--museum-gold);
+}
+
+/* ---- Map button & Minimap modal ---- */
+.map-btn {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(10.1rem, calc(env(safe-area-inset-right) + 9.1rem));
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--museum-border);
+  border-radius: 999px;
+  background: rgba(12, 9, 7, 0.72);
+  color: var(--museum-cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.map-btn:hover,
+.map-btn:focus-visible {
+  background: rgba(199, 160, 96, 0.22);
+  border-color: var(--museum-gold);
+  outline: none;
+}
+
+body.is-touch .map-btn {
+  right: max(4.2rem, calc(env(safe-area-inset-right) + 3.4rem));
+  padding: 0.45rem 0.7rem;
+}
+
+body.pointer-locked .map-btn {
+  pointer-events: none;
+  cursor: default;
+  background: rgba(12, 9, 7, 0.56);
+  border-color: rgba(199, 160, 96, 0.22);
+}
+
+.minimap-modal {
+  z-index: 20;
+  cursor: default;
+}
+
+.minimap-card {
+  width: min(620px, 94vw);
+  padding: 1.1rem 1.25rem;
+  background: rgba(12, 9, 7, 0.96);
+  border: 1px solid var(--museum-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+.minimap-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--museum-muted);
+}
+
+.minimap-canvas {
+  display: block;
+  width: 100%;
+  height: min(56vh, 420px);
+  margin-top: 0.85rem;
+  border: 1px solid rgba(199, 160, 96, 0.22);
+  border-radius: 8px;
+  background: #0d0a08;
+}
+
+.minimap-hover-label {
+  margin: 0.6rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.84rem;
+  color: var(--museum-cream);
+  text-align: center;
+}
+
+body.minimap-open #crosshair,
+body.minimap-open #touch-controls {
+  display: none !important;
+}
+
+/* ---- Catalog thumbnails, era filters, tours & related authors ---- */
+.catalog-era-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0 1.2rem 0.7rem;
+  border-bottom: 1px solid rgba(199, 160, 96, 0.14);
+}
+
+.catalog-era-chip {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgba(199, 160, 96, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--museum-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.catalog-era-chip:hover,
+.catalog-era-chip:focus-visible,
+.catalog-era-chip.active {
+  background: rgba(199, 160, 96, 0.22);
+  border-color: var(--museum-gold);
+  color: var(--museum-cream);
+  outline: none;
+}
+
+.catalog-row-visual {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.catalog-row-body,
+.catalog-painting-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.catalog-row-desc {
+  margin-top: 0.18rem;
+  font-size: 0.8rem;
+  color: var(--museum-muted);
+  line-height: 1.35;
+}
+
+.catalog-thumb {
+  width: 56px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(199, 160, 96, 0.25);
+  background: #1a1510;
+  flex-shrink: 0;
+}
+
+.catalog-thumb-sm {
+  width: 48px;
+  height: 38px;
+}
+
+.catalog-painting-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.catalog-related-authors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.catalog-related-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(199, 160, 96, 0.22);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--museum-cream);
+  font: inherit;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.catalog-related-chip img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.catalog-related-chip:hover,
+.catalog-related-chip:focus-visible {
+  border-color: var(--museum-gold);
+  background: rgba(199, 160, 96, 0.16);
+  outline: none;
+}
+
+/* ---- Info panel provenance, scale & painting tour buttons ---- */
+.info-provenance {
+  font-size: 0.8rem;
+  color: var(--museum-muted);
+  font-style: italic;
+}
+
+.info-scale-btn.active {
+  background: rgba(199, 160, 96, 0.25);
+  border-color: var(--museum-gold);
+  color: var(--museum-cream);
+}
+
+.info-retry-btn {
+  border-color: rgba(224, 154, 80, 0.65);
+  color: #f6cfa0;
+}
+
+.info-tour-btn {
+  padding-inline: 0.55rem;
+}
+
+/* ---- Inspect hi-res badge, provenance, scale ref & related strip ---- */
+.inspect-hires-status {
+  font-size: 0.74rem;
+  color: var(--museum-gold);
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(199, 160, 96, 0.35);
+  border-radius: 999px;
+  background: rgba(199, 160, 96, 0.1);
+  white-space: nowrap;
+}
+
+.inspect-footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.inspect-footer-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.inspect-provenance {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--museum-muted);
+}
+
+.inspect-source-link {
+  color: var(--museum-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inspect-scale-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(199, 160, 96, 0.25);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--museum-cream);
+  font-size: 0.74rem;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.inspect-scale-ref small {
+  color: var(--museum-muted);
+}
+
+.inspect-related {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(199, 160, 96, 0.14);
+}
+
+.inspect-related-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--museum-muted);
+  margin-bottom: 0.35rem;
+}
+
+.inspect-related-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.45rem;
+}
+
+.inspect-related-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid rgba(199, 160, 96, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--museum-cream);
+  font: inherit;
+  font-size: 0.76rem;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.inspect-related-item img {
+  width: 34px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.inspect-related-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspect-related-item:hover,
+.inspect-related-item:focus-visible {
+  border-color: var(--museum-gold);
+  background: rgba(199, 160, 96, 0.16);
+  outline: none;
+}
+
+/* ---- Guided thematic tour bar ---- */
+.tour-bar {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  width: min(620px, calc(100vw - 2rem));
+  padding: 0.7rem 0.95rem;
+  background: rgba(12, 9, 7, 0.92);
+  border: 1px solid var(--museum-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.is-touch.mobile-mode-tap .tour-bar {
+  bottom: max(4.8rem, calc(env(safe-area-inset-bottom) + 4.1rem));
+}
+
+body.catalog-open .tour-bar,
+body.inspect-open .tour-bar,
+body.minimap-open .tour-bar {
+  display: none !important;
+}
+
+.tour-bar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--museum-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+}
+
+.tour-progress {
+  color: var(--museum-muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+}
+
+.tour-bar-note {
+  margin: 0.3rem 0 0.55rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--museum-cream);
+}
+
+.tour-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ---- Reduced motion support ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .room-fade {
+    display: none !important;
   }
 }

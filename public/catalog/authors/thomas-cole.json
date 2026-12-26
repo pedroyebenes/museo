@@ -14,9 +14,11 @@
       "year": 1836,
       "description": "Primera escena de la serie alegórica encargada por Luman Reed. Un paisaje primitivo bajo tormenta anuncia el ciclo civilizatorio que Cole desarrollará en los cuatro lienzos siguientes.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 161,
+        "height": 100
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg"
     },
     {
       "id": "cole-arcadian-state",
@@ -25,9 +27,11 @@
       "year": 1836,
       "description": "Segunda parte de la serie: un valle cultivado y templado donde la vida pastoril florece en armonía con la naturaleza, antes de la ambición urbana.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 161,
+        "height": 100
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg"
     },
     {
       "id": "cole-consummation",
@@ -36,9 +40,11 @@
       "year": 1836,
       "description": "Tercera escena: una metrópolis clásica en su apogeo, repleta de arquitectura monumental y multitudes que celebran el poder imperial.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 193,
+        "height": 130
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg/3840px-Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg"
     },
     {
       "id": "cole-destruction",
@@ -47,9 +53,11 @@
       "year": 1836,
       "description": "Cuarta escena: invasores saquean la ciudad mientras el fuego devora templos y palacios. Cole dramatiza el colapso de un imperio en su momento de mayor orgullo.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 161,
+        "height": 100
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg"
     },
     {
       "id": "cole-desolation",
@@ -58,9 +66,11 @@
       "year": 1836,
       "description": "Epílogo de la serie: ruinas silenciosas bañadas por la luna mientras la naturaleza reclama lentamente el territorio conquistado por la civilización.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 161,
+        "height": 100
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg"
     },
     {
       "id": "cole-oxbow",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 193,
         "height": 131
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg/3840px-View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg"
     },
     {
       "id": "cole-expulsion-eden",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 122,
         "height": 91
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg"
     },
     {
       "id": "cole-kaaterskill",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 110,
         "height": 84
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/From_the_Top_of_Kaaterskill_Falls.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:From_the_Top_of_Kaaterskill_Falls.jpg"
     },
     {
       "id": "cole-sueno-arquitecto",
@@ -104,7 +120,9 @@
       "dimensions": {
         "width": 135,
         "height": 84
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg"
     },
     {
       "id": "cole-sueno-arcadia",
@@ -113,9 +131,11 @@
       "year": 1838,
       "description": "Paisaje clásico ideal con templos, figuras y vegetación exuberante. Cole evoca la armonía utópica entre naturaleza y cultura antigua.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 159,
+        "height": 98
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg"
     },
     {
       "id": "cole-molino-atardecer",
@@ -124,9 +144,11 @@
       "year": 1844,
       "description": "Molino y río bañados por la luz del ocaso en un valle apacible. La escena combina paisaje americano y melancolía romántica del paso del tiempo.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 91.6,
+        "height": 66.4
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg"
     },
     {
       "id": "cole-prometeo",
@@ -135,9 +157,11 @@
       "year": 1847,
       "description": "Titán encadenado a la roca sufre el castigo de Zeus en un paisaje grandioso. Cole aborda el mito clásico como reflexión sobre sufrimiento y rebelión.",
       "dimensions": {
-        "width": 100,
-        "height": 67
-      }
+        "width": 243,
+        "height": 162
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg"
     },
     {
       "id": "cole-curso-imperio",
@@ -148,7 +172,8 @@
       "dimensions": {
         "width": 193,
         "height": 130
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Consummation_of_the_Empire_-_WGA05143.jpg"
     },
     {
       "id": "cole-voyage-of-life",
@@ -159,7 +184,9 @@
       "dimensions": {
         "width": 193,
         "height": 134
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg/3840px-Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg"
     }
   ]
 }

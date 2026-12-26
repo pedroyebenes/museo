@@ -7,5 +7,6 @@ dist/
 .vite/
 .git_agent/
 .wrangler/
+scripts/data/
 
 __pycache__/

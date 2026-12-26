@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 37.8,
         "height": 55
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Amedeo_Modigliani_-_Portrait_of_Jeanne_Hebuterne%2C_Seated%2C_1918_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Portrait_of_Jeanne_Hebuterne%2C_Seated%2C_1918_-_Google_Art_Project.jpg"
     },
     {
       "id": "modigliani-mujer",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 92,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/1917_Modigliani_Reclining_nude_anagoria.JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1917_Modigliani_Reclining_nude_anagoria.JPG"
     },
     {
       "id": "modigliani-nino",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 60,
         "height": 92
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Modigliani%2C_Amedeo_-_Young_Girl_with_a_Striped_Blouse2.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani%2C_Amedeo_-_Young_Girl_with_a_Striped_Blouse2.jpg"
     },
     {
       "id": "modigliani-autorretrato",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 38,
         "height": 46
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Selbstbildnis_Modigliani.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Selbstbildnis_Modigliani.jpg"
     },
     {
       "id": "modigliani-chaika",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 47.3,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Amedeo_modigliani_-_retrato_de_leopoldo_zborowski_03.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_modigliani_-_retrato_de_leopoldo_zborowski_03.jpg"
     },
     {
       "id": "modigliani-madame",
@@ -71,7 +81,8 @@
       "dimensions": {
         "width": 73,
         "height": 92
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Blue_Eyes_(Portrait_of_Madame_Jeanne_H%C3%A9buterne)%2C_1917.jpg"
     },
     {
       "id": "modigliani-caryatid",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 32.9,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Modigliani_-_Standing_Caryatid%2C_1913.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Standing_Caryatid%2C_1913.jpg"
     },
     {
       "id": "modigliani-joven",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 60,
         "height": 92
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Modigliani_-_Young_woman_in_a_yellow_dress_%28Ren%C3%A9e_Modot%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Young_woman_in_a_yellow_dress_(Ren%C3%A9e_Modot).jpg"
     },
     {
       "id": "modigliani-paul",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg/3840px-Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg"
     },
     {
       "id": "modigliani-diego",
@@ -115,7 +132,8 @@
       "dimensions": {
         "width": 46,
         "height": 55
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani-Amedeo-Portrait-de-Diego-Rivera_Kunstsammlung_NRW_1024.jpg"
     }
   ]
 }

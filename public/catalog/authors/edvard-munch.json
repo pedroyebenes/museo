@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 73,
         "height": 91
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg"
     },
     {
       "id": "munch-madonna",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 70,
         "height": 90
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg"
     },
     {
       "id": "munch-vida",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 191,
         "height": 125
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Edvard_Munch_-_The_dance_of_life_%281899-1900%29.jpg/3840px-Edvard_Munch_-_The_dance_of_life_%281899-1900%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_dance_of_life_(1899-1900).jpg"
     },
     {
       "id": "munch-nino-enfermo",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 118,
         "height": 121
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Edvard_Munch_-_The_sick_child_%281907%29_-_Tate_Modern.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_sick_child_(1907)_-_Tate_Modern.jpg"
     },
     {
       "id": "munch-ansiedad",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 74,
         "height": 94
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Edvard_Munch_-_Anxiety_-_MM.M.00515_-_Munch_Museum.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Anxiety_-_MM.M.00515_-_Munch_Museum.jpg"
     },
     {
       "id": "munch-el-beso",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 81,
         "height": 99
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Edvard_Munch_-_The_Kiss_-_MM.M.00064_-_Munch_Museum.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Kiss_-_MM.M.00064_-_Munch_Museum.jpg"
     },
     {
       "id": "munch-cenizas",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 120,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/3840px-Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg"
     },
     {
       "id": "munch-noche-karl-johan",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 121,
         "height": 96
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg/3840px-Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Evening_on_Karl_Johan_Street_(1892).jpg"
     },
     {
       "id": "munch-celos",
@@ -104,7 +120,8 @@
       "dimensions": {
         "width": 100,
         "height": 67
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Jealousy_(1895).jpg"
     },
     {
       "id": "munch-melancolia",
@@ -115,7 +132,8 @@
       "dimensions": {
         "width": 91,
         "height": 74
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_(1894).jpg"
     },
     {
       "id": "munch-vampiro",
@@ -126,7 +144,9 @@
       "dimensions": {
         "width": 109,
         "height": 91
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Edvard_Munch_-_Vampire_-_MM.M.00679_-_Munch_Museum.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Vampire_-_MM.M.00679_-_Munch_Museum.jpg"
     }
   ]
 }

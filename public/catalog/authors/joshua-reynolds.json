@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 74,
         "height": 91
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_%282315517%29.jpg/3840px-Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_%282315517%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_(2315517).jpg"
     },
     {
       "id": "reynolds-mrs-robinson",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 64,
         "height": 74
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Sir_Joshua_Reynolds_-_Mrs._Robinson_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Mrs._Robinson_-_Google_Art_Project.jpg"
     },
     {
       "id": "reynolds-anne-damer",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 99,
         "height": 126
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg/3840px-Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg"
     },
     {
       "id": "reynolds-cardenal-beaufort",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 219,
         "height": 158
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Reynolds%2C_Sir_Joshua_-_Death_of_Cardinal_Beaufort_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reynolds%2C_Sir_Joshua_-_Death_of_Cardinal_Beaufort_-_Google_Art_Project.jpg"
     },
     {
       "id": "reynolds-charles-carroll",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 64,
         "height": 77
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg/3840px-Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg"
     },
     {
       "id": "reynolds-sordo",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 62,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sir_Joshua_Reynolds_-_Self-Portrait_as_a_Deaf_Man_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Self-Portrait_as_a_Deaf_Man_-_Google_Art_Project.jpg"
     },
     {
       "id": "reynolds-llamamiento-samuel",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 69,
         "height": 90
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Reynolds%2C_Sir_Joshua_-_The_Calling_of_Samuel_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reynolds%2C_Sir_Joshua_-_The_Calling_of_Samuel_-_Google_Art_Project.jpg"
     },
     {
       "id": "reynolds-lady-sondes",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 60,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Joshua_Reynolds_-_Lady_Sondes_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joshua_Reynolds_-_Lady_Sondes_-_Google_Art_Project.jpg"
     }
   ]
 }

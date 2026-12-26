@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 81.1,
         "height": 60.3
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:MagrittePipe.jpg"
     },
     {
       "id": "magritte-son-hombre",
@@ -27,7 +28,8 @@
       "dimensions": {
         "width": 90,
         "height": 116
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Magritte_TheSonOfMan.jpg"
     },
     {
       "id": "magritte-empire-luz",
@@ -38,7 +40,8 @@
       "dimensions": {
         "width": 78,
         "height": 98
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Empire_of_Light_Belgium.jpg"
     },
     {
       "id": "magritte-amantes",
@@ -49,7 +52,9 @@
       "dimensions": {
         "width": 73.4,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/5/59/Ren%C3%A9_Magritte_-_The_Lovers_%28Les_Amants%29_1928.jpg/3840px-Ren%C3%A9_Magritte_-_The_Lovers_%28Les_Amants%29_1928.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Ren%C3%A9_Magritte_-_The_Lovers_(Les_Amants)_1928.jpg"
     },
     {
       "id": "magritte-hombres-pluma",
@@ -60,7 +65,8 @@
       "dimensions": {
         "width": 100.3,
         "height": 80
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Golconde.jpg"
     },
     {
       "id": "magritte-condicion",
@@ -71,7 +77,8 @@
       "dimensions": {
         "width": 81,
         "height": 100
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Ren%C3%A9_Magritte_The_Human_Condition.jpg"
     },
     {
       "id": "magritte-falsa-espejo",
@@ -82,7 +89,9 @@
       "dimensions": {
         "width": 73,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/1/11/The_False_Mirror.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_False_Mirror.jpg"
     },
     {
       "id": "magritte-cielo-muralla",
@@ -93,7 +102,8 @@
       "dimensions": {
         "width": 145,
         "height": 200
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Rene_Magritte_-_The_Castle_of_the_Pyrenees.jpg"
     },
     {
       "id": "magritte-luna",
@@ -104,7 +114,8 @@
       "dimensions": {
         "width": 88,
         "height": 115
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Magritte_-_16th_September_(1956).jpg"
     }
   ]
 }

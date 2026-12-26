@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 37.9,
         "height": 25.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/3840px-The_Great_Wave_off_Kanagawa.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg"
     },
     {
       "id": "katsushika-hokusai-viento-del-sur-cielo-claro",
@@ -27,7 +29,48 @@
       "dimensions": {
         "width": 38.1,
         "height": 25.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Red_Fuji_southern_wind_clear_morning.jpg/3840px-Red_Fuji_southern_wind_clear_morning.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Fuji_southern_wind_clear_morning.jpg"
+    },
+    {
+      "id": "hokusai-tormenta-cumbre",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Lightnings_below_the_summit.jpg/1280px-Lightnings_below_the_summit.jpg",
+      "title": "Tormenta bajo la cumbre",
+      "year": 1831,
+      "description": "De la serie Treinta y seis vistas del monte Fuji. Un relámpago zigzaguea en la base sombría del volcán mientras su cima permanece despejada sobre las nubes.",
+      "dimensions": {
+        "width": 38.1,
+        "height": 25.7
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Lightnings_below_the_summit.jpg/3840px-Lightnings_below_the_summit.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lightnings_below_the_summit.jpg"
+    },
+    {
+      "id": "hokusai-kajikazawa-kai",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Kajikazawa_in_Kai_province.jpg/1280px-Kajikazawa_in_Kai_province.jpg",
+      "title": "Kajikazawa en la provincia de Kai",
+      "year": 1831,
+      "description": "Un pescador lanza sus redes desde un promontorio rocoso sobre las aguas bravas del río Fuji, cuyo perfil triangular repite la silueta del monte al fondo en azul de Prusia.",
+      "dimensions": {
+        "width": 38.1,
+        "height": 25.4
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Kajikazawa_in_Kai_province.jpg/3840px-Kajikazawa_in_Kai_province.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kajikazawa_in_Kai_province.jpg"
+    },
+    {
+      "id": "hokusai-paso-mishima-kai",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Mishima_pass_in_Kai_province.jpg/1280px-Mishima_pass_in_Kai_province.jpg",
+      "title": "El paso de Mishima en la provincia de Kai",
+      "year": 1831,
+      "description": "Tres viajeros rodean el tronco monumental de un ciprés cuyas ramas enmarcan la cumbre nevada del Fuji con un audaz equilibrio geométrico.",
+      "dimensions": {
+        "width": 38.1,
+        "height": 25.7
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Mishima_pass_in_Kai_province.jpg/3840px-Mishima_pass_in_Kai_province.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mishima_pass_in_Kai_province.jpg"
     }
   ]
 }

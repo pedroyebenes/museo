@@ -2,6 +2,9 @@
   "id": "william-blake",
   "name": "William Blake",
   "category": "neoclasicismo-romanticismo",
+  "fullName": "William Blake",
+  "years": "1757 – 1827",
+  "origin": "Londres, Reino Unido",
   "bio": "Artista, poeta y grabador británico de imaginación visionaria. Su obra une mito, religión y crítica moral en imágenes de gran intensidad simbólica.",
   "paintings": [
     {
@@ -13,7 +16,8 @@
       "dimensions": {
         "width": 16.8,
         "height": 23.3
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ancient_of_Days_by_William_Blake.jpg"
     },
     {
       "id": "blake-newton",
@@ -24,7 +28,9 @@
       "dimensions": {
         "width": 60,
         "height": 46
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Newton-WilliamBlake.jpg/3840px-Newton-WilliamBlake.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newton-WilliamBlake.jpg"
     },
     {
       "id": "blake-nebuchadnezzar",
@@ -35,7 +41,9 @@
       "dimensions": {
         "width": 62,
         "height": 45
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg/3840px-William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg"
     },
     {
       "id": "blake-fantasma-pulga",
@@ -46,7 +54,9 @@
       "dimensions": {
         "width": 16.2,
         "height": 21.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg"
     },
     {
       "id": "blake-dragon-rojo",
@@ -57,7 +67,9 @@
       "dimensions": {
         "width": 34.8,
         "height": 43.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg"
     },
     {
       "id": "blake-job-llagas",
@@ -68,7 +80,9 @@
       "dimensions": {
         "width": 43,
         "height": 33
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/William_Blake_-_Satan_Smiting_Job_with_Sore_Boils_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Satan_Smiting_Job_with_Sore_Boils_-_Google_Art_Project.jpg"
     },
     {
       "id": "blake-gran-dragon-rojo",
@@ -79,7 +93,9 @@
       "dimensions": {
         "width": 35.6,
         "height": 40.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Blakebeast1bg.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blakebeast1bg.jpg"
     }
   ]
 }

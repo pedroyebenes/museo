@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 81,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg"
     },
     {
       "id": "pissarro-tejados-rojos",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Camille_Pissarro_011.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_011.jpg"
     },
     {
       "id": "pissarro-teatro-frances",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 91.4,
         "height": 73.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg/3840px-Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg"
     },
     {
       "id": "pissarro-huerto-eragny",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 73,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/The_Artist%27s_Garden_at_Eragny.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Artist's_Garden_at_Eragny.jpg"
     },
     {
       "id": "pissarro-carretera-versailles",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Road_to_Versailles_at_Louveciennes_1869_Camille_Pissarro.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_to_Versailles_at_Louveciennes_1869_Camille_Pissarro.jpg"
     },
     {
       "id": "pissarro-cosecha-heno",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 81.3,
         "height": 65.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg"
     },
     {
       "id": "pissarro-avenida-opera",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 81,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Camille_Pissarro_003.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_003.jpg"
     },
     {
       "id": "pissarro-jardin-pontoise",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Public_Garden_at_Pontoise_MET_DT1868.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Public_Garden_at_Pontoise_MET_DT1868.jpg"
     },
     {
       "id": "pissarro-plaza-carrousel",
@@ -104,7 +120,9 @@
       "dimensions": {
         "width": 65.4,
         "height": 54.9
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Place_du_Carrousel%2C_Paris.jpg/3840px-Place_du_Carrousel%2C_Paris.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_du_Carrousel%2C_Paris.jpg"
     }
   ]
 }

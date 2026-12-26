@@ -21,8 +21,10 @@ const authorsDir = path.join(root, 'public', 'catalog', 'authors');
 
 const USER_AGENT = 'MuseoVirtual/1.0 (https://github.com/pedroyebenes/museo)';
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_INSPECT_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_ASPECT_LOG_DIFF = 0.22;
 const STANDARD_THUMB_MAX_W = 1920;
+const INSPECT_THUMB_MAX_W = 3840;
 const RETRY_DELAYS_MS = [0, 2000, 5000, 12000];
 const HEAD_CONCURRENCY = 2;
 const HEAD_GAP_MS = 250;
@@ -353,7 +355,16 @@ async function main() {
       }
       batchGroups.get(gKey).files.push(parsed.file);
     }
-    return { painting: p, parsed };
+    const inspectParsed = p.inspectUrl ? parseWikimediaUrl(p.inspectUrl) : null;
+    if (inspectParsed && WIKI_API_BASES[inspectParsed.wiki]) {
+      const iWidthKey = inspectParsed.isThumb && inspectParsed.thumbWidth ? inspectParsed.thumbWidth : 0;
+      const igKey = `${inspectParsed.wiki}|${iWidthKey}`;
+      if (!batchGroups.has(igKey)) {
+        batchGroups.set(igKey, { wiki: inspectParsed.wiki, width: iWidthKey, files: [] });
+      }
+      batchGroups.get(igKey).files.push(inspectParsed.file);
+    }
+    return { painting: p, parsed, inspectParsed };
   });
 
   const groupResults = new Map();
@@ -367,9 +378,10 @@ async function main() {
   const broken = [];
   const validEntries = [];
   const urlSeen = new Map();
+  const inspectUrlSeen = new Map();
 
   for (const entry of parsedList) {
-    const { painting: p, parsed } = entry;
+    const { painting: p, parsed, inspectParsed } = entry;
 
     if (urlSeen.has(p.url)) {
       broken.push({
@@ -497,6 +509,73 @@ async function main() {
         reason: aspectIssue,
       });
       continue;
+    }
+
+    if (p.inspectUrl) {
+      if (inspectUrlSeen.has(p.inspectUrl)) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.inspectUrl,
+          status: 'DUP_INSPECT',
+          reason: `inspectUrl duplicada con ${inspectUrlSeen.get(p.inspectUrl)}`,
+        });
+        continue;
+      }
+      inspectUrlSeen.set(p.inspectUrl, p.id);
+
+      if (!inspectParsed || !inspectParsed.md5Ok) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.inspectUrl,
+          status: 'INSPECT_MD5',
+          reason: 'inspectUrl inválida o con hash MD5 incorrecto',
+        });
+        continue;
+      }
+      const iwKey = inspectParsed.isThumb && inspectParsed.thumbWidth ? inspectParsed.thumbWidth : 0;
+      const igKey = `${inspectParsed.wiki}|${iwKey}`;
+      const iInfo = groupResults.get(igKey)?.get(inspectParsed.file);
+      const ipg = iInfo?.page;
+      const iii = ipg?.imageinfo?.[0];
+      if (!ipg || ipg.missing || !iii || iInfo.redirected) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.inspectUrl,
+          status: 'INSPECT_404',
+          reason: 'Archivo inspectUrl inexistente o redirigido en Wikimedia',
+        });
+        continue;
+      }
+      if (inspectParsed.isThumb) {
+        const expectedThumb = normalizeWikiThumbUrl(iii.thumburl);
+        if (!inspectParsed.thumbWidth || inspectParsed.thumbWidth > INSPECT_THUMB_MAX_W || expectedThumb !== p.inspectUrl) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: p.inspectUrl,
+            status: 'INSPECT_THUMB',
+            reason: `inspectUrl thumb inválido (${expectedThumb || 'null'})`,
+          });
+          continue;
+        }
+      } else if (iii.size > MAX_INSPECT_FILE_BYTES) {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.inspectUrl,
+          status: 'INSPECT_SIZE',
+          reason: `inspectUrl original excede 10 MB (${(iii.size / 1048576).toFixed(1)} MB)`,
+        });
+        continue;
+      }
     }
 
     validEntries.push({ p, parsed, ii });

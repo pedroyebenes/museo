@@ -21,7 +21,8 @@
       "medium": "Óleo sobre cartón montado sobre panel",
       "movement": "Simbolismo",
       "imageLicense": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_The_Cyclops,_c._1914.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_The_Cyclops,_c._1914.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Odilon_Redon_-_The_Cyclops%2C_c._1914.jpg"
     },
     {
       "id": "redon-barco-flores",
@@ -32,7 +33,8 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_barque_aux_deux_femmes_blanches_-_Odilon_Redon.jpg"
     },
     {
       "id": "redon-apolo",
@@ -43,7 +45,8 @@
       "dimensions": {
         "width": 77,
         "height": 91.5
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Der_Wagen_des_Apolls.jpg"
     },
     {
       "id": "redon-ojo-globo",
@@ -54,7 +57,9 @@
       "dimensions": {
         "width": 44,
         "height": 55
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/To_Edgar_Poe_%28The_Eye%2C_Like_a_Strange_Balloon%2C_Mounts_toward_Infinity%29_%28A_Edgar_Poe_%28L%27oeil%2C_comme_un_ballon_bizarre_se_dirige_vers_l%27infini%29%29_LACMA_AC1997.14.1.1.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:To_Edgar_Poe_(The_Eye%2C_Like_a_Strange_Balloon%2C_Mounts_toward_Infinity)_(A_Edgar_Poe_(L'oeil%2C_comme_un_ballon_bizarre_se_dirige_vers_l'infini))_LACMA_AC1997.14.1.1.jpg"
     },
     {
       "id": "redon-orfeo",
@@ -65,7 +70,9 @@
       "dimensions": {
         "width": 54,
         "height": 67
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Orpheus'_Kopf_auf_dem_Wasser_treibend.jpeg"
     },
     {
       "id": "redon-ojos-cerrados",
@@ -76,7 +83,9 @@
       "dimensions": {
         "width": 44,
         "height": 55
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg"
     },
     {
       "id": "redon-san-jorge",
@@ -87,7 +96,9 @@
       "dimensions": {
         "width": 60,
         "height": 48
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg/3840px-Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Saint_George_and_the_Dragon_(Saint_Georges_et_le_dragon)_-_BF2093_-_Barnes_Foundation.jpg"
     },
     {
       "id": "redon-nubes-flores",
@@ -98,7 +109,9 @@
       "dimensions": {
         "width": 54,
         "height": 44
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg/3840px-Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg"
     },
     {
       "id": "redon-beatriz",
@@ -109,7 +122,9 @@
       "dimensions": {
         "width": 45,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg"
     },
     {
       "id": "redon-flor-campo",
@@ -120,7 +135,9 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Odilon_redon_geraniums_et_fleurs_des_champs113847%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_redon_geraniums_et_fleurs_des_champs113847).jpg"
     }
   ]
 }

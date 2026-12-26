@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 50,
         "height": 61
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Alfred_Sisley_-_Snow_at_Louveciennes_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_-_Snow_at_Louveciennes_-_Google_Art_Project.jpg"
     },
     {
       "id": "sisley-paisaje-louveciennes",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg/3840px-Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg"
     },
     {
       "id": "sisley-puente-villeneuve",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 65,
         "height": 50
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/The_Bridge_at_Villeneuve-la-Garenne_MET_DT1040.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bridge_at_Villeneuve-la-Garenne_MET_DT1040.jpg"
     },
     {
       "id": "sisley-regata-st-mammes",
@@ -49,7 +55,8 @@
       "dimensions": {
         "width": 65,
         "height": 44.3
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_-_Chalands_%C3%A0_St-Mamm%C3%A8s_-_98_-_Foundation_E.G._B%C3%BChrle_Collection.jpg"
     },
     {
       "id": "sisley-inundacion-port-marly",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 60,
         "height": 50
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Alfred_Sisley_-_Boat_in_the_Flood_at_Port_Marly_-_Google_Art_Project.jpg/3840px-Alfred_Sisley_-_Boat_in_the_Flood_at_Port_Marly_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_-_Boat_in_the_Flood_at_Port_Marly_-_Google_Art_Project.jpg"
     },
     {
       "id": "sisley-carretera-versailles",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/The_Road_from_Versailles_to_Louveciennes_MET_DT1871.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Road_from_Versailles_to_Louveciennes_MET_DT1871.jpg"
     },
     {
       "id": "sisley-orilla-sena",
@@ -82,7 +93,8 @@
       "dimensions": {
         "width": 65,
         "height": 44.3
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sisley_-_banks-of-the-seine-at-bougival-1876.jpg"
     },
     {
       "id": "sisley-villa-sevres",
@@ -93,7 +105,8 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sisley_-_the-park-at-sevres-1877.jpg"
     },
     {
       "id": "sisley-iglesia-moret",
@@ -104,7 +117,8 @@
       "dimensions": {
         "width": 81,
         "height": 65
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sisley_-_The-Church-At-Moret%2C-Afternoon.jpg"
     },
     {
       "id": "sisley-puente-moret",
@@ -115,7 +129,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Bridge_at_Moret-sur-Loing_-_Alfred_Sisley_-_PAM_1978-1-29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_at_Moret-sur-Loing_-_Alfred_Sisley_-_PAM_1978-1-29.jpg"
     }
   ]
 }

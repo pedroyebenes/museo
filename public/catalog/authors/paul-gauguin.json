@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 94,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg/3840px-Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg"
     },
     {
       "id": "gauguin-vision-sermon",
@@ -27,7 +29,8 @@
       "dimensions": {
         "width": 92,
         "height": 73
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Vision_of_the_Sermon_(Jacob_Wrestling_with_the_Angel)_-_NG_1643_-_National_Galleries_of_Scotland.jpg"
     },
     {
       "id": "gauguin-cristo-amarillo",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 73,
         "height": 92
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Paul_Gauguin_-_The_Yellow_Christ_%28Le_Christ_jaune%29_1889.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_The_Yellow_Christ_(Le_Christ_jaune)_1889.jpg"
     },
     {
       "id": "gauguin-mujeres-tahiti",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 72,
         "height": 94
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Paul_Gauguin_-_Deux_Tahitiennes.jpg/3840px-Paul_Gauguin_-_Deux_Tahitiennes.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Deux_Tahitiennes.jpg"
     },
     {
       "id": "gauguin-nunca-mas",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 116,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Paul_Gauguin_091.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_091.jpg"
     },
     {
       "id": "gauguin-autorretrato-cristo-amarillo",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 46,
         "height": 38
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Gauguin_-_Self-Portrait_with_the_Yellow_Christ_%281890-91%29.jpg/3840px-Gauguin_-_Self-Portrait_with_the_Yellow_Christ_%281890-91%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Self-Portrait_with_the_Yellow_Christ_(1890-91).jpg"
     }
   ]
 }

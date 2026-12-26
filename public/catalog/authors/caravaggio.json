@@ -16,7 +16,9 @@
         "width": 322,
         "height": 340
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg/1920px-The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg/1920px-The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg/3840px-The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg"
     },
     {
       "id": "caravaggio-david-goliat",
@@ -27,7 +29,9 @@
         "width": 101,
         "height": 125
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg/1280px-David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg/1280px-David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg/3840px-David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg"
     },
     {
       "id": "caravaggio-baco",
@@ -38,7 +42,9 @@
         "width": 85,
         "height": 95
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bacchus-Caravaggio_%281598%29.jpg/1280px-Bacchus-Caravaggio_%281598%29.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bacchus-Caravaggio_%281598%29.jpg/1280px-Bacchus-Caravaggio_%281598%29.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bacchus-Caravaggio_%281598%29.jpg/3840px-Bacchus-Caravaggio_%281598%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bacchus-Caravaggio_(1598).jpg"
     },
     {
       "id": "caravaggio-judith-holofernes",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 195,
         "height": 145
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg/3840px-Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Giuditta_e_Oloferne_(ca._1599).jpg"
     },
     {
       "id": "caravaggio-narciso",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 92,
         "height": 114
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Narcissus-Caravaggio_%281594-96%29_edited.jpg/3840px-Narcissus-Caravaggio_%281594-96%29_edited.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Narcissus-Caravaggio_(1594-96)_edited.jpg"
     },
     {
       "id": "caravaggio-cena-emmaus",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 196,
         "height": 141
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg/3840px-1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg"
     },
     {
       "id": "caravaggio-martirio-mateo",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 323,
         "height": 343
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg/3840px-Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg"
     },
     {
       "id": "caravaggio-conversione-saulo",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 175,
         "height": 230
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg/3840px-The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Conversion_of_Saint_Paul-Caravaggio_(c._1600-1).jpg"
     }
   ]
 }

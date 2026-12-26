@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 132,
         "height": 216
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Madonna_dal_collo_lungo_-_Google_Art_Project.jpg"
     },
     {
       "id": "parmigianino-venus-cupido",
@@ -27,7 +28,9 @@
       "dimensions": {
         "width": 135,
         "height": 165
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Parmigianino_-_Venus_Disarming_Cupid_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Venus_Disarming_Cupid_-_Google_Art_Project.jpg"
     },
     {
       "id": "parmigianino-amor-arco",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 65,
         "height": 135
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg/3840px-Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg"
     },
     {
       "id": "parmigianino-virgen-nino",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 34,
         "height": 45
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Parmigianino_-_The_Madonna_and_Child_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_The_Madonna_and_Child_-_Google_Art_Project.jpg"
     },
     {
       "id": "parmigianino-retrato-cybo",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 104,
         "height": 126
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg/3840px-Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg"
     }
   ]
 }

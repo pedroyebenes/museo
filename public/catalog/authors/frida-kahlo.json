@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 173,
         "height": 173
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Two_Fridas.jpg"
     },
     {
       "id": "kahlo-columna",
@@ -27,7 +28,8 @@
       "dimensions": {
         "width": 30.7,
         "height": 40
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Broken_Column.jpg"
     },
     {
       "id": "kahlo-autorretrato",
@@ -38,7 +40,8 @@
       "dimensions": {
         "width": 47,
         "height": 62
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Frida_Kahlo_(self_portrait).jpg"
     },
     {
       "id": "kahlo-henry",
@@ -49,7 +52,8 @@
       "dimensions": {
         "width": 30.5,
         "height": 40.6
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Frida_Kahlo_Self-portrait_with_monkey_1938.jpg"
     },
     {
       "id": "kahlo-hospital",
@@ -60,7 +64,8 @@
       "dimensions": {
         "width": 30,
         "height": 23
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Frida_Kahlo_painting_Henry_Ford_Hospital_1932.jpeg"
     },
     {
       "id": "kahlo-venadito",
@@ -71,7 +76,8 @@
       "dimensions": {
         "width": 22,
         "height": 18
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Wounded_Deer_1946.jpg"
     },
     {
       "id": "kahlo-diego",
@@ -82,7 +88,8 @@
       "dimensions": {
         "width": 79,
         "height": 100
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Frieda_and_Diego_Rivera.jpg"
     },
     {
       "id": "kahlo-viva",
@@ -93,7 +100,8 @@
       "dimensions": {
         "width": 46,
         "height": 55
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Self_portrait_with_loose_hair_Kahlo_Frida.jpg"
     },
     {
       "id": "kahlo-love",
@@ -104,7 +112,8 @@
       "dimensions": {
         "width": 60,
         "height": 70
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Love_Embrace_of_the_Universe%2C_the_Earth_(Mexico)%2C_Myself%2C_Diego%2C_and_Se%C3%B1or_Xolotl.jpg"
     }
   ]
 }

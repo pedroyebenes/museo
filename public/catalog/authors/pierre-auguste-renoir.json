@@ -16,7 +16,9 @@
         "width": 175,
         "height": 131
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg/1280px-Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg/1280px-Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg"
     },
     {
       "id": "renoir-remando",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 172,
         "height": 129
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg/3840px-Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg"
     },
     {
       "id": "renoir-gran-banista",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 171,
         "height": 118
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/3840px-Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg"
     },
     {
       "id": "renoir-mujeres-jardin",
@@ -49,10 +55,11 @@
       "dimensions": {
         "width": 213,
         "height": 265
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_-_two-women-in-a-garden-1895.jpg!PinterestLarge.jpg"
     },
     {
-      "id": "renoir-bañistas",
+      "id": "renoir-banistas",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg/1280px-Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg",
       "title": "Las bañistas",
       "year": 1918,
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 160,
         "height": 110
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg/3840px-Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg"
     },
     {
       "id": "renoir-baile-campo",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 90,
         "height": 180
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg"
     },
     {
       "id": "renoir-baile-ciudad",
@@ -82,7 +93,8 @@
       "dimensions": {
         "width": 89,
         "height": 180
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_019.jpg"
     },
     {
       "id": "renoir-retrato-monet",
@@ -93,7 +105,8 @@
       "dimensions": {
         "width": 48,
         "height": 84
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_-_Claude_Monet_(sketch).jpg"
     },
     {
       "id": "renoir-ninas-piano",
@@ -104,7 +117,9 @@
       "dimensions": {
         "width": 90,
         "height": 116
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg/3840px-Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg"
     },
     {
       "id": "renoir-paisaje-cagnes",
@@ -115,7 +130,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Renoir_Landscape_near_Cagnes-sur-Mer.jpg/3840px-Renoir_Landscape_near_Cagnes-sur-Mer.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_Landscape_near_Cagnes-sur-Mer.jpg"
     }
   ]
 }

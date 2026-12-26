@@ -16,7 +16,9 @@
         "width": 97,
         "height": 169
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg/1280px-Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg/1280px-Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg"
     },
     {
       "id": "zurbaran-agno-dios",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 62,
         "height": 37.3
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Francisco_de_Zurbar%C3%A1n_006.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_006.jpg"
     },
     {
       "id": "zurbaran-francisco-exaltacion",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 137,
         "height": 162
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Francisco_de_Zurbar%C3%A1n_009.jpg/3840px-Francisco_de_Zurbar%C3%A1n_009.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_009.jpg"
     }
   ]
 }

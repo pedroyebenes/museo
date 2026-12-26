@@ -2,6 +2,9 @@
   "id": "rogier-van-der-weyden",
   "name": "Rogier van der Weyden",
   "category": "renacimiento-manierismo",
+  "fullName": "Rogier van der Weyden",
+  "years": "c. 1399 – 1464",
+  "origin": "Tournai, Bélgica",
   "bio": "Maestro flamenco del siglo XV, conocido por su intensidad emocional y su precisión técnica. Sus figuras convierten los temas religiosos en escenas de duelo cercano.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 262,
         "height": 220
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/El_Descendimiento%2C_by_Rogier_van_der_Weyden%2C_from_Prado_in_Google_Earth.jpg/3840px-El_Descendimiento%2C_by_Rogier_van_der_Weyden%2C_from_Prado_in_Google_Earth.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Descendimiento%2C_by_Rogier_van_der_Weyden%2C_from_Prado_in_Google_Earth.jpg"
     },
     {
       "id": "rogier-ultima-cena",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 223,
         "height": 200
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Rogier_van_der_Weyden_-_De_Zeven_Sacramenten_-_393-395_-_Royal_Museum_of_Fine_Arts_Antwerp.jpg/3840px-Rogier_van_der_Weyden_-_De_Zeven_Sacramenten_-_393-395_-_Royal_Museum_of_Fine_Arts_Antwerp.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_De_Zeven_Sacramenten_-_393-395_-_Royal_Museum_of_Fine_Arts_Antwerp.jpg"
     },
     {
       "id": "rogier-retrato-dama",
@@ -35,7 +42,9 @@
       "dimensions": {
         "width": 26,
         "height": 34
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Rogier_van_der_Weyden_-_Portrait_of_a_Lady_-_Google_Art_Project.jpg/3840px-Rogier_van_der_Weyden_-_Portrait_of_a_Lady_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Portrait_of_a_Lady_-_Google_Art_Project.jpg"
     },
     {
       "id": "rogier-crucifixion-triptico",
@@ -46,7 +55,9 @@
       "dimensions": {
         "width": 101,
         "height": 70
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Rogier_van_der_Weyden_-_Triptych-_The_Crucifixion_-_Google_Art_Project.jpg/3840px-Rogier_van_der_Weyden_-_Triptych-_The_Crucifixion_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Triptych-_The_Crucifixion_-_Google_Art_Project.jpg"
     },
     {
       "id": "rogier-pieta",
@@ -57,7 +68,9 @@
       "dimensions": {
         "width": 47,
         "height": 33
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Rogier_van_der_Weyden_-_Piet%C3%A0_-_Google_Art_Project.jpg/3840px-Rogier_van_der_Weyden_-_Piet%C3%A0_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Piet%C3%A0_-_Google_Art_Project.jpg"
     },
     {
       "id": "rogier-altar-middelburg",
@@ -68,7 +81,9 @@
       "dimensions": {
         "width": 176,
         "height": 94
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Rogier_van_der_Weyden_-_The_Middelburg_Altar_-_Google_Art_Project.jpg/3840px-Rogier_van_der_Weyden_-_The_Middelburg_Altar_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_The_Middelburg_Altar_-_Google_Art_Project.jpg"
     },
     {
       "id": "rogier-virgen-nino",
@@ -79,7 +94,9 @@
       "dimensions": {
         "width": 23,
         "height": 32
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Rogier_van_der_Weyden_-_Virgin_and_Child_-_Google_Art_Project.jpg/3840px-Rogier_van_der_Weyden_-_Virgin_and_Child_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Virgin_and_Child_-_Google_Art_Project.jpg"
     }
   ]
 }

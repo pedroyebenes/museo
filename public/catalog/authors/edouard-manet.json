@@ -2,6 +2,9 @@
   "id": "edouard-manet",
   "name": "Édouard Manet",
   "category": "impresionismo-postimpresionismo",
+  "fullName": "Édouard Manet",
+  "years": "1832 – 1883",
+  "origin": "París, Francia",
   "bio": "Pintor francés decisivo para la modernidad pictórica. Renovó la escena contemporánea con composiciones directas, negros intensos y una pincelada visible.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 130.2,
         "height": 97.2
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Boating_by_Edouard_Manet_at_Metropolitan_Museum_of_Art.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boating_by_Edouard_Manet_at_Metropolitan_Museum_of_Art.jpg"
     },
     {
       "id": "manet-olympia",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 190,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg"
     },
     {
       "id": "manet-almuerzo-hierba",
@@ -35,7 +42,9 @@
       "dimensions": {
         "width": 264,
         "height": 208
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg"
     },
     {
       "id": "manet-folies-bergere",
@@ -46,7 +55,9 @@
       "dimensions": {
         "width": 130,
         "height": 96
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Edouard_Manet%2C_A_Bar_at_the_Folies-Berg%C3%A8re.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet%2C_A_Bar_at_the_Folies-Berg%C3%A8re.jpg"
     },
     {
       "id": "manet-ejecucion-maximiliano",
@@ -57,7 +68,9 @@
       "dimensions": {
         "width": 305,
         "height": 250
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/The_Execution_of_the_Emperor_Maximilian_%28L%27ex%C3%A9cution_de_Maximilien%29_MET_DP137538.jpg/3840px-The_Execution_of_the_Emperor_Maximilian_%28L%27ex%C3%A9cution_de_Maximilien%29_MET_DP137538.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Execution_of_the_Emperor_Maximilian_(L'ex%C3%A9cution_de_Maximilien)_MET_DP137538.jpg"
     },
     {
       "id": "manet-musicos-calle",
@@ -68,7 +81,9 @@
       "dimensions": {
         "width": 49.2,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Edouard_Manet_-_Street_Singer_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Street_Singer_-_Google_Art_Project.jpg"
     },
     {
       "id": "manet-balcon",
@@ -79,7 +94,9 @@
       "dimensions": {
         "width": 124,
         "height": 170
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg"
     },
     {
       "id": "manet-pifano",
@@ -90,7 +107,9 @@
       "dimensions": {
         "width": 97,
         "height": 160
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_%282%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_(2).jpg"
     },
     {
       "id": "manet-corrida",
@@ -101,7 +120,9 @@
       "dimensions": {
         "width": 90,
         "height": 39.9
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Bullfight_1864_Edouard_Manet.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bullfight_1864_Edouard_Manet.jpg"
     },
     {
       "id": "manet-retrato-emile-zola",
@@ -112,7 +133,9 @@
       "dimensions": {
         "width": 118,
         "height": 146
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg"
     },
     {
       "id": "manet-mujer-loro",
@@ -123,7 +146,9 @@
       "dimensions": {
         "width": 97,
         "height": 160
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Young_Lady_in_1866_MET_DP273977.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_Lady_in_1866_MET_DP273977.jpg"
     },
     {
       "id": "manet-ferrocarril",
@@ -134,7 +159,9 @@
       "dimensions": {
         "width": 114,
         "height": 93
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg"
     }
   ]
 }

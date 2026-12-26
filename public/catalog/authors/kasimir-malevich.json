@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 79,
         "height": 79
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png"
     },
     {
       "id": "malevich-suprematismo",
@@ -27,7 +28,9 @@
       "dimensions": {
         "width": 57,
         "height": 72
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Suprematist_Composition_-_Kazimir_Malevich.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suprematist_Composition_-_Kazimir_Malevich.jpg"
     },
     {
       "id": "malevich-campesinos",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 64.2,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Rye_Harvest_%28Malevich%2C_1910%E2%80%9311%29.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rye_Harvest_(Malevich%2C_1910%E2%80%9311).png"
     },
     {
       "id": "malevich-aviador",
@@ -49,7 +54,8 @@
       "dimensions": {
         "width": 65,
         "height": 125
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aviator_(Malevich%2C_1914)_(Painting).jpg"
     },
     {
       "id": "malevich-circulo-blanco",
@@ -60,7 +66,9 @@
       "dimensions": {
         "width": 79,
         "height": 79
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/White_on_White_%28Malevich%2C_1918%29.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_on_White_(Malevich%2C_1918).png"
     },
     {
       "id": "malevich-cruz",
@@ -71,7 +79,9 @@
       "dimensions": {
         "width": 71,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg"
     },
     {
       "id": "malevich-complejo",
@@ -82,7 +92,8 @@
       "dimensions": {
         "width": 79,
         "height": 99
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%B0%D0%BB%D0%B5%D0%B2%D0%B8%D1%87_%E2%80%94_%D0%92%D0%B0%D0%B6%D0%BA%D0%B5_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.jpg"
     }
   ]
 }

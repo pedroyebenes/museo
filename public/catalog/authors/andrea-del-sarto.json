@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 178,
         "height": 208
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg"
     },
     {
       "id": "andrea-del-sarto-tobias",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 147.3,
         "height": 178
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Andrea_del_Sarto_-_The_Archangel_Raphael_with_Tobias%2C_St._Leonard_and_the_Donor%2C_Leonardo_di_Lorenzo_Morelli_-_Google_Art_Project.jpg/3840px-Andrea_del_Sarto_-_The_Archangel_Raphael_with_Tobias%2C_St._Leonard_and_the_Donor%2C_Leonardo_di_Lorenzo_Morelli_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_The_Archangel_Raphael_with_Tobias%2C_St._Leonard_and_the_Donor%2C_Leonardo_di_Lorenzo_Morelli_-_Google_Art_Project.jpg"
     },
     {
       "id": "andrea-del-sarto-retrato-hombre",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 57,
         "height": 72
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Portrait_of_a_Young_Man_-_WGA0381.jpg"
     },
     {
       "id": "andrea-del-sarto-sacra-familia",
@@ -49,7 +54,8 @@
       "dimensions": {
         "width": 95,
         "height": 120
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Holy_Family_-_WGA0385.jpg"
     },
     {
       "id": "andrea-del-sarto-anunciacion",
@@ -60,7 +66,9 @@
       "dimensions": {
         "width": 158,
         "height": 180
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Andrea_del_sarto%2C_annunciazione_di_san_gallo%2C_1513-14_ca._02.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_sarto%2C_annunciazione_di_san_gallo%2C_1513-14_ca._02.jpg"
     },
     {
       "id": "andrea-del-sarto-caridad",
@@ -71,7 +79,9 @@
       "dimensions": {
         "width": 92,
         "height": 117
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Andrea_del_Sarto%2C_Charity%2C_before_1530%2C_NGA_43724.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto%2C_Charity%2C_before_1530%2C_NGA_43724.jpg"
     }
   ]
 }

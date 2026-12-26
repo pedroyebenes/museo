@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 116,
         "height": 89
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg/3840px-Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg"
     },
     {
       "id": "signac-puerto-saint-tropez",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 161,
         "height": 131
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg/3840px-Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg"
     },
     {
       "id": "signac-retrato-feneon",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 92.5,
         "height": 73.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg/3840px-Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg"
     },
     {
       "id": "signac-mujeres-pozo",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 131,
         "height": 195
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg/3840px-Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg"
     },
     {
       "id": "signac-venecia-nube-rosa",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 92,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Paul_Signac_-_Venice%2C_The_Pink_Cloud%2C_1909.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_Venice%2C_The_Pink_Cloud%2C_1909.jpg"
     },
     {
       "id": "signac-rotterdam",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 114,
         "height": 87
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg/3840px-Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg"
     }
   ]
 }

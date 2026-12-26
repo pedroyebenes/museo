@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 118,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg/3840px-Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg"
     },
     {
       "id": "canaletto-riva-schiavoni",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 165,
         "height": 123
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg/3840px-Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg"
     },
     {
       "id": "canaletto-thames",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 118,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg/3840px-Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg"
     },
     {
       "id": "canaletto-patio-canteros",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 163,
         "height": 124
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Canaletto_-_The_Stonemason%27s_Yard.jpg/3840px-Canaletto_-_The_Stonemason%27s_Yard.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Stonemason's_Yard.jpg"
     },
     {
       "id": "canaletto-san-marco",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 192,
         "height": 107.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg/3840px-Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg"
     }
   ]
 }

@@ -2,6 +2,9 @@
   "id": "fra-angelico",
   "name": "Fra Angelico",
   "category": "renacimiento-manierismo",
+  "fullName": "Guido di Pietro (Fra Angelico)",
+  "years": "c. 1395 – 1455",
+  "origin": "Vicchio, Toscana, Italia",
   "bio": "Pintor dominico del primer Renacimiento italiano. Unió claridad espacial, color delicado y espiritualidad serena en frescos y retablos religiosos.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 194,
         "height": 194
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Anunciaci%C3%B3n%2C_by_Fra_Angelico%2C_from_Prado_in_Google_Earth.jpg/3840px-La_Anunciaci%C3%B3n%2C_by_Fra_Angelico%2C_from_Prado_in_Google_Earth.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Anunciaci%C3%B3n%2C_by_Fra_Angelico%2C_from_Prado_in_Google_Earth.jpg"
     },
     {
       "id": "angelico-coronation",
@@ -24,7 +29,8 @@
       "dimensions": {
         "width": 165,
         "height": 213
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_Coronation_of_the_Virgin_(Cell_9)_-_WGA00543.jpg"
     },
     {
       "id": "angelico-transito",
@@ -35,7 +41,9 @@
       "dimensions": {
         "width": 129.8,
         "height": 213
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Fra_Angelico_-_The_Dormition_and_Assumption_of_the_Virgin_-_P15w34_-_Isabella_Stewart_Gardner_Museum.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_The_Dormition_and_Assumption_of_the_Virgin_-_P15w34_-_Isabella_Stewart_Gardner_Museum.jpg"
     },
     {
       "id": "angelico-cosme-damian",
@@ -46,7 +54,9 @@
       "dimensions": {
         "width": 46,
         "height": 38
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Martyrdom_of_Sts._Cosmas_and_Damian_-_Fra_Angelico_-_Louvre.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martyrdom_of_Sts._Cosmas_and_Damian_-_Fra_Angelico_-_Louvre.jpg"
     }
   ]
 }

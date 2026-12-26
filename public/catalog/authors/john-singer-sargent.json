@@ -2,6 +2,9 @@
   "id": "john-singer-sargent",
   "name": "John Singer Sargent",
   "category": "impresionismo-postimpresionismo",
+  "fullName": "John Singer Sargent",
+  "years": "1856 – 1925",
+  "origin": "Florencia, Italia (familia estadounidense)",
   "bio": "Retratista estadounidense formado en Europa, célebre por su pincelada ágil y su dominio de la presencia social. Sus retratos combinan virtuosismo técnico y observación psicológica.",
   "paintings": [
     {
@@ -13,7 +16,8 @@
       "dimensions": {
         "width": 109.9,
         "height": 234.9
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madame_X_(Madame_Pierre_Gautreau)%2C_John_Singer_Sargent%2C_1884_(unfree_frame_crop).jpg"
     },
     {
       "id": "sargent-carnacion",
@@ -24,7 +28,9 @@
       "dimensions": {
         "width": 154,
         "height": 174
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg"
     },
     {
       "id": "sargent-hijas-boitt",
@@ -35,7 +41,9 @@
       "dimensions": {
         "width": 222.5,
         "height": 222.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/The_Daughters_of_Edward_Darley_Boit%2C_John_Singer_Sargent%2C_1882_%28unfree_frame_crop%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Daughters_of_Edward_Darley_Boit%2C_John_Singer_Sargent%2C_1882_(unfree_frame_crop).jpg"
     },
     {
       "id": "sargent-jaleo",
@@ -46,7 +54,9 @@
       "dimensions": {
         "width": 348,
         "height": 232
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/EL_JALEO-SINGER.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:EL_JALEO-SINGER.jpg"
     },
     {
       "id": "sargent-gassed",
@@ -57,7 +67,9 @@
       "dimensions": {
         "width": 611,
         "height": 231
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/John_Singer_Sargent_-_Gassed_%281919%29.jpg/3840px-John_Singer_Sargent_-_Gassed_%281919%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Gassed_(1919).jpg"
     },
     {
       "id": "sargent-dama-verde",
@@ -68,7 +80,9 @@
       "dimensions": {
         "width": 101,
         "height": 127
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_%281892%29.jpeg/3840px-John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_%281892%29.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_(1892).jpeg"
     },
     {
       "id": "sargent-ramon-subercaseaux",
@@ -79,7 +93,9 @@
       "dimensions": {
         "width": 130,
         "height": 170
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/John_Singer_Sargent%2C_Portrait_de_Madame_Ram%C3%B3n_Subercaseaux.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent%2C_Portrait_de_Madame_Ram%C3%B3n_Subercaseaux.jpg"
     },
     {
       "id": "sargent-interior-venecia",
@@ -90,7 +106,8 @@
       "dimensions": {
         "width": 60,
         "height": 49
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_An_Interior_in_Venice_-_Inl%C3%A5n_JSS_409-01_-_Royal_Academy_of_Arts.jpg"
     },
     {
       "id": "sargent-stevenson",
@@ -101,7 +118,9 @@
       "dimensions": {
         "width": 127,
         "height": 99
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Sargent_-_Robert_Louis_Stevenson_and_His_Wife%2C_1885%2C_lot.12.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sargent_-_Robert_Louis_Stevenson_and_His_Wife%2C_1885%2C_lot.12.jpg"
     },
     {
       "id": "sargent-calle-venecia",
@@ -112,7 +131,9 @@
       "dimensions": {
         "width": 53.9,
         "height": 45.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/John_Singer_Sargent_-_Street_in_Venice_%28NGAi%29.jpg/3840px-John_Singer_Sargent_-_Street_in_Venice_%28NGAi%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Street_in_Venice_(NGAi).jpg"
     }
   ]
 }

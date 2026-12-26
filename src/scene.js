@@ -81,6 +81,16 @@ export function createScene() {
   };
 }
 
+export function resetSceneEnvironment() {
+  if (activeEnvTexture) {
+    activeEnvTexture.dispose();
+    activeEnvTexture = null;
+  }
+  if (activeScene) {
+    activeScene.environment = null;
+  }
+}
+
 export function ensureMuseumEnvironment(renderer = activeRenderer) {
   if (activeEnvTexture) return activeEnvTexture;
   if (!renderer) return null;

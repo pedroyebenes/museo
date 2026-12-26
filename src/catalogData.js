@@ -1,16 +1,27 @@
-const CATALOG_BASE_URL = `${import.meta.env.BASE_URL}catalog`;
+const CATALOG_BASE_URL = `${import.meta.env?.BASE_URL ?? '/'}catalog`;
 const DEFAULT_INDEX_URL = `${CATALOG_BASE_URL}/index.json`;
+
+function getBundleUrlFromMeta() {
+  if (typeof document === 'undefined') return null;
+  const content = document
+    .querySelector('meta[name="catalog-bundle"]')
+    ?.getAttribute('content');
+  return content && content.trim() ? content.trim() : null;
+}
 
 export async function loadCatalogData(indexUrl = DEFAULT_INDEX_URL) {
   let index = null;
   let bundledAuthors = null;
+  let bundledTours = null;
 
   if (indexUrl === DEFAULT_INDEX_URL) {
+    const bundleUrl = getBundleUrlFromMeta() || `${CATALOG_BASE_URL}/bundle.json`;
     try {
-      const bundle = await fetchJson(`${CATALOG_BASE_URL}/bundle.json`);
+      const bundle = await fetchJson(bundleUrl);
       if (bundle?.index?.categories && bundle?.authors) {
         index = bundle.index;
         bundledAuthors = bundle.authors;
+        if (Array.isArray(bundle.tours)) bundledTours = bundle.tours;
       }
     } catch {
       // Fallback to individual index.json + authors/*.json requests below.
@@ -44,8 +55,8 @@ export async function loadCatalogData(indexUrl = DEFAULT_INDEX_URL) {
   const paintingsByAuthor = {};
   const paintingsById = {};
 
-  rawAuthors.forEach((rawAuthor, index) => {
-    const expectedId = orderedAuthorIds[index];
+  rawAuthors.forEach((rawAuthor, idx) => {
+    const expectedId = orderedAuthorIds[idx];
     if (rawAuthor.id !== expectedId) {
       throw new Error(
         `El autor ${expectedId} declara id "${rawAuthor.id}" en su JSON.`,
@@ -73,6 +84,20 @@ export async function loadCatalogData(indexUrl = DEFAULT_INDEX_URL) {
     }
   });
 
+  let tours = bundledTours;
+  if (!tours && indexUrl === DEFAULT_INDEX_URL) {
+    try {
+      const rawTours = await fetchJson(`${CATALOG_BASE_URL}/tours.json`);
+      tours = Array.isArray(rawTours?.tours) ? rawTours.tours : Array.isArray(rawTours) ? rawTours : [];
+    } catch {
+      tours = [];
+    }
+  }
+  const normalizedTours = Array.isArray(tours)
+    ? tours.filter((t) => t && t.id && t.title && Array.isArray(t.stops))
+    : [];
+  const toursById = Object.fromEntries(normalizedTours.map((t) => [t.id, t]));
+
   return {
     categories,
     categoriesById,
@@ -81,6 +106,8 @@ export async function loadCatalogData(indexUrl = DEFAULT_INDEX_URL) {
     authorsByCategory,
     paintingsByAuthor,
     paintingsById,
+    tours: normalizedTours,
+    toursById,
   };
 }
 

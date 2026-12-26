@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 391,
         "height": 260
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Danse_II%2C_par_Henri_Matisse.jpg"
     },
     {
       "id": "matisse-musica",
@@ -27,7 +28,8 @@
       "dimensions": {
         "width": 389,
         "height": 260
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Musique%2C_par_Henri_Matisse_(1910).jpg"
     },
     {
       "id": "matisse-armonia-rojo",
@@ -38,7 +40,9 @@
       "dimensions": {
         "width": 221,
         "height": 180.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Henri_Matisse_-_The_Dessert%2C_Harmony_in_Red_%28The_Red_Room%29_1908.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Matisse_-_The_Dessert%2C_Harmony_in_Red_(The_Red_Room)_1908.jpg"
     },
     {
       "id": "matisse-ventana",
@@ -49,7 +53,9 @@
       "dimensions": {
         "width": 46,
         "height": 55.3
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Fen%C3%AAtre_ouverte%2C_Collioure%2C_par_Henri_Matisse.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fen%C3%AAtre_ouverte%2C_Collioure%2C_par_Henri_Matisse.jpg"
     },
     {
       "id": "matisse-lujo",
@@ -60,7 +66,8 @@
       "dimensions": {
         "width": 118.5,
         "height": 98.5
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxe%2C_calme_et_volupt%C3%A9%2C_par_Henri_Matisse.jpg"
     },
     {
       "id": "matisse-bailarina",
@@ -71,7 +78,8 @@
       "dimensions": {
         "width": 260,
         "height": 391
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_panel.jpg"
     },
     {
       "id": "matisse-goldfish",
@@ -82,7 +90,8 @@
       "dimensions": {
         "width": 98,
         "height": 140
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Poissons_rouges%2C_par_Henri_Matisse.jpg"
     },
     {
       "id": "matisse-bajo-sol",
@@ -93,7 +102,9 @@
       "dimensions": {
         "width": 240.7,
         "height": 176.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/La_Joie_de_vivre%2C_par_Henri_Matisse.jpg/3840px-La_Joie_de_vivre%2C_par_Henri_Matisse.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Joie_de_vivre%2C_par_Henri_Matisse.jpg"
     },
     {
       "id": "matisse-balanza",
@@ -104,7 +115,8 @@
       "dimensions": {
         "width": 286,
         "height": 287
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Matissesnail.jpg"
     },
     {
       "id": "matisse-bauhaus",
@@ -115,7 +127,8 @@
       "dimensions": {
         "width": 97.7,
         "height": 146
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_de_la_femme_de_l'artiste%2C_par_Henri_Matisse.jpg"
     },
     {
       "id": "matisse-piano",
@@ -126,7 +139,9 @@
       "dimensions": {
         "width": 212.7,
         "height": 245.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/La_Le%C3%A7on_de_piano%2C_par_Henri_Matisse.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Le%C3%A7on_de_piano%2C_par_Henri_Matisse.jpg"
     },
     {
       "id": "matisse-bajo-viento",
@@ -137,7 +152,9 @@
       "dimensions": {
         "width": 106,
         "height": 78
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Nu_bleu_%28souvenir_de_Biskra%29%2C_par_Henri_Matisse.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nu_bleu_(souvenir_de_Biskra)%2C_par_Henri_Matisse.jpg"
     }
   ]
 }

@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 120,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg"
     },
     {
       "id": "miguel-angel-creacion-adan",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 570,
         "height": 280
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"
     },
     {
       "id": "miguel-angel-creacion-eva",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 260,
         "height": 170
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Creation_of_Eve_01.jpg"
     },
     {
       "id": "miguel-angel-diluvio",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 520,
         "height": 346.9
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/El_Diluvio.jpg/3840px-El_Diluvio.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Diluvio.jpg"
     },
     {
       "id": "miguel-angel-expulsion-paraiso",
@@ -60,7 +67,8 @@
       "dimensions": {
         "width": 570,
         "height": 280
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Fall_and_Expulsion_from_Garden_of_Eden_00.jpg"
     },
     {
       "id": "miguel-angel-juicio-final",
@@ -71,7 +79,8 @@
       "dimensions": {
         "width": 1220,
         "height": 1370
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Giudizio_Universale_02.jpg"
     },
     {
       "id": "miguel-angel-la-sibila-delfica",
@@ -82,7 +91,8 @@
       "dimensions": {
         "width": 276.9,
         "height": 380
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_027.jpg"
     },
     {
       "id": "miguel-angel-tormento-san-antonio",
@@ -93,7 +103,9 @@
       "dimensions": {
         "width": 35,
         "height": 47
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg"
     },
     {
       "id": "miguel-angel-anunciacion",
@@ -104,7 +116,9 @@
       "dimensions": {
         "width": 88,
         "height": 115
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg/3840px-Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg"
     }
   ]
 }

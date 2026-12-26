@@ -5,8 +5,11 @@ import {
 } from './museum.js';
 import { buildHub } from './hub.js';
 import { buildCategoryGallery } from './galleryHall.js';
-import { placePaintingsProgressive } from './paintings.js';
-import { updateDoorControllers } from './doorAssets.js';
+import {
+  placePaintingsProgressive,
+  applyQualityToPaintingSharedMaterials,
+} from './paintings.js';
+import { updateDoorControllers, applyQualityToDoorAssets } from './doorAssets.js';
 import { markShadowsDirty } from './scene.js';
 import { getQualityProfile } from './qualityProfile.js';
 import { applyQualityToMaterial, invalidateSharedMaterials } from './materials.js';
@@ -41,7 +44,15 @@ export function createRoomManager({
   let currentAuthorId = null;
   let interactables = [];
   let transitioning = false;
+  let pendingNav = null;
   let triggerCooldown = 0;
+
+  function drainPendingNav() {
+    if (transitioning || !pendingNav) return;
+    const next = pendingNav;
+    pendingNav = null;
+    return next();
+  }
 
   const hubCache = { room: null, interactables: [] };
   const categoryCache = new Map();
@@ -49,7 +60,10 @@ export function createRoomManager({
   const prefetchedAuthors = new Set();
 
   async function loadHub(spawnKey = 'initial') {
-    if (transitioning) return;
+    if (transitioning) {
+      pendingNav = () => loadHub(spawnKey);
+      return;
+    }
     transitioning = true;
     try {
       if (!hubCache.room) {
@@ -85,11 +99,15 @@ export function createRoomManager({
       announce({ kind: 'hub', author: null });
     } finally {
       transitioning = false;
+      drainPendingNav();
     }
   }
 
   async function loadCategory(categoryId, spawnKey = 'initial') {
-    if (transitioning) return;
+    if (transitioning) {
+      pendingNav = () => loadCategory(categoryId, spawnKey);
+      return;
+    }
     const category = catalog.categoriesById[categoryId];
     if (!category) return;
     const authors = catalog.authorsByCategory[categoryId] || [];
@@ -123,6 +141,7 @@ export function createRoomManager({
       });
     } finally {
       transitioning = false;
+      drainPendingNav();
     }
   }
 
@@ -133,7 +152,10 @@ export function createRoomManager({
   }
 
   async function loadAuthor(authorId, options = {}) {
-    if (transitioning) return;
+    if (transitioning) {
+      pendingNav = () => loadAuthor(authorId, options);
+      return;
+    }
     const author = catalog.authorsById[authorId];
     if (!author) return;
 
@@ -226,6 +248,8 @@ export function createRoomManager({
       placeAtSpawn(spawnKey, cached.room);
       enforceAuthorCacheLimit();
 
+      cached.streamer.retryFailed();
+      cached.streamer.refreshQualityTextures?.(getQualityProfile().maxTextureSize);
       const loadedNow = cached.streamer.getLoadedCount();
       const totalNow = cached.streamer.total;
       onStreamProgress?.({ loaded: loadedNow, total: totalNow, authorId: author.id });
@@ -239,6 +263,7 @@ export function createRoomManager({
       });
     } finally {
       transitioning = false;
+      drainPendingNav();
     }
   }
 
@@ -348,6 +373,10 @@ export function createRoomManager({
       applyQualityToRoomGroup(entry.room?.group, quality, forceMaterialUpdate);
     }
 
+    applyQualityToPaintingSharedMaterials(quality, renderer);
+    applyQualityToDoorAssets(quality, renderer);
+    currentCachedAuthor?.streamer?.refreshQualityTextures?.(quality.maxTextureSize);
+
     enforceAuthorCacheLimit(quality.maxAuthorRooms);
     if (quality.shadows) markShadowsDirty();
   }
@@ -402,6 +431,7 @@ export function createRoomManager({
       await loadHub('initial');
     }
     controls.setPose(savedPose);
+    drainPendingNav();
   }
 
   function disposeRoom(cached) {
@@ -481,9 +511,7 @@ export function createRoomManager({
   function update(dt) {
     currentCachedAuthor?.streamer?.updateFadeIns(dt);
     if (currentRoom?.doorControllers?.length) {
-      if (updateDoorControllers(currentRoom.doorControllers, camera, dt)) {
-        markShadowsDirty();
-      }
+      updateDoorControllers(currentRoom.doorControllers, camera, dt);
     }
     if (triggerCooldown > 0) {
       triggerCooldown -= dt;
@@ -530,6 +558,14 @@ export function createRoomManager({
     return { kind: currentKind, authorId: currentAuthorId, categoryId: currentCategoryId };
   }
 
+  function getCurrentRoom() {
+    return currentRoom;
+  }
+
+  function retryPainting(paintingId) {
+    return currentCachedAuthor?.streamer?.retryPainting?.(paintingId) ?? false;
+  }
+
   function getFloorMesh() {
     return currentRoom?.floorMesh ?? null;
   }
@@ -567,6 +603,8 @@ export function createRoomManager({
     getExitDestination,
     isTransitioning,
     getRoomState,
+    getCurrentRoom,
+    retryPainting,
     applyLiveQuality,
     rebuildForQuality,
   };

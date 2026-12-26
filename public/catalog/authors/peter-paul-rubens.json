@@ -16,7 +16,9 @@
         "width": 421,
         "height": 246.5
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg/1920px-Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg/1920px-Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg/3840px-Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg"
     },
     {
       "id": "peter-paul-rubens-las-tres-gracias",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 182,
         "height": 220.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg/3840px-The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg"
     },
     {
       "id": "rubens-juicio-de-paris",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 193.7,
         "height": 144.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Rubens_-_Judgement_of_Paris.jpg/3840px-Rubens_-_Judgement_of_Paris.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubens_-_Judgement_of_Paris.jpg"
     },
     {
       "id": "rubens-jardin-del-amor",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 286,
         "height": 199
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/El_Jard%C3%ADn_del_Amor_%28Rubens%29_%28alta_resoluci%C3%B3n%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Jard%C3%ADn_del_Amor_(Rubens)_(alta_resoluci%C3%B3n).jpg"
     },
     {
       "id": "rubens-caida-de-faeton",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 131.2,
         "height": 98.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg/3840px-Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Fall_of_Phaeton_(National_Gallery_of_Art).jpg"
     },
     {
       "id": "rubens-abundancia",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 45.8,
         "height": 63.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Peter_Paul_Rubens_-_Abundance_%28Abundantia%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Abundance_(Abundantia)_-_Google_Art_Project.jpg"
     },
     {
       "id": "rubens-daniel-leones",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 330.5,
         "height": 224.2
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg/3840px-Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg"
     },
     {
       "id": "rubens-jabali-calydon",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 89.7,
         "height": 59.2
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg/3840px-Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg"
     },
     {
       "id": "rubens-venus-adonis",
@@ -104,7 +120,9 @@
       "dimensions": {
         "width": 183,
         "height": 276
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg"
     },
     {
       "id": "rubens-bacanal",
@@ -115,7 +133,9 @@
       "dimensions": {
         "width": 107,
         "height": 91
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg/3840px-Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg"
     },
     {
       "id": "rubens-marte-venus",
@@ -126,7 +146,9 @@
       "dimensions": {
         "width": 163.5,
         "height": 127.3
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg/3840px-Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_(Flemish)_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg"
     }
   ]
 }

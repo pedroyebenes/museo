@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 46,
         "height": 56
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg/3840px-Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg"
     },
     {
       "id": "morisot-dia-verano",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 75,
         "height": 45
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg/3840px-Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Jour_d'%C3%A9t%C3%A9%2C_1879.jpg"
     },
     {
       "id": "morisot-comedor",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 50,
         "height": 61
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Berthe_Morisot%2C_In_the_Dining_Room%2C_1886%2C_NGA_46660.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot%2C_In_the_Dining_Room%2C_1886%2C_NGA_46660.jpg"
     },
     {
       "id": "morisot-lectura",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 74,
         "height": 47.2
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Berthe_Morisot_-_La_Lecture_%281873%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_La_Lecture_(1873).jpg"
     },
     {
       "id": "morisot-jardin-bougival",
@@ -60,7 +68,8 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morisot_-_the-garden-at-bougival-1884.jpg"
     }
   ]
 }

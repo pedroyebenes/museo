@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 260,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Der_Tag_%281899-1900%29_-_Ferdinand_Hodler_%28Kunstmuseum_Bern%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Der_Tag_(1899-1900)_-_Ferdinand_Hodler_(Kunstmuseum_Bern).jpg"
     },
     {
       "id": "hodler-noche",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 299,
         "height": 116
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Ferdinand_Hodler_-_Die_Nacht_%281889-90%29.jpg/3840px-Ferdinand_Hodler_-_Die_Nacht_%281889-90%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferdinand_Hodler_-_Die_Nacht_(1889-90).jpg"
     },
     {
       "id": "hodler-verdad",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 240,
         "height": 172.2
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Composition_study_for_Truth_by_Ferdinand_Hodler.jpg/3840px-Composition_study_for_Truth_by_Ferdinand_Hodler.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Composition_study_for_Truth_by_Ferdinand_Hodler.jpg"
     },
     {
       "id": "hodler-jungfrau",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 80,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hodler_-_Jungfrauenmassiv_und_Schwarzm%C3%B6nch_-_1911.jpeg/3840px-Hodler_-_Jungfrauenmassiv_und_Schwarzm%C3%B6nch_-_1911.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hodler_-_Jungfrauenmassiv_und_Schwarzm%C3%B6nch_-_1911.jpeg"
     },
     {
       "id": "hodler-madera",
@@ -60,18 +68,22 @@
       "dimensions": {
         "width": 90,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Fernidand_Hodler_-_The_Woodcutter_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fernidand_Hodler_-_The_Woodcutter_-_Google_Art_Project.jpg"
     },
     {
       "id": "hodler-autorretrato",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Self_Portrait_%281892%29_Ferdinand_Hodler_%28Kunsthaus_Z%C3%BCrich%29.jpg/1280px-Self_Portrait_%281892%29_Ferdinand_Hodler_%28Kunsthaus_Z%C3%BCrich%29.jpg",
       "title": "Autorretrato",
-      "year": 1916,
+      "year": 1892,
       "description": "El pintor se mira con frontalidad severa y fondo oscuro. Testimonio tardío de un artista que definió la identidad visual suiza moderna.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 23,
+        "height": 33
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Self_Portrait_%281892%29_Ferdinand_Hodler_%28Kunsthaus_Z%C3%BCrich%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Self_Portrait_(1892)_Ferdinand_Hodler_(Kunsthaus_Z%C3%BCrich).jpg"
     },
     {
       "id": "hodler-montanas",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 80,
         "height": 100
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Hodler_-_Thunersee_mit_Niesen_-_1910.jpeg/3840px-Hodler_-_Thunersee_mit_Niesen_-_1910.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hodler_-_Thunersee_mit_Niesen_-_1910.jpeg"
     }
   ]
 }

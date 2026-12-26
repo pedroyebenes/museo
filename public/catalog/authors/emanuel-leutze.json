@@ -2,6 +2,9 @@
   "id": "emanuel-leutze",
   "name": "Emanuel Leutze",
   "category": "neoclasicismo-romanticismo",
+  "fullName": "Emanuel Gottlieb Leutze",
+  "years": "1816 – 1868",
+  "origin": "Schwäbisch Gmünd, Alemania",
   "bio": "Pintor germano-estadounidense de historia, conocido por imágenes patrióticas de gran formato. Su obra convirtió episodios políticos en escenas heroicas de alcance popular.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 647.7,
         "height": 378.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg/3840px-Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg"
     },
     {
       "id": "leutze-westward",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 670,
         "height": 449.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg"
     },
     {
       "id": "leutze-columbus",
@@ -35,7 +42,8 @@
       "dimensions": {
         "width": 130,
         "height": 97
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Columbus_before_the_Queen_-_Emanuel_Leutze_-_framed.jpg"
     },
     {
       "id": "leutze-columbus-landing",
@@ -46,7 +54,9 @@
       "dimensions": {
         "width": 130,
         "height": 97
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Leutze_Columbus.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leutze_Columbus.jpg"
     },
     {
       "id": "leutze-hudson",
@@ -57,7 +67,9 @@
       "dimensions": {
         "width": 130,
         "height": 97
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/He_Comes%2C_by_Emanuel_Leutze.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:He_Comes%2C_by_Emanuel_Leutze.jpg"
     }
   ]
 }

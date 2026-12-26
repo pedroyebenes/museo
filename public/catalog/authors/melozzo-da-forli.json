@@ -2,6 +2,9 @@
   "id": "melozzo-da-forli",
   "name": "Melozzo da Forlì",
   "category": "renacimiento-manierismo",
+  "fullName": "Melozzo di Giuliano degli Ambrosi",
+  "years": "1438 – 1494",
+  "origin": "Forlì, Italia",
   "bio": "Pintor italiano especializado en perspectiva y escorzos monumentales. Trabajó en Roma y ayudó a definir una imagen solemne del poder papal.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 315,
         "height": 370
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Melozzo_da_Forli%2C_Pope_Sixtus_IV_Appointing_Bartolomeo_Platina_to_the_Prefectory_of_the_Vatican_Library%2C_1477%3B_Vatican_Museums_%282%29_%2848758616558%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melozzo_da_Forli%2C_Pope_Sixtus_IV_Appointing_Bartolomeo_Platina_to_the_Prefectory_of_the_Vatican_Library%2C_1477%3B_Vatican_Museums_(2)_(48758616558).jpg"
     },
     {
       "id": "melozzo-angeles",
@@ -24,7 +29,8 @@
       "dimensions": {
         "width": 93,
         "height": 117
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melozzo_da_Forl%C3%AC_-_Music-making_Angel_-_WGA14775.jpg"
     }
   ]
 }

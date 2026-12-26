@@ -16,7 +16,9 @@
         "width": 60,
         "height": 82
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/1280px-Van_Eyck_-_Arnolfini_Portrait.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/1280px-Van_Eyck_-_Arnolfini_Portrait.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/3840px-Van_Eyck_-_Arnolfini_Portrait.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg"
     },
     {
       "id": "van-eyck-hombre-turbante",
@@ -27,10 +29,12 @@
       "dimensions": {
         "width": 19,
         "height": 26
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Portrait_of_a_Man_in_a_red_turban_%28by_Jan_van_Eyck%29.jpg/3840px-Portrait_of_a_Man_in_a_red_turban_%28by_Jan_van_Eyck%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man_in_a_red_turban_(by_Jan_van_Eyck).jpg"
     },
     {
-      "id": "van-eyck-virgen-canónigo",
+      "id": "van-eyck-virgen-canonigo",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Jan_van_Eyck_The_Virgin_of_Chancellor_Rolin.jpg",
       "title": "La Virgen del canónigo Rolin",
       "year": 1435,
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 60,
         "height": 66
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_The_Virgin_of_Chancellor_Rolin.jpg"
     },
     {
       "id": "van-eyck-madonna-fuente",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 13,
         "height": 19
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Jan_van_Eyck_-_Madonna_and_Child_at_the_Fountain_-_WGA7619.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Madonna_and_Child_at_the_Fountain_-_WGA7619.jpg"
     },
     {
       "id": "van-eyck-adoracion-cordero",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 461,
         "height": 350
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Ghent_Altarpiece_Google_Art_Project.jpg/3840px-Ghent_Altarpiece_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghent_Altarpiece_Google_Art_Project.jpg"
     },
     {
       "id": "van-eyck-dresden-triptych",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 55,
         "height": 40.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Jan_van_Eyck_-_Triptych_of_Mary_and_Child%2C_St._Michael%2C_and_the_Catherine_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Triptych_of_Mary_and_Child%2C_St._Michael%2C_and_the_Catherine_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-eyck-portrait-baudouin",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 20,
         "height": 26
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Jan_van_Eyck_%28um_1390-1400_-_1441%29_-_Baudouin_de_Lannoy_-_525G_-_Gem%C3%A4ldegalerie.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_(um_1390-1400_-_1441)_-_Baudouin_de_Lannoy_-_525G_-_Gem%C3%A4ldegalerie.jpg"
     }
   ]
 }

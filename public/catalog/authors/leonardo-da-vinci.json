@@ -16,7 +16,9 @@
         "width": 53,
         "height": 77
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/3840px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
     },
     {
       "id": "leonardo-virgen-roca",
@@ -27,7 +29,9 @@
         "width": 120,
         "height": 190
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Leonardo_da_Vinci_-_Virgin_of_the_Rocks_%28National_Gallery_London%29_02.jpg/1280px-Leonardo_da_Vinci_-_Virgin_of_the_Rocks_%28National_Gallery_London%29_02.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Leonardo_da_Vinci_-_Virgin_of_the_Rocks_%28National_Gallery_London%29_02.jpg/1280px-Leonardo_da_Vinci_-_Virgin_of_the_Rocks_%28National_Gallery_London%29_02.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Leonardo_da_Vinci_-_Virgin_of_the_Rocks_%28National_Gallery_London%29_02.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Virgin_of_the_Rocks_(National_Gallery_London)_02.jpg"
     },
     {
       "id": "leonardo-da-vinci-santa-ana-la-virgen-y-el-nino",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 130,
         "height": 168.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Leonardo_da_Vinci_-_Virgin_and_Child_with_St_Anne_C2RMF_retouched.jpg/3840px-Leonardo_da_Vinci_-_Virgin_and_Child_with_St_Anne_C2RMF_retouched.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Virgin_and_Child_with_St_Anne_C2RMF_retouched.jpg"
     },
     {
       "id": "leonardo-dama-ermellino",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 40.3,
         "height": 54.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg/3840px-Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_(adjusted_levels).jpg"
     },
     {
       "id": "leonardo-san-juan-bautista",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 57,
         "height": 69
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Leonardo_da_Vinci_-_Saint_John_the_Baptist_C2RMF_retouched.jpg/3840px-Leonardo_da_Vinci_-_Saint_John_the_Baptist_C2RMF_retouched.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Saint_John_the_Baptist_C2RMF_retouched.jpg"
     },
     {
       "id": "leonardo-belle-ferronniere",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 45,
         "height": 63
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/La_Belle_Ferroni%C3%A8re_-_Google_Arts.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Belle_Ferroni%C3%A8re_-_Google_Arts.jpg"
     },
     {
       "id": "leonardo-ultima-cena-detalle",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 880,
         "height": 460
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg/3840px-The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg"
     }
   ]
 }

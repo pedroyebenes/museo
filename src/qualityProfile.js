@@ -1,3 +1,5 @@
+import { isTouchPrimary } from './deviceUtils.js';
+
 export const QUALITY_MODES = ['auto', 'high', 'medium', 'low'];
 export const QUALITY_TIERS = ['high', 'medium', 'low'];
 export const TIER_LABELS = {
@@ -138,11 +140,7 @@ export function normalizeQualityMode(raw) {
 }
 
 function isTouchDevice() {
-  if (typeof window === 'undefined') return false;
-  return (
-    window.matchMedia?.('(pointer: coarse)')?.matches ||
-    (navigator.maxTouchPoints ?? 0) > 0
-  );
+  return isTouchPrimary();
 }
 
 function classifyTier(caps) {
@@ -433,6 +431,56 @@ export function stepDownAutoQuality() {
   };
 }
 
+export function stepUpAutoQuality() {
+  ensureInitialized();
+  if (currentMode !== 'auto' || !autoAdjusted) {
+    return {
+      stepped: false,
+      kind: null,
+      tier: currentTier,
+      label: TIER_LABELS[currentTier],
+      dprScale,
+    };
+  }
+
+  const ceilingTier = detectHardwareCapabilities().recommendedTier;
+  const rank = { low: 0, medium: 1, high: 2 };
+
+  if (dprScale < 0.99) {
+    dprScale = 1.0;
+    if (currentTier === ceilingTier) autoAdjusted = false;
+    return {
+      stepped: true,
+      kind: 'dpr',
+      tier: currentTier,
+      label: TIER_LABELS[currentTier],
+      dprScale,
+    };
+  }
+
+  if (rank[currentTier] < rank[ceilingTier]) {
+    if (currentTier === 'low') currentTier = 'medium';
+    else if (currentTier === 'medium') currentTier = 'high';
+    if (currentTier === ceilingTier) autoAdjusted = false;
+    return {
+      stepped: true,
+      kind: 'tier',
+      tier: currentTier,
+      label: TIER_LABELS[currentTier],
+      dprScale,
+    };
+  }
+
+  autoAdjusted = false;
+  return {
+    stepped: false,
+    kind: null,
+    tier: currentTier,
+    label: TIER_LABELS[currentTier],
+    dprScale,
+  };
+}
+
 export function getQualityStatusText(profile = getQualityProfile()) {
   if (profile.isAuto) {
     if (profile.autoAdjusted) {
@@ -445,15 +493,19 @@ export function getQualityStatusText(profile = getQualityProfile()) {
 
 export function createAdaptiveQualityMonitor({
   onStepDown,
+  onStepUp,
   lowFpsThreshold = 36,
   severeFpsThreshold = 22,
   lowTierDprThreshold = 28,
+  highFpsThreshold = 55,
   windowMs = 1500,
   minFramesPerWindow = 10,
   consecutiveWindows = 2,
+  consecutiveHighWindows = 6,
   bootGraceMs = 3500,
   roomGraceMs = 2000,
   stepCooldownMs = 4500,
+  stepUpCooldownMs = 15000,
 } = {}) {
   const nowFn = () =>
     typeof performance !== 'undefined' && typeof performance.now === 'function'
@@ -464,6 +516,7 @@ export function createAdaptiveQualityMonitor({
   let windowElapsed = 0;
   let windowFrames = 0;
   let slowStreak = 0;
+  let fastStreak = 0;
 
   function clearWindow() {
     windowElapsed = 0;
@@ -473,20 +526,28 @@ export function createAdaptiveQualityMonitor({
   function reset(graceMs = roomGraceMs, now = nowFn()) {
     clearWindow();
     slowStreak = 0;
+    fastStreak = 0;
     suppressUntil = Math.max(suppressUntil, now + graceMs);
   }
 
   function notifyRoomChange(now = nowFn()) {
     clearWindow();
     slowStreak = 0;
+    fastStreak = 0;
     suppressUntil = Math.max(suppressUntil, now + roomGraceMs);
   }
 
   function sample(
     rawDtMs,
-    { active = true, isAuto = true, currentTier: tier = 'high', now = nowFn() } = {},
+    {
+      active = true,
+      isAuto = true,
+      autoAdjusted: isAdjusted = false,
+      currentTier: tier = 'high',
+      now = nowFn(),
+    } = {},
   ) {
-    if (!active || !isAuto || !Number.isFinite(rawDtMs) || rawDtMs <= 0 || rawDtMs > 250) {
+    if (!active || !isAuto || !Number.isFinite(rawDtMs) || rawDtMs <= 0 || rawDtMs > 3000) {
       return null;
     }
     if (now < suppressUntil) {
@@ -494,10 +555,12 @@ export function createAdaptiveQualityMonitor({
       return null;
     }
 
-    windowElapsed += rawDtMs;
+    const clampedDtMs = Math.min(rawDtMs, 1000);
+    windowElapsed += clampedDtMs;
     windowFrames += 1;
 
-    if (windowElapsed < windowMs || windowFrames < minFramesPerWindow) {
+    const minFrames = clampedDtMs > 250 ? 3 : minFramesPerWindow;
+    if (windowElapsed < windowMs || windowFrames < minFrames) {
       return null;
     }
 
@@ -508,24 +571,39 @@ export function createAdaptiveQualityMonitor({
 
     if (avgFps < severeFpsThreshold) {
       slowStreak = 0;
+      fastStreak = 0;
       suppressUntil = now + stepCooldownMs;
       onStepDown?.({ avgFps, severe: true });
-      return { triggered: true, avgFps, severe: true };
+      return { triggered: true, direction: 'down', avgFps, severe: true };
     }
 
     if (avgFps < threshold) {
+      fastStreak = 0;
       slowStreak += 1;
       if (slowStreak >= consecutiveWindows) {
         slowStreak = 0;
         suppressUntil = now + stepCooldownMs;
         onStepDown?.({ avgFps, severe: false });
-        return { triggered: true, avgFps, severe: false };
+        return { triggered: true, direction: 'down', avgFps, severe: false };
       }
-    } else if (avgFps >= threshold + 3) {
-      slowStreak = 0;
+    } else {
+      if (avgFps >= threshold + 3) {
+        slowStreak = 0;
+      }
+      if (isAdjusted && onStepUp && avgFps >= highFpsThreshold) {
+        fastStreak += 1;
+        if (fastStreak >= consecutiveHighWindows) {
+          fastStreak = 0;
+          suppressUntil = now + stepUpCooldownMs;
+          onStepUp?.({ avgFps });
+          return { triggered: true, direction: 'up', avgFps };
+        }
+      } else {
+        fastStreak = 0;
+      }
     }
 
-    return { triggered: false, avgFps, slowStreak };
+    return { triggered: false, avgFps, slowStreak, fastStreak };
   }
 
   return {

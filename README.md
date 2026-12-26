@@ -8,16 +8,20 @@ El catálogo es **estático** (JSON en `public/`); no hay backend ni base de dat
 
 | Área | Descripción |
 |------|-------------|
-| **Recorrido 3D** | Movimiento tipo FPS (ratón + WASD/flechas en escritorio; controles táctiles en móvil). |
-| **Hall principal** | Rotonda con una puerta por categoría; el orden lo define `public/catalog/index.json`. |
-| **Salas por categoría** | Rotondas intermedias con una puerta por autor y vuelta al hall principal. |
+| **Recorrido 3D** | Movimiento dual: **Modo Libre** (predeterminado: arrastrar para mirar + clic para caminar/acercarse) y **Modo FPS** (`L` / ratón capturado en escritorio, stick virtual en móvil). |
+| **Hall principal** | Gran Atrio circular (rotonda con cúpula y óculo) con una puerta por categoría; el orden lo define `public/catalog/index.json`. |
+| **Galerías de categoría** | Galerías longitudinales abovedadas con puertas de autor a ambos lados y vuelta al Gran Atrio. |
 | **Salas por autor** | Cada autor tiene una sala rectangular ajustada a sus obras; los cuadros se colocan en las paredes norte, este y oeste. |
-| **Escala real** | Si el cuadro incluye `dimensions` (cm), el lienzo y el tamaño de la sala se calculan a partir de esas medidas. |
-| **Placas biográficas** | Cada archivo de autor incluye la biografía que se muestra en la sala. |
-| **HUD e información** | Panel de sala (autor, número de obras) y ficha del cuadro (título, autor, año, descripción) al enfocar una obra. Tecla **H** para mostrar/ocultar la ficha. |
-| **Reportar errores** | Tecla **R** en escritorio o botón táctil (arriba a la derecha) y enlace en la ficha del cuadro; abre un issue en GitHub con contexto del cuadro o sala de autor. |
-| **Carga progresiva** | Al entrar en una sala por primera vez, barra de progreso mientras se descargan las texturas, con concurrencia limitada para no saturar Wikimedia. |
-| **Calidad adaptativa** | Perfil distinto en móvil (menos antialiasing, texturas hasta 1024 px) y en escritorio (hasta 2048 px). |
+| **Escala real y referencia humana** | El lienzo y el tamaño de la sala se calculan en centímetros reales; tecla `G` (o botón **1,75 m**) muestra una silueta humana de referencia junto al cuadro y el visor 2D incluye comparativa de escala. |
+| **Placas biográficas y procedencia** | Cada autor incluye biografía completa y las obras pueden mostrar `collection`, `medium` y enlace directo a Wikimedia. |
+| **Visor 2D de alta resolución** | Tecla `E` o clic en cuadro ya enfocado: abre el visor 2D con zoom/pan, carga progresiva de `inspectUrl` en alta resolución (hasta 6× zoom), obras relacionadas, copia honesta de enlace y favoritos. |
+| **Visitas guiadas y tour** | Recorridos temáticos curados en `public/catalog/tours.json` desde el Catálogo (**Visitas guiadas**) y navegación secuencial entre obras con `[` / `]`. |
+| **Plano de sala (minimapa)** | Tecla `Tab` o botón **Plano**: vista cenital interactiva para caminar, cruzar puertas o saltar a una obra. |
+| **Catálogo visual y filtros** | Tecla `M`: miniaturas con carga diferida, filtro por época/siglo, favoritos sin pérdida de foco, visitas guiadas y autores relacionados. |
+| **Fallback sin WebGL** | Si el navegador no dispone de WebGL, muestra una pantalla clara que permite explorar todo el catálogo y el visor 2D. |
+| **Reportar errores** | Tecla `R` en escritorio o enlaces en ficha/visor/biografía; abre un issue en GitHub con contexto del cuadro o sala de autor. |
+| **Carga progresiva** | Los GLB decorativos se cargan en segundo plano tras mostrar el atrio. Al entrar en una sala, las texturas se descargan con backoff ante `429`, prioridad en la pared frontal y reintento al volver a la sala. |
+| **Calidad adaptativa** | Perfiles `Auto`, `Alta`, `Media` y `Baja`, con ajuste automático a la baja y recuperación progresiva con histéresis. |
 
 ## Stack tecnológico
 
@@ -68,8 +72,9 @@ PORT=3000 npm run dev
 
 ### 3. Controles (resumen)
 
-- **Escritorio:** WASD o flechas, ratón para mirar, Mayús para correr, **H** para la ficha del cuadro, **M** para el catálogo, **R** para reportar un error, **Esc** para liberar el cursor.
-- **Móvil:** mitad izquierda para moverse, mitad derecha para mirar; botones con iconos de correr, información y reportar en pantalla; catálogo arriba a la izquierda.
+- **Escritorio (Modo Libre predeterminado):** arrastrar para mirar alrededor, clic en suelo/puerta para caminar o cruzar, clic en cuadro para acercarte (otro clic para inspeccionar), `WASD` / flechas para moverte, `J` / `K` para girar la cámara con teclado.
+- **Atajos:** `L` alternar Modo Libre / Modo FPS, `Mayús` correr, `Espacio` subir flotando, `C` / `X` bajar al suelo (sin `Ctrl` para no interferir con atajos del navegador), `Z` / rueda zoom, `E` inspeccionar en 2D, `[` / `]` obra anterior / siguiente, `P` / `N` sala anterior / siguiente, `Tab` plano de sala, `G` silueta humana 1,75 m, `I` biografía, `M` catálogo, `F` favorito, `H` ocultar ficha, `R` reportar, `?` ayuda, `Esc` volver a Modo Libre o pausar.
+- **Móvil:** Modo Libre (1 mano, predeterminado) con barra inferior (`Salir`, `‹`, `Catálogo`, `›`, altura) y pellizco para zoom; o Modo FPS (2 manos) con stick izquierdo y cámara derecha.
 
 ---
 
@@ -309,7 +314,18 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
-    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|webp|json)$ {
+    # El bundle hasheado generado por Vite es seguro para caché larga inmutable.
+    location ~* ^/catalog/bundle\.[a-f0-9]+\.json$ {
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # JSONs sin hash deben revalidarse para evitar servir catálogos antiguos.
+    location ~* \.json$ {
+        add_header Cache-Control "no-cache";
+    }
+
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|webp|glb|wasm)$ {
         expires 7d;
         add_header Cache-Control "public, immutable";
     }
@@ -418,9 +434,13 @@ museo/
 | `dev` | `npm run dev` | Servidor de desarrollo Vite con recarga en caliente |
 | `build` | `npm run build` | Genera `dist/` para producción |
 | `preview` | `npm run preview` | Sirve `dist/` localmente (prueba post-build) |
-| `validate:catalog` | `npm run validate:catalog` | Valida esquema del catálogo JSON (estructura, campos, duplicados) |
-| `check:urls` | `npm run check:urls` | Verifica con HEAD HTTP que todas las URLs de los cuadros son accesibles. Acepta un id de autor como argumento para comprobar solo esa sala (`node scripts/check-urls.mjs van-gogh`) |
+| `validate:catalog` | `npm run validate:catalog` | Valida esquema del catálogo JSON, IDs ASCII kebab-case, metadatos de autor, años coherentes, dimensiones repetidas y `tours.json` |
+| `check:urls` | `npm run check:urls` | Verifica `url` e `inspectUrl` contra la API de MediaWiki (MD5, redirects, MIME, proporción) y cabeceras HEAD/CORS en muestra (o `--head-all` / autor concreto) |
+| `test` | `npm test` | Ejecuta las pruebas unitarias (`tests/*.test.mjs`) con `node --test` |
+| `test:rooms` | `npm run test:rooms` | Recorre todas las categorías, salas y puertas con Playwright headless verificando mallas, poses y ausencia de luces por sala |
+| `test:e2e` | `npm run test:e2e` | Prueba E2E en navegador: fallback sin WebGL, catálogo visual, foco de favoritos, visitas guiadas, visor 2D, minimapa, escala y atajos |
 | `catalog:stats` | `npm run catalog:stats` | Imprime estadísticas por categoría y autor, y escribe un snapshot JSON en `scripts/data/` |
+| *(manual)* | `node scripts/enrich-catalog.mjs` | Enriquece obras con `inspectUrl` (hasta 2560 px), `sourceUrl`, `collection` y `medium` desde la API de MediaWiki |
 
 ---
 

@@ -64,13 +64,36 @@ function buildPlaneInstances(name, matrices, material) {
   return im;
 }
 
+export function getBenchModelKey(categoryId) {
+  if (categoryId === 'arte-moderno-siglo-xx') return 'bench_modern';
+  if (categoryId === 'arte-japones') return 'bench_japan';
+  if (categoryId === 'renacimiento-manierismo' || categoryId === 'barroco') {
+    return 'bench_baroque';
+  }
+  return 'bench';
+}
+
+export function getSconceModelKey(categoryId) {
+  if (categoryId === 'arte-moderno-siglo-xx') return 'sconce_modern';
+  if (categoryId === 'arte-japones') return 'sconce_japan';
+  if (categoryId === 'renacimiento-manierismo' || categoryId === 'barroco') {
+    return 'sconce_baroque';
+  }
+  return 'sconce';
+}
+
 /**
  * Mounts multiple museum benches as instanced GLBs + a single batched shadow plane mesh.
  */
-export function addMuseumBenches(parent, specs, materials, { clusterKeyFn = null } = {}) {
+export function addMuseumBenches(
+  parent,
+  specs,
+  materials,
+  { clusterKeyFn = null, modelKey = 'bench' } = {},
+) {
   if (!specs || specs.length === 0) return null;
   if (specs.length === 1) {
-    const bench = createMuseumBench({ ...specs[0], materials });
+    const bench = createMuseumBench({ ...specs[0], materials, modelKey });
     parent.add(bench.group);
     return bench.group;
   }
@@ -106,7 +129,7 @@ export function addMuseumBenches(parent, specs, materials, { clusterKeyFn = null
     _propObj.rotation.order = 'XYZ';
   }
 
-  mountInstancedModels(group, 'bench', benchMatrices, {
+  mountInstancedModels(group, modelKey, benchMatrices, {
     clusterKeys: benchClusters,
     fallbackBuilder: () => {
       const fb = new THREE.Group();
@@ -144,12 +167,13 @@ export function createMuseumBench({
   x = 0,
   z = 0,
   rotationY = 0,
+  modelKey = 'bench',
 } = {}) {
   const group = new THREE.Group();
   group.position.set(x, 0, z);
   group.rotation.y = rotationY;
 
-  mountAsyncModel(group, 'bench', {
+  mountAsyncModel(group, modelKey, {
     scale: [length / 2.2, height / 0.46, depth / 0.72],
     fallbackBuilder: () => buildLegacyBenchMesh({ length, depth, height, materials }),
   });
@@ -466,7 +490,11 @@ export function createWallTrackLighting(
 
 // Both decorative lamps are emissive meshes. A soft patch on the wall
 // suggests reflected light without introducing any per-fixture lights.
-export function addSconces(parent, specs, { clusterKeyFn = null } = {}) {
+export function addSconces(
+  parent,
+  specs,
+  { clusterKeyFn = null, modelKey = 'sconce' } = {},
+) {
   if (!specs || specs.length === 0) return null;
   const quality = getQualityProfile();
   if (!quality.enableSecondaryDecor) return null;
@@ -497,7 +525,7 @@ export function addSconces(parent, specs, { clusterKeyFn = null } = {}) {
   container.userData.qualityFeature = 'secondaryDecor';
   parent.add(container);
 
-  mountInstancedModels(container, 'sconce', sconceMatrices, {
+  mountInstancedModels(container, modelKey, sconceMatrices, {
     castShadow: false,
     receiveShadow: false,
     clusterKeys: sconceClusters,
@@ -525,16 +553,18 @@ export function addSconces(parent, specs, { clusterKeyFn = null } = {}) {
   return container;
 }
 
-export function addSconce(parent, x, y, z, yaw, scale = 1) {
-  addSconces(parent, [{ x, y, z, yaw, scale }]);
+export function addSconce(parent, x, y, z, yaw, scale = 1, opts = {}) {
+  addSconces(parent, [{ x, y, z, yaw, scale }], opts);
 }
 
 // On the south wall, leaving the central doorway and the routes to paintings clear.
-export function addConsoles(parent, specs) {
+export function addConsoles(parent, specs, { ornamentKey = 'urn_marble' } = {}) {
   if (!specs || specs.length === 0) return null;
   if (!getQualityProfile().enableSecondaryDecor) return null;
   const consoleMatrices = [];
   const shadowMatrices = [];
+  const ornamentMatrices = [];
+  const ornamentScale = ornamentKey === 'bonsai_japan' ? 0.78 : 0.48;
 
   for (const s of specs) {
     _propObj.position.set(s.x, 0, s.wallZ - 0.33);
@@ -550,6 +580,15 @@ export function addConsoles(parent, specs) {
     _localObj.updateMatrix();
     _tmpMat.multiplyMatrices(baseMat, _localObj.matrix);
     shadowMatrices.push(_tmpMat.clone());
+
+    if (ornamentKey) {
+      _localObj.position.set(0.34, 0.915, 0);
+      _localObj.rotation.set(0, 0, 0);
+      _localObj.scale.setScalar(ornamentScale);
+      _localObj.updateMatrix();
+      _tmpMat.multiplyMatrices(baseMat, _localObj.matrix);
+      ornamentMatrices.push(_tmpMat.clone());
+    }
   }
 
   const container = new THREE.Group();
@@ -573,13 +612,241 @@ export function addConsoles(parent, specs) {
     },
   });
 
+  if (ornamentKey && ornamentMatrices.length > 0) {
+    mountInstancedModels(container, ornamentKey, ornamentMatrices, {
+      castShadow: true,
+      receiveShadow: true,
+    });
+  }
+
   container.matrixAutoUpdate = false;
   container.updateMatrix();
   return container;
 }
 
-export function addConsole(parent, x, wallZ) {
-  addConsoles(parent, [{ x, wallZ }]);
+export function addConsole(parent, x, wallZ, opts = {}) {
+  addConsoles(parent, [{ x, wallZ }], opts);
+}
+
+/**
+ * Suspended gallery chandeliers/lanterns anchored to vault tie-beams.
+ * Emissive only (zero dynamic lights) and tagged as secondaryDecor.
+ */
+export function addGalleryChandeliers(parent, modelKey, specs) {
+  if (!modelKey || !specs || specs.length === 0) return null;
+  if (!getQualityProfile().enableSecondaryDecor) return null;
+
+  const matrices = [];
+  for (const s of specs) {
+    _propObj.position.set(s.x ?? 0, s.y, s.z ?? 0);
+    _propObj.rotation.set(0, s.yaw ?? 0, 0);
+    _propObj.scale.setScalar(s.scale ?? 1);
+    _propObj.updateMatrix();
+    matrices.push(_propObj.matrix.clone());
+  }
+
+  const container = new THREE.Group();
+  container.name = 'props:chandeliers';
+  container.userData.qualityFeature = 'secondaryDecor';
+  parent.add(container);
+
+  mountInstancedModels(container, modelKey, matrices, {
+    castShadow: false,
+    receiveShadow: false,
+  });
+
+  container.matrixAutoUpdate = false;
+  container.updateMatrix();
+  return container;
+}
+
+/**
+ * Neoclassical laurel urn planters with baked soft floor contact shadows.
+ */
+export function addPlanters(parent, specs, { modelKey = 'planter_laurel' } = {}) {
+  if (!specs || specs.length === 0) return null;
+  if (!getQualityProfile().enableSecondaryDecor) return null;
+
+  const matrices = [];
+  const shadowMatrices = [];
+  for (const s of specs) {
+    const scale = s.scale ?? 1;
+    _propObj.position.set(s.x ?? 0, s.y ?? 0, s.z ?? 0);
+    _propObj.rotation.set(0, s.yaw ?? 0, 0);
+    _propObj.scale.setScalar(scale);
+    _propObj.updateMatrix();
+    const baseMat = _propObj.matrix.clone();
+    matrices.push(baseMat);
+
+    _localObj.position.set(0, 0.006, 0);
+    _localObj.rotation.set(-Math.PI / 2, 0, 0);
+    _localObj.scale.set(1.05, 1.05, 1);
+    _localObj.updateMatrix();
+    _tmpMat.multiplyMatrices(baseMat, _localObj.matrix);
+    shadowMatrices.push(_tmpMat.clone());
+  }
+
+  const container = new THREE.Group();
+  container.name = 'props:planters';
+  container.userData.qualityFeature = 'secondaryDecor';
+  parent.add(container);
+
+  mountInstancedModels(container, modelKey, matrices, {
+    castShadow: true,
+    receiveShadow: true,
+  });
+
+  container.add(
+    buildPlaneInstances('planter-shadows', shadowMatrices, getContactShadowMaterial(0.38)),
+  );
+  container.matrixAutoUpdate = false;
+  container.updateMatrix();
+  return container;
+}
+
+/**
+ * Walnut & brass gallery lecterns with open museum folio and floor contact shadows.
+ */
+export function addLecterns(parent, specs) {
+  if (!specs || specs.length === 0) return null;
+  if (!getQualityProfile().enableSecondaryDecor) return null;
+
+  const matrices = [];
+  const shadowMatrices = [];
+  for (const s of specs) {
+    const scale = s.scale ?? 1;
+    _propObj.position.set(s.x ?? 0, s.y ?? 0, s.z ?? 0);
+    _propObj.rotation.set(0, s.yaw ?? 0, 0);
+    _propObj.scale.setScalar(scale);
+    _propObj.updateMatrix();
+    const baseMat = _propObj.matrix.clone();
+    matrices.push(baseMat);
+
+    _localObj.position.set(0, 0.006, 0);
+    _localObj.rotation.set(-Math.PI / 2, 0, 0);
+    _localObj.scale.set(0.95, 0.85, 1);
+    _localObj.updateMatrix();
+    _tmpMat.multiplyMatrices(baseMat, _localObj.matrix);
+    shadowMatrices.push(_tmpMat.clone());
+  }
+
+  const container = new THREE.Group();
+  container.name = 'props:lecterns';
+  container.userData.qualityFeature = 'secondaryDecor';
+  parent.add(container);
+
+  mountInstancedModels(container, 'lectern_info', matrices, {
+    castShadow: true,
+    receiveShadow: true,
+  });
+
+  container.add(
+    buildPlaneInstances('lectern-shadows', shadowMatrices, getContactShadowMaterial(0.36)),
+  );
+  container.matrixAutoUpdate = false;
+  container.updateMatrix();
+  return container;
+}
+
+/**
+ * Pedestal + marble urn (or Japanese bonsai) ensembles for side niches & focal corners.
+ */
+export function addNichePedestalOrnaments(
+  parent,
+  specs,
+  { ornamentKey = 'urn_marble', pedestalScale = 0.82 } = {},
+) {
+  if (!specs || specs.length === 0) return null;
+  if (!getQualityProfile().enableSecondaryDecor) return null;
+
+  const pedTopY = 1.16 * pedestalScale;
+  const pedMatrices = [];
+  const ornMatrices = [];
+  const shadowMatrices = [];
+
+  for (const s of specs) {
+    _propObj.position.set(s.x ?? 0, 0, s.z ?? 0);
+    _propObj.rotation.set(0, s.yaw ?? 0, 0);
+    _propObj.scale.setScalar(pedestalScale);
+    _propObj.updateMatrix();
+    pedMatrices.push(_propObj.matrix.clone());
+
+    _propObj.position.set(s.x ?? 0, pedTopY, s.z ?? 0);
+    _propObj.rotation.set(0, s.yaw ?? 0, 0);
+    _propObj.scale.setScalar(s.ornamentScale ?? 1.0);
+    _propObj.updateMatrix();
+    ornMatrices.push(_propObj.matrix.clone());
+
+    _propObj.position.set(s.x ?? 0, 0.006, s.z ?? 0);
+    _propObj.rotation.set(-Math.PI / 2, 0, 0);
+    _propObj.scale.set(1.45, 1.45, 1);
+    _propObj.updateMatrix();
+    shadowMatrices.push(_propObj.matrix.clone());
+  }
+
+  const container = new THREE.Group();
+  container.name = 'props:niche-ornaments';
+  container.userData.qualityFeature = 'secondaryDecor';
+  parent.add(container);
+
+  mountInstancedModels(container, 'pedestal', pedMatrices, {
+    castShadow: true,
+    receiveShadow: true,
+  });
+  mountInstancedModels(container, ornamentKey, ornMatrices, {
+    castShadow: true,
+    receiveShadow: true,
+  });
+  container.add(
+    buildPlaneInstances('niche-ornament-shadows', shadowMatrices, getContactShadowMaterial(0.36)),
+  );
+
+  container.matrixAutoUpdate = false;
+  container.updateMatrix();
+  return container;
+}
+
+/**
+ * Museum glass vitrine display cases with palette, sketchbook & study figurine.
+ */
+export function addDisplayCases(parent, specs) {
+  if (!specs || specs.length === 0) return null;
+  if (!getQualityProfile().enableSecondaryDecor) return null;
+
+  const matrices = [];
+  const shadowMatrices = [];
+  for (const s of specs) {
+    _propObj.position.set(s.x ?? 0, s.y ?? 0, s.z ?? 0);
+    _propObj.rotation.set(0, s.yaw ?? 0, 0);
+    _propObj.scale.setScalar(s.scale ?? 1);
+    _propObj.updateMatrix();
+    const baseMat = _propObj.matrix.clone();
+    matrices.push(baseMat);
+
+    _localObj.position.set(0, 0.006, 0);
+    _localObj.rotation.set(-Math.PI / 2, 0, 0);
+    _localObj.scale.set(1.48, 1.08, 1);
+    _localObj.updateMatrix();
+    _tmpMat.multiplyMatrices(baseMat, _localObj.matrix);
+    shadowMatrices.push(_tmpMat.clone());
+  }
+
+  const container = new THREE.Group();
+  container.name = 'props:display-cases';
+  container.userData.qualityFeature = 'secondaryDecor';
+  parent.add(container);
+
+  mountInstancedModels(container, 'display_case', matrices, {
+    castShadow: true,
+    receiveShadow: true,
+  });
+  container.add(
+    buildPlaneInstances('display-case-shadows', shadowMatrices, getContactShadowMaterial(0.40)),
+  );
+
+  container.matrixAutoUpdate = false;
+  container.updateMatrix();
+  return container;
 }
 
 export function addVelvetBarrier(parent, points, mats, closed = false) {

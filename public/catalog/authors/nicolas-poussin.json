@@ -2,6 +2,9 @@
   "id": "nicolas-poussin",
   "name": "Nicolas Poussin",
   "category": "barroco",
+  "fullName": "Nicolas Poussin",
+  "years": "1594 – 1665",
+  "origin": "Les Andelys, Normandía, Francia",
   "bio": "Pintor francés activo en Roma, centrado en escenas mitológicas, bíblicas e históricas de composición severa. Su arte convirtió la claridad clásica en modelo para generaciones posteriores.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 121,
         "height": 85
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Nicolas_Poussin_-_Et_in_Arcadia_ego_%28deuxi%C3%A8me_version%29.jpg/3840px-Nicolas_Poussin_-_Et_in_Arcadia_ego_%28deuxi%C3%A8me_version%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Et_in_Arcadia_ego_(deuxi%C3%A8me_version).jpg"
     },
     {
       "id": "poussin-rapto-sabinas",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 206,
         "height": 159
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/L%27Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg/3840px-L%27Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg"
     },
     {
       "id": "poussin-orfeo-euridice",
@@ -35,7 +42,9 @@
       "dimensions": {
         "width": 200,
         "height": 124
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg/3840px-Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg"
     },
     {
       "id": "poussin-santa-cena",
@@ -46,7 +55,8 @@
       "dimensions": {
         "width": 260,
         "height": 325
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_The_Institution_of_the_Eucharist_-_WGA18310.jpg"
     },
     {
       "id": "poussin-imperio-flora",
@@ -57,7 +67,9 @@
       "dimensions": {
         "width": 181,
         "height": 131
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg/3840px-Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg"
     },
     {
       "id": "poussin-marte-venus",
@@ -68,7 +80,9 @@
       "dimensions": {
         "width": 215,
         "height": 155
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_%28559039%29.jpg/3840px-Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_%28559039%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_(559039).jpg"
     },
     {
       "id": "poussin-adoracion-magos",
@@ -79,7 +93,9 @@
       "dimensions": {
         "width": 182,
         "height": 160
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg/3840px-Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg"
     }
   ]
 }

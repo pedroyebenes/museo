@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 598,
         "height": 361
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Courbet_LAtelier_du_peintre.jpg/3840px-Courbet_LAtelier_du_peintre.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Courbet_LAtelier_du_peintre.jpg"
     },
     {
       "id": "courbet-entierro-ornans",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 668,
         "height": 315
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg"
     },
     {
       "id": "courbet-piedras",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 257,
         "height": 165
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Gustave_Courbet_018.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_018.jpg"
     },
     {
       "id": "courbet-olas",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 90,
         "height": 66
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg"
     },
     {
       "id": "courbet-mediterraneo",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 90,
         "height": 66
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg"
     },
     {
       "id": "courbet-mujer-espanola",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 45,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg/3840px-Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg"
     },
     {
       "id": "courbet-luchadores",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 80,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg"
     },
     {
       "id": "courbet-invierno-jura",
@@ -91,9 +105,11 @@
       "year": 1874,
       "description": "Paisaje nevado de su tierra natal con árboles oscuros y cielo pesado. Courbet pinta el invierno con crudeza y una paleta sombría.",
       "dimensions": {
-        "width": 80,
-        "height": 65
-      }
+        "width": 61,
+        "height": 50.5
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg"
     }
   ]
 }

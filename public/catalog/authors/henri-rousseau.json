@@ -21,7 +21,8 @@
       "medium": "Óleo sobre lienzo",
       "movement": "Postimpresionismo / arte naíf",
       "imageLicense": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg/3840px-Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg"
     },
     {
       "id": "rousseau-guerra",
@@ -32,7 +33,9 @@
       "dimensions": {
         "width": 162,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Henri_Rousseau_-_Surprise%21.jpg/3840px-Henri_Rousseau_-_Surprise%21.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Surprise!.jpg"
     },
     {
       "id": "rousseau-leones",
@@ -43,7 +46,9 @@
       "dimensions": {
         "width": 301.5,
         "height": 201.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Henri_Rousseau_%E2%80%94_The_Hungry_Lion_Throws_Itself_on_the_Antelope.jpg/3840px-Henri_Rousseau_%E2%80%94_The_Hungry_Lion_Throws_Itself_on_the_Antelope.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_%E2%80%94_The_Hungry_Lion_Throws_Itself_on_the_Antelope.jpg"
     },
     {
       "id": "rousseau-futbolistas",
@@ -54,7 +59,8 @@
       "dimensions": {
         "width": 80.3,
         "height": 100.5
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_The_Football_Players.jpg"
     },
     {
       "id": "rousseau-autorretrato",
@@ -65,7 +71,9 @@
       "dimensions": {
         "width": 81,
         "height": 100
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Henri_Rousseau_-_Myself%2C_Portrait%E2%80%93Landscape.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Myself%2C_Portrait%E2%80%93Landscape.jpg"
     },
     {
       "id": "rouseau-gitana",
@@ -76,7 +84,9 @@
       "dimensions": {
         "width": 201,
         "height": 129
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/La_Boh%C3%A9mienne_endormie.jpg/3840px-La_Boh%C3%A9mienne_endormie.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Boh%C3%A9mienne_endormie.jpg"
     },
     {
       "id": "rouseau-nino-roca",
@@ -87,7 +97,9 @@
       "dimensions": {
         "width": 45.7,
         "height": 55.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Henri_Rousseau%2C_Boy_on_the_Rocks%2C_1895-1897%2C_NGA_46538.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau%2C_Boy_on_the_Rocks%2C_1895-1897%2C_NGA_46538.jpg"
     },
     {
       "id": "rouseau-selva-simios",
@@ -98,7 +110,9 @@
       "dimensions": {
         "width": 190,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Henri_Rousseau%2C_Tropical_Forest_with_Monkeys%2C_1910%2C_NGA_61253.jpg/3840px-Henri_Rousseau%2C_Tropical_Forest_with_Monkeys%2C_1910%2C_NGA_61253.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau%2C_Tropical_Forest_with_Monkeys%2C_1910%2C_NGA_61253.jpg"
     },
     {
       "id": "rouseau-banquete-leon",
@@ -109,7 +123,9 @@
       "dimensions": {
         "width": 160,
         "height": 113.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/The_Repast_of_the_Lion_MET_DT50.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Repast_of_the_Lion_MET_DT50.jpg"
     },
     {
       "id": "rouseau-boda",
@@ -120,7 +136,9 @@
       "dimensions": {
         "width": 114,
         "height": 163
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Henri_Rousseau%2C_dit_le_Douanier_-_The_Wedding_Party_-_Google_Art_Project.jpg/3840px-Henri_Rousseau%2C_dit_le_Douanier_-_The_Wedding_Party_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau%2C_dit_le_Douanier_-_The_Wedding_Party_-_Google_Art_Project.jpg"
     }
   ]
 }

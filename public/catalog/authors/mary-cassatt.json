@@ -21,7 +21,8 @@
       "medium": "Óleo sobre lienzo",
       "movement": "Impresionismo",
       "imageLicense": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg"
     },
     {
       "id": "cassatt-te",
@@ -32,7 +33,9 @@
       "dimensions": {
         "width": 92.1,
         "height": 64.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Mary_Cassatt_-_The_Tea_-_MFA_Boston_42.178.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Tea_-_MFA_Boston_42.178.jpg"
     },
     {
       "id": "cassatt-jardin",
@@ -43,7 +46,9 @@
       "dimensions": {
         "width": 92,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Mary_Cassatt_-_Children_in_a_Garden_%28The_Nurse%29_-_Google_Art_Project.jpg/3840px-Mary_Cassatt_-_Children_in_a_Garden_%28The_Nurse%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_Children_in_a_Garden_(The_Nurse)_-_Google_Art_Project.jpg"
     },
     {
       "id": "cassatt-barco-nino",
@@ -54,7 +59,9 @@
       "dimensions": {
         "width": 117,
         "height": 90
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Mary_Cassatt_-_The_Boating_Party_-_Google_Art_Project.jpg/3840px-Mary_Cassatt_-_The_Boating_Party_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Boating_Party_-_Google_Art_Project.jpg"
     },
     {
       "id": "cassatt-summertime",
@@ -65,7 +72,8 @@
       "dimensions": {
         "width": 100,
         "height": 81
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_Summertime_-_1894.jpg"
     },
     {
       "id": "cassatt-mujer-letras",
@@ -76,7 +84,9 @@
       "dimensions": {
         "width": 21,
         "height": 35
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Mary_Cassatt%2C_The_Letter%2C_1890-1891%2C_NGA_5938.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt%2C_The_Letter%2C_1890-1891%2C_NGA_5938.jpg"
     },
     {
       "id": "cassatt-nina-sillon-azul",
@@ -87,7 +97,9 @@
       "dimensions": {
         "width": 129.8,
         "height": 89.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Cassat_-_Blue_Armchair_NGA.jpg/3840px-Cassat_-_Blue_Armchair_NGA.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cassat_-_Blue_Armchair_NGA.jpg"
     },
     {
       "id": "cassatt-madre-nino",
@@ -98,7 +110,9 @@
       "dimensions": {
         "width": 64,
         "height": 90
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Mary_Cassatt_-_Mother_and_Child_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_Mother_and_Child_-_Google_Art_Project.jpg"
     },
     {
       "id": "cassatt-mujer-banando",
@@ -109,7 +123,8 @@
       "dimensions": {
         "width": 27,
         "height": 36
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_Bathing_(La_Toilette)_MET_dp16.2.2.R.jpg"
     },
     {
       "id": "cassatt-palco",
@@ -120,7 +135,9 @@
       "dimensions": {
         "width": 66,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Mary_Stevenson_Cassatt_-_In_the_Loge_-_Google_Art_Project.jpg/3840px-Mary_Stevenson_Cassatt_-_In_the_Loge_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Stevenson_Cassatt_-_In_the_Loge_-_Google_Art_Project.jpg"
     },
     {
       "id": "cassatt-sara-gato",
@@ -131,7 +148,8 @@
       "dimensions": {
         "width": 65,
         "height": 81
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cassatt_Mary_Sara_Holding_A_Cat_1908.jpg"
     },
     {
       "id": "cassatt-joven-fruta",
@@ -142,7 +160,9 @@
       "dimensions": {
         "width": 90,
         "height": 131
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Mary_Cassatt%E2%80%94Young_Women_Picking_Fruit%E2%80%941891.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt%E2%80%94Young_Women_Picking_Fruit%E2%80%941891.jpg"
     },
     {
       "id": "cassatt-peinado",
@@ -153,7 +173,9 @@
       "dimensions": {
         "width": 31,
         "height": 43
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Mary_Cassatt%2C_The_Coiffure%2C_1891%2C_NGA_34693.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt%2C_The_Coiffure%2C_1891%2C_NGA_34693.jpg"
     }
   ]
 }

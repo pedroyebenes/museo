@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 40,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg"
     },
     {
       "id": "mucha-primavera",
@@ -27,7 +29,8 @@
       "dimensions": {
         "width": 36.3,
         "height": 70
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Spring_(1896).jpg"
     },
     {
       "id": "mucha-verano",
@@ -38,7 +41,8 @@
       "dimensions": {
         "width": 36.4,
         "height": 70
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Summer_(1896).jpg"
     },
     {
       "id": "mucha-otono",
@@ -49,7 +53,8 @@
       "dimensions": {
         "width": 37,
         "height": 70
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Autumn_(1896).jpg"
     },
     {
       "id": "mucha-invierno",
@@ -60,7 +65,8 @@
       "dimensions": {
         "width": 37.2,
         "height": 70
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Winter_(1896).jpg"
     },
     {
       "id": "mucha-luna",
@@ -71,7 +77,8 @@
       "dimensions": {
         "width": 30.9,
         "height": 80
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Moon_and_the_Stars%2C_1902.jpg"
     },
     {
       "id": "mucha-madonna",
@@ -82,7 +89,9 @@
       "dimensions": {
         "width": 50,
         "height": 80
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Alfons_Mucha_-_Madonna_of_the_Lilies_%281905%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Madonna_of_the_Lilies_(1905).jpg"
     },
     {
       "id": "mucha-slavia",
@@ -93,7 +102,8 @@
       "dimensions": {
         "width": 60,
         "height": 80
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Portrait_of_Josephine_Crane_Bradley_as_Slavia_(1908).jpg"
     },
     {
       "id": "mucha-reverie",
@@ -104,7 +114,9 @@
       "dimensions": {
         "width": 40,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Reverie_1897.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reverie_1897.jpg"
     },
     {
       "id": "mucha-bieres",
@@ -115,7 +127,8 @@
       "dimensions": {
         "width": 40,
         "height": 60
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1897_-_Bi%C3%A8res_de_la_Meuse.jpg"
     },
     {
       "id": "mucha-sarah",
@@ -126,7 +139,9 @@
       "dimensions": {
         "width": 21.2,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Poster_for_Victorien_Sardou's_Gismonda_starring_Sarah_Bernhardt.jpg"
     },
     {
       "id": "mucha-flores",
@@ -137,7 +152,8 @@
       "dimensions": {
         "width": 60,
         "height": 40
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:'Language_of_Flowers'_by_Alphonse_Mucha.jpg"
     }
   ]
 }

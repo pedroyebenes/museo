@@ -1,20 +1,35 @@
 import * as THREE from 'three';
 import { formatPaintingDimensions } from './paintings.js';
+import { prefersReducedMotion } from './deviceUtils.js';
 
 const MAX_VIEW_DISTANCE = 8.5;
 const MAX_RAYCAST_DISTANCE = 22;
 const FOCUS_INTERVAL_MS = 120;
 
-export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onInspect } = {}) {
+export function createInfoOverlay({
+  favorites,
+  onFavoriteChange,
+  onReport,
+  onInspect,
+  onRetry,
+  onToggleScale,
+  onStepPainting,
+  isScaleEnabled,
+} = {}) {
   const panel = document.getElementById('info-panel');
   const titleEl = document.getElementById('info-title');
   const authorEl = document.getElementById('info-author');
   const sizeEl = document.getElementById('info-size');
+  const provEl = document.getElementById('info-provenance');
   const descEl = document.getElementById('info-description');
   const itemsEl = document.getElementById('info-items');
   const favoriteBtn = document.getElementById('info-favorite');
   const reportBtn = document.getElementById('info-report');
   const inspectBtn = document.getElementById('info-inspect');
+  const retryBtn = document.getElementById('info-retry');
+  const scaleBtn = document.getElementById('info-scale');
+  const prevBtn = document.getElementById('info-prev-painting');
+  const nextBtn = document.getElementById('info-next-painting');
   const expandBtn = document.getElementById('info-expand');
 
   let current = null;
@@ -70,6 +85,36 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
     onInspect?.(current);
   });
   inspectBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  retryBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (currentKind !== 'painting' || !current) return;
+    onRetry?.(current);
+  });
+  retryBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  scaleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (currentKind !== 'painting' || !current) return;
+    onToggleScale?.(current);
+    updateScaleButton();
+  });
+  scaleBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  prevBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    onStepPainting?.(-1);
+  });
+  prevBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  nextBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    onStepPainting?.(1);
+  });
+  nextBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+  function updateScaleButton() {
+    if (!scaleBtn) return;
+    const active = Boolean(isScaleEnabled?.());
+    scaleBtn.classList.toggle('active', active);
+    scaleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
 
   function renderCurrent() {
     if (!current) return;
@@ -91,6 +136,14 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
     sizeEl.textContent = sizeText;
     sizeEl.style.display = sizeText ? '' : 'none';
 
+    if (provEl) {
+      const provText = isPainting
+        ? [data.collection, data.medium].filter(Boolean).join(' · ')
+        : '';
+      provEl.textContent = provText;
+      provEl.style.display = provText ? '' : 'none';
+    }
+
     descEl.textContent = data.description ?? '';
     descEl.style.display = data.description ? '' : 'none';
 
@@ -108,10 +161,17 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
       }
     }
 
-    if (isPainting) updateFavoriteButton();
+    if (isPainting) {
+      updateFavoriteButton();
+      updateScaleButton();
+    }
     favoriteBtn?.classList.toggle('hidden', !isPainting);
     reportBtn?.classList.toggle('hidden', !isPainting);
     inspectBtn?.classList.toggle('hidden', !isPainting);
+    retryBtn?.classList.toggle('hidden', !(isPainting && data.imageBroken));
+    scaleBtn?.classList.toggle('hidden', !isPainting);
+    prevBtn?.classList.toggle('hidden', !isPainting);
+    nextBtn?.classList.toggle('hidden', !isPainting);
     expandBtn?.classList.toggle(
       'hidden',
       !isPainting && !data.description && !(data.items && data.items.length > 0),
@@ -125,11 +185,16 @@ export function createInfoOverlay({ favorites, onFavoriteChange, onReport, onIns
     applyMobileExpandState();
     authorEl.style.display = '';
     sizeEl.style.display = '';
+    if (provEl) provEl.style.display = '';
     descEl.style.display = '';
     if (itemsEl) itemsEl.classList.add('hidden');
     favoriteBtn?.classList.add('hidden');
     reportBtn?.classList.add('hidden');
     inspectBtn?.classList.add('hidden');
+    retryBtn?.classList.add('hidden');
+    scaleBtn?.classList.add('hidden');
+    prevBtn?.classList.add('hidden');
+    nextBtn?.classList.add('hidden');
     expandBtn?.classList.add('hidden');
     panel.classList.add('hidden');
   }
@@ -325,50 +390,6 @@ export function createRoomHUD({ onPrevAuthor, onNextAuthor, onReport } = {}) {
   };
 }
 
-export function createTransitionOverlay() {
-  const el = document.getElementById('room-transition');
-  const labelEl = document.getElementById('transition-label');
-  const barEl = document.getElementById('transition-bar');
-
-  function show({ kind, author, category }) {
-    if (!el) return;
-    if (kind === 'hub') {
-      labelEl.textContent = 'Regresando al hall principal…';
-    } else if (kind === 'category') {
-      labelEl.textContent = `Entrando en ${category.label}…`;
-    } else {
-      labelEl.textContent = `Entrando en la sala de ${author.name}…`;
-    }
-    // Author rooms load textures (real progress); hub/category rooms load nothing, so
-    // show an indeterminate pulse instead of a static full bar that never moves.
-    if (kind === 'author') {
-      barEl.classList.remove('indeterminate');
-      barEl.style.width = '0%';
-    } else {
-      barEl.classList.add('indeterminate');
-      barEl.style.width = '';
-    }
-    el.classList.remove('hidden');
-  }
-
-  function setProgress(loaded, total) {
-    if (!barEl || total <= 0) return;
-    barEl.classList.remove('indeterminate');
-    const pct = Math.round((loaded / total) * 100);
-    barEl.style.width = `${pct}%`;
-  }
-
-  function hide() {
-    el?.classList.add('hidden');
-    if (barEl) {
-      barEl.classList.remove('indeterminate');
-      barEl.style.width = '0%';
-    }
-  }
-
-  return { show, setProgress, hide };
-}
-
 export function createStreamIndicator() {
   const el = document.getElementById('stream-indicator');
 
@@ -397,7 +418,7 @@ export function createRoomFade() {
   let rafId = null;
 
   function pulse() {
-    if (!el) return;
+    if (!el || prefersReducedMotion()) return;
     if (rafId !== null) cancelAnimationFrame(rafId);
     el.classList.add('active');
     void el.offsetWidth;
@@ -569,7 +590,7 @@ function findInteractable(node) {
   return found;
 }
 
-export function createReportDialog() {
+export function createReportDialog({ onOpen: onOpenHook } = {}) {
   const modal = document.getElementById('report-modal');
   const descEl = document.getElementById('report-description');
   const confirmBtn = document.getElementById('report-confirm');
@@ -578,6 +599,10 @@ export function createReportDialog() {
   let pendingUrl = null;
   let onDismiss = null;
 
+  function isOpen() {
+    return Boolean(modal && !modal.classList.contains('hidden'));
+  }
+
   function open({ issueTitle, issueBody, description, onClose }) {
     const params = new URLSearchParams({ title: issueTitle, body: issueBody, labels: 'bug' });
     pendingUrl = `https://github.com/pedroyebenes/museo/issues/new?${params}`;
@@ -585,10 +610,12 @@ export function createReportDialog() {
     descEl.textContent = description;
     document.body.classList.add('report-open');
     modal.classList.remove('hidden');
+    onOpenHook?.();
     confirmBtn.focus();
   }
 
   function close({ viaEscape = false } = {}) {
+    if (!isOpen()) return;
     modal.classList.add('hidden');
     document.body.classList.remove('report-open');
     pendingUrl = null;
@@ -608,12 +635,5 @@ export function createReportDialog() {
     if (e.target === modal) close();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.code === 'Escape' && !modal.classList.contains('hidden')) {
-      e.stopPropagation();
-      close({ viaEscape: true });
-    }
-  });
-
-  return { open, close };
+  return { open, close, isOpen };
 }

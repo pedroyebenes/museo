@@ -2,6 +2,9 @@
   "id": "el-bosco",
   "name": "El Bosco",
   "category": "renacimiento-manierismo",
+  "fullName": "Jheronimus van Aken (Hieronymus Bosch)",
+  "years": "c. 1450 – 1516",
+  "origin": "Bolduque, Países Bajos",
   "bio": "Pintor neerlandés de imaginación moral y visionaria. Sus trípticos combinan devoción, sátira y fantasía para representar la fragilidad humana ante el pecado.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 384.9,
         "height": 205.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg/3840px-The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg"
     },
     {
       "id": "el-bosco-el-carro-de-heno",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 200,
         "height": 135
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Bosch_-_Haywain_Triptych.jpg/3840px-Bosch_-_Haywain_Triptych.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bosch_-_Haywain_Triptych.jpg"
     },
     {
       "id": "el-bosco-la-adoracion-de-los-magos",
@@ -35,7 +42,9 @@
       "dimensions": {
         "width": 144,
         "height": 138
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Hieronymus_Bosch_-_Triptych_of_the_Adoration_of_the_Magi_-_WGA2606.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Triptych_of_the_Adoration_of_the_Magi_-_WGA2606.jpg"
     },
     {
       "id": "el-bosco-las-tentaciones-de-san-antonio",
@@ -46,7 +55,9 @@
       "dimensions": {
         "width": 163.1,
         "height": 228
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Temptation_of_St_Anthony_%28Bosch%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Temptation_of_St_Anthony_(Bosch).jpg"
     },
     {
       "id": "bosco-muerte-avaro",
@@ -57,7 +68,9 @@
       "dimensions": {
         "width": 31,
         "height": 93
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg/3840px-Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg"
     },
     {
       "id": "bosco-escarnio-cristo",
@@ -68,7 +81,9 @@
       "dimensions": {
         "width": 57,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Hieronymus_Bosch_-_Christ_Mocked_%28The_Crowning_with_Thorns%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Christ_Mocked_(The_Crowning_with_Thorns)_-_Google_Art_Project.jpg"
     },
     {
       "id": "bosco-ecce-homo",
@@ -79,7 +94,9 @@
       "dimensions": {
         "width": 60,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Hieronymus_Bosch_-_Ecce_Homo_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Ecce_Homo_-_Google_Art_Project.jpg"
     },
     {
       "id": "bosco-pedlar",
@@ -90,7 +107,9 @@
       "dimensions": {
         "width": 70,
         "height": 71
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg/3840px-Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg"
     }
   ]
 }

@@ -9,12 +9,32 @@ import { getMaterialRenderer } from './proceduralTextureUtils.js';
 export const MODEL_PATHS = {
   console: './models/console.glb',
   sconce: './models/sconce.glb',
+  sconce_modern: './models/sconce_modern.glb',
+  sconce_japan: './models/sconce_japan.glb',
+  sconce_baroque: './models/sconce_baroque.glb',
   stanchion: './models/stanchion.glb',
   bench: './models/bench.glb',
+  bench_modern: './models/bench_modern.glb',
+  bench_japan: './models/bench_japan.glb',
+  bench_baroque: './models/bench_baroque.glb',
   armillary: './models/armillary.glb',
   column_rotonda: './models/column_rotonda.glb',
   track_light: './models/track_light.glb',
   pedestal: './models/pedestal.glb',
+  chandelier_classic: './models/chandelier_classic.glb',
+  chandelier_modern: './models/chandelier_modern.glb',
+  lantern_japan: './models/lantern_japan.glb',
+  planter_laurel: './models/planter_laurel.glb',
+  bonsai_japan: './models/bonsai_japan.glb',
+  urn_marble: './models/urn_marble.glb',
+  lectern_info: './models/lectern_info.glb',
+  obelisk_classical: './models/obelisk_classical.glb',
+  vase_porcelain: './models/vase_porcelain.glb',
+  sculpture_side_modern: './models/sculpture_side_modern.glb',
+  vase_japan: './models/vase_japan.glb',
+  display_case: './models/display_case.glb',
+  frame_corner_ornament: './models/frame_corner_ornament.glb',
+  door_handle_ornate: './models/door_handle_ornate.glb',
   sculpture_renacimiento: './models/sculpture_renacimiento.glb',
   sculpture_barroco: './models/sculpture_barroco.glb',
   sculpture_neoclasicismo: './models/sculpture_neoclasicismo.glb',
@@ -31,6 +51,11 @@ const DECORATIVE_MODEL_KEYS = [
   'console',
   'sconce',
   'stanchion',
+  'planter_laurel',
+  'urn_marble',
+  'lectern_info',
+  'door_handle_ornate',
+  'frame_corner_ornament',
 ];
 
 const TEXTURE_SLOTS = [
@@ -75,10 +100,16 @@ function tuneTemplate(scene) {
       obj.geometry.userData = { ...(obj.geometry.userData || {}), shared: true };
     }
 
+    let isGlassMesh = false;
     const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
     for (const mat of mats) {
       if (!mat) continue;
       mat.userData = { ...(mat.userData || {}), shared: true };
+
+      if (mat.transparent && mat.opacity < 0.6) {
+        mat.depthWrite = false;
+        isGlassMesh = true;
+      }
 
       if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
         if (mat.metalness >= 0.55) {
@@ -100,6 +131,10 @@ function tuneTemplate(scene) {
         tex.userData = { ...(tex.userData || {}), shared: true };
         tex.anisotropy = Math.min(quality.anisotropy || 1, tex.anisotropy || quality.anisotropy || 1);
       }
+    }
+    if (isGlassMesh) {
+      obj.castShadow = false;
+      obj.receiveShadow = false;
     }
   });
 
@@ -178,6 +213,10 @@ export function hasModelTemplate(key) {
   return templateCache.has(key);
 }
 
+export function getTemplateMeshParts(key) {
+  return templateMeshesCache.get(key) || null;
+}
+
 export async function preloadCoreModels() {
   const quality = getQualityProfile();
   const keys = quality.enableSecondaryDecor
@@ -191,6 +230,38 @@ export async function preloadCoreModels() {
       console.warn(`No se pudo precargar el modelo "${keys[i]}":`, results[i].reason);
     }
   }
+}
+
+export async function preloadEssentialModels(onProgress) {
+  const total = ESSENTIAL_MODEL_KEYS.length;
+  let done = 0;
+  onProgress?.(0, total);
+  const results = await Promise.allSettled(
+    ESSENTIAL_MODEL_KEYS.map((key) =>
+      loadModelTemplate(key).finally(() => {
+        done += 1;
+        onProgress?.(done, total);
+      }),
+    ),
+  );
+  for (let i = 0; i < results.length; i++) {
+    if (results[i].status === 'rejected') {
+      console.warn(`No se pudo precargar el modelo esencial "${ESSENTIAL_MODEL_KEYS[i]}":`, results[i].reason);
+    }
+  }
+}
+
+export function preloadDecorativeModels() {
+  if (!getQualityProfile().enableSecondaryDecor) return Promise.resolve();
+  return Promise.allSettled(
+    DECORATIVE_MODEL_KEYS.map((key) => loadModelTemplate(key)),
+  ).then((results) => {
+    for (let i = 0; i < results.length; i++) {
+      if (results[i].status === 'rejected') {
+        console.warn(`No se pudo precargar el modelo decorativo "${DECORATIVE_MODEL_KEYS[i]}":`, results[i].reason);
+      }
+    }
+  });
 }
 
 export function instantiateModel(
@@ -223,8 +294,13 @@ export function instantiateModel(
 
   instance.traverse((obj) => {
     if (!obj.isMesh) return;
-    obj.castShadow = castShadow !== null ? castShadow : true;
-    obj.receiveShadow = receiveShadow !== null ? receiveShadow : true;
+    const isGlass = Boolean(
+      !Array.isArray(obj.material) &&
+        obj.material?.transparent &&
+        obj.material?.opacity < 0.6,
+    );
+    obj.castShadow = isGlass ? false : castShadow !== null ? castShadow : true;
+    obj.receiveShadow = isGlass ? false : receiveShadow !== null ? receiveShadow : true;
 
     if (!shouldTint) return;
     const objName = (obj.name || '').toLowerCase();
@@ -367,10 +443,15 @@ function buildInstancedGroup(
   for (const [ck, clusterMats] of clusters) {
     for (let p = 0; p < parts.length; p++) {
       const part = parts[p];
+      const partGlass = Boolean(
+        !Array.isArray(part.material) &&
+          part.material?.transparent &&
+          part.material?.opacity < 0.6,
+      );
       const im = new THREE.InstancedMesh(part.geometry, part.material, clusterMats.length);
       im.name = `instanced:${key}:${ck}:${p}`;
-      im.castShadow = useCast;
-      im.receiveShadow = useReceive;
+      im.castShadow = partGlass ? false : useCast;
+      im.receiveShadow = partGlass ? false : useReceive;
       for (let i = 0; i < clusterMats.length; i++) {
         _instTmpMatrix.multiplyMatrices(clusterMats[i], part.localMatrix);
         im.setMatrixAt(i, _instTmpMatrix);

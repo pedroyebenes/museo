@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 188,
         "height": 256
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg"
     },
     {
       "id": "correggio-jupiter-io",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 70,
         "height": 164
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Antonio_Allegri%2C_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonio_Allegri%2C_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg"
     },
     {
       "id": "correggio-leda-cisne",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 191,
         "height": 152
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg/3840px-Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg"
     },
     {
       "id": "correggio-venus-cupido",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 91,
         "height": 155
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Correggio_-_Venus_and_Cupid_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_Venus_and_Cupid_-_Google_Art_Project.jpg"
     },
     {
       "id": "correggio-cabeza-cristo",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 24,
         "height": 28
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Correggio_%28Antonio_Allegri%29_%28Italian%29_-_Head_of_Christ_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_(Antonio_Allegri)_(Italian)_-_Head_of_Christ_-_Google_Art_Project.jpg"
     }
   ]
 }

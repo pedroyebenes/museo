@@ -11,12 +11,14 @@
       "id": "gainsborough-william-pitt",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg",
       "title": "William Pitt",
-      "year": 1789,
+      "year": 1787,
       "description": "Retrato del estadista británico con gesto enérgico y fondo de tormenta simbólica. Gainsborough une política y carácter psicológico en clave romántica.",
       "dimensions": {
         "width": 64,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg"
     },
     {
       "id": "gainsborough-ninos-marsham",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 182,
         "height": 243
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg"
     },
     {
       "id": "gainsborough-paisaje-lechera",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 102,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg"
     },
     {
       "id": "gainsborough-mary-heberden",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 62,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Thomas_Gainsborough_-_Mary_Heberden_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Mary_Heberden_-_Google_Art_Project.jpg"
     },
     {
       "id": "gainsborough-paisaje-suffolk",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 95,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg"
     },
     {
       "id": "gainsborough-rev-gainsborough",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 50,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Thomas_Gainsborough_-_The_Rev._Humphry_Gainsborough_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_The_Rev._Humphry_Gainsborough_-_Google_Art_Project.jpg"
     },
     {
       "id": "gainsborough-mary-linley",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 64,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Gainsborough%2C_Thomas_-_Thomas_Linley_the_elder_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gainsborough%2C_Thomas_-_Thomas_Linley_the_elder_-_Google_Art_Project.jpg"
     },
     {
       "id": "gainsborough-ganado-paisaje",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 145,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg"
     }
   ]
 }

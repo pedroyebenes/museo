@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 146,
         "height": 106
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg/3840px-Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg"
     },
     {
       "id": "la-tour-magdalena",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 94,
         "height": 128
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Georges_de_La_Tour_006.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_006.jpg"
     },
     {
       "id": "la-tour-nino-nuevo",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 91,
         "height": 76
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg/3840px-Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg"
     },
     {
       "id": "la-tour-joseph-carpintero",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 102,
         "height": 137
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Saint_Joseph_Charpentier.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Joseph_Charpentier.jpg"
     },
     {
       "id": "la-tour-job",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 110,
         "height": 145
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/La_Tour_Job_IMG_4267-1.jpg/3840px-La_Tour_Job_IMG_4267-1.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_Job_IMG_4267-1.jpg"
     }
   ]
 }

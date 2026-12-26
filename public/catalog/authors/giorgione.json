@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 144,
         "height": 123
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg/3840px-Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg"
     },
     {
       "id": "giorgione-laura",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 34,
         "height": 41
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Giorgione_-_Young_Woman_%28%E2%80%9CLaura%E2%80%9D%29_-_Google_Art_Project.jpg/3840px-Giorgione_-_Young_Woman_%28%E2%80%9CLaura%E2%80%9D%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Young_Woman_(%E2%80%9CLaura%E2%80%9D)_-_Google_Art_Project.jpg"
     },
     {
       "id": "giorgione-adoracion-reyes",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 110,
         "height": 39.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Giorgione_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg"
     },
     {
       "id": "giorgione-venus-durmiente",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 175,
         "height": 108
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg/3840px-Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg"
     },
     {
       "id": "giorgione-moses-fire",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 72,
         "height": 89
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg/3840px-Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg"
     },
     {
       "id": "giorgione-castelfranco",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 152,
         "height": 200
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Giorgione_-_Pala_di_Castelfranco.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Pala_di_Castelfranco.jpg"
     }
   ]
 }

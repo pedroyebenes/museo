@@ -5,7 +5,7 @@ import {
   buildRecessedPortal,
   batchDoorLeaves,
 } from './doorAssets.js';
-import { addSconces, addVelvetBarrier } from './museumProps.js';
+import { addSconces, addVelvetBarrier, addPlanters } from './museumProps.js';
 import { mountInstancedModels } from './modelLoader.js';
 
 const DOOR_W = 2.1;
@@ -66,6 +66,7 @@ export function buildRotundaShell(group, opts) {
   addVelvetBarrier(group, posts, mats, true);
   addClerestoryAndDome(group, staticArch, radius, height, mats, quality);
   addColumns(group, radius, height, doors, mats, quality);
+  addRotundaPlanters(group, radius, doors);
   const doorControllers = [];
   const sconceSpecs = [];
   const doorInteractables = buildCurvedWalls(
@@ -382,6 +383,21 @@ function addColumns(group, radius, height, doors, mats, quality) {
       return fbAll;
     },
   });
+}
+
+function addRotundaPlanters(group, radius, doors) {
+  const n = doors.length;
+  if (n === 0) return;
+  const sorted = [...doors].sort((a, b) => a.angle - b.angle);
+  const planterSpecs = [];
+  for (let i = 0; i < n; i++) {
+    const a1 = sorted[i].angle;
+    const a2 = sorted[(i + 1) % n].angle + (i === n - 1 ? Math.PI * 2 : 0);
+    const mid = a1 + (a2 - a1) / 2;
+    const pos = wallPoint(mid, radius - 0.90, 0);
+    planterSpecs.push({ x: pos.x, z: pos.z, yaw: facingYaw(mid) });
+  }
+  addPlanters(group, planterSpecs);
 }
 
 function buildCurvedWalls(group, staticArch, mats, radius, height, doors, segments, triggers, doorControllers, sconceSpecs) {

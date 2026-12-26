@@ -11,12 +11,14 @@
       "id": "bocklin-villa-mar",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Arnold_B%C3%B6cklin_-_Villa_by_the_Sea_-_Google_Art_Project.jpg/1280px-Arnold_B%C3%B6cklin_-_Villa_by_the_Sea_-_Google_Art_Project.jpg",
       "title": "Villa junto al mar",
-      "year": 1878,
+      "year": 1872,
       "description": "Terraza clásica frente a un mar tranquilo con figuras quietas. La escena evoca un paraíso mediterráneo de calma y enigma.",
       "dimensions": {
-        "width": 80,
-        "height": 65
-      }
+        "width": 156,
+        "height": 108
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Arnold_B%C3%B6cklin_-_Villa_by_the_Sea_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Villa_by_the_Sea_-_Google_Art_Project.jpg"
     },
     {
       "id": "bocklin-paisaje-romano",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 77.5,
         "height": 80
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Arnold_B%C3%B6cklin_-_Roman_Landscape_%28R%C3%B6mische_Landschaft%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Roman_Landscape_(R%C3%B6mische_Landschaft)_-_Google_Art_Project.jpg"
     },
     {
       "id": "bocklin-diana-dormida",
@@ -36,9 +40,11 @@
       "year": 1877,
       "description": "Diosa durmida observada por faunos en un bosque clásico. La escena mezcla erotismo, mito y naturaleza animada.",
       "dimensions": {
-        "width": 80,
-        "height": 65
-      }
+        "width": 105,
+        "height": 77.4
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Arnold_B%C3%B6cklin_-_Sleeping_Diana_Watched_by_Two_Fauns_-_Google_Art_Project.jpg/3840px-Arnold_B%C3%B6cklin_-_Sleeping_Diana_Watched_by_Two_Fauns_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Sleeping_Diana_Watched_by_Two_Fauns_-_Google_Art_Project.jpg"
     },
     {
       "id": "bocklin-atardecer-primavera",
@@ -49,18 +55,22 @@
       "dimensions": {
         "width": 80,
         "height": 41
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Arnold_B%C3%B6cklin_-_Spring_Evening_-_Google_Art_Project.jpg/3840px-Arnold_B%C3%B6cklin_-_Spring_Evening_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Spring_Evening_-_Google_Art_Project.jpg"
     },
     {
       "id": "bocklin-manantial-desfiladero",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Arnold_B%C3%B6cklin_-_Quell_in_einer_Felsschlucht_-_Google_Art_Project.jpg/1280px-Arnold_B%C3%B6cklin_-_Quell_in_einer_Felsschlucht_-_Google_Art_Project.jpg",
       "title": "Manantial en un desfiladero rocoso",
-      "year": 1880,
+      "year": 1881,
       "description": "Cascada y rocas cubiertas de musgo en un paraje fantástico. La naturaleza se presenta como escenario misterioso de ensoñación.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 59.4,
+        "height": 84.5
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Arnold_B%C3%B6cklin_-_Quell_in_einer_Felsschlucht_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Quell_in_einer_Felsschlucht_-_Google_Art_Project.jpg"
     },
     {
       "id": "bocklin-dia-verano",
@@ -69,9 +79,11 @@
       "year": 1881,
       "description": "Figuras en un paisaje mediterráneo de luz intensa y vegetación densa. Böcklin mezcla idilio clásico y atmósfera onírica.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 50,
+        "height": 61
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Arnold_B%C3%B6cklin_-_Summer_Day_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Summer_Day_-_Google_Art_Project.jpg"
     }
   ]
 }

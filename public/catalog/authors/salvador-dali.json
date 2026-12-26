@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 33,
         "height": 24
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Persistence_of_Memory.jpg"
     },
     {
       "id": "dali-metamorfosis",
@@ -27,7 +28,8 @@
       "dimensions": {
         "width": 78.1,
         "height": 51.2
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Metamorphosis_of_Narcissus.jpg"
     },
     {
       "id": "dali-gran-masturbador",
@@ -38,7 +40,9 @@
       "dimensions": {
         "width": 150,
         "height": 110
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/9/90/DaliGreatMasturbator.jpg/3840px-DaliGreatMasturbator.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:DaliGreatMasturbator.jpg"
     },
     {
       "id": "dali-tentacion",
@@ -49,7 +53,8 @@
       "dimensions": {
         "width": 119.5,
         "height": 90
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Temptation_of_St._Anthony.jpg"
     },
     {
       "id": "dali-desintegracion",
@@ -60,10 +65,11 @@
       "dimensions": {
         "width": 33,
         "height": 25.4
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:DisintegrationofPersistence.jpg"
     },
     {
-      "id": "dali-sueño",
+      "id": "dali-sueno",
       "url": "https://upload.wikimedia.org/wikipedia/en/d/df/Dream_Caused_by_the_Flight_of_a_Bumblebee_around_a_Pomegranate_a_Second_Before_Awakening.jpg",
       "title": "Sueño causado por el vuelo de una abeja",
       "year": 1944,
@@ -71,7 +77,8 @@
       "dimensions": {
         "width": 41,
         "height": 51
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Dream_Caused_by_the_Flight_of_a_Bumblebee_around_a_Pomegranate_a_Second_Before_Awakening.jpg"
     },
     {
       "id": "dali-cisnes",
@@ -82,7 +89,8 @@
       "dimensions": {
         "width": 77,
         "height": 51
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Swans_reflecting_elephants.jpg"
     },
     {
       "id": "dali-cristo",
@@ -93,7 +101,8 @@
       "dimensions": {
         "width": 116,
         "height": 205
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Christ_of_Saint_John_of_the_Cross.jpg"
     },
     {
       "id": "dali-enigma",
@@ -104,7 +113,8 @@
       "dimensions": {
         "width": 254,
         "height": 299
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Ecumenical_Council_by_Salvador_Dali.jpg"
     },
     {
       "id": "dali-madonna",
@@ -115,7 +125,8 @@
       "dimensions": {
         "width": 39,
         "height": 49
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Madonna_of_Port_Lligat.jpg"
     },
     {
       "id": "dali-elefantes",
@@ -126,7 +137,8 @@
       "dimensions": {
         "width": 60,
         "height": 49
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Dali_Elephants.jpg"
     },
     {
       "id": "dali-gala",
@@ -137,7 +149,8 @@
       "dimensions": {
         "width": 50,
         "height": 64
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Galarina.jpg"
     },
     {
       "id": "dali-mujer-heroina",
@@ -148,7 +161,9 @@
       "dimensions": {
         "width": 25.4,
         "height": 40
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Portrait_de_Gala_Dali_..JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_de_Gala_Dali_..JPG"
     },
     {
       "id": "dali-aparicion",
@@ -159,7 +174,8 @@
       "dimensions": {
         "width": 143.8,
         "height": 114.8
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Face_and_Fruit_Dish.jpg"
     },
     {
       "id": "dali-venus",
@@ -170,7 +186,8 @@
       "dimensions": {
         "width": 73.1,
         "height": 98
-      }
+      },
+      "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB:Venus_de_Milo_with_Drawers_(1936).jpg"
     }
   ]
 }

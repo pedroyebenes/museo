@@ -11,6 +11,9 @@
     "catalog:stats": "node scripts/catalog-inventory.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:rooms": "node scripts/3d/check-rooms.mjs",
+    "test:e2e": "node tests/e2e-smoke.mjs",
     "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {

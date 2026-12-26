@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 92.1,
         "height": 73.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Vincent_van_Gogh%2C_The_Starry_Night_%281889%29%2C_MoMA.jpg/3840px-Vincent_van_Gogh%2C_The_Starry_Night_%281889%29%2C_MoMA.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh%2C_The_Starry_Night_(1889)%2C_MoMA.jpg"
     },
     {
       "id": "vangogh-girasoles",
@@ -27,7 +29,9 @@
         "width": 73,
         "height": 92
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg/1280px-Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg/1280px-Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg"
     },
     {
       "id": "van-gogh-autorretrato",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-gogh-dormitorio",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 90,
         "height": 72
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg/3840px-Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-gogh-lirios",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 71,
         "height": 93
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Vincent_van_Gogh_-_Irises_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Irises_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-gogh-comedores-patatas",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 114,
         "height": 82
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg/3840px-Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg"
     },
     {
       "id": "van-gogh-campo-trigo-cuervos",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 103,
         "height": 50.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg/3840px-Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg"
     },
     {
       "id": "van-gogh-iglesia-auvers",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 74,
         "height": 94
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-gogh-vina-roja",
@@ -104,7 +120,9 @@
       "dimensions": {
         "width": 91,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Vincent_van_Gogh_-_Red_Vineyard_at_Arles_%281888%29.jpg/3840px-Vincent_van_Gogh_-_Red_Vineyard_at_Arles_%281888%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Red_Vineyard_at_Arles_(1888).jpg"
     },
     {
       "id": "van-gogh-olivos",
@@ -115,7 +133,9 @@
       "dimensions": {
         "width": 92,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg/3840px-Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-gogh-cipreses",
@@ -126,7 +146,9 @@
       "dimensions": {
         "width": 74,
         "height": 93.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Cypresses_MET_DP130999.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cypresses_MET_DP130999.jpg"
     },
     {
       "id": "van-gogh-noche-estrellada-rhone",
@@ -137,7 +159,9 @@
       "dimensions": {
         "width": 92,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/3840px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-gogh-zapatos",
@@ -148,7 +172,8 @@
       "dimensions": {
         "width": 45,
         "height": 37.5
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_118.jpg"
     },
     {
       "id": "van-gogh-retrato-pere-tanguy",
@@ -159,7 +184,8 @@
       "dimensions": {
         "width": 75,
         "height": 92
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Portrait_of_Pere_Tanguy_1887-8.JPG"
     }
   ]
 }

@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 204,
         "height": 151.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg"
     },
     {
       "id": "sorolla-regreso-pesca",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 403.5,
         "height": 265
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg"
     },
     {
       "id": "sorolla-triste-herencia",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 288,
         "height": 208
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_%281899%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_(1899).jpg"
     },
     {
       "id": "sorolla-paseo-orilla",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 205,
         "height": 200
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg"
     },
     {
       "id": "sorolla-chicos-playa",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 185,
         "height": 118
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg"
     },
     {
       "id": "sorolla-bano-caballo",
@@ -71,7 +81,8 @@
       "dimensions": {
         "width": 282,
         "height": 205
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_El_ba%C3%B1o_del_caballo.jpg"
     },
     {
       "id": "sorolla-despues-bano",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 150.5,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg"
     },
     {
       "id": "sorolla-madre",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 169,
         "height": 125
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg"
     },
     {
       "id": "sorolla-jardines-casa",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 87.5,
         "height": 104
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg"
     },
     {
       "id": "sorolla-barcas-playa",
@@ -115,7 +132,9 @@
       "dimensions": {
         "width": 94,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_%281894%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_(1894).jpg"
     },
     {
       "id": "sorolla-buscando-mariscos",
@@ -126,7 +145,9 @@
       "dimensions": {
         "width": 95,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg"
     },
     {
       "id": "sorolla-corriendo-playa",
@@ -137,7 +158,8 @@
       "dimensions": {
         "width": 166.5,
         "height": 90
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Running_along_the_Beach_by_Joaqu%C3%ADn_Sorolla_y_Bastida%2C_1908.jpg"
     },
     {
       "id": "sorolla-pescadores-valencia",
@@ -148,7 +170,9 @@
       "dimensions": {
         "width": 200,
         "height": 150
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_%281895%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_(1895).jpg"
     }
   ]
 }

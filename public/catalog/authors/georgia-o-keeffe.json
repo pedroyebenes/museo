@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 76,
         "height": 91
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:Cows_Skull_Red_White_and_Blue.jpg"
     },
     {
       "id": "okeeffe-flor",
@@ -27,7 +28,8 @@
       "dimensions": {
         "width": 105.4,
         "height": 80
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oriental_Poppies_by_Georgia_O%E2%80%99Keeffe.jpg"
     },
     {
       "id": "okeeffe-canna-roja",
@@ -38,7 +40,8 @@
       "dimensions": {
         "width": 66,
         "height": 91
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georgia_O'Keeffe_Red_Canna_1919_HMA.jpg"
     }
   ]
 }

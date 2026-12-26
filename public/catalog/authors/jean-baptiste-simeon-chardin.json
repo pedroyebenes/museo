@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 37,
         "height": 45
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Jean-Baptiste_Sim%C3%A9on_Chardin_-_A_Vase_of_Flowers_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Sim%C3%A9on_Chardin_-_A_Vase_of_Flowers_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-liebre",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 81,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Jean-Baptiste-Sim%C3%A9on_Chardin%2C_French_-_Still_Life_with_a_Hare_-_Google_Art_Project.jpg/3840px-Jean-Baptiste-Sim%C3%A9on_Chardin%2C_French_-_Still_Life_with_a_Hare_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Sim%C3%A9on_Chardin%2C_French_-_Still_Life_with_a_Hare_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-estudiante-dibujando",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 17,
         "height": 21
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Jean_Sim%C3%A9on_Chardin_-_Young_Student_Drawing_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Young_Student_Drawing_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-lavandera",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 37,
         "height": 45
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Jean-Sim%C3%A9on_Chardin_-_Washerwoman_-_Google_Art_Project.jpg/3840px-Jean-Sim%C3%A9on_Chardin_-_Washerwoman_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Sim%C3%A9on_Chardin_-_Washerwoman_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-buena-educacion",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 47,
         "height": 41
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Chardin%2C_Jean-Sim%C3%A9on_-_The_Good_Education_-_Google_Art_Project.jpg/3840px-Chardin%2C_Jean-Sim%C3%A9on_-_The_Good_Education_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chardin%2C_Jean-Sim%C3%A9on_-_The_Good_Education_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-burbujas-jabon",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 75,
         "height": 93
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Jean_Sim%C3%A9on_Chardin_-_Soap_Bubbles_-_Google_Art_Project.jpg/3840px-Jean_Sim%C3%A9on_Chardin_-_Soap_Bubbles_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Soap_Bubbles_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-perdiz-pera",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 46,
         "height": 39
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Jean_Sim%C3%A9on_Chardin_-_Still_Life_with_Partridge_and_Pear_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still_Life_with_Partridge_and_Pear_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-tarros-albaricoques",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 51,
         "height": 57
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Jean-Sim%C3%A9on_Chardin_-_Jar_of_Apricots_-_Google_Art_Project.jpg/3840px-Jean-Sim%C3%A9on_Chardin_-_Jar_of_Apricots_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Sim%C3%A9on_Chardin_-_Jar_of_Apricots_-_Google_Art_Project.jpg"
     },
     {
       "id": "charadin-atributos-artes",
@@ -104,7 +120,9 @@
       "dimensions": {
         "width": 145,
         "height": 113
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Jean-Baptiste-Sim%C3%A9on_Chardin_-_The_Attributes_of_the_Arts_and_the_Rewards_Which_Are_Accorded_Them_-_Google_Art_Project.jpg/3840px-Jean-Baptiste-Sim%C3%A9on_Chardin_-_The_Attributes_of_the_Arts_and_the_Rewards_Which_Are_Accorded_Them_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Sim%C3%A9on_Chardin_-_The_Attributes_of_the_Arts_and_the_Rewards_Which_Are_Accorded_Them_-_Google_Art_Project.jpg"
     }
   ]
 }

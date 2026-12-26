@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 137,
         "height": 103
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg/3840px-Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg"
     },
     {
       "id": "claude-columna-paisaje",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 137,
         "height": 103
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg/3840px-Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg"
     },
     {
       "id": "claude-pastores",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 130,
         "height": 97
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lorrain%2C_Claude_-_Landscape_with_Shepherd_and_Herd_(1630_-_1635).jpg"
     },
     {
       "id": "claude-embarque-sheba",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 196,
         "height": 149
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg/3840px-Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg"
     },
     {
       "id": "claude-ursula",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 149,
         "height": 113
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg/3840px-Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg"
     }
   ]
 }

@@ -16,7 +16,9 @@
         "width": 770,
         "height": 500
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/The_School_of_Athens-Vatican.jpg/1920px-The_School_of_Athens-Vatican.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/The_School_of_Athens-Vatican.jpg/1920px-The_School_of_Athens-Vatican.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/The_School_of_Athens-Vatican.jpg/3840px-The_School_of_Athens-Vatican.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_School_of_Athens-Vatican.jpg"
     },
     {
       "id": "rafael-la-belle-jardiniere",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 80,
         "height": 122
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/La_Vierge_%C3%A0_l%27Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg/3840px-La_Vierge_%C3%A0_l%27Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Vierge_%C3%A0_l'Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg"
     },
     {
       "id": "rafael-la-disputa-del-sacramento",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 770,
         "height": 500
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Raphaels_Disputation_of_the_Holy_Sacrament.jpg/3840px-Raphaels_Disputation_of_the_Holy_Sacrament.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphaels_Disputation_of_the_Holy_Sacrament.jpg"
     },
     {
       "id": "rafael-el-parnaso",
@@ -49,7 +55,8 @@
       "dimensions": {
         "width": 542.9,
         "height": 670
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffael_073.jpg"
     },
     {
       "id": "rafael-alba-madonna",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 94.5,
         "height": 94.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg/3840px-Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg"
     },
     {
       "id": "rafael-madonna-cardellino",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 77,
         "height": 107
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg/3840px-Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg"
     },
     {
       "id": "rafael-transfiguracion",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 278,
         "height": 405
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg"
     },
     {
       "id": "rafael-bindo-altoviti",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 44,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg"
     },
     {
       "id": "rafael-madonna-prado",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 88,
         "height": 113
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg/3840px-Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg"
     }
   ]
 }

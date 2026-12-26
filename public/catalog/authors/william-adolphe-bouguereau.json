@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 225,
         "height": 281
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/William_Bouguereau_-_Dante_and_Virgile_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Bouguereau_-_Dante_and_Virgile_-_Google_Art_Project.jpg"
     },
     {
       "id": "bouguereau-hermana-mayor",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 97,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/William_Bouguereau_-_The_Elder_Sister_-_Google_Art_Project.jpg/3840px-William_Bouguereau_-_The_Elder_Sister_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Bouguereau_-_The_Elder_Sister_-_Google_Art_Project.jpg"
     },
     {
       "id": "bouguereau-pequena-pastora",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 94,
         "height": 159
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/William-Adolphe_Bouguereau_-_The_Little_Shepherdess_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_-_The_Little_Shepherdess_-_Google_Art_Project.jpg"
     },
     {
       "id": "bouguereau-nina-limones",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 50,
         "height": 66
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/William_Adolphe_Bouguereau_-_Girl_Holding_Lemons_-_Google_Art_Project.jpg/3840px-William_Adolphe_Bouguereau_-_Girl_Holding_Lemons_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Adolphe_Bouguereau_-_Girl_Holding_Lemons_-_Google_Art_Project.jpg"
     },
     {
       "id": "bouguereau-bourrique",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 102,
         "height": 137
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/William-Adolphe_Bouguereau_-_La_Bourrique_%28The_Horseback_Ride%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_-_La_Bourrique_(The_Horseback_Ride)_-_Google_Art_Project.jpg"
     },
     {
       "id": "bouguereau-nina-pequena",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 27,
         "height": 35
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/William_Adolphe_Bouguereau_-_Little_Girl_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Adolphe_Bouguereau_-_Little_Girl_-_Google_Art_Project.jpg"
     },
     {
       "id": "bouguereau-pastora-lamb",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 88,
         "height": 165
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/William-Adolphe_Bouguereau_-_L%27Agneau_Nouveau-Ne_%28The_Shepherdess%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_-_L'Agneau_Nouveau-Ne_(The_Shepherdess)_-_Google_Art_Project.jpg"
     },
     {
       "id": "bouguereau-defiende-eros",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 58,
         "height": 82
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/William-Adolphe_Bouguereau_%281825-1905%29_-_A_Young_Girl_Defending_Herself_Against_Eros_%281880%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_(1825-1905)_-_A_Young_Girl_Defending_Herself_Against_Eros_(1880).jpg"
     }
   ]
 }

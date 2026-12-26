@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 424.8,
         "height": 329.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Jacques-Louis_David%2C_Le_Serment_des_Horaces.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David%2C_Le_Serment_des_Horaces.jpg"
     },
     {
       "id": "david-muerte-marat",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 128,
         "height": 165
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Death_of_Marat_by_David.jpg/3840px-Death_of_Marat_by_David.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Death_of_Marat_by_David.jpg"
     },
     {
       "id": "david-bonaparte-san-bernardo",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 231,
         "height": 246
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Napoleon_at_the_Great_St._Bernard_-_Jacques-Louis_David_-_Google_Cultural_Institute.jpg/3840px-Napoleon_at_the_Great_St._Bernard_-_Jacques-Louis_David_-_Google_Cultural_Institute.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Napoleon_at_the_Great_St._Bernard_-_Jacques-Louis_David_-_Google_Cultural_Institute.jpg"
     },
     {
       "id": "david-madame-recamier",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 244,
         "height": 174
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Louis_david%2C_madame_r%C3%A9camier%2C_1800%2C_01.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_david%2C_madame_r%C3%A9camier%2C_1800%2C_01.jpg"
     },
     {
       "id": "david-sabinas",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 522,
         "height": 385
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/F0440_Louvre_JL_David_Sabines_INV3691_rwk.jpg/3840px-F0440_Louvre_JL_David_Sabines_INV3691_rwk.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:F0440_Louvre_JL_David_Sabines_INV3691_rwk.jpg"
     },
     {
       "id": "david-consagracion-napoleon",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 979,
         "height": 621
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Jacques-Louis_David%2C_The_Coronation_of_Napoleon.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David%2C_The_Coronation_of_Napoleon.jpg"
     },
     {
       "id": "david-muerte-socrates",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 196,
         "height": 129
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg/3840px-Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Death_of_Socrates_-_Google_Art_Project.jpg"
     },
     {
       "id": "david-napoleon-despacho",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 125,
         "height": 204
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg"
     },
     {
       "id": "david-despedida-telemaco",
@@ -104,7 +120,9 @@
       "dimensions": {
         "width": 103,
         "height": 88
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Jacques-Louis_David_-_The_Farewell_of_Telemachus_and_Eucharis_-_Google_Art_Project.jpg/3840px-Jacques-Louis_David_-_The_Farewell_of_Telemachus_and_Eucharis_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Farewell_of_Telemachus_and_Eucharis_-_Google_Art_Project.jpg"
     },
     {
       "id": "david-ira-aquiles",
@@ -115,7 +133,9 @@
       "dimensions": {
         "width": 145,
         "height": 105
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg/3840px-Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg"
     }
   ]
 }

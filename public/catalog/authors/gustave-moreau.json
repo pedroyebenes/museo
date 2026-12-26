@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 118,
         "height": 213
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Jupiter_and_Semele_by_Gustave_Moreau.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_and_Semele_by_Gustave_Moreau.jpg"
     },
     {
       "id": "moreau-aparicion",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 72,
         "height": 106
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg/3840px-Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg"
     },
     {
       "id": "moreau-salome",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 92,
         "height": 143
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salome_Dancing_before_Herod_by_Gustave_Moreau.jpg"
     },
     {
       "id": "moreau-galatea",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 80,
         "height": 100
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Gustave_Moreau_-_Galat%C3%A9e_%28Museo_Thyssen-Bornemisza%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Galat%C3%A9e_(Museo_Thyssen-Bornemisza).jpg"
     },
     {
       "id": "moreau-edipo",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 105,
         "height": 206
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg"
     },
     {
       "id": "moreau-prometeo",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 35,
         "height": 43
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg/1920px-Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_(avec_cadre).jpg"
     },
     {
       "id": "moreau-unicornios",
@@ -82,10 +93,12 @@
       "dimensions": {
         "width": 90,
         "height": 115
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Gustave_Moreau_Les_Licornes.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_Les_Licornes.jpg"
     },
     {
-      "id": "moreau-hércules",
+      "id": "moreau-hercules",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG/1280px-Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG",
       "title": "Hércules y la hidra de Lerna",
       "year": 1876,
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 154,
         "height": 179
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG"
     },
     {
       "id": "moreau-orfeo",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 100,
         "height": 154
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg"
     },
     {
       "id": "moreau-chimera",
@@ -115,7 +132,9 @@
       "dimensions": {
         "width": 135,
         "height": 178
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg"
     },
     {
       "id": "moreau-pieta",
@@ -126,7 +145,9 @@
       "dimensions": {
         "width": 103,
         "height": 82
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Gustave_Moreau_-_Piet%C3%A0.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Piet%C3%A0.jpg"
     },
     {
       "id": "moreau-sirenas",
@@ -137,7 +158,9 @@
       "dimensions": {
         "width": 95,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg"
     }
   ]
 }

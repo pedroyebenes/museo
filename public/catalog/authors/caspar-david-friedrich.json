@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 74.8,
         "height": 94.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
     },
     {
       "id": "friedrich-monje-orilla",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 171.5,
         "height": 110
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Friedrich%2C_Caspar_David_-_M%C3%B6nch_am_Meer_-_Alte_Nationalgalerie_in_Berlin.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friedrich%2C_Caspar_David_-_M%C3%B6nch_am_Meer_-_Alte_Nationalgalerie_in_Berlin.jpg"
     },
     {
       "id": "friedrich-abadia-roble",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 171,
         "height": 110.4
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg/3840px-Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg"
     },
     {
       "id": "friedrich-luna-mar",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 50,
         "height": 35
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Caspar_David_Friedrich_-_Mondaufgang_am_Meer_%281822%29.jpg/3840px-Caspar_David_Friedrich_-_Mondaufgang_am_Meer_%281822%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_am_Meer_(1822).jpg"
     },
     {
       "id": "friedrich-contemplando-luna",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 43.8,
         "height": 34.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg/3840px-Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg"
     },
     {
       "id": "friedrich-monticulo-nieve",
@@ -70,8 +80,10 @@
       "description": "Tres figuras ante un montón de piedras cubierto de nieve en un paisaje invernal. Friedrich evoca memoria, muerte y devoción silenciosa.",
       "dimensions": {
         "width": 80,
-        "height": 65
-      }
+        "height": 61
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg/3840px-Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg"
     },
     {
       "id": "friedrich-paseo-anochecer",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 43,
         "height": 33
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Caspar_David_Friedrich_-_A_Walk_at_Dusk_-_Google_Art_Project.jpg/3840px-Caspar_David_Friedrich_-_A_Walk_at_Dusk_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_A_Walk_at_Dusk_-_Google_Art_Project.jpg"
     },
     {
       "id": "friedrich-mujer-ventana",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 44,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Caspar_David_Friedrich_-_Frau_am_Fenster_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Frau_am_Fenster_-_Google_Art_Project.jpg"
     },
     {
       "id": "friedrich-greifswald-luna",
@@ -102,9 +118,11 @@
       "year": 1817,
       "description": "Ciudad natal iluminada por la luna sobre el mar del Báltico. El paisaje nocturno une nostalgia personal y poesía romántica.",
       "dimensions": {
-        "width": 80,
-        "height": 65
-      }
+        "width": 30.5,
+        "height": 22.5
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Caspar_David_Friedrich_-_Greifswald_in_Moonlight_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Greifswald_in_Moonlight_-_Google_Art_Project.jpg"
     }
   ]
 }

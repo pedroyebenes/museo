@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 64,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg"
     },
     {
       "id": "fragonard-beso-robado",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 55,
         "height": 45
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg/3840px-Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg"
     },
     {
       "id": "fragonard-lectura",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 64.8,
         "height": 81.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Fragonard%2C_The_Reader.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fragonard%2C_The_Reader.jpg"
     },
     {
       "id": "fragonard-amor-escultor",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 70,
         "height": 90
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Love_as_Folly_A10943.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Love_as_Folly_A10943.jpg"
     },
     {
       "id": "fragonard-gallina-ciega",
@@ -60,7 +68,8 @@
       "dimensions": {
         "width": 120,
         "height": 195
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Cabra-cega.jpg"
     },
     {
       "id": "fragonard-invierno",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 93,
         "height": 42.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg/3840px-Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg"
     },
     {
       "id": "fragonard-pastores",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 98,
         "height": 74
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg/3840px-Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg"
     },
     {
       "id": "fragonard-competicion",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 90,
         "height": 115
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg"
     }
   ]
 }

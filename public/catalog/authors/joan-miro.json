@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 93,
         "height": 66
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Harlequin's_Carnival.jpg"
     },
     {
       "id": "miro-granjero",
@@ -27,7 +28,9 @@
       "dimensions": {
         "width": 141.3,
         "height": 123.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/3/33/TheFarmMiro21to22.jpg/3840px-TheFarmMiro21to22.jpg",
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:TheFarmMiro21to22.jpg"
     },
     {
       "id": "miro-constelacion",
@@ -38,7 +41,8 @@
       "dimensions": {
         "width": 46,
         "height": 38
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:MiroMorningStar.JPG"
     },
     {
       "id": "miro-dona",
@@ -49,7 +53,8 @@
       "dimensions": {
         "width": 97,
         "height": 130
-      }
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:WomanAndStaircaseByMiro.jpg"
     }
   ]
 }

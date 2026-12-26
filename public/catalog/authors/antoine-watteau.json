@@ -2,6 +2,9 @@
   "id": "antoine-watteau",
   "name": "Antoine Watteau",
   "category": "barroco",
+  "fullName": "Jean-Antoine Watteau",
+  "years": "1684 – 1721",
+  "origin": "Valenciennes, Francia",
   "bio": "Pintor francés asociado al rococó temprano y a las fiestas galantes. Sus escenas mezclan teatro, música y melancolía en paisajes de tono refinado.",
   "paintings": [
     {
@@ -13,7 +16,8 @@
       "dimensions": {
         "width": 194,
         "height": 129
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_Pilgrimage_to_Cythera_-_WGA25454.jpg"
     },
     {
       "id": "watteau-peregrinacion-citera",
@@ -24,7 +28,9 @@
       "dimensions": {
         "width": 194,
         "height": 129
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg/3840px-L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg"
     },
     {
       "id": "watteau-gilles",
@@ -35,7 +41,8 @@
       "dimensions": {
         "width": 149,
         "height": 184
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_Gilles_-_WGA25474.jpg"
     },
     {
       "id": "watteau-comediantes",
@@ -46,7 +53,9 @@
       "dimensions": {
         "width": 108,
         "height": 89
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg/3840px-Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg"
     },
     {
       "id": "watteau-mezzetin",
@@ -57,7 +66,9 @@
       "dimensions": {
         "width": 43,
         "height": 55
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Mezzetin_MET_DP170811.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mezzetin_MET_DP170811.jpg"
     },
     {
       "id": "watteau-embarkation-cythera",
@@ -68,7 +79,8 @@
       "dimensions": {
         "width": 129,
         "height": 194
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Embarkation_for_Cythera_(detail)_-_WGA25453.jpg"
     },
     {
       "id": "watteau-fetes-venitiennes",
@@ -79,7 +91,9 @@
       "dimensions": {
         "width": 46,
         "height": 56
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg"
     }
   ]
 }

@@ -16,7 +16,9 @@
         "width": 279,
         "height": 173
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1920px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1920px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/3840px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
     },
     {
       "id": "botticelli-primavera",
@@ -27,7 +29,9 @@
         "width": 314,
         "height": 202
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/1920px-Botticelli-primavera.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/1920px-Botticelli-primavera.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/3840px-Botticelli-primavera.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg"
     },
     {
       "id": "botticelli-venus-mars",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 173,
         "height": 69
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Botticelli_-_Venus_and_Mars2.jpeg/3840px-Botticelli_-_Venus_and_Mars2.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli_-_Venus_and_Mars2.jpeg"
     },
     {
       "id": "botticelli-calumnia",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 91,
         "height": 62
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_La_calumnia_de_Apeles.jpg"
     },
     {
       "id": "botticelli-adoracion-magos",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 134,
         "height": 111
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Botticelli_Adorazione_dei_magi.jpg/3840px-Botticelli_Adorazione_dei_magi.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli_Adorazione_dei_magi.jpg"
     },
     {
       "id": "botticelli-madonna-magnificat",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 118,
         "height": 119
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg"
     },
     {
       "id": "botticelli-madonna-granada",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 143,
         "height": 143
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg"
     }
   ]
 }

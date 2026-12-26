@@ -21,7 +21,8 @@
       "medium": "Óleo sobre lienzo",
       "movement": "Postimpresionismo",
       "imageLicense": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Joueurs_de_cartes,_par_Paul_C%C3%A9zanne.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Joueurs_de_cartes,_par_Paul_C%C3%A9zanne.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Les_Joueurs_de_cartes%2C_par_Paul_C%C3%A9zanne.jpg/3840px-Les_Joueurs_de_cartes%2C_par_Paul_C%C3%A9zanne.jpg"
     },
     {
       "id": "cezanne-banistas",
@@ -32,7 +33,9 @@
         "width": 251,
         "height": 211
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/1920px-Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/1920px-Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/3840px-Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg"
     },
     {
       "id": "cezanne-mont-sainte-victoire",
@@ -43,7 +46,9 @@
       "dimensions": {
         "width": 81,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg/3840px-Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg"
     },
     {
       "id": "cezanne-naturaleza-muerta",
@@ -54,7 +59,9 @@
       "dimensions": {
         "width": 68,
         "height": 52
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg/3840px-Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg"
     },
     {
       "id": "cezanne-cesta-manzanas",
@@ -65,7 +72,9 @@
       "dimensions": {
         "width": 80,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg"
     },
     {
       "id": "cezanne-casa-hombre-ahorcado",
@@ -76,7 +85,9 @@
       "dimensions": {
         "width": 66.3,
         "height": 55.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/La_Maison_du_pendu%2C_Auvers-sur-Oise%2C_par_Paul_C%C3%A9zanne%2C_FWN_81.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Maison_du_pendu%2C_Auvers-sur-Oise%2C_par_Paul_C%C3%A9zanne%2C_FWN_81.jpg"
     },
     {
       "id": "cezanne-cantera-bibemus",
@@ -87,7 +98,9 @@
       "dimensions": {
         "width": 65,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg/3840px-In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg"
     },
     {
       "id": "cezanne-madame-vestido-rojo",
@@ -98,7 +111,9 @@
       "dimensions": {
         "width": 89,
         "height": 116
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Paul_Cezanne_-_Madame_Cezanne.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Cezanne_-_Madame_Cezanne.jpg"
     },
     {
       "id": "cezanne-muchacho-chaleco-rojo",
@@ -109,10 +124,12 @@
       "dimensions": {
         "width": 72,
         "height": 89
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Paul_C%C3%A9zanne%2C_Boy_in_a_Red_Waistcoat%2C_1888-1890%2C_NGA_93044.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne%2C_Boy_in_a_Red_Waistcoat%2C_1888-1890%2C_NGA_93044.jpg"
     },
     {
-      "id": "cezanne-jarrón-azul",
+      "id": "cezanne-jarron-azul",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg/1280px-Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg",
       "title": "El jarrón azul",
       "year": 1887,
@@ -120,7 +137,9 @@
       "dimensions": {
         "width": 54,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg"
     }
   ]
 }

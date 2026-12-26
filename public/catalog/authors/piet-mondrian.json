@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 46,
         "height": 46
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/3840px-Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg"
     },
     {
       "id": "mondrian-broadway",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 127,
         "height": 127
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg/3840px-Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg"
     },
     {
       "id": "mondrian-arbol",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 109.1,
         "height": 79.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Gray_Tree_1911.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray_Tree_1911.jpg"
     },
     {
       "id": "mondrian-victory",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 127,
         "height": 127
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Piet_Mondriaan_Victory_Boogie_Woogie.jpg/3840px-Piet_Mondriaan_Victory_Boogie_Woogie.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_Victory_Boogie_Woogie.jpg"
     },
     {
       "id": "mondrian-tableau",
@@ -60,7 +68,8 @@
       "dimensions": {
         "width": 50,
         "height": 60.5
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_-_Composition_with_large_red_plane%2C_blue%2C_gray%2C_black_and_yellow_-_B124_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg"
     },
     {
       "id": "mondrian-flor",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 50,
         "height": 33.3
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg"
     },
     {
       "id": "mondrian-oval",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 79,
         "height": 108
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg"
     },
     {
       "id": "mondrian-new-york",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 115,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg/3840px-Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg"
     },
     {
       "id": "mondrian-diamond",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 60,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg"
     },
     {
       "id": "mondrian-planes",
@@ -115,7 +132,8 @@
       "dimensions": {
         "width": 61.2,
         "height": 49
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_-_Composition_with_color_planes_and_gray_lines_2_-_B93_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg"
     }
   ]
 }

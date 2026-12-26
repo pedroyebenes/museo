@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 994,
         "height": 677
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg/3840px-Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg"
     },
     {
       "id": "veronese-familia-dario",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 475,
         "height": 236
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg"
     },
     {
       "id": "veronese-marte-venus",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 161,
         "height": 206
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg"
     },
     {
       "id": "veronese-cena-emmaus",
@@ -49,7 +55,8 @@
       "dimensions": {
         "width": 415,
         "height": 241
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Supper_in_Emmaus_-_WGA24854.jpg"
     },
     {
       "id": "veronese-cena-levi",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 1309,
         "height": 555
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg/3840px-The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_(edited_2).jpg"
     }
   ]
 }

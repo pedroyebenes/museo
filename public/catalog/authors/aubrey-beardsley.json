@@ -2,6 +2,9 @@
   "id": "aubrey-beardsley",
   "name": "Aubrey Beardsley",
   "category": "simbolismo-modernismo-naif",
+  "fullName": "Aubrey Vincent Beardsley",
+  "years": "1872 – 1898",
+  "origin": "Brighton, Reino Unido",
   "bio": "Dibujante e ilustrador británico asociado al modernismo y al decadentismo. Su estilo de líneas negras, siluetas planas y erotismo sugerido definió una estética fin de siglo.",
   "paintings": [
     {
@@ -13,7 +16,8 @@
       "dimensions": {
         "width": 16,
         "height": 22.5
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Peacock_Skirt_-_Aubrey_Beardsley.jpg"
     },
     {
       "id": "beardsley-john-y-salome",
@@ -24,7 +28,8 @@
       "dimensions": {
         "width": 18,
         "height": 23
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley_-_The_Climax.jpg"
     },
     {
       "id": "beardsley-salome",
@@ -35,7 +40,9 @@
       "dimensions": {
         "width": 18,
         "height": 23
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Aubrey_Beardsley%27s_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley's_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg"
     },
     {
       "id": "beardsley-recompensa",
@@ -46,7 +53,9 @@
       "dimensions": {
         "width": 18,
         "height": 23
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Aubrey_Beardsley_-_The_Dancer%27s_Reward.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley_-_The_Dancer's_Reward.jpg"
     },
     {
       "id": "beardsley-herodias",
@@ -57,7 +66,9 @@
       "dimensions": {
         "width": 18,
         "height": 23
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Enter_Herodias_LACMA_M.73.49.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enter_Herodias_LACMA_M.73.49.jpg"
     }
   ]
 }

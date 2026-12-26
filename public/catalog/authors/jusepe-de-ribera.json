@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 255,
         "height": 202
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_de_Ribera_-_Apollo_Flaying_Marsyas_-_WGA19374.jpg"
     },
     {
       "id": "ribera-martirio-filipo",
@@ -27,7 +28,9 @@
       "dimensions": {
         "width": 234,
         "height": 234
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Jos%C3%A9_de_Ribera_054.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_de_Ribera_054.jpg"
     },
     {
       "id": "ribera-pie-bot",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 94,
         "height": 164
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/El_patizambo%2C_por_Jos%C3%A9_de_Ribera.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_patizambo%2C_por_Jos%C3%A9_de_Ribera.jpg"
     },
     {
       "id": "ribera-democrito",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 81,
         "height": 125
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/%28Toulouse%29_D%C3%A9mocrite_%281630%29_-_Jusepe_de_Ribera_-_Madrid%2C_Museo_Nacional_del_Prado.jpg/3840px-%28Toulouse%29_D%C3%A9mocrite_%281630%29_-_Jusepe_de_Ribera_-_Madrid%2C_Museo_Nacional_del_Prado.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Toulouse)_D%C3%A9mocrite_(1630)_-_Jusepe_de_Ribera_-_Madrid%2C_Museo_Nacional_del_Prado.jpg"
     },
     {
       "id": "ribera-santa-teresa",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 97,
         "height": 123
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Santa_Teresa_de_Jes%C3%BAs%2C_de_Jos%C3%A9_de_Ribera_%28Museo_de_Bellas_Artes_de_Sevilla%29.JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Teresa_de_Jes%C3%BAs%2C_de_Jos%C3%A9_de_Ribera_(Museo_de_Bellas_Artes_de_Sevilla).JPG"
     },
     {
       "id": "ribera-jacob",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 233,
         "height": 179
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/El_sue%C3%B1o_de_Jacob%2C_por_Jos%C3%A9_de_Ribera.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_sue%C3%B1o_de_Jacob%2C_por_Jos%C3%A9_de_Ribera.jpg"
     }
   ]
 }

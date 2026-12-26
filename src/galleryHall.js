@@ -6,8 +6,32 @@ import {
   getReadableHashTextColor,
 } from './materials.js';
 import { buildRecessedPortal, batchDoorLeaves } from './doorAssets.js';
-import { addMuseumBenches, addSconces, addConsoles, addVelvetBarrier, getContactShadowMaterial, getUnitPlaneGeometry } from './museumProps.js';
+import {
+  addMuseumBenches,
+  addSconces,
+  addConsoles,
+  addVelvetBarrier,
+  addGalleryChandeliers,
+  addPlanters,
+  addLecterns,
+  addNichePedestalOrnaments,
+  addDisplayCases,
+  getBenchModelKey,
+  getSconceModelKey,
+  getContactShadowMaterial,
+  getUnitPlaneGeometry,
+} from './museumProps.js';
 import { mountAsyncModel } from './modelLoader.js';
+
+const SIDE_ORNAMENT_MAP = {
+  'renacimiento-manierismo': 'obelisk_classical',
+  barroco: 'obelisk_classical',
+  'neoclasicismo-romanticismo': 'obelisk_classical',
+  'impresionismo-postimpresionismo': 'vase_porcelain',
+  'simbolismo-modernismo-naif': 'vase_porcelain',
+  'arte-moderno-siglo-xx': 'sculpture_side_modern',
+  'arte-japones': 'vase_japan',
+};
 
 const WING_SCULPTURE_MAP = {
   'renacimiento-manierismo': 'sculpture_renacimiento',
@@ -64,7 +88,32 @@ export function buildCategoryGallery(scene, config) {
   group.add(staticArch);
 
   const floorMesh = addRectangularFloor(group, materials, width, depth, TRAVERTINE_TILE, true);
-  addVaultAndSkylight(group, staticArch, width, depth, bayCount, materials);
+  const { glassY } = addVaultAndSkylight(group, staticArch, width, depth, bayCount, materials);
+
+  const chandelierKey =
+    category.id === 'arte-moderno-siglo-xx'
+      ? 'chandelier_modern'
+      : category.id === 'arte-japones'
+        ? 'lantern_japan'
+        : 'chandelier_classic';
+  const beamIndices = [];
+  if (bayCount === 1) {
+    beamIndices.push(0, 1);
+  } else if (bayCount === 2) {
+    beamIndices.push(1);
+  } else {
+    for (let b = 1; b <= bayCount - 1; b += 2) beamIndices.push(b);
+  }
+  const beamBottomY = glassY - 0.10;
+  addGalleryChandeliers(
+    group,
+    chandelierKey,
+    beamIndices.map((b) => ({
+      x: 0,
+      y: beamBottomY,
+      z: depth / 2 - HEADER_MARGIN - b * BAY_SPACING,
+    })),
+  );
 
   // Pair authors along W and E walls from South to North
   const westDoors = [];
@@ -132,6 +181,18 @@ export function buildCategoryGallery(scene, config) {
   for (const nicheZ of emptyEastBays) {
     addNiche(group, new THREE.Vector3(width / 2, 0, nicheZ), -Math.PI / 2, materials);
   }
+  if (emptyEastBays.length > 0) {
+    const ornamentKey = category.id === 'arte-japones' ? 'bonsai_japan' : 'urn_marble';
+    addNichePedestalOrnaments(
+      group,
+      emptyEastBays.map((nicheZ) => ({
+        x: width / 2 - 0.68,
+        z: nicheZ,
+        yaw: -Math.PI / 2,
+      })),
+      { ornamentKey, pedestalScale: 0.82 },
+    );
+  }
 
   // South wall: Return portal to Gran Atrio + Category title/era plaque
   buildSouthWall(group, {
@@ -159,7 +220,27 @@ export function buildCategoryGallery(scene, config) {
     sconceSpecs,
   });
 
-  addSconces(group, sconceSpecs);
+  // North header side alcove niches with era-specific pedestals & ornaments
+  const northSideZ = -depth / 2 + HEADER_MARGIN / 2;
+  addNiche(group, new THREE.Vector3(-width / 2, 0, northSideZ), Math.PI / 2, materials);
+  addNiche(group, new THREE.Vector3(width / 2, 0, northSideZ), -Math.PI / 2, materials);
+  addNichePedestalOrnaments(
+    group,
+    [
+      { x: -width / 2 + 0.68, z: northSideZ, yaw: Math.PI / 2 },
+      { x: width / 2 - 0.68, z: northSideZ, yaw: -Math.PI / 2 },
+    ],
+    {
+      ornamentKey: SIDE_ORNAMENT_MAP[category.id] || 'urn_marble',
+      pedestalScale: 0.82,
+    },
+  );
+
+  addSconces(group, sconceSpecs, { modelKey: getSconceModelKey(category.id) });
+
+  // Welcome directory lectern & museum glass vitrine inside the South gallery entrance
+  addLecterns(group, [{ x: 2.05, z: depth / 2 - 2.35, yaw: -0.35 }]);
+  addDisplayCases(group, [{ x: -2.15, z: depth / 2 - 2.35, yaw: 0.25 }]);
 
   // Central benches spaced gracefully down long galleries
   if (depth >= 16) {
@@ -178,7 +259,9 @@ export function buildCategoryGallery(scene, config) {
         rotationY: 0,
       });
     }
-    addMuseumBenches(group, benchSpecs, materials);
+    addMuseumBenches(group, benchSpecs, materials, {
+      modelKey: getBenchModelKey(category.id),
+    });
   }
 
   batchArchitecture(group);
@@ -305,6 +388,8 @@ function addVaultAndSkylight(group, staticArch, width, depth, bayCount, material
     tieBeam.castShadow = false;
     staticArch.add(tieBeam);
   }
+
+  return { glassY };
 }
 
 function buildLongWall(
@@ -539,10 +624,15 @@ function buildSouthWall(
   addEndLunette(group, staticArch, width, fixedZ, rotY, materials, false);
 
   // Category period plaque flanking the South exit on the left side when entering (x = 3.4)
-  addConsoles(group, [
-    { x: 3.35, wallZ: fixedZ },
-    { x: -3.35, wallZ: fixedZ },
-  ]);
+  const consoleOrnament = category.id === 'arte-japones' ? 'bonsai_japan' : 'urn_marble';
+  addConsoles(
+    group,
+    [
+      { x: 3.35, wallZ: fixedZ },
+      { x: -3.35, wallZ: fixedZ },
+    ],
+    { ornamentKey: consoleOrnament },
+  );
   sconceSpecs.push({ x: -3.35, y: 2.23, z: fixedZ - 0.003, yaw: Math.PI, scale: 1.18 });
   addCategoryIntroPlaque(group, {
     category,
@@ -571,6 +661,21 @@ function buildNorthFocalWall(group, { width, depth, categoryId, materials, segme
     [.81, pedZ + .97], [1.08, pedZ]], materials);
   for (const x of [-3.61, 3.61]) {
     sconceSpecs.push({ x, y: 2.46, z: fixedZ + 0.003, yaw: 0, scale: 1.18 });
+  }
+  if (categoryId === 'arte-japones') {
+    addNichePedestalOrnaments(
+      group,
+      [
+        { x: -3.61, z: fixedZ + 0.72, yaw: 0.14 },
+        { x: 3.61, z: fixedZ + 0.72, yaw: -0.14 },
+      ],
+      { ornamentKey: 'bonsai_japan', pedestalScale: 0.78 },
+    );
+  } else {
+    addPlanters(group, [
+      { x: -3.61, z: fixedZ + 0.72, yaw: 0.18 },
+      { x: 3.61, z: fixedZ + 0.72, yaw: -0.18 },
+    ]);
   }
   const pedContainer = new THREE.Group();
   pedContainer.position.set(0, 0, pedZ);

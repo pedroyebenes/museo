@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 141,
         "height": 123
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg/3840px-Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg"
     },
     {
       "id": "lautrec-baile-moulin",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 150,
         "height": 115
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg"
     },
     {
       "id": "lautrec-jane-avril",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 97,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg"
     },
     {
       "id": "lautrec-cama",
@@ -49,7 +55,8 @@
       "dimensions": {
         "width": 43.6,
         "height": 70
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lautrec_in_bed_1892.jpg"
     },
     {
       "id": "lautrec-circo-fernando",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 100,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg/3840px-Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_Equestrienne_(At_the_Cirque_Fernando)_-_1925.523_-_Art_Institute_of_Chicago.jpg"
     }
   ]
 }

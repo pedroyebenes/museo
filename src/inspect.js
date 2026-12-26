@@ -1,20 +1,89 @@
 import { formatPaintingDimensions } from './paintings.js';
 
 const MIN_ZOOM = 1;
-const MAX_ZOOM = 4;
+const BASE_MAX_ZOOM = 4;
+const HIRES_MAX_ZOOM = 6;
 const ZOOM_STEP = 0.4;
+const HUMAN_CM = 175;
+
+function escapeHtml(text) {
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function pickRelatedPaintings(painting, catalogData, limit = 4) {
+  if (!painting || !catalogData?.paintingsByAuthor) return [];
+  const candidates = [];
+  const targetYear = Number(painting.year) || 0;
+  for (const list of Object.values(catalogData.paintingsByAuthor)) {
+    for (const p of list) {
+      if (p.id === painting.id || p.authorId === painting.authorId) continue;
+      const sameCat = p.categoryId === painting.categoryId;
+      const yearDist = Math.abs((Number(p.year) || 0) - targetYear);
+      if (sameCat || yearDist <= 35) {
+        candidates.push({ painting: p, score: (sameCat ? 0 : 120) + yearDist });
+      }
+    }
+  }
+  candidates.sort((a, b) => a.score - b.score);
+  const seenAuthors = new Set();
+  const picked = [];
+  for (const item of candidates) {
+    if (seenAuthors.has(item.painting.authorId)) continue;
+    seenAuthors.add(item.painting.authorId);
+    picked.push(item.painting);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
+function buildScaleComparisonHtml(painting) {
+  const wCm = Number(painting?.dimensions?.width) || 0;
+  const hCm = Number(painting?.dimensions?.height) || 0;
+  if (wCm <= 0 || hCm <= 0) return '';
+
+  const maxCm = Math.max(hCm, HUMAN_CM, 220);
+  const svgH = 48;
+  const pxPerCm = (svgH - 8) / maxCm;
+  const pH = Math.max(6, Math.round(hCm * pxPerCm));
+  const pW = Math.max(4, Math.min(72, Math.round(wCm * pxPerCm)));
+  const humH = Math.max(12, Math.round(HUMAN_CM * pxPerCm));
+  const baseLine = svgH - 4;
+  const svgW = pW + 38;
+
+  return `
+    <div class="inspect-scale-ref" title="Comparación aproximada a escala frente a una persona de 1,75 m">
+      <svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" aria-hidden="true">
+        <line x1="2" y1="${baseLine}" x2="${svgW - 2}" y2="${baseLine}" stroke="rgba(199,160,96,0.35)" stroke-width="1"/>
+        <circle cx="11" cy="${baseLine - humH + 3}" r="2.6" fill="#c7a060"/>
+        <path d="M8 ${baseLine - humH + 7}h6l1 9h-2l-0.5 7h-3l-0.5-7h-2z" fill="rgba(199,160,96,0.75)"/>
+        <rect x="26" y="${baseLine - pH}" width="${pW}" height="${pH}" fill="rgba(240,232,214,0.18)" stroke="#c7a060" stroke-width="1.2"/>
+      </svg>
+      <span>${escapeHtml(`${wCm} × ${hCm} cm`)}<br><small>vs. 1,75 m</small></span>
+    </div>
+  `;
+}
 
 export function createInspectModal({
+  catalogData = null,
   favorites,
   onFavoriteChange,
   onReport,
   onCopyLink,
+  onOpen,
   onClose,
 } = {}) {
   const modal = document.getElementById('inspect-modal');
   const titleEl = document.getElementById('inspect-title');
   const metaEl = document.getElementById('inspect-meta');
   const descEl = document.getElementById('inspect-description');
+  const provEl = document.getElementById('inspect-provenance');
+  const scaleRefEl = document.getElementById('inspect-scale-ref');
+  const relatedEl = document.getElementById('inspect-related');
+  const hiresStatusEl = document.getElementById('inspect-hires-status');
   const stageEl = document.getElementById('inspect-stage');
   const imgEl = document.getElementById('inspect-img');
   const errorEl = document.getElementById('inspect-error');
@@ -29,12 +98,14 @@ export function createInspectModal({
   let open = false;
   let current = null;
   let zoom = 1;
+  let maxZoom = BASE_MAX_ZOOM;
   let tx = 0;
   let ty = 0;
   let dragPointerId = null;
   let lastX = 0;
   let lastY = 0;
   let copyTimer = null;
+  let requestId = 0;
   const activePointers = new Map();
   let pinchStartDist = 0;
   let pinchStartZoom = 1;
@@ -42,25 +113,6 @@ export function createInspectModal({
   let lastTapX = 0;
   let lastTapY = 0;
   let lastDoubleTapAt = 0;
-
-  function trapFocus(e) {
-    if (e.key !== 'Tab' || !modal) return;
-    const focusables = [
-      ...modal.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      ),
-    ].filter((el) => !el.disabled && el.offsetParent !== null);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
 
   function clampPan() {
     if (!stageEl || zoom <= 1.01) {
@@ -86,7 +138,7 @@ export function createInspectModal({
   }
 
   function setZoom(nextZoom) {
-    zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+    zoom = Math.max(MIN_ZOOM, Math.min(maxZoom, nextZoom));
     if (zoom <= 1.02) {
       zoom = 1;
       tx = 0;
@@ -115,11 +167,72 @@ export function createInspectModal({
     if (span) span.textContent = 'Copiar enlace';
   }
 
-  function openModal(painting) {
-    if (!modal || !painting) return;
+  function setHiresBadge(text) {
+    if (!hiresStatusEl) return;
+    if (!text) {
+      hiresStatusEl.textContent = '';
+      hiresStatusEl.classList.add('hidden');
+      return;
+    }
+    hiresStatusEl.textContent = text;
+    hiresStatusEl.classList.remove('hidden');
+  }
+
+  function renderProvenance(painting) {
+    if (!provEl) return;
+    const parts = [];
+    if (painting.collection) parts.push(`<span>${escapeHtml(painting.collection)}</span>`);
+    if (painting.medium) parts.push(`<span>${escapeHtml(painting.medium)}</span>`);
+    if (painting.sourceUrl && /^https:\/\//.test(painting.sourceUrl)) {
+      parts.push(
+        `<a class="inspect-source-link" href="${escapeHtml(painting.sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver ficha en Wikimedia</a>`,
+      );
+    }
+    if (!parts.length) {
+      provEl.innerHTML = '';
+      provEl.classList.add('hidden');
+      return;
+    }
+    provEl.innerHTML = parts.join(' <span aria-hidden="true">·</span> ');
+    provEl.classList.remove('hidden');
+  }
+
+  function renderRelated(painting) {
+    if (!relatedEl) return;
+    const related = pickRelatedPaintings(painting, catalogData, 4);
+    if (!related.length) {
+      relatedEl.innerHTML = '';
+      relatedEl.classList.add('hidden');
+      return;
+    }
+    relatedEl.innerHTML = `
+      <span class="inspect-related-label">Obras relacionadas</span>
+      <div class="inspect-related-list">
+        ${related
+          .map(
+            (item) => `
+          <button type="button" class="inspect-related-item" data-related-id="${escapeHtml(item.id)}" title="${escapeHtml(`${item.title} — ${item.author} (${item.year})`)}">
+            <img src="${escapeHtml(item.url)}" alt="" loading="lazy" decoding="async" crossorigin="anonymous" />
+            <span>${escapeHtml(item.title)}</span>
+          </button>`,
+          )
+          .join('')}
+      </div>
+    `;
+    relatedEl.querySelectorAll('[data-related-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextPainting = catalogData?.paintingsById?.[btn.dataset.relatedId];
+        if (nextPainting) populate(nextPainting);
+      });
+    });
+    relatedEl.classList.remove('hidden');
+  }
+
+  function populate(painting) {
+    const myRequest = ++requestId;
     current = painting;
-    open = true;
     zoom = 1;
+    maxZoom = BASE_MAX_ZOOM;
     tx = 0;
     ty = 0;
     dragPointerId = null;
@@ -130,39 +243,76 @@ export function createInspectModal({
     titleEl.textContent = painting.title ?? '';
     const size = formatPaintingDimensions(painting);
     const parts = [
-      painting.author && painting.year ? `${painting.author} · ${painting.year}` : painting.author,
+      painting.author && painting.year
+        ? `${painting.author} · ${painting.year}`
+        : painting.author,
       size,
     ].filter(Boolean);
     metaEl.textContent = parts.join(' · ');
     descEl.textContent = painting.description ?? '';
 
+    renderProvenance(painting);
+    if (scaleRefEl) {
+      scaleRefEl.innerHTML = buildScaleComparisonHtml(painting);
+      scaleRefEl.classList.toggle('hidden', !scaleRefEl.innerHTML);
+    }
+    renderRelated(painting);
+
     errorEl?.classList.add('hidden');
+    setHiresBadge('');
     if (imgEl) {
       imgEl.classList.remove('hidden');
+      imgEl.crossOrigin = 'anonymous';
       imgEl.alt = painting.title ?? '';
       imgEl.src = painting.url;
+    }
+
+    if (painting.inspectUrl && painting.inspectUrl !== painting.url) {
+      setHiresBadge('Cargando alta resolución…');
+      const hiImg = new Image();
+      hiImg.crossOrigin = 'anonymous';
+      hiImg.onload = () => {
+        if (!open || requestId !== myRequest || !imgEl) return;
+        imgEl.src = painting.inspectUrl;
+        maxZoom = HIRES_MAX_ZOOM;
+        setHiresBadge('Alta resolución');
+      };
+      hiImg.onerror = () => {
+        if (requestId !== myRequest) return;
+        setHiresBadge('');
+      };
+      hiImg.src = painting.inspectUrl;
     }
 
     resetCopyButtonLabel();
     updateFavoriteButton();
     applyTransform();
+  }
 
-    document.body.classList.add('inspect-open');
-    modal.classList.remove('hidden');
-    modal.addEventListener('keydown', trapFocus);
+  function openModal(painting) {
+    if (!modal || !painting) return;
+    const wasOpen = open;
+    open = true;
+    populate(painting);
+    if (!wasOpen) {
+      document.body.classList.add('inspect-open');
+      modal.classList.remove('hidden');
+      onOpen?.();
+    }
     closeBtn?.focus();
   }
 
   function close({ skipCallback = false, viaEscape = false } = {}) {
     if (!open || !modal) return;
     open = false;
+    requestId += 1;
     dragPointerId = null;
     activePointers.clear();
     pinchStartDist = 0;
     lastTapTime = 0;
     resetCopyButtonLabel();
+    setHiresBadge('');
     modal.classList.add('hidden');
-    modal.removeEventListener('keydown', trapFocus);
     document.body.classList.remove('inspect-open');
     current = null;
     if (!skipCallback) onClose?.({ viaEscape });
@@ -308,9 +458,9 @@ export function createInspectModal({
 
   copyLinkBtn?.addEventListener('click', async () => {
     if (!current) return;
-    await onCopyLink?.(current);
+    const ok = await onCopyLink?.(current);
     const span = copyLinkBtn.querySelector('span');
-    if (span) {
+    if (span && ok === true) {
       span.textContent = '¡Copiado!';
       if (copyTimer) clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {

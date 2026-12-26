@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 104,
         "height": 84
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Sir_Anthony_Van_Dyck_-_Charles_I_%281600-49%29_-_Google_Art_Project.jpg/3840px-Sir_Anthony_Van_Dyck_-_Charles_I_%281600-49%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_Van_Dyck_-_Charles_I_(1600-49)_-_Google_Art_Project.jpg"
     },
     {
       "id": "van-dyck-autorretrato",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 88,
         "height": 120
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Anthony_van_Dyck_-_Self_portrait.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self_portrait.jpg"
     },
     {
       "id": "van-dyck-girasol",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 73,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg"
     },
     {
       "id": "van-dyck-isabela",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 135,
         "height": 219
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Sir_Anthony_van_Dyck%2C_Queen_Henrietta_Maria_with_Sir_Jeffrey_Hudson%2C_1633%2C_NGA_41651.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_van_Dyck%2C_Queen_Henrietta_Maria_with_Sir_Jeffrey_Hudson%2C_1633%2C_NGA_41651.jpg"
     },
     {
       "id": "van-dyck-jabach",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 91,
         "height": 113
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/0386Ha._Anthony_van_Dyck._Portrait_of_Everhard_Jabach.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0386Ha._Anthony_van_Dyck._Portrait_of_Everhard_Jabach.jpg"
     }
   ]
 }

@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 300,
         "height": 200
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg/3840px-Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg"
     },
     {
       "id": "kandinsky-amarillo-rojo-azul",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 200,
         "height": 127
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Kandinsky_-_Jaune_Rouge_Bleu.jpg/3840px-Kandinsky_-_Jaune_Rouge_Bleu.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Jaune_Rouge_Bleu.jpg"
     },
     {
       "id": "kandinsky-circulo",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 140,
         "height": 140
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg"
     },
     {
       "id": "kandinsky-improvisacion",
@@ -49,7 +55,8 @@
       "dimensions": {
         "width": 162,
         "height": 111
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasily_Kandinsky_Improvisation_28_(second_version).jpg"
     },
     {
       "id": "kandinsky-jinete",
@@ -60,7 +67,8 @@
       "dimensions": {
         "width": 65,
         "height": 55
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky%2C_1903%2C_The_Blue_Rider_(Der_Blaue_Reiter)%2C_oil_on_canvas%2C_52.1_x_54.6_cm%2C_Stiftung_Sammlung_E.G._B%C3%BChrle%2C_Zurich.jpg"
     },
     {
       "id": "kandinsky-pequenos-placeres",
@@ -71,7 +79,8 @@
       "dimensions": {
         "width": 119,
         "height": 109
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Small_Pleasures%2C_June_1913.jpg"
     },
     {
       "id": "kandinsky-sobre-blanco",
@@ -82,7 +91,9 @@
       "dimensions": {
         "width": 98,
         "height": 105
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Vassily_Kandinsky%2C_1923_-_On_White_II.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1923_-_On_White_II.jpg"
     },
     {
       "id": "kandinsky-negro",
@@ -93,7 +104,8 @@
       "dimensions": {
         "width": 100,
         "height": 78
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1923_-_Black_%26_Violet.jpg"
     },
     {
       "id": "kandinsky-dominante",
@@ -104,7 +116,8 @@
       "dimensions": {
         "width": 194,
         "height": 129
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1936_-_Courbe_dominante.jpg"
     },
     {
       "id": "kandinsky-composicion-viii",
@@ -115,7 +128,9 @@
       "dimensions": {
         "width": 201,
         "height": 140
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Kandinsky_-_Composition_8%2C_July_1923.jpg/3840px-Kandinsky_-_Composition_8%2C_July_1923.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8%2C_July_1923.jpg"
     }
   ]
 }

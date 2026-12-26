@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 152,
         "height": 84
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Nighthawks_by_Edward_Hopper_1942.jpg/3840px-Nighthawks_by_Edward_Hopper_1942.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nighthawks_by_Edward_Hopper_1942.jpg"
     },
     {
       "id": "hopper-gas",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 102,
         "height": 68
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Hopper-Gas-1940.png/3840px-Hopper-Gas-1940.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hopper-Gas-1940.png"
     },
     {
       "id": "hopper-automat",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 91,
         "height": 71
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Automat-edward-hopper-1927.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Automat-edward-hopper-1927.jpg"
     },
     {
       "id": "hopper-habitacion",
@@ -49,7 +55,8 @@
       "dimensions": {
         "width": 132,
         "height": 107
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel-by-a-Railroad-Edward-Hopper-1952.jpg"
     },
     {
       "id": "hopper-faro",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 100,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Light_at_Two_Lights.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Light_at_Two_Lights.jpg"
     },
     {
       "id": "hopper-sunday",
@@ -71,7 +80,8 @@
       "dimensions": {
         "width": 153,
         "height": 89
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Early-sunday-morning-edward-hopper-1930.jpg"
     },
     {
       "id": "hopper-mar",
@@ -82,7 +92,9 @@
       "dimensions": {
         "width": 91,
         "height": 71
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Ground_swell.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ground_swell.jpg"
     },
     {
       "id": "hopper-rail",
@@ -93,7 +105,8 @@
       "dimensions": {
         "width": 56,
         "height": 46
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel-lobby-edward-hopper-1943.jpg"
     },
     {
       "id": "hopper-office",
@@ -104,7 +117,8 @@
       "dimensions": {
         "width": 56,
         "height": 46
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Office-at-night-edward-hopper-1940.jpg"
     },
     {
       "id": "hopper-room",
@@ -115,7 +129,8 @@
       "dimensions": {
         "width": 93,
         "height": 73.7
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Room-in-new-york-edward-hopper-1932.jpg"
     },
     {
       "id": "hopper-morning-sun",
@@ -126,7 +141,9 @@
       "dimensions": {
         "width": 102,
         "height": 71
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Edward_Hopper_-_Morning_Sun_-_c_1952_-_Columbus_Museum_of_Art.jpg/3840px-Edward_Hopper_-_Morning_Sun_-_c_1952_-_Columbus_Museum_of_Art.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edward_Hopper_-_Morning_Sun_-_c_1952_-_Columbus_Museum_of_Art.jpg"
     },
     {
       "id": "hopper-new-movie",
@@ -137,7 +154,8 @@
       "dimensions": {
         "width": 102,
         "height": 82
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newyork-movie-edward-hopper-1939.jpg"
     }
   ]
 }

@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 53,
         "height": 92
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Dante_Gabriel_Rossetti_-_The_Day_Dream_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_The_Day_Dream_-_Google_Art_Project.jpg"
     },
     {
       "id": "rossetti-proserpina",
@@ -27,7 +29,8 @@
       "dimensions": {
         "width": 27.6,
         "height": 61
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Proserpine_-_Google_Art_Project.jpg"
     },
     {
       "id": "rossetti-ecce-ancilla",
@@ -38,7 +41,8 @@
       "dimensions": {
         "width": 41.5,
         "height": 73
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Ecce_Ancilla_Domini!_-_Google_Art_Project.jpg"
     },
     {
       "id": "rossetti-laboratorio",
@@ -47,53 +51,63 @@
       "year": 1849,
       "description": "Mujer prepara un veneno en un laboratorio alquímico con gesto tenso. La escena une literatura, venganza y erotismo en clave prerrafaelita.",
       "dimensions": {
-        "width": 80,
-        "height": 65
-      }
+        "width": 25,
+        "height": 19.8
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Dante_Gabriel_Rossetti_-_The_Laboratory_-_Google_Art_Project.jpg/3840px-Dante_Gabriel_Rossetti_-_The_Laboratory_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_The_Laboratory_-_Google_Art_Project.jpg"
     },
     {
       "id": "rossetti-dos-amantes",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Dante_Gabriel_Rossetti_-_Two_Lovers_-_Google_Art_Project.jpg/1280px-Dante_Gabriel_Rossetti_-_Two_Lovers_-_Google_Art_Project.jpg",
       "title": "Dos amantes",
-      "year": 1865,
+      "year": 1850,
       "description": "Pareja abrazada en un entorno medieval de gran intimidad emocional. Rossetti funde amor, poesía y decorativismo simbolista.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 10.6,
+        "height": 13.2
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Dante_Gabriel_Rossetti_-_Two_Lovers_-_Google_Art_Project.jpg/3840px-Dante_Gabriel_Rossetti_-_Two_Lovers_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Two_Lovers_-_Google_Art_Project.jpg"
     },
     {
       "id": "rossetti-pregunta-esfinge",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Dante_Gabriel_Rossetti_-_The_Question%2C_the_Sphinx_-_Google_Art_Project.jpg/1280px-Dante_Gabriel_Rossetti_-_The_Question%2C_the_Sphinx_-_Google_Art_Project.jpg",
       "title": "La pregunta: la esfinge",
-      "year": 1870,
+      "year": 1875,
       "description": "Figura femenina enigmática posa ante un fondo simbolista de gran misterio. Rossetti explora enigma, deseo y literatura visual.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 41.5,
+        "height": 48
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Dante_Gabriel_Rossetti_-_The_Question%2C_the_Sphinx_-_Google_Art_Project.jpg/3840px-Dante_Gabriel_Rossetti_-_The_Question%2C_the_Sphinx_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_The_Question%2C_the_Sphinx_-_Google_Art_Project.jpg"
     },
     {
       "id": "rossetti-retrato-fanny",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Dante_Gabriel_Rossetti_-_Portrait_of_Fanny_Cornforth_-_Google_Art_Project.jpg/1280px-Dante_Gabriel_Rossetti_-_Portrait_of_Fanny_Cornforth_-_Google_Art_Project.jpg",
       "title": "Retrato de Fanny Cornforth",
-      "year": 1860,
+      "year": 1868,
       "description": "Musa y modelo posa con mirada directa y cabello abundante. Rossetti convierte el retrato íntimo en icono prerrafaelita de sensualidad.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 34.5,
+        "height": 49.5
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Dante_Gabriel_Rossetti_-_Portrait_of_Fanny_Cornforth_-_Google_Art_Project.jpg/3840px-Dante_Gabriel_Rossetti_-_Portrait_of_Fanny_Cornforth_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Portrait_of_Fanny_Cornforth_-_Google_Art_Project.jpg"
     },
     {
       "id": "rossetti-cuerno-amor",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dante_Gabriel_Rossetti_-_The_Loving_Cup_-_Compositional_Study_-_Google_Art_Project.jpg/1280px-Dante_Gabriel_Rossetti_-_The_Loving_Cup_-_Compositional_Study_-_Google_Art_Project.jpg",
       "title": "La copa del amor",
-      "year": 1870,
+      "year": 1867,
       "description": "Estudio compositivo de figuras medievales en escena de cortejo ritual. Rossetti prepara la iconografía literaria con minuciosidad decorativa.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 35.8,
+        "height": 51
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dante_Gabriel_Rossetti_-_The_Loving_Cup_-_Compositional_Study_-_Google_Art_Project.jpg/3840px-Dante_Gabriel_Rossetti_-_The_Loving_Cup_-_Compositional_Study_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_The_Loving_Cup_-_Compositional_Study_-_Google_Art_Project.jpg"
     }
   ]
 }

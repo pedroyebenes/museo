@@ -16,7 +16,9 @@
         "width": 180,
         "height": 180
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/1280px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/1280px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/3840px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
     },
     {
       "id": "klimt-judith",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 42,
         "height": 84
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Judith_1.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Judith_1.jpg"
     },
     {
       "id": "klimt-adela",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 138,
         "height": 138
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Gustav_Klimt%2C_1907%2C_Adele_Bloch-Bauer_I%2C_Neue_Galerie_New_York.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt%2C_1907%2C_Adele_Bloch-Bauer_I%2C_Neue_Galerie_New_York.jpg"
     },
     {
       "id": "klimt-atene",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 75,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Gustav_Klimt_045.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_045.jpg"
     },
     {
       "id": "klimt-arbol-vida",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 102,
         "height": 200
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4%2C_Part_of_the_tree_of_life_%281910-11%29.jpg/3840px-Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4%2C_Part_of_the_tree_of_life_%281910-11%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4%2C_Part_of_the_tree_of_life_(1910-11).jpg"
     },
     {
       "id": "klimt-danae",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 83,
         "height": 77
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Klimt_-_Danae_-_1907-08.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klimt_-_Danae_-_1907-08.jpeg"
     },
     {
       "id": "klimt-serpientes-agua",
@@ -82,7 +94,8 @@
       "dimensions": {
         "width": 20,
         "height": 50
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_067.jpg"
     },
     {
       "id": "klimt-virgen",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 190,
         "height": 200
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/KlimtDieJungfrau.jpg/3840px-KlimtDieJungfrau.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:KlimtDieJungfrau.jpg"
     },
     {
       "id": "klimt-esperanza-ii",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 110,
         "height": 110
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Gustav_Klimt_-_Hope%2C_II_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Hope%2C_II_-_Google_Art_Project.jpg"
     },
     {
       "id": "klimt-muerte-vida",
@@ -115,7 +132,9 @@
       "dimensions": {
         "width": 198,
         "height": 178
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg/3840px-Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg"
     },
     {
       "id": "klimt-tres-edades",
@@ -126,7 +145,9 @@
       "dimensions": {
         "width": 180,
         "height": 180
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Klimt_-_The_Three_Ages_of_Woman_%281905%29_Google_Art_Project.jpg/3840px-Klimt_-_The_Three_Ages_of_Woman_%281905%29_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klimt_-_The_Three_Ages_of_Woman_(1905)_Google_Art_Project.jpg"
     }
   ]
 }

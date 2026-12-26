@@ -16,7 +16,9 @@
         "width": 75,
         "height": 85
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Edgar_Degas_The_Dance_Class.jpg/1280px-Edgar_Degas_The_Dance_Class.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Edgar_Degas_The_Dance_Class.jpg/1280px-Edgar_Degas_The_Dance_Class.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Edgar_Degas_The_Dance_Class.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_The_Dance_Class.jpg"
     },
     {
       "id": "degas-absenta",
@@ -27,7 +29,8 @@
       "dimensions": {
         "width": 68,
         "height": 92
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Absinthe.jpg"
     },
     {
       "id": "degas-estrella",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 42,
         "height": 58
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Edgar_Degas_-_Ballet_%28L%27%C3%89toile%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Ballet_(L'%C3%89toile).jpg"
     },
     {
       "id": "degas-repeticion",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 73,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg"
     },
     {
       "id": "degas-peinado",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 46,
         "height": 61.3
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Edgar_Degas_-_Woman_Combing_Her_Hair_%28MET_56.231%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Woman_Combing_Her_Hair_(MET_56.231).jpg"
     },
     {
       "id": "degas-familia-bellelli",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 250,
         "height": 200
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg/3840px-Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg"
     },
     {
       "id": "degas-carreras-caballos",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Race_Horses_MET_DP131000.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Race_Horses_MET_DP131000.jpg"
     },
     {
       "id": "degas-orquesta-opera",
@@ -93,7 +106,8 @@
       "dimensions": {
         "width": 46,
         "height": 56
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Degas_l'orchestre.jpg"
     },
     {
       "id": "degas-mujer-banandose",
@@ -104,7 +118,9 @@
       "dimensions": {
         "width": 60,
         "height": 83
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg"
     },
     {
       "id": "degas-bailarinas-rosa-verde",
@@ -115,7 +131,9 @@
       "dimensions": {
         "width": 60,
         "height": 73
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Dancers%2C_Pink_and_Green_MET_DT1853.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dancers%2C_Pink_and_Green_MET_DT1853.jpg"
     },
     {
       "id": "degas-cuadro-carreras",
@@ -126,7 +144,8 @@
       "dimensions": {
         "width": 92,
         "height": 62
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_At_the_Races.jpg"
     }
   ]
 }

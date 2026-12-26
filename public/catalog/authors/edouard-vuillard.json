@@ -8,7 +8,7 @@
   "bio": "Miembro fundador de los nabis y poeta de la vida doméstica parisina. Vuillard cubrió interiores, salones y figuras femeninas con patrones decorativos que disuelven la profundidad y convierten la habitación en un campo de color y memoria.",
   "paintings": [
     {
-      "id": "vuillard-jarrón-flores",
+      "id": "vuillard-jarron-flores",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg/1280px-Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg",
       "title": "El jarrón de flores",
       "year": 1900,
@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg/3840px-Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Le_Pot_de_fleurs_(Pot_of_Flowers)_-_Google_Art_Project.jpg"
     },
     {
       "id": "vuillard-madame-hessel",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Edouard_Vuillard_-_Madame_Hessel_au_Sofa_%28Madame_Hessel_on_the_Sofa%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Madame_Hessel_au_Sofa_(Madame_Hessel_on_the_Sofa)_-_Google_Art_Project.jpg"
     },
     {
       "id": "vuillard-interior-hessel",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Interior_with_Madame_Hessel_and_Her_Dog%2C_1910.jpg"
     },
     {
       "id": "vuillard-mujer-vestido-rojo",
@@ -49,7 +54,8 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Woman_in_a_Red_Dress%2C_or_J._R._against_a_Window%2C_1899-1900.png"
     },
     {
       "id": "vuillard-interior-verde",
@@ -60,7 +66,9 @@
       "dimensions": {
         "width": 44.2,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Green_Interior_%28Figure_Seated_by_a_Curtained_Window%29_MET_DP345575.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Green_Interior_(Figure_Seated_by_a_Curtained_Window)_MET_DP345575.jpg"
     },
     {
       "id": "vuillard-madre-hermana",
@@ -71,7 +79,9 @@
       "dimensions": {
         "width": 57,
         "height": 46
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg"
     },
     {
       "id": "vuillard-cafe",
@@ -82,7 +92,8 @@
       "dimensions": {
         "width": 61.9,
         "height": 65
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_At_the_Caf%C3%A9%2C_c._1897-1899.jpg"
     },
     {
       "id": "vuillard-jardines-publicos",
@@ -93,7 +104,9 @@
       "dimensions": {
         "width": 65,
         "height": 44.6
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg"
     },
     {
       "id": "vuillard-mujer-escritorio",
@@ -104,7 +117,8 @@
       "dimensions": {
         "width": 65,
         "height": 54
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Woman_Sitting_at_a_Table%2C_ca._1910.jpg"
     },
     {
       "id": "vuillard-comedor",
@@ -115,7 +129,9 @@
       "dimensions": {
         "width": 65,
         "height": 40.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg"
     }
   ]
 }

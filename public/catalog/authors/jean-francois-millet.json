@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 110,
         "height": 84
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg"
     },
     {
       "id": "millet-angelus",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 66,
         "height": 56
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg"
     },
     {
       "id": "millet-sembrador",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 83,
         "height": 102
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg"
     },
     {
       "id": "millet-pastora",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 101,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Jean-Fran%C3%A7ois_Millet_-_The_Shepherdess_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Shepherdess_-_Google_Art_Project.jpg"
     },
     {
       "id": "millet-plantadores-patatas",
@@ -60,10 +68,12 @@
       "dimensions": {
         "width": 101,
         "height": 83
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg"
     },
     {
-      "id": "millet-ordeñando-vaca",
+      "id": "millet-ordenando-vaca",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Jean-Fran%C3%A7ois_Millet_-_Woman_Milking_a_Cow_-_Google_Art_Project.jpg",
       "title": "Mujer ordeñando una vaca",
       "year": 1854,
@@ -71,10 +81,11 @@
       "dimensions": {
         "width": 72,
         "height": 59
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Woman_Milking_a_Cow_-_Google_Art_Project.jpg"
     },
     {
-      "id": "millet-rebaño-luna",
+      "id": "millet-rebano-luna",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg",
       "title": "Aprisco a la luz de la luna",
       "year": 1856,
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 63,
         "height": 45
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg"
     },
     {
       "id": "millet-acantilados-greville",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 117,
         "height": 93
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Jean-Fran%C3%A7ois_Millet_-_Cliffs_of_Gr%C3%A9ville_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Cliffs_of_Gr%C3%A9ville_-_Google_Art_Project.jpg"
     }
   ]
 }

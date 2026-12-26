@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 185,
         "height": 130
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/John_Constable_-_The_Hay_Wain_%281821%29.jpg/3840px-John_Constable_-_The_Hay_Wain_%281821%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg"
     },
     {
       "id": "constable-valle-dedham",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 145,
         "height": 122
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg"
     },
     {
       "id": "constable-campo-maiz",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 122,
         "height": 143
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constable_-_The_Cornfield.jpg"
     },
     {
       "id": "constable-salisbury",
@@ -49,7 +54,9 @@
       "dimensions": {
         "width": 190,
         "height": 152
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg/3840px-John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg"
     },
     {
       "id": "constable-wivenhoe",
@@ -60,7 +67,9 @@
       "dimensions": {
         "width": 101,
         "height": 56
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg/3840px-John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg"
     },
     {
       "id": "constable-hadleigh",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 165,
         "height": 122
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg"
     },
     {
       "id": "constable-paisaje-ingles",
@@ -80,9 +91,11 @@
       "year": 1809,
       "description": "Escena rural con camino, árboles y cielo cambiante en tonos verdes y grises. Constable captura la atmósfera húmeda del campo británico.",
       "dimensions": {
-        "width": 80,
-        "height": 65
-      }
+        "width": 31.7,
+        "height": 24.1
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/John_Constable_-_English_Landscape_-_Google_Art_Project.jpg/3840px-John_Constable_-_English_Landscape_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_English_Landscape_-_Google_Art_Project.jpg"
     }
   ]
 }

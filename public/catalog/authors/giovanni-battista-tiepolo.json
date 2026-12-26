@@ -16,7 +16,8 @@
       "dimensions": {
         "width": 359.1,
         "height": 520
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_The_Institution_of_the_Rosary_-_WGA22275.jpg"
     },
     {
       "id": "tiepolo-moises",
@@ -27,7 +28,9 @@
       "dimensions": {
         "width": 342,
         "height": 202
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Giovanni_Battista_Tiepolo_011.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_011.jpg"
     },
     {
       "id": "tiepolo-banquete-cleopatra",
@@ -38,7 +41,9 @@
       "dimensions": {
         "width": 69,
         "height": 50.5
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg"
     },
     {
       "id": "tiepolo-apolo-dafne",
@@ -49,7 +54,8 @@
       "dimensions": {
         "width": 79,
         "height": 96
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_Apollo_and_Daphne_-_WGA22293.jpg"
     },
     {
       "id": "tiepolo-inmaculada",
@@ -60,7 +66,9 @@
       "dimensions": {
         "width": 155,
         "height": 281
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg/3840px-The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg"
     }
   ]
 }

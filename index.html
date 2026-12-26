@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0c0907" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="Explora en primera persona salas de arte a escala real con cientos de obras maestras, fichas curatoriales, visitas guiadas y visor de alta resolución."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Museo Virtual" />
+    <meta
+      property="og:description"
+      content="Explora en primera persona salas de arte a escala real con obras maestras, visitas guiadas y visor de alta resolución."
+    />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary" />
     <title>Museo Virtual</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/styles.css" />
@@ -38,7 +50,7 @@
           <h2 class="controls-heading">Ordenador</h2>
           <p class="control-guide-subheading">Modo Libre (predeterminado)</p>
           <ul>
-            <li><b>Arrastrar</b> — mirar alrededor</li>
+            <li><b>Arrastrar</b> — mirar alrededor (o <b>J</b> / <b>K</b> para girar)</li>
             <li><b>Clic en suelo o puerta</b> — caminar hasta ese punto o cruzar la puerta</li>
             <li><b>Clic en cuadro</b> — acercarte al encuadre ideal; otro clic para inspeccionar</li>
             <li><b>W A S D</b> o <b>flechas</b> — moverte libremente</li>
@@ -46,8 +58,9 @@
           <p class="control-guide-subheading">Modo FPS y atajos</p>
           <ul>
             <li><b>L</b> — alternar entre Modo Libre y Modo FPS (ratón capturado + <b>Esc</b> para salir)</li>
-            <li><b>Mayús</b> — correr · <b>Espacio</b> — subir flotando · <b>C</b> / <b>Ctrl</b> — bajar al suelo</li>
-            <li><b>Z</b> / <b>rueda</b> — zoom · <b>E</b> — inspeccionar · <b>P</b> / <b>N</b> — sala anterior / siguiente</li>
+            <li><b>Mayús</b> — correr · <b>Espacio</b> — subir flotando · <b>C</b> / <b>X</b> — bajar al suelo</li>
+            <li><b>Z</b> / <b>rueda</b> — zoom · <b>E</b> — inspeccionar · <b>[</b> / <b>]</b> — obra anterior / siguiente</li>
+            <li><b>P</b> / <b>N</b> — sala anterior / siguiente · <b>Tab</b> — plano de sala · <b>G</b> — escala 1,75 m</li>
             <li><b>I</b> — biografía · <b>M</b> — catálogo · <b>F</b> — favorito · <b>H</b> — ocultar ficha · <b>R</b> — reportar</li>
             <li><b>Esc</b> — volver a Modo Libre (otra vez para pausar)</li>
           </ul>
@@ -73,6 +86,19 @@
       </div>
     </div>
 
+    <div id="webgl-error" class="overlay hidden" role="alertdialog" aria-labelledby="webgl-error-title">
+      <div class="welcome-card webgl-error-card">
+        <h2 id="webgl-error-title">Vista 3D no disponible</h2>
+        <p class="welcome-lead">
+          Tu navegador o dispositivo no ha podido iniciar WebGL. Puedes seguir explorando todas las obras y visitas guiadas en el catálogo 2D.
+        </p>
+        <div class="welcome-actions">
+          <button type="button" id="webgl-error-catalog-btn" class="enter-btn">Explorar el catálogo 2D</button>
+          <button type="button" id="webgl-error-reload-btn" class="enter-btn enter-btn-secondary">Reintentar</button>
+        </div>
+      </div>
+    </div>
+
     <div id="crosshair"></div>
 
     <button type="button" id="catalog-btn" class="catalog-btn hidden" aria-label="Abrir catálogo">
@@ -88,17 +114,27 @@
           <button type="button" id="catalog-close" class="catalog-close" aria-label="Cerrar catálogo">×</button>
         </header>
         <div class="catalog-search-wrap">
-          <input type="search" id="catalog-search" class="catalog-search" placeholder="Buscar categoría, autor u obra…" autocomplete="off" />
+          <input type="search" id="catalog-search" class="catalog-search" placeholder="Buscar categoría, autor, obra o museo…" autocomplete="off" />
+          <button type="button" id="catalog-tours-filter" class="catalog-favorites-filter catalog-tours-filter" aria-pressed="false">
+            <span class="catalog-tours-label">Visitas guiadas</span>
+          </button>
           <button type="button" id="catalog-favorites-filter" class="catalog-favorites-filter" aria-pressed="false">
             <span aria-hidden="true">☆</span>
             <span class="catalog-favorites-label">Favoritos</span>
           </button>
         </div>
+        <div id="catalog-era-bar" class="catalog-era-bar" role="group" aria-label="Filtrar por época"></div>
         <div id="catalog-status" class="sr-only" role="status" aria-live="polite"></div>
         <div id="catalog-list" class="catalog-list"></div>
         <div id="catalog-detail" class="catalog-detail hidden"></div>
       </div>
     </div>
+
+    <button type="button" id="map-btn" class="map-btn hidden" aria-label="Abrir plano de sala" title="Plano de sala (Tab)">
+      <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+      <span class="fps-btn-label">Plano</span>
+      <kbd class="kbd-hint">Tab</kbd>
+    </button>
 
     <button type="button" id="fps-btn" class="fps-btn hidden" aria-pressed="false" aria-label="Alternar Modo Libre y Modo FPS" title="Alternar Modo Libre y Modo FPS (L)">
       <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 2v2.07A8.001 8.001 0 0 0 4.07 11H2v2h2.07A8.001 8.001 0 0 0 11 19.93V22h2v-2.07A8.001 8.001 0 0 0 19.93 13H22v-2h-2.07A8.001 8.001 0 0 0 13 4.07V2h-2zm1 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
@@ -133,7 +169,7 @@
         <div class="controls-section controls-desktop">
           <p class="control-guide-subheading">Modo Libre (predeterminado)</p>
           <ul>
-            <li><b>Arrastrar</b> — mirar alrededor</li>
+            <li><b>Arrastrar</b> — mirar alrededor (o <b>J</b> / <b>K</b> para girar)</li>
             <li><b>Clic en suelo o puerta</b> — caminar hasta ese punto o cruzar la puerta</li>
             <li><b>Clic en cuadro</b> — acercarte al encuadre ideal; otro clic para inspeccionar</li>
             <li><b>W A S D</b> o <b>flechas</b> — moverte libremente</li>
@@ -141,8 +177,9 @@
           <p class="control-guide-subheading">Modo FPS y atajos</p>
           <ul>
             <li><b>L</b> — alternar entre Modo Libre y Modo FPS</li>
-            <li><b>Mayús</b> — correr · <b>Espacio</b> — subir flotando · <b>C</b> / <b>Ctrl</b> — bajar al suelo</li>
-            <li><b>Z</b> / <b>rueda</b> — zoom · <b>E</b> — inspeccionar · <b>P</b> / <b>N</b> — sala anterior / siguiente</li>
+            <li><b>Mayús</b> — correr · <b>Espacio</b> — subir flotando · <b>C</b> / <b>X</b> — bajar al suelo</li>
+            <li><b>Z</b> / <b>rueda</b> — zoom · <b>E</b> — inspeccionar · <b>[</b> / <b>]</b> — obra anterior / siguiente</li>
+            <li><b>P</b> / <b>N</b> — sala anterior / siguiente · <b>Tab</b> — plano · <b>G</b> — escala 1,75 m</li>
             <li><b>I</b> — biografía · <b>M</b> — catálogo · <b>F</b> — favorito · <b>H</b> — ocultar ficha · <b>R</b> — reportar</li>
             <li><b>Esc</b> — volver a Modo Libre (otra vez para pausar)</li>
           </ul>
@@ -163,6 +200,20 @@
           </ul>
           <p class="hint hint-mobile">Cambia de modo cuando quieras desde el botón superior derecho.</p>
         </div>
+      </div>
+    </div>
+
+    <div id="minimap-modal" class="overlay minimap-modal hidden" role="dialog" aria-modal="true" aria-label="Plano de sala">
+      <div class="minimap-card">
+        <header class="help-header">
+          <div>
+            <h2 id="minimap-title">Plano</h2>
+            <p id="minimap-subtitle" class="minimap-subtitle"></p>
+          </div>
+          <button type="button" id="minimap-close" class="catalog-close" aria-label="Cerrar plano">×</button>
+        </header>
+        <canvas id="minimap-canvas" class="minimap-canvas"></canvas>
+        <p id="minimap-hover-label" class="minimap-hover-label"></p>
       </div>
     </div>
 
@@ -192,13 +243,23 @@
       <h2 id="info-title"></h2>
       <p id="info-author"></p>
       <p id="info-size"></p>
+      <p id="info-provenance" class="info-provenance"></p>
       <p id="info-description"></p>
       <ul id="info-items" class="info-items hidden"></ul>
       <div class="info-actions">
+        <button type="button" id="info-prev-painting" class="info-report-btn info-tour-btn hidden" aria-label="Obra anterior">‹<kbd class="kbd-hint">[</kbd></button>
         <button type="button" id="info-inspect" class="info-inspect-btn hidden" aria-label="Inspeccionar obra">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L19 20.49 20.49 19 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
           <span>Inspeccionar</span>
           <kbd class="kbd-hint">E</kbd>
+        </button>
+        <button type="button" id="info-next-painting" class="info-report-btn info-tour-btn hidden" aria-label="Obra siguiente"><kbd class="kbd-hint">]</kbd>›</button>
+        <button type="button" id="info-retry" class="info-report-btn info-retry-btn hidden" aria-label="Reintentar carga de imagen">
+          <span>Reintentar</span>
+        </button>
+        <button type="button" id="info-scale" class="info-report-btn info-scale-btn hidden" aria-pressed="false" aria-label="Mostrar referencia humana de 1,75 m">
+          <span>1,75 m</span>
+          <kbd class="kbd-hint">G</kbd>
         </button>
         <button type="button" id="info-favorite" class="info-favorite-btn hidden" aria-pressed="false" aria-label="Añadir a favoritos">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9L12 2.8zm0 4.5-1.5 3-3.3.5 2.4 2.3-.6 3.3 3-1.6 3 1.6-.6-3.3 2.4-2.3-3.3-.5-1.5-3z"/></svg>
@@ -214,6 +275,20 @@
       </div>
     </div>
 
+    <div id="tour-bar" class="tour-bar hidden" role="region" aria-label="Visita guiada">
+      <div class="tour-bar-meta">
+        <strong id="tour-title"></strong>
+        <span id="tour-progress" class="tour-progress"></span>
+      </div>
+      <p id="tour-note" class="tour-bar-note"></p>
+      <div class="tour-bar-actions">
+        <button type="button" id="tour-prev" class="inspect-tool-btn">‹ Anterior</button>
+        <button type="button" id="tour-inspect" class="inspect-tool-btn">Inspeccionar</button>
+        <button type="button" id="tour-next" class="inspect-tool-btn">Siguiente ›</button>
+        <button type="button" id="tour-exit" class="inspect-tool-btn" aria-label="Salir de la visita guiada">Salir</button>
+      </div>
+    </div>
+
     <div id="inspect-modal" class="inspect-modal hidden" role="dialog" aria-modal="true" aria-label="Inspeccionar obra">
       <div class="inspect-card">
         <header class="inspect-header">
@@ -222,6 +297,7 @@
             <p id="inspect-meta"></p>
           </div>
           <div class="inspect-zoom-controls" aria-label="Controles de zoom">
+            <span id="inspect-hires-status" class="inspect-hires-status hidden" aria-live="polite"></span>
             <button type="button" id="inspect-zoom-out" class="inspect-tool-btn" aria-label="Alejar">−</button>
             <button type="button" id="inspect-zoom-reset" class="inspect-tool-btn inspect-zoom-label" aria-label="Restablecer zoom">100%</button>
             <button type="button" id="inspect-zoom-in" class="inspect-tool-btn" aria-label="Acercar">+</button>
@@ -229,11 +305,18 @@
           </div>
         </header>
         <div id="inspect-stage" class="inspect-stage">
-          <img id="inspect-img" class="inspect-img" alt="" draggable="false" />
+          <img id="inspect-img" class="inspect-img" alt="" crossorigin="anonymous" draggable="false" />
           <div id="inspect-error" class="inspect-error hidden">No se pudo cargar la imagen.</div>
         </div>
         <footer class="inspect-footer">
-          <p id="inspect-description" class="inspect-description"></p>
+          <div class="inspect-footer-top">
+            <div class="inspect-footer-copy">
+              <p id="inspect-description" class="inspect-description"></p>
+              <p id="inspect-provenance" class="inspect-provenance hidden"></p>
+            </div>
+            <div id="inspect-scale-ref" class="inspect-scale-ref-wrap hidden"></div>
+          </div>
+          <div id="inspect-related" class="inspect-related hidden"></div>
           <div class="inspect-actions">
             <button type="button" id="inspect-favorite" class="info-favorite-btn" aria-pressed="false" aria-label="Añadir a favoritos">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9L12 2.8zm0 4.5-1.5 3-3.3.5 2.4 2.3-.6 3.3 3-1.6 3 1.6-.6-3.3 2.4-2.3-3.3-.5-1.5-3z"/></svg>
@@ -254,15 +337,6 @@
 
     <div id="room-fade" class="room-fade" aria-hidden="true"></div>
     <div id="stream-indicator" class="stream-indicator hidden" aria-live="polite"></div>
-
-    <div id="room-transition" class="hidden" aria-live="polite">
-      <div class="transition-card">
-        <p id="transition-label">Cargando sala…</p>
-        <div class="transition-track">
-          <div id="transition-bar" class="transition-bar"></div>
-        </div>
-      </div>
-    </div>
 
     <div id="report-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Reportar error">
       <div class="report-card">

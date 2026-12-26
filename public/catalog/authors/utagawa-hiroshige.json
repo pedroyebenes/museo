@@ -2,6 +2,9 @@
   "id": "utagawa-hiroshige",
   "name": "Utagawa Hiroshige",
   "category": "arte-japones",
+  "fullName": "歌川 広重 (Andō Hiroshige)",
+  "years": "1797 – 1858",
+  "origin": "Edo (actual Tokio), Japón",
   "bio": "Maestro japonés del ukiyo-e, célebre por sus paisajes, lluvias, caminos y vistas urbanas. Su uso del encuadre y del clima influyó profundamente en el arte europeo del siglo XIX.",
   "paintings": [
     {
@@ -13,7 +16,9 @@
       "dimensions": {
         "width": 22.2,
         "height": 33.7
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg/3840px-Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg"
     },
     {
       "id": "hiroshige-nieve-kanbara",
@@ -24,7 +29,9 @@
       "dimensions": {
         "width": 36,
         "height": 24
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg/3840px-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg"
     },
     {
       "id": "hiroshige-jardin-ciruelos",
@@ -35,7 +42,35 @@
       "dimensions": {
         "width": 24,
         "height": 36
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/De_pruimenboomgaard_te_Kameido-Rijksmuseum_RP-P-1956-743.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_pruimenboomgaard_te_Kameido-Rijksmuseum_RP-P-1956-743.jpeg"
+    },
+    {
+      "id": "hiroshige-lluvia-blanca-shono",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg/1280px-Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg",
+      "title": "Lluvia blanca en Shōno",
+      "year": 1833,
+      "description": "De las Cincuenta y tres estaciones del Tōkaidō. Portadores y viajeros corren bajo un aguacero diagonal mientras los bambús se curvan en silueta gris contra el papel.",
+      "dimensions": {
+        "width": 36.8,
+        "height": 24.4
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg/3840px-Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg"
+    },
+    {
+      "id": "hiroshige-santuario-suijin-massaki",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg/1280px-%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg",
+      "title": "El bosque del santuario de Suijin y la aldea de Sekiya",
+      "year": 1857,
+      "description": "Vista vertical desde una ventana con ramas de cerezo en primer plano hacia el río Sumida y la ladera del monte Tsukuba, uno de los encuadres más osados de las Cien famosas vistas de Edo.",
+      "dimensions": {
+        "width": 24.5,
+        "height": 36.8
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg"
     }
   ]
 }

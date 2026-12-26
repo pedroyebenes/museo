@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 308,
         "height": 207
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg/3840px-Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg"
     },
     {
       "id": "seurat-circo",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 150,
         "height": 185
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg/3840px-Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg"
     },
     {
       "id": "seurat-circo-esquisses",
@@ -38,7 +42,8 @@
       "dimensions": {
         "width": 100,
         "height": 65
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seurat_parade00.jpg"
     }
   ]
 }

@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 65,
         "height": 50
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/3840px-Monet_-_Impression%2C_Sunrise.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression%2C_Sunrise.jpg"
     },
     {
       "id": "monet-urraca",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 130,
         "height": 89
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Monet_-_The_Magpie.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monet_-_The_Magpie.jpg"
     },
     {
       "id": "monet-mujer-sombrilla",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 81,
         "height": 100
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Women_with_umbrella_%281875%29_by_Claude_Monet.jpg/3840px-Women_with_umbrella_%281875%29_by_Claude_Monet.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Women_with_umbrella_(1875)_by_Claude_Monet.jpg"
     },
     {
       "id": "monet-catedral-rouen",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 65,
         "height": 100.1
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Claude_Monet_-_Rouen_Cathedral%2C_Facade_%28Sunset%29.JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Rouen_Cathedral%2C_Facade_(Sunset).JPG"
     },
     {
       "id": "monet-nenufares",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 94.1,
         "height": 89.8
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg"
     },
     {
       "id": "monet-boulevard-capucines",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 80,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Le_Boulevard_des_Capucines._Claude_Monet._1873.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Boulevard_des_Capucines._Claude_Monet._1873.jpg"
     },
     {
       "id": "monet-chopos-epte",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 78.5,
         "height": 100
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Monet_Poplars_on_the_River_Epte.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monet_Poplars_on_the_River_Epte.jpg"
     },
     {
       "id": "monet-haystacks-verano",
@@ -93,7 +107,8 @@
       "dimensions": {
         "width": 100,
         "height": 60
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monet_-_wheatstacks-end-of-summer-1891.jpg"
     },
     {
       "id": "monet-haystacks",
@@ -104,7 +119,8 @@
       "dimensions": {
         "width": 81,
         "height": 60
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Monet%2C_1884_-_Haystacks_at_Giverny.jpg"
     },
     {
       "id": "monet-campo-amapolas",
@@ -115,7 +131,9 @@
       "dimensions": {
         "width": 65,
         "height": 50
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Monet%2C_Claude_-_Poppy_Field.jpg/3840px-Monet%2C_Claude_-_Poppy_Field.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monet%2C_Claude_-_Poppy_Field.jpg"
     },
     {
       "id": "monet-grenouillere",
@@ -126,7 +144,9 @@
       "dimensions": {
         "width": 73,
         "height": 54
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg/3840px-Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg"
     },
     {
       "id": "monet-gare-saint-lazare",
@@ -137,7 +157,8 @@
       "dimensions": {
         "width": 104,
         "height": 75
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_gare_Saint-Lazare%2C_Les_signaux_1877_Claude_Monet.jpg"
     },
     {
       "id": "monet-puente-japones",
@@ -148,7 +169,9 @@
       "dimensions": {
         "width": 101,
         "height": 81
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_Monet_-_The_Japanese_Footbridge.jpg/3840px-Claude_Monet_-_The_Japanese_Footbridge.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Japanese_Footbridge.jpg"
     },
     {
       "id": "monet-san-giorgio-maggiore",
@@ -159,7 +182,9 @@
       "dimensions": {
         "width": 92.4,
         "height": 65.2
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Claude_Monet%2C_Saint-Georges_majeur_au_cr%C3%A9puscule.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Monet%2C_Saint-Georges_majeur_au_cr%C3%A9puscule.jpg"
     },
     {
       "id": "monet-acantilado-etretat",
@@ -170,7 +195,9 @@
       "dimensions": {
         "width": 81,
         "height": 60
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Claude_Monet_The_Cliffs_at_Etretat.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Monet_The_Cliffs_at_Etretat.jpg"
     },
     {
       "id": "monet-jardin-giverny",
@@ -181,7 +208,8 @@
       "dimensions": {
         "width": 81,
         "height": 92
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Artist's_Garden_at_Giverny_by_Claude_Monet_1900.jpeg"
     },
     {
       "id": "monet-tuileries",
@@ -192,7 +220,8 @@
       "dimensions": {
         "width": 75,
         "height": 50
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monet_-_Jardin_des_Tuileries_-1875.jpg"
     }
   ]
 }

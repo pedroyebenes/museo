@@ -1,5 +1,6 @@
 import { moulding, TrimBatch } from './architecture.js';
 import { getQualityProfile } from './qualityProfile.js';
+import { getTemplateMeshParts } from './modelLoader.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -448,6 +449,11 @@ export function buildRecessedPortal(parent, opts) {
   const leafD = 0.064;
   const leafBaseY = 0.012;
 
+  const ornateHandleParts = getQualityProfile().enableSecondaryDecor
+    ? getTemplateMeshParts('door_handle_ornate')
+    : null;
+  const lockCenterY = 1.12 - (leafBaseY + leafH / 2);
+
   const hinges = {};
   for (const dir of [-1, 1]) {
     const hinge = new THREE.Group();
@@ -460,6 +466,7 @@ export function buildRecessedPortal(parent, opts) {
       leafD,
       dir,
       joinery,
+      !ornateHandleParts,
     );
 
     const leafMesh = new THREE.Mesh(walnutGeo, leafMat);
@@ -485,6 +492,23 @@ export function buildRecessedPortal(parent, opts) {
     bronzeMesh.receiveShadow = true;
     bronzeMesh.userData.isDoorLeafPart = true;
     hinge.add(bronzeMesh);
+
+    if (ornateHandleParts) {
+      const hx = -dir * (leafW - 0.078);
+      const hy = lockCenterY;
+      for (const part of ornateHandleParts) {
+        const localMat = new THREE.Matrix4()
+          .makeTranslation(hx, hy, leafD + 0.008)
+          .multiply(part.localMatrix);
+        const hMesh = new THREE.Mesh(part.geometry, part.material);
+        hMesh.applyMatrix4(localMat);
+        hMesh.castShadow = false;
+        hMesh.receiveShadow = false;
+        hMesh.userData.isDoorLeafPart = true;
+        hMesh.userData.leafLocalMatrix = localMat;
+        hinge.add(hMesh);
+      }
+    }
 
     portal.add(hinge);
     if (dir === -1) hinges.left = hinge;
@@ -513,6 +537,7 @@ export function buildRecessedPortal(parent, opts) {
       for (let i = 0; i < this.leafBindings.length; i++) {
         const b = this.leafBindings[i];
         _doorLeafMat.multiplyMatrices(b.portalRootMatrix, b.hinge.matrix);
+        if (b.localMatrix) _doorLeafMat.multiply(b.localMatrix);
         b.im.setMatrixAt(b.idx, _doorLeafMat);
         b.im.instanceMatrix.needsUpdate = true;
       }
@@ -599,12 +624,14 @@ export function batchDoorLeaves(root, doorControllers, getClusterKey = null) {
 
     for (let idx = 0; idx < count; idx++) {
       const { controller, hinge, mesh, portalRootMatrix } = bucket.entries[idx];
+      const localMatrix = mesh.userData.leafLocalMatrix || null;
       hinge.updateMatrix();
       _doorLeafMat.multiplyMatrices(portalRootMatrix, hinge.matrix);
+      if (localMatrix) _doorLeafMat.multiply(localMatrix);
       im.setMatrixAt(idx, _doorLeafMat);
       hinge.remove(mesh);
       if (!controller.leafBindings) controller.leafBindings = [];
-      controller.leafBindings.push({ im, idx, hinge, portalRootMatrix });
+      controller.leafBindings.push({ im, idx, hinge, portalRootMatrix, localMatrix });
     }
 
     im.instanceMatrix.needsUpdate = true;
@@ -668,8 +695,8 @@ export function updateDoorControllers(controllers, camera, dt) {
   return changed;
 }
 
-function getDoorLeafGeometries(leafW, leafH, leafD, dir, joinery) {
-  const key = `${leafW.toFixed(3)}|${leafH.toFixed(3)}|${leafD.toFixed(3)}|${dir}|${joinery}`;
+function getDoorLeafGeometries(leafW, leafH, leafD, dir, joinery, includeFallbackHandle = true) {
+  const key = `${leafW.toFixed(3)}|${leafH.toFixed(3)}|${leafD.toFixed(3)}|${dir}|${joinery}|${includeFallbackHandle ? 1 : 0}`;
   if (leafGeoCache.has(key)) return leafGeoCache.get(key);
 
   const cx = -dir * (leafW / 2);
@@ -733,39 +760,43 @@ function getDoorLeafGeometries(leafW, leafH, leafD, dir, joinery) {
   const hx = -dir * (leafW - 0.078);
   const hy = lockCenterY;
 
-  const escutcheon = new THREE.BoxGeometry(0.052, 0.34, 0.013);
-  escutcheon.translate(hx, hy, leafD + 0.015);
-
-  const standoffTop = new THREE.CylinderGeometry(0.009, 0.009, 0.036, 8);
-  standoffTop.rotateX(Math.PI / 2);
-  standoffTop.translate(hx, hy + 0.095, leafD + 0.022);
-
-  const standoffBot = new THREE.CylinderGeometry(0.009, 0.009, 0.036, 8);
-  standoffBot.rotateX(Math.PI / 2);
-  standoffBot.translate(hx, hy - 0.095, leafD + 0.022);
-
-  const pullBar = new THREE.CylinderGeometry(0.013, 0.013, 0.27, 10);
-  pullBar.translate(hx, hy, leafD + 0.042);
-
-  const finialTop = new THREE.SphereGeometry(0.016, 10, 8);
-  finialTop.translate(hx, hy + 0.135, leafD + 0.042);
-
-  const finialBot = new THREE.SphereGeometry(0.016, 10, 8);
-  finialBot.translate(hx, hy - 0.135, leafD + 0.042);
-
   const brassParts = [
     ...inlays,
     ...[-1, 1].map(side => new THREE.CylinderGeometry(.036, .036, .018, 16)
       .rotateX(Math.PI / 2).translate(hx, hy + side * .161, leafD + .014)),
     new THREE.BoxGeometry(leafW - .036, .014, .012)
       .translate(cx, -leafH / 2 + .148, leafD + .003),
-    escutcheon,
-    standoffTop,
-    standoffBot,
-    pullBar,
-    finialTop,
-    finialBot,
   ];
+  if (includeFallbackHandle) {
+    const escutcheon = new THREE.BoxGeometry(0.052, 0.34, 0.013);
+    escutcheon.translate(hx, hy, leafD + 0.015);
+
+    const standoffTop = new THREE.CylinderGeometry(0.009, 0.009, 0.036, 8);
+    standoffTop.rotateX(Math.PI / 2);
+    standoffTop.translate(hx, hy + 0.095, leafD + 0.022);
+
+    const standoffBot = new THREE.CylinderGeometry(0.009, 0.009, 0.036, 8);
+    standoffBot.rotateX(Math.PI / 2);
+    standoffBot.translate(hx, hy - 0.095, leafD + 0.022);
+
+    const pullBar = new THREE.CylinderGeometry(0.013, 0.013, 0.27, 10);
+    pullBar.translate(hx, hy, leafD + 0.042);
+
+    const finialTop = new THREE.SphereGeometry(0.016, 10, 8);
+    finialTop.translate(hx, hy + 0.135, leafD + 0.042);
+
+    const finialBot = new THREE.SphereGeometry(0.016, 10, 8);
+    finialBot.translate(hx, hy - 0.135, leafD + 0.042);
+
+    brassParts.push(
+      escutcheon,
+      standoffTop,
+      standoffBot,
+      pullBar,
+      finialTop,
+      finialBot,
+    );
+  }
   if (dir === 1) {
     const astragalFillet = new THREE.BoxGeometry(0.008, leafH - 0.24, 0.004);
     astragalFillet.translate(-leafW + 0.005, 0.075, leafD + 0.018);
@@ -813,6 +844,28 @@ function makeWoodBoxGeo(w, h, d, tx, ty, tz, { tile = 0.72, rotateGrain = false 
   uv.needsUpdate = true;
   geo.translate(tx, ty, tz);
   return geo;
+}
+
+export function applyQualityToDoorAssets(
+  quality = getQualityProfile(),
+  renderer = null,
+) {
+  const maxAniso = renderer?.capabilities?.getMaxAnisotropy?.() ?? quality.anisotropy;
+  const targetAniso = Math.max(1, Math.min(quality.anisotropy, maxAniso));
+  for (const mesh of signCache.values()) {
+    const tex = mesh.material?.map;
+    if (tex && tex.anisotropy !== targetAniso) {
+      tex.anisotropy = targetAniso;
+      tex.needsUpdate = true;
+    }
+  }
+  for (const mat of [portalBackdropMat, returnBackdropMat]) {
+    if (!mat?.map) continue;
+    if (mat.map.anisotropy !== targetAniso) {
+      mat.map.anisotropy = targetAniso;
+      mat.map.needsUpdate = true;
+    }
+  }
 }
 
 function mergePartGeos(geos) {

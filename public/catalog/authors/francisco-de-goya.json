@@ -16,7 +16,9 @@
         "width": 345,
         "height": 266
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/El_tres_de_mayo_de_1808_en_Madrid.jpg/1920px-El_tres_de_mayo_de_1808_en_Madrid.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/El_tres_de_mayo_de_1808_en_Madrid.jpg/1920px-El_tres_de_mayo_de_1808_en_Madrid.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/El_tres_de_mayo_de_1808_en_Madrid.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_tres_de_mayo_de_1808_en_Madrid.jpg"
     },
     {
       "id": "goya-maja-desnuda",
@@ -27,7 +29,9 @@
         "width": 191,
         "height": 98
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/La_Maja_desnuda_por_Goya.jpg/1920px-La_Maja_desnuda_por_Goya.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/La_Maja_desnuda_por_Goya.jpg/1920px-La_Maja_desnuda_por_Goya.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/La_Maja_desnuda_por_Goya.jpg/3840px-La_Maja_desnuda_por_Goya.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Maja_desnuda_por_Goya.jpg"
     },
     {
       "id": "goya-sueno-razon",
@@ -38,7 +42,9 @@
         "width": 15,
         "height": 22
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_(No._43)%2C_from_Los_Caprichos_-_Google_Art_Project.jpg"
     },
     {
       "id": "goya-saturno",
@@ -49,7 +55,9 @@
         "width": 81,
         "height": 143
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg/1280px-Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg/1280px-Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg",
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_(1819-1823).jpg"
     },
     {
       "id": "francisco-de-goya-la-familia-de-carlos-iv",
@@ -60,7 +68,8 @@
       "dimensions": {
         "width": 336,
         "height": 280
-      }
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_familia_de_Carlos_IV%2C_por_Francisco_de_Goya.jpg"
     },
     {
       "id": "goya-maja-vestida",
@@ -71,7 +80,9 @@
       "dimensions": {
         "width": 188,
         "height": 95
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maja_vestida_%28Prado%29.jpg/3840px-Maja_vestida_%28Prado%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maja_vestida_(Prado).jpg"
     },
     {
       "id": "goya-duelo-a-garrotazos",
@@ -82,7 +93,9 @@
       "dimensions": {
         "width": 261,
         "height": 125
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg"
     },
     {
       "id": "goya-perro-semihundido",
@@ -93,7 +106,9 @@
       "dimensions": {
         "width": 79,
         "height": 131
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Goya_Dog.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goya_Dog.jpg"
     },
     {
       "id": "goya-dos-mayo",
@@ -104,7 +119,9 @@
       "dimensions": {
         "width": 347,
         "height": 268
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/El_dos_de_mayo_de_1808_en_Madrid.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_dos_de_mayo_de_1808_en_Madrid.jpg"
     },
     {
       "id": "goya-autorretrato-caballete",
@@ -115,7 +132,9 @@
       "dimensions": {
         "width": 94,
         "height": 146
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg"
     },
     {
       "id": "goya-escena-inquisicion",
@@ -126,7 +145,9 @@
       "dimensions": {
         "width": 73,
         "height": 46
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg/3840px-Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg"
     },
     {
       "id": "goya-ciego-cantor",
@@ -137,7 +158,9 @@
       "dimensions": {
         "width": 32,
         "height": 40
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg"
     },
     {
       "id": "goya-modos-volar",
@@ -148,7 +171,9 @@
       "dimensions": {
         "width": 35,
         "height": 24
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg/3840px-Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg"
     }
   ]
 }

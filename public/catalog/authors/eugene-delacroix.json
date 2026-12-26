@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 246,
         "height": 189
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Eug%C3%A8ne_Delacroix_-_The_Barque_of_Dante.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_The_Barque_of_Dante.jpg"
     },
     {
       "id": "delacroix-matanza-quios",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 354,
         "height": 419
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Sc%C3%A8ne_des_massacres_de_Scio.jpg/3840px-Sc%C3%A8ne_des_massacres_de_Scio.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sc%C3%A8ne_des_massacres_de_Scio.jpg"
     },
     {
       "id": "delacroix-grecia-ruinas-missolonghi",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 142,
         "height": 213
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Eug%C3%A8ne_Delacroix_-_La_Gr%C3%A8ce_sur_les_ruines_de_Missolonghi_%281826%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_La_Gr%C3%A8ce_sur_les_ruines_de_Missolonghi_(1826).jpg"
     },
     {
       "id": "delacroix-muerte-sardanapalo",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 496,
         "height": 392
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/La_Mort_de_Sardanapale_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2346.jpg/3840px-La_Mort_de_Sardanapale_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2346.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Mort_de_Sardanapale_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2346.jpg"
     },
     {
       "id": "delacroix-libertad-guiando-pueblo",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 325,
         "height": 260
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg"
     },
     {
       "id": "delacroix-mujeres-argel",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 229,
         "height": 180
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Eug%C3%A8ne_Delacroix_-_Les_Femmes_d%27Alger_dans_leur_appartement%2C_1834.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Les_Femmes_d'Alger_dans_leur_appartement%2C_1834.jpg"
     },
     {
       "id": "delacroix-entrada-cruzados-constantinopla",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 498,
         "height": 410
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Eug%C3%A8ne_Delacroix_-_Prise_de_Constantinople_par_les_crois%C3%A9s_%2812_avril_1204%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Prise_de_Constantinople_par_les_crois%C3%A9s_(12_avril_1204).jpg"
     },
     {
       "id": "delacroix-cristo-galilea",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 73,
         "height": 59
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Eug%C3%A8ne_Delacroix_-_Christ_on_the_Sea_of_Galilee_-_Google_Art_Project.jpg/3840px-Eug%C3%A8ne_Delacroix_-_Christ_on_the_Sea_of_Galilee_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Christ_on_the_Sea_of_Galilee_-_Google_Art_Project.jpg"
     },
     {
       "id": "delacroix-tigre-real",
@@ -104,7 +120,9 @@
       "dimensions": {
         "width": 80,
         "height": 53
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Eug%C3%A8ne_Delacroix_-_Royal_Tiger_-_Google_Art_Project.jpg/3840px-Eug%C3%A8ne_Delacroix_-_Royal_Tiger_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Royal_Tiger_-_Google_Art_Project.jpg"
     },
     {
       "id": "delacroix-andromeda",
@@ -113,9 +131,11 @@
       "year": 1852,
       "description": "La princesa encadenada a la roca espera ser rescatada del monstruo marino. Delacroix combina mito clásico y sensualidad con un color cálido y envolvente.",
       "dimensions": {
-        "width": 65,
-        "height": 80
-      }
+        "width": 25.1,
+        "height": 33
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Eug%C3%A8ne_Delacroix_-_Andromeda_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Andromeda_-_Google_Art_Project.jpg"
     },
     {
       "id": "delacroix-cristo-sepulcro",
@@ -126,7 +146,9 @@
       "dimensions": {
         "width": 53,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Eug%C3%A8ne_Delacroix_-_Christ_Carried_Down_to_the_Tomb_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Christ_Carried_Down_to_the_Tomb_-_Google_Art_Project.jpg"
     },
     {
       "id": "delacroix-caza-leones",
@@ -137,7 +159,9 @@
       "dimensions": {
         "width": 101,
         "height": 82
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Eug%C3%A8ne_Delacroix_-_The_Lion_Hunt_-_Google_Art_Project.jpg/3840px-Eug%C3%A8ne_Delacroix_-_The_Lion_Hunt_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_The_Lion_Hunt_-_Google_Art_Project.jpg"
     }
   ]
 }

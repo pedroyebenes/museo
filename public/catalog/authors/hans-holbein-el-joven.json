@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 207,
         "height": 209
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/3840px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg"
     },
     {
       "id": "holbein-enrique-viii",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 20,
         "height": 28
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg"
     },
     {
       "id": "holbein-erasmo",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 32,
         "height": 43
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg"
     },
     {
       "id": "holbein-tomas-mor",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 59,
         "height": 74
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg/3840px-Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg"
     },
     {
       "id": "holbein-retrato-dama",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 26,
         "height": 35
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_%28Anne_Lovell%3F%29_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_(Anne_Lovell%3F)_-_Google_Art_Project.jpg"
     },
     {
       "id": "holbein-jane-seymour",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 41,
         "height": 65
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg/3840px-Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg"
     }
   ]
 }

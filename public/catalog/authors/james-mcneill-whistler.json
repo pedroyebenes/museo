@@ -16,7 +16,9 @@
       "dimensions": {
         "width": 162,
         "height": 144
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist%27s_Mother_-_Google_Art_Project.jpg/3840px-James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist%27s_Mother_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist's_Mother_-_Google_Art_Project.jpg"
     },
     {
       "id": "whistler-nocturno-azul-plata",
@@ -27,7 +29,9 @@
       "dimensions": {
         "width": 74,
         "height": 50
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg/3840px-James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg"
     },
     {
       "id": "whistler-biombo-dorado",
@@ -38,7 +42,9 @@
       "dimensions": {
         "width": 69,
         "height": 50
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg/3840px-James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg"
     },
     {
       "id": "whistler-mar-lluvia",
@@ -49,7 +55,9 @@
       "dimensions": {
         "width": 73,
         "height": 51
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/James_McNeill_Whistler_-_Sea_and_Rain_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Sea_and_Rain_-_Google_Art_Project.jpg"
     },
     {
       "id": "whistler-tamesis-helado",
@@ -60,7 +68,9 @@
       "dimensions": {
         "width": 55,
         "height": 75
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/James_McNeill_Whistler_-_The_Thames_in_Ice_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_The_Thames_in_Ice_-_Google_Art_Project.jpg"
     },
     {
       "id": "whistler-puerta",
@@ -71,7 +81,9 @@
       "dimensions": {
         "width": 20,
         "height": 29
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/James_McNeill_Whistler_-_The_Doorway_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_The_Doorway_-_Google_Art_Project.jpg"
     },
     {
       "id": "whistler-nocturno",
@@ -82,7 +94,9 @@
       "dimensions": {
         "width": 63,
         "height": 40
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg/3840px-James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg"
     },
     {
       "id": "whistler-rotherhithe",
@@ -93,7 +107,9 @@
       "dimensions": {
         "width": 20,
         "height": 27
-      }
+      },
+      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/James_McNeill_Whistler_-_Rotherhithe_-_Google_Art_Project.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Rotherhithe_-_Google_Art_Project.jpg"
     }
   ]
 }
