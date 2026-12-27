@@ -25,6 +25,9 @@ const MIN_HEIGHT = 4.4;
 const MIN_SIDE = 6.8;
 const DEFAULT_PAINTING_Y = 1.6;
 
+// Room above the cornice taken by the ceiling and the skylight.
+export const AUTHOR_ROOF_HEIGHT = 0.6;
+
 export function computeAuthorRoomSize(paintings, walls = partitionPaintings(paintings)) {
   return {
     width: Math.max(MIN_SIDE, wallSpanNeeded(walls.N, { axialNorth: true })),
@@ -212,7 +215,7 @@ export function buildAuthorRoom(scene, config) {
     yaw: 0,
   };
 
-  const dimensions = { width, depth, height: height + 0.6, ceilingHeight: height };
+  const dimensions = { width, depth, height: height + AUTHOR_ROOF_HEIGHT, ceilingHeight: height };
 
   return {
     group,

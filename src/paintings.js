@@ -5,7 +5,8 @@ import {
   CPU_CANVAS,
   loadPaintingTexture,
   getCachedTexture,
-  releaseReplacedTexture,
+  showTexture,
+  hideTexture,
 } from './textureUtils.js';
 import { getQualityProfile } from './qualityProfile.js';
 import { getUnitPlaneGeometry, getContactShadowMaterial } from './museumProps.js';
@@ -393,6 +394,20 @@ export function placePaintingsProgressive(
     }
   }
 
+  const shownTextures = new Map(); // slot -> painting texture on its canvas
+
+  function setShownTexture(slot, texture) {
+    const previous = shownTextures.get(slot);
+    if (previous === (texture ?? undefined)) return;
+    if (texture) {
+      showTexture(texture);
+      shownTextures.set(slot, texture);
+    } else {
+      shownTextures.delete(slot);
+    }
+    if (previous) hideTexture(previous);
+  }
+
   let decorIdx = 0;
   for (let i = 0; i < paintings.length; i++) {
     const slot = slots[i];
@@ -405,6 +420,7 @@ export function placePaintingsProgressive(
 
     if (cachedTex) {
       const group = buildPaintingMesh(cachedTex, data, { externalDecor: useInstancedDecor });
+      setShownTexture(slot, cachedTex);
       group.position.copy(slot.position);
       group.rotation.y = slot.rotationY;
       group.userData.painting = data;
@@ -538,7 +554,6 @@ export function placePaintingsProgressive(
       delete data.imageBroken;
       delete data.imageErrorCode;
 
-      const replaced = group.userData.canvasMesh?.material?.map;
       const builtSize = group.userData.builtSize;
       const nextSize = getPaintingSize(data, texture);
       const aspectMismatch =
@@ -590,7 +605,7 @@ export function placePaintingsProgressive(
         group.userData.loadState = 'loaded';
         startFadeIn(group);
       }
-      releaseReplacedTexture(replaced);
+      setShownTexture(slot, texture);
 
       loadedCount += 1;
       onProgress?.(loadedCount, total);
@@ -608,6 +623,7 @@ export function placePaintingsProgressive(
         canvasMesh.material.emissiveMap = placeholderTex;
         canvasMesh.material.needsUpdate = true;
       }
+      setShownTexture(slot, null);
       group.userData.imageBroken = true;
       group.userData.imageErrorCode = data.imageErrorCode;
       group.userData.loadState = 'error';
@@ -739,6 +755,7 @@ export function placePaintingsProgressive(
     pending.length = 0;
     failed.length = 0;
     fading.clear();
+    for (const slot of [...shownTextures.keys()]) setShownTexture(slot, null);
   }
 
   return {

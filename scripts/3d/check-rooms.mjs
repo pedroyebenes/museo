@@ -34,9 +34,10 @@ try {
     let poses = 0;
     let segments = [];
     let shadowMoves = 0;
+    let shadowBounds = null;
     const manager = createRoomManager({
       scene, camera, renderer, catalog,
-      onShadowBounds() { shadowMoves++; },
+      onShadowBounds(bounds) { shadowMoves++; shadowBounds = bounds; },
       controls: {
         setSegments(next) { segments = next; },
         setPose({ position, yaw, pitch = 0 }) {
@@ -150,12 +151,28 @@ try {
 
     // Jumping: the walls of the new room count from the first frame.
     const [first, second] = catalog.categories;
+    await manager.loadAuthor(catalog.authors[0].id);
+    segments = [];
     await manager.loadHub();
     if (!segments.length || clearance() < .32) throw Error('Old walls after a jump');
+
+    // Everything in a wing casts shadows, also its tallest author room.
+    for (const { id } of catalog.categories) {
+      await manager.loadCategory(id);
+      const { height } = shadowBounds;
+      for (const author of catalog.authorsByCategory[id]) {
+        await manager.loadAuthor(author.id);
+        const own = manager.getCurrentRoom().dimensions.height;
+        if (height < own) throw Error(`Shadows cut at ${height} m in ${author.id} (${own} m)`);
+      }
+    }
+    await manager.loadHub();
 
     // Making rooms ready must not cost a whole frame, nor leave the viewport changed.
     const getViewport = () => renderer.getViewport({ copy: v => v.clone() });
     const viewport = getViewport().toArray();
+    const getScissor = () => String([...renderer.getScissor({ copy: v => v.clone() }), renderer.getScissorTest()]);
+    const scissor = getScissor();
     const { render } = renderer;
     let hidden = 0;
     renderer.render = function (s, c) {
@@ -174,6 +191,7 @@ try {
     if (String(getViewport().toArray()) !== String(viewport)) {
       throw Error('Viewport not restored');
     }
+    if (getScissor() !== scissor) throw Error('Scissor not restored');
 
     // Changing quality inside a passage keeps it open around the visitor.
     stand(manager.getCurrentRoom().doorControllers[0], 3);
@@ -187,6 +205,10 @@ try {
     if (entrance.openProgress < 1 || !scene.getObjectByName('room:category:' + first.id)) {
       throw Error('Shut in the passage by a change of quality');
     }
+    // So does the doorway itself, where a shut door would push the visitor back.
+    stand(entrance, .15);
+    await manager.rebuildForQuality();
+    if (clearance() < .32) throw Error('Door shut on the visitor by a change of quality');
     // A jump asked for meanwhile waits and wins.
     const rebuilt = manager.rebuildForQuality();
     if (!manager.isTransitioning() || !manager.getCurrentRoom()) throw Error('Empty while changing quality');
@@ -194,10 +216,63 @@ try {
     await rebuilt;
     if (manager.getRoomState().categoryId !== second.id) throw Error('Jump lost while changing quality');
 
+    // Raising quality frees the smaller versions of the paintings, but not while shown.
+    const { getQualityProfile, setQualityMode } = await import('/src/qualityProfile.js');
+    const { loadPaintingTexture, showTexture, hideTexture } = await import('/src/textureUtils.js');
+    const canvas = Object.assign(document.createElement('canvas'), { width: 1600, height: 1200 });
+    canvas.getContext('2d').fillRect(0, 0, 1600, 1200);
+    const url = URL.createObjectURL(await new Promise(resolve => canvas.toBlob(resolve)));
+    const [painter] = catalog.authors;
+    const [sample] = catalog.paintingsByAuthor[painter.id];
+    const oldUrl = sample.url;
+    sample.url = url;
+    const shownNow = () => {
+      let map = null;
+      scene.traverse(o => {
+        if (o.userData.painting?.id === sample.id && o.userData.canvasMesh) {
+          map = o.userData.canvasMesh.material.map;
+        }
+      });
+      return map;
+    };
+    const shownAt = async (size) => {
+      for (let i = 0; i < 400; i++) {
+        const map = shownNow();
+        if (map?.userData.maxTextureSize === size) return map;
+        settle(1);
+        await wait(10);
+      }
+      throw Error(`Painting not shown at ${size} px`);
+    };
+    const { mode } = getQualityProfile();
+    setQualityMode('low', { persist: false });
+    await manager.rebuildForQuality();
+    await manager.loadAuthor(painter.id);
+    const small = await shownAt(1024);
+    let freed = 0;
+    small.addEventListener('dispose', () => { freed++; });
+    setQualityMode('medium', { persist: false });
+    await manager.rebuildForQuality();
+    const large = await shownAt(1536);
+    if (freed !== 1 || small.image.width) throw Error('Smaller painting not freed');
+    let largeFreed = 0;
+    large.addEventListener('dispose', () => { largeFreed++; });
+    showTexture(large); // A second canvas with the same painting.
+    setQualityMode('high', { persist: false });
+    await loadPaintingTexture(url, renderer);
+    manager.applyLiveQuality(getQualityProfile());
+    await shownAt(4096);
+    if (largeFreed) throw Error('Painting freed while another canvas shows it');
+    hideTexture(large);
+    if (largeFreed !== 1) throw Error('Painting not freed by its last canvas');
+    sample.url = oldUrl;
+    setQualityMode(mode, { persist: false });
+    await manager.rebuildForQuality();
+    await manager.loadCategory(second.id);
+
     // Lowering quality drops the room made ready, which has to be made ready again.
     stand(manager.getCurrentRoom().doorControllers[0], 5);
     settle(20);
-    const { getQualityProfile } = await import('/src/qualityProfile.js');
     const compile = renderer.compile;
     let compiled = 0;
     renderer.compile = function (...args) { compiled++; return compile.apply(this, args); };

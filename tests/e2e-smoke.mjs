@@ -379,6 +379,57 @@ try {
     console.log(`E2E Test 5 OK: atrium to wing and back on foot (longest step ${jump.toFixed(2)} m)`);
     await ctx.close();
   }
+
+  // Test 6: change of room while a change of quality waits for a model -> the URL follows
+  {
+    const ctx = await browser.newContext({ viewport: { width: 640, height: 360 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.route(/^https:\/\/(upload\.wikimedia\.org|museo-media\.py-labs\.cc)\//, (route) =>
+      route.fulfill({
+        path: 'public/textures/marble_color.webp',
+        contentType: 'image/webp',
+        headers: { 'access-control-allow-origin': '*' },
+      }),
+    );
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route('**/column_rotonda.glb', async (route) => {
+      await held;
+      await route.continue();
+    });
+    const url = `${baseUrl}?sala=claude-monet&calidad=low`;
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 25000 });
+    await page.click('#enter-btn');
+    await page.waitForSelector('body.playing', { timeout: 5000 });
+    const entries = await page.evaluate(() => history.length);
+    await page.evaluate(() => document.querySelector('[data-quality-option="medium"]').click());
+    await page.keyboard.press('n');
+    await page.waitForTimeout(300);
+    const waiting = await page.evaluate(() => window.__museoCamera.getPose().room);
+    if (waiting !== 'room:author:claude-monet') throw new Error('The change of quality did not wait for the model');
+    release();
+    await page.waitForFunction(
+      () => window.__museoCamera.getPose().room !== 'room:author:claude-monet', null, { timeout: 25000 },
+    );
+    const room = await page.evaluate(() => window.__museoCamera.getPose().room.replace('room:author:', ''));
+    await page.waitForURL(new RegExp(`sala=${room}`), { timeout: 3000 });
+    // Back while quality changes again: neither the URL nor the history change by themselves.
+    await page.evaluate(() => document.querySelector('[data-quality-option="low"]').click());
+    await page.goBack();
+    await page.waitForFunction(
+      () => window.__museoCamera.getPose().room === 'room:author:claude-monet', null, { timeout: 25000 },
+    );
+    await page.waitForTimeout(400);
+    if (!page.url().includes('sala=claude-monet')) throw new Error(`Wrong URL after going back: ${page.url()}`);
+    const added = (await page.evaluate(() => history.length)) - entries;
+    if (added !== 1) throw new Error(`${added} history entries for one change of room`);
+    if (errors.length) throw new Error(errors.join('\n'));
+    console.log('E2E Test 6 OK: URL and history during a change of quality');
+    await ctx.close();
+  }
 } finally {
   await browser?.close();
   await server.close();

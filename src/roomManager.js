@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {
   buildAuthorRoom,
   computeAuthorRoomSize,
+  AUTHOR_ROOF_HEIGHT,
   computePaintingViewPose,
   getOrderedPaintingEntries,
 } from './museum.js';
@@ -51,6 +52,8 @@ const DOOR_OPEN_DISTANCE = 3.2;
 const LINK_CLOSE_RATE = 9;
 // Rooms cost a few frames to build: only the door the visitor is facing gets one.
 const PREPARE_DISTANCE = 8;
+// A little more than the radius of the visitor.
+const DOORWAY_MARGIN = 0.35;
 const PREFETCH_DISTANCE = 10;
 // Time per frame for building a wing or the atrium ahead of the visitor.
 const BUILD_BUDGET_MS = 4;
@@ -128,9 +131,10 @@ export function createRoomManager({
   let segmentsKey = '';
   let ceilingKey = '';
 
-  async function loadHub(spawnKey = 'initial') {
+  /** `extra` is added to what `onRoomChanged` receives, also if the jump has to wait. */
+  async function loadHub(spawnKey = 'initial', extra = {}) {
     if (transitioning) {
-      pendingNav = () => loadHub(spawnKey);
+      pendingNav = () => loadHub(spawnKey, extra);
       return;
     }
     transitioning = true;
@@ -139,7 +143,7 @@ export function createRoomManager({
       swapRoom(entry, { nextBase: entry });
       placeAtSpawn(spawnKey, entry.room);
       onStreamProgress?.({ loaded: 0, total: 0, authorId: null });
-      announce({ kind: 'hub', author: null });
+      announce({ kind: 'hub', author: null, ...extra });
     } finally {
       transitioning = false;
       drainPendingNav();
@@ -190,13 +194,14 @@ export function createRoomManager({
     const placement = placeRoom(room, portal);
     // One shadow frustum for the nave and any room behind its doors, so that neither
     // mounting a room nor walking into it moves the shadows.
-    let { width, depth } = room.dimensions;
+    let { width, depth, height } = room.dimensions;
     for (const [authorId, door] of room.authorDoors) {
       const size = computeAuthorRoomSize(catalog.paintingsByAuthor[authorId] || []);
       width = Math.max(width, room.dimensions.width + 2 * (PASSAGE_LENGTH + size.depth));
       depth = Math.max(depth, 2 * Math.abs(door.position.z) + size.width);
+      height = Math.max(height, size.height + AUTHOR_ROOF_HEIGHT);
     }
-    room.shadowBounds = { ...room.dimensions, ...placement, width, depth };
+    room.shadowBounds = { ...room.dimensions, ...placement, width, depth, height };
     for (const door of room.doorControllers) moveDoorToWorld(door, placement);
     const entry = {
       kind: 'category',
@@ -259,13 +264,13 @@ export function createRoomManager({
     return buildRoom(destination);
   }
 
-  async function loadCategory(categoryId, spawnKey = 'initial') {
-    if (transitioning) {
-      pendingNav = () => loadCategory(categoryId, spawnKey);
-      return;
-    }
+  async function loadCategory(categoryId, spawnKey = 'initial', extra = {}) {
     const category = catalog.categoriesById[categoryId];
     if (!category) return;
+    if (transitioning) {
+      pendingNav = () => loadCategory(categoryId, spawnKey, extra);
+      return;
+    }
 
     transitioning = true;
     try {
@@ -273,7 +278,7 @@ export function createRoomManager({
       swapRoom(entry, { nextBase: entry });
       placeAtSpawn(spawnKey, entry.room);
       onStreamProgress?.({ loaded: 0, total: 0, authorId: null });
-      announceCategory(category);
+      announceCategory(category, extra);
     } finally {
       transitioning = false;
       drainPendingNav();
@@ -381,13 +386,13 @@ export function createRoomManager({
     return entry;
   }
 
-  async function loadAuthor(authorId, options = {}) {
-    if (transitioning) {
-      pendingNav = () => loadAuthor(authorId, options);
-      return;
-    }
+  async function loadAuthor(authorId, options = {}, extra = {}) {
     const author = catalog.authorsById[authorId];
     if (!author) return;
+    if (transitioning) {
+      pendingNav = () => loadAuthor(authorId, options, extra);
+      return;
+    }
 
     transitioning = true;
     const spawnKey = resolveAuthorSpawnKey(options);
@@ -404,7 +409,7 @@ export function createRoomManager({
       placeAtSpawn(spawnKey, entry.room);
       enforceAuthorCacheLimit();
       startStreaming(entry, priorityPaintingId);
-      announceAuthor(author, { paintingId: priorityPaintingId });
+      announceAuthor(author, { paintingId: priorityPaintingId, ...extra });
     } finally {
       transitioning = false;
       drainPendingNav();
@@ -620,8 +625,10 @@ export function createRoomManager({
     }
 
     // The mirrored floor draws the room a second time: once is enough.
-    drawOutOfSight(entry.room, job.views.shift(), job.views.length === 0);
-    if (!job.views.length) warming.shift();
+    const yaw = job.views.shift();
+    const last = job.views.length === 0;
+    if (last) warming.shift();
+    drawOutOfSight(entry.room, yaw, last);
   }
 
   function collectPendingTextures(materials) {
@@ -1089,34 +1096,38 @@ export function createRoomManager({
     }
     applyQualityToModelTemplates(getQualityProfile(), { forceNeedsUpdate: true });
 
-    // Loading runs whatever is waiting, which has to come after going back to this pose.
-    const waiting = pendingNav;
-    pendingNav = null;
+    // Asked to go somewhere else meanwhile: no need to go back first.
+    if (pendingNav) {
+      await drainPendingNav();
+      return;
+    }
+    const extra = { rebuilt: true };
     if (savedKind === 'category') {
-      await loadCategory(savedCategoryId);
+      await loadCategory(savedCategoryId, 'initial', extra);
     } else if (savedKind === 'author') {
-      await loadAuthor(savedAuthorId);
+      await loadAuthor(savedAuthorId, {}, extra);
     } else {
-      await loadHub('initial');
+      await loadHub('initial', extra);
     }
     controls.setPose(savedPose);
     openPassageAround(savedPose.position);
-    pendingNav ??= waiting;
-    drainPendingNav();
   }
 
   /** A room is loaded with its doors shut, also for a visitor standing in one of them. */
   function openPassageAround(position) {
-    if (link) return;
-    const door = base.room.doorControllers.find((candidate) => {
-      const { n, t } = doorCoordinates(candidate, position);
-      return n < 0 && n > -candidate.passageLength && Math.abs(t) < candidate.width / 2;
-    });
-    if (!door) return;
-    mountLink(door);
-    door.snapOpen();
-    updateShadowBounds();
-    updateCollisions(true);
+    const standsIn = (door, margin) => {
+      const { n, t } = doorCoordinates(door, position);
+      return n < margin && n > -door.passageLength && Math.abs(t) < door.width / 2;
+    };
+    if (!link) {
+      // Right in front of it, a shut door would push the visitor back.
+      const door = base.room.doorControllers.find((d) => standsIn(d, DOORWAY_MARGIN));
+      if (!door) return;
+      mountLink(door);
+      door.snapOpen();
+      updateShadowBounds();
+    }
+    updateCollisions(standsIn(link.door, 0));
   }
 
   function disposeRoom(cached) {

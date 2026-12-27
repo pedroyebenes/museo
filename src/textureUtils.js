@@ -16,6 +16,7 @@ loader.crossOrigin = 'anonymous';
 const cache = new Map(); // url -> THREE.Texture (front = least-recently-used)
 const pending = new Map();
 const refs = new Map(); // url -> number of cached rooms referencing this texture
+const shown = new Map(); // THREE.Texture -> number of canvases showing it
 
 const RETRY_DELAYS_MS = [1200, 3000];
 const MAX_RETRY_AFTER_MS = 10000;
@@ -87,10 +88,19 @@ function disposeTexture(texture) {
   texture.image?.close?.();
 }
 
+/** Counts the canvases showing a texture, which `refs` cannot tell from its URL alone. */
+export function showTexture(texture) {
+  shown.set(texture, (shown.get(texture) || 0) + 1);
+}
+
 /** Frees the lower resolution version of a painting once nothing shows it any more. */
-export function releaseReplacedTexture(texture) {
-  // Placeholders have no such mark, and may be shown elsewhere.
-  if (!texture?.userData.maxTextureSize) return;
+export function hideTexture(texture) {
+  const n = (shown.get(texture) || 0) - 1;
+  if (n > 0) {
+    shown.set(texture, n);
+    return;
+  }
+  shown.delete(texture);
   for (const cached of cache.values()) if (cached === texture) return;
   disposeTexture(texture);
 }
@@ -299,9 +309,8 @@ export async function loadPaintingTexture(url, renderer = null) {
     // Upload on arrival, one at a time, not all together when the room is first drawn.
     renderer?.initTexture?.(texture);
     const prev = cache.get(url);
-    if (prev && prev !== texture && (refs.get(url) || 0) <= 0) {
-      disposeTexture(prev);
-    }
+    // Rooms still showing the previous one free it when they replace it.
+    if (prev && prev !== texture && !shown.has(prev)) disposeTexture(prev);
     cache.set(url, texture);
     pending.delete(pendingKey);
     evictIfNeeded();

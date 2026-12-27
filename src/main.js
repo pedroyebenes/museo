@@ -268,7 +268,6 @@ async function boot() {
   let photoMode = null;
   let roomManager;
   let syncRoomUrl = false;
-  let suppressNextRoomUrlSync = false;
   // Room entered on foot whose URL and title are not set yet, and for how long the visitor
   // has been still since.
   let unannouncedRoom = null;
@@ -393,15 +392,12 @@ async function boot() {
     applyQualityToPaintingTextures(quality, renderer);
     if (direction === 'up' && res.kind === 'tier' && roomManager && !qualityChanging) {
       qualityChanging = true;
-      announceRoomToBrowser();
-      suppressNextRoomUrlSync = true;
       roomManager
         .rebuildForQuality({ rebuildMaterials: needsMaterialRebuild(quality) })
         .catch((err) => {
           console.warn('Error al reconstruir salas tras recuperar calidad:', err);
         })
         .finally(() => {
-          suppressNextRoomUrlSync = false;
           qualityChanging = false;
           postprocessing.applyQuality(getQualityProfile());
           requestRender();
@@ -454,21 +450,15 @@ async function boot() {
   async function handleManualQualityChange(nextMode) {
     if (qualityChanging) return;
     qualityChanging = true;
-    announceRoomToBrowser();
     try {
       const { profile: quality, tierChanged } = setQualityMode(nextMode, { persist: true });
       applySceneQuality(quality);
       applyQualityToPaintingTextures(quality, renderer);
 
       if (tierChanged && roomManager) {
-        suppressNextRoomUrlSync = true;
-        try {
-          await roomManager.rebuildForQuality({
-            rebuildMaterials: needsMaterialRebuild(quality),
-          });
-        } finally {
-          suppressNextRoomUrlSync = false;
-        }
+        await roomManager.rebuildForQuality({
+          rebuildMaterials: needsMaterialRebuild(quality),
+        });
       } else {
         applyQualityToAllSharedMaterials(quality, { forceNeedsUpdate: true });
         applyQualityToPaintingSharedMaterials(quality, renderer);
@@ -568,7 +558,7 @@ async function boot() {
   }
 
   function pushRoomUrl(info) {
-    if (!syncRoomUrl || suppressNextRoomUrlSync) return;
+    if (!syncRoomUrl || info.fromHistory) return;
     const route = routeFromRoomInfo(info);
     const url = buildRoomUrl(route);
     const currentUrl =
@@ -595,19 +585,20 @@ async function boot() {
     if (stillTime > 0.25) announceRoomToBrowser();
   }
 
-  async function goToRoute(route) {
+  async function goToRoute(route, extra = {}) {
     if (route.kind === 'category') {
-      await roomManager.loadCategory(route.categoryId);
+      await roomManager.loadCategory(route.categoryId, 'initial', extra);
       return;
     }
     if (route.kind === 'author') {
       await roomManager.loadAuthor(
         route.authorId,
         route.paintingId ? { paintingId: route.paintingId } : {},
+        extra,
       );
       return;
     }
-    await roomManager.loadHub('initial');
+    await roomManager.loadHub('initial', extra);
   }
 
   function getAuthorNeighbors(authorId) {
@@ -867,7 +858,8 @@ async function boot() {
       if (info.onFoot) {
         unannouncedRoom = info;
         stillTime = 0;
-      } else {
+      } else if (!info.rebuilt) {
+        // Rebuilt is the same room as before: its URL is right, or about to be.
         announceRoomToBrowser(info);
       }
       requestRender();
@@ -1238,15 +1230,9 @@ async function boot() {
     requestRender();
   });
 
-  window.addEventListener('popstate', async () => {
-    const route = resolveRoomRoute(catalogData);
+  window.addEventListener('popstate', () => {
     unannouncedRoom = null;
-    suppressNextRoomUrlSync = true;
-    try {
-      await goToRoute(route);
-    } finally {
-      suppressNextRoomUrlSync = false;
-    }
+    goToRoute(resolveRoomRoute(catalogData), { fromHistory: true });
   });
 
   const NON_TEXT_INPUT_TYPES = new Set([
