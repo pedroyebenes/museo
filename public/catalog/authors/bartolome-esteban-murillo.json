@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "murillo-sagrada-familia-pajarito",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Sagrada_Familia_del_pajarito_%28Murillo%29.jpg/1280px-Sagrada_Familia_del_pajarito_%28Murillo%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-sagrada-familia-pajarito.webp",
       "title": "Sagrada Familia del pajarito",
       "year": 1650,
       "description": "Escena cotidiana de la Sagrada Familia en la que el Niño Jesús sostiene un pajarito mientras juega con un perrito. Pintura tierna y costumbrista característica del Murillo maduro.",
@@ -17,12 +17,13 @@
         "width": 188,
         "height": 144
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Sagrada_Familia_del_pajarito_%28Murillo%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_del_pajarito_(Murillo).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-sagrada-familia-pajarito.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_del_pajarito_(Murillo).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-ninos-comiendo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Bartolom%C3%A9_Esteban_Perez_Murillo_013.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-ninos-comiendo.webp",
       "title": "Niños comiendo (Kuchenesser)",
       "year": 1670,
       "description": "Escena de género con niños de la calle disfrutando de un alimento humilde. Murillo elevó este tipo de retratos populares a obras de gran ternura y luz dorada.",
@@ -30,11 +31,12 @@
         "width": 123,
         "height": 102
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_013.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_013.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-rebeca-eliezer",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Bartolom%C3%A9_Esteban_Perez_Murillo_022.jpg/1280px-Bartolom%C3%A9_Esteban_Perez_Murillo_022.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-rebeca-eliezer.webp",
       "title": "Rebeca y Eliezer",
       "year": 1660,
       "description": "Episodio bíblico del Génesis: Rebeca, futura esposa de Isaac, conversa con Eliezer, criado del patriarca Abraham, junto al pozo. Conservado en el Museo del Prado.",
@@ -42,12 +44,13 @@
         "width": 151.5,
         "height": 108
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Bartolom%C3%A9_Esteban_Perez_Murillo_022.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_022.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-rebeca-eliezer.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_022.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-buen-pastor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/BuenPastorMurillo1660.jpg/1280px-BuenPastorMurillo1660.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-buen-pastor.webp",
       "title": "El Buen Pastor",
       "year": 1660,
       "description": "El Niño Jesús representado como pastor con ovejas y cayado. Iconografía mística muy popular en la Sevilla barroca.",
@@ -55,12 +58,13 @@
         "width": 101.7,
         "height": 123
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/BuenPastorMurillo1660.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BuenPastorMurillo1660.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-buen-pastor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BuenPastorMurillo1660.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-inmaculada",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Bartolom%C3%A9_Esteban_Murillo_-_Immaculada_Concepci%C3%B3n%2C_c._1670.jpg/1280px-Bartolom%C3%A9_Esteban_Murillo_-_Immaculada_Concepci%C3%B3n%2C_c._1670.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-inmaculada.webp",
       "title": "Inmaculada Concepción",
       "year": 1670,
       "description": "Una de las múltiples Inmaculadas pintadas por Murillo. María se eleva entre nubes sobre la luna creciente, rodeada de querubines, con manto azul y túnica blanca.",
@@ -68,12 +72,13 @@
         "width": 112,
         "height": 168
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Bartolom%C3%A9_Esteban_Murillo_-_Immaculada_Concepci%C3%B3n%2C_c._1670.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_Immaculada_Concepci%C3%B3n%2C_c._1670.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-inmaculada.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_Immaculada_Concepci%C3%B3n%2C_c._1670.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-adoracion-magos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg/1920px-Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-adoracion-magos.webp",
       "title": "Adoración de los Magos",
       "year": 1660,
       "description": "Los Reyes Magos adoran al Niño en un establo iluminado por luz celestial. Murillo une devoción barroca y ternura popular en una escena de calidez dorada.",
@@ -81,12 +86,13 @@
         "width": 224,
         "height": 333
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg/3840px-Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-adoracion-magos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-vendedora-flores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Murillo%2C_Bartolom%C3%A9_Est%C3%A9ban_-_The_Flower_Girl_-_Google_Art_Project.jpg/1280px-Murillo%2C_Bartolom%C3%A9_Est%C3%A9ban_-_The_Flower_Girl_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-vendedora-flores.webp",
       "title": "La vendedora de flores",
       "year": 1665,
       "description": "Niña ofrece un cesto de flores con mirada directa y sonrisa espontánea. Murillo eleva el retrato de calle a género poético de gran encanto sevillano.",
@@ -94,12 +100,13 @@
         "width": 61,
         "height": 74
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Murillo%2C_Bartolom%C3%A9_Est%C3%A9ban_-_The_Flower_Girl_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo%2C_Bartolom%C3%A9_Est%C3%A9ban_-_The_Flower_Girl_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-vendedora-flores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo%2C_Bartolom%C3%A9_Est%C3%A9ban_-_The_Flower_Girl_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-huida-egipto",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Bartolom%C3%A9_Esteban_Murillo_-_The_Flight_into_Egypt_-_Google_Art_Project.jpg/1280px-Bartolom%C3%A9_Esteban_Murillo_-_The_Flight_into_Egypt_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-huida-egipto.webp",
       "title": "La huida a Egipto",
       "year": 1650,
       "description": "La Sagrada Familia descansa en un paisaje nocturno mientras un ángel les guía. Murillo dramatiza el éxodo con luna, nubes y una intimidad protectora.",
@@ -107,12 +114,13 @@
         "width": 134,
         "height": 180
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Bartolom%C3%A9_Esteban_Murillo_-_The_Flight_into_Egypt_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_The_Flight_into_Egypt_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-huida-egipto.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_The_Flight_into_Egypt_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "murillo-magdalena",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Bartolom%C3%A9_Esteban_Murillo_-_La_Magdalena_-_Google_Art_Project.jpg/1280px-Bartolom%C3%A9_Esteban_Murillo_-_La_Magdalena_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bartolome-esteban-murillo/murillo-magdalena.webp",
       "title": "La Magdalena penitente",
       "year": 1665,
       "description": "María Magdalena medita ante un crucifijo en un paisaje sombrío. Murillo une devoción contrarreformista y naturalismo sevillano en una figura de recogimiento.",
@@ -120,8 +128,9 @@
         "width": 85,
         "height": 108
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Bartolom%C3%A9_Esteban_Murillo_-_La_Magdalena_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_La_Magdalena_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bartolome-esteban-murillo/murillo-magdalena.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_La_Magdalena_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

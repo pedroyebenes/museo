@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "signac-desayuno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg/1280px-Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-signac/signac-desayuno.webp",
       "title": "El desayuno",
       "year": 1886,
       "description": "Figuras desayunan en un comedor bañado de luz matinal construida con puntos de color. Obra temprana donde Signac adapta el divisionismo de Seurat a la intimidad doméstica.",
@@ -17,12 +17,13 @@
         "width": 116,
         "height": 89
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg/3840px-Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-signac/signac-desayuno.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_Breakfast_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "signac-puerto-saint-tropez",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg/1280px-Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-signac/signac-puerto-saint-tropez.webp",
       "title": "El puerto de Saint-Tropez",
       "year": 1901,
       "description": "Veleros y aguas turquesas del puerto provenzal descompuestas en puntos de color puro. Signac celebra el Mediterráneo con la paleta luminosa de su madurez.",
@@ -30,12 +31,13 @@
         "width": 161,
         "height": 131
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg/3840px-Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-signac/signac-puerto-saint-tropez.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "signac-retrato-feneon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg/1280px-Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-signac/signac-retrato-feneon.webp",
       "title": "Retrato de Félix Fénéon",
       "year": 1890,
       "description": "El crítico Fénéon posa de perfil ante un fondo de arabescos puntillistas. Signac rinde homenaje al defensor del neoimpresionismo con un retrato de precisión geométrica y color vibrante.",
@@ -43,12 +45,13 @@
         "width": 92.5,
         "height": 73.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg/3840px-Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-signac/signac-retrato-feneon.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "signac-mujeres-pozo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg/1280px-Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-signac/signac-mujeres-pozo.webp",
       "title": "Mujeres en el pozo",
       "year": 1892,
       "description": "Campesinas junto a un pozo bajo un sol meridiano de puntos amarillos y naranjas. Signac lleva el divisionismo al paisaje campestre con ritmo decorativo y luz intensa.",
@@ -56,12 +59,13 @@
         "width": 131,
         "height": 195
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg/3840px-Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-signac/signac-mujeres-pozo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_Femmes_au_puits_1892_high_resolution.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "signac-venecia-nube-rosa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Paul_Signac_-_Venice%2C_The_Pink_Cloud%2C_1909.jpg/1280px-Paul_Signac_-_Venice%2C_The_Pink_Cloud%2C_1909.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-signac/signac-venecia-nube-rosa.webp",
       "title": "Venecia, la nube rosa",
       "year": 1909,
       "description": "La laguna veneciana bajo una nube rosada construida con divisionismo maduro. Signac traduce la ciudad flotante en poema cromático de agua, cielo y arquitectura.",
@@ -69,12 +73,13 @@
         "width": 92,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Paul_Signac_-_Venice%2C_The_Pink_Cloud%2C_1909.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_Venice%2C_The_Pink_Cloud%2C_1909.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-signac/signac-venecia-nube-rosa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_Venice%2C_The_Pink_Cloud%2C_1909.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "signac-rotterdam",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg/1280px-Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-signac/signac-rotterdam.webp",
       "title": "Róterdam",
       "year": 1907,
       "description": "Puerto industrial de Róterdam con chimeneas, barcos y agua reflejada. Signac documenta la modernidad portuaria europea con rigor neoimpresionista.",
@@ -82,8 +87,9 @@
         "width": 114,
         "height": 87
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg/3840px-Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-signac/signac-rotterdam.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_The_Port_of_Rotterdam_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -16,13 +16,13 @@
         "width": 81,
         "height": 65
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Les_Joueurs_de_cartes%2C_par_Paul_C%C3%A9zanne.jpg/1280px-Les_Joueurs_de_cartes%2C_par_Paul_C%C3%A9zanne.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-jugadores-cartas.webp",
       "collection": "The Courtauld Gallery, Londres",
       "medium": "Óleo sobre lienzo",
       "movement": "Postimpresionismo",
-      "imageLicense": "Public domain",
+      "imageLicense": "Dominio público",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Joueurs_de_cartes,_par_Paul_C%C3%A9zanne.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Les_Joueurs_de_cartes%2C_par_Paul_C%C3%A9zanne.jpg/3840px-Les_Joueurs_de_cartes%2C_par_Paul_C%C3%A9zanne.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-jugadores-cartas.webp"
     },
     {
       "id": "cezanne-banistas",
@@ -33,13 +33,14 @@
         "width": 251,
         "height": 211
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/1920px-Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/3840px-Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-banistas.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-banistas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cezanne-mont-sainte-victoire",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg/1280px-Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-mont-sainte-victoire.webp",
       "title": "Mont Sainte-Victoire",
       "year": 1904,
       "description": "La montaña provenzal reconstruida con planos geométricos de color. Cézanne convirtió el paisaje en laboratorio para la forma que Picasso y Matisse heredarían.",
@@ -47,12 +48,13 @@
         "width": 81,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg/3840px-Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-mont-sainte-victoire.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cezanne-naturaleza-muerta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg/1280px-Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-naturaleza-muerta.webp",
       "title": "Naturaleza muerta con manzanas",
       "year": 1895,
       "description": "Manzanas, mantel y jarra dispuestos en una mesa inclinada. Cézanne desafía la perspectiva única para mostrar el objeto desde varios ángulos a la vez.",
@@ -60,12 +62,13 @@
         "width": 68,
         "height": 52
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg/3840px-Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-naturaleza-muerta.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Still_Life_with_Apples_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cezanne-cesta-manzanas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg/1280px-Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-cesta-manzanas.webp",
       "title": "La cesta de manzanas",
       "year": 1893,
       "description": "Manzanas, botella y mantel plegado se equilibran en una mesa inclinada. Cézanne desafía la perspectiva única para construir el espacio mediante planos de color superpuestos.",
@@ -73,12 +76,13 @@
         "width": 80,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-cesta-manzanas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cezanne-casa-hombre-ahorcado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/La_Maison_du_pendu%2C_Auvers-sur-Oise%2C_par_Paul_C%C3%A9zanne%2C_FWN_81.jpg/1280px-La_Maison_du_pendu%2C_Auvers-sur-Oise%2C_par_Paul_C%C3%A9zanne%2C_FWN_81.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-casa-hombre-ahorcado.webp",
       "title": "La casa del ahorcado",
       "year": 1873,
       "description": "Casas de Auvers bajo un cielo tempestuoso con pincelada impresionista temprana. Obra expuesta en la primera exposición impresionista que anuncia su búsqueda estructural del paisaje.",
@@ -86,12 +90,13 @@
         "width": 66.3,
         "height": 55.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/La_Maison_du_pendu%2C_Auvers-sur-Oise%2C_par_Paul_C%C3%A9zanne%2C_FWN_81.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Maison_du_pendu%2C_Auvers-sur-Oise%2C_par_Paul_C%C3%A9zanne%2C_FWN_81.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-casa-hombre-ahorcado.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Maison_du_pendu%2C_Auvers-sur-Oise%2C_par_Paul_C%C3%A9zanne%2C_FWN_81.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cezanne-cantera-bibemus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg/1280px-In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-cantera-bibemus.webp",
       "title": "Cantera de Bibémus",
       "year": 1895,
       "description": "Rocas ocre y verdes se apilan como bloques cúbicos bajo un cielo azul intenso. Cézanne convierte la cantera provenzal en laboratorio de formas geométricas que heredará el cubismo.",
@@ -99,12 +104,13 @@
         "width": 65,
         "height": 81
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg/3840px-In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-cantera-bibemus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_Bib%C3%A9mus_Quarry_by_Paul_Cezanne_L1330.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cezanne-madame-vestido-rojo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Paul_Cezanne_-_Madame_Cezanne.jpg/1280px-Paul_Cezanne_-_Madame_Cezanne.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-madame-vestido-rojo.webp",
       "title": "Madame Cézanne con vestido rojo",
       "year": 1890,
       "description": "Retrato frontal de Hortense Fiquet sentada con rigidez casi escultórica. Cézanne somete el rostro humano a la misma construcción cromática que a sus naturalezas muertas.",
@@ -112,12 +118,13 @@
         "width": 89,
         "height": 116
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Paul_Cezanne_-_Madame_Cezanne.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Cezanne_-_Madame_Cezanne.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-madame-vestido-rojo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Cezanne_-_Madame_Cezanne.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cezanne-muchacho-chaleco-rojo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Paul_C%C3%A9zanne%2C_Boy_in_a_Red_Waistcoat%2C_1888-1890%2C_NGA_93044.jpg/1280px-Paul_C%C3%A9zanne%2C_Boy_in_a_Red_Waistcoat%2C_1888-1890%2C_NGA_93044.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-muchacho-chaleco-rojo.webp",
       "title": "El muchacho del chaleco rojo",
       "year": 1890,
       "description": "Joven apoyado en una mesa con chaleco rojo y mirada pensativa. Figura modelada en planos angulares que condensan la transición de Cézanne del impresionismo a la construcción moderna.",
@@ -125,12 +132,13 @@
         "width": 72,
         "height": 89
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Paul_C%C3%A9zanne%2C_Boy_in_a_Red_Waistcoat%2C_1888-1890%2C_NGA_93044.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne%2C_Boy_in_a_Red_Waistcoat%2C_1888-1890%2C_NGA_93044.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-muchacho-chaleco-rojo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne%2C_Boy_in_a_Red_Waistcoat%2C_1888-1890%2C_NGA_93044.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "cezanne-jarron-azul",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg/1280px-Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-cezanne/cezanne-jarron-azul.webp",
       "title": "El jarrón azul",
       "year": 1887,
       "description": "Flores silvestres en un jarrón azul sobre un mantel blanco. Naturaleza muerta donde Cézanne equilibra el color decorativo con la geometría de mesa, pared y frutas.",
@@ -138,8 +146,9 @@
         "width": 54,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-cezanne/cezanne-jarron-azul.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Vase_bleu%2C_par_Paul_C%C3%A9zanne.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

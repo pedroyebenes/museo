@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "gauguin-arearea",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg/1280px-Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-gauguin/gauguin-arearea.webp",
       "title": "Arearea",
       "year": 1892,
       "description": "Dos mujeres tahitianas flanquean un perro rojo en un paisaje de templos y palmeras. Gauguin mezcla memoria europea y fantasía oceánica en uno de sus lienzos más celebrados de la primera estancia en Polinesia.",
@@ -17,12 +17,13 @@
         "width": 94,
         "height": 75
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg/3840px-Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-gauguin/gauguin-arearea.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gauguin-vision-sermon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Paul_Gauguin_-_Vision_of_the_Sermon_%28Jacob_Wrestling_with_the_Angel%29_-_NG_1643_-_National_Galleries_of_Scotland.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-gauguin/gauguin-vision-sermon.webp",
       "title": "Visión tras el sermón",
       "year": 1888,
       "description": "Bretonas en oración contemplan la lucha de Jacob con el ángel en un campo rojo. Gauguin separa lo visible de lo visionario con un tronco inclinado que actúa como umbral simbólico.",
@@ -30,11 +31,12 @@
         "width": 92,
         "height": 73
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Vision_of_the_Sermon_(Jacob_Wrestling_with_the_Angel)_-_NG_1643_-_National_Galleries_of_Scotland.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Vision_of_the_Sermon_(Jacob_Wrestling_with_the_Angel)_-_NG_1643_-_National_Galleries_of_Scotland.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gauguin-cristo-amarillo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Paul_Gauguin_-_The_Yellow_Christ_%28Le_Christ_jaune%29_1889.jpg/1280px-Paul_Gauguin_-_The_Yellow_Christ_%28Le_Christ_jaune%29_1889.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-gauguin/gauguin-cristo-amarillo.webp",
       "title": "El Cristo amarillo",
       "year": 1889,
       "description": "Cristo crucificado sobre un fondo amarillo intenso con campesinas bretonas al fondo. La simplificación formal y el color plano anticipan el simbolismo y el primitivismo moderno.",
@@ -42,12 +44,13 @@
         "width": 73,
         "height": 92
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Paul_Gauguin_-_The_Yellow_Christ_%28Le_Christ_jaune%29_1889.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_The_Yellow_Christ_(Le_Christ_jaune)_1889.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-gauguin/gauguin-cristo-amarillo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_The_Yellow_Christ_(Le_Christ_jaune)_1889.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gauguin-mujeres-tahiti",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Paul_Gauguin_-_Deux_Tahitiennes.jpg/1280px-Paul_Gauguin_-_Deux_Tahitiennes.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-gauguin/gauguin-mujeres-tahiti.webp",
       "title": "Dos mujeres tahitianas",
       "year": 1899,
       "description": "Figuras majestuosas sostienen frutos tropicales ante un paisaje exótico. Gauguin idealiza la vida insular mientras incorpora referencias a la escultura maorí y al color puro.",
@@ -55,12 +58,13 @@
         "width": 72,
         "height": 94
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Paul_Gauguin_-_Deux_Tahitiennes.jpg/3840px-Paul_Gauguin_-_Deux_Tahitiennes.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Deux_Tahitiennes.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-gauguin/gauguin-mujeres-tahiti.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Deux_Tahitiennes.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gauguin-nunca-mas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Paul_Gauguin_091.jpg/1920px-Paul_Gauguin_091.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-gauguin/gauguin-nunca-mas.webp",
       "title": "Nunca jamás",
       "year": 1897,
       "description": "Desnudo tahitiano reclinado mientras un cuervo posa al fondo. Gauguin mezcla memoria de Poe, erotismo oceánico y color simbólico en Polinesia.",
@@ -68,12 +72,13 @@
         "width": 116,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Paul_Gauguin_091.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_091.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-gauguin/gauguin-nunca-mas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_091.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gauguin-autorretrato-cristo-amarillo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Gauguin_-_Self-Portrait_with_the_Yellow_Christ_%281890-91%29.jpg/1280px-Gauguin_-_Self-Portrait_with_the_Yellow_Christ_%281890-91%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paul-gauguin/gauguin-autorretrato-cristo-amarillo.webp",
       "title": "Autorretrato con El Cristo amarillo",
       "year": 1890,
       "description": "Gauguin se representa junto a su Cristo amarillo en un interior breton. Autorretrato donde el artista se identifica con el mártir y el primitivismo moderno.",
@@ -81,8 +86,9 @@
         "width": 46,
         "height": 38
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Gauguin_-_Self-Portrait_with_the_Yellow_Christ_%281890-91%29.jpg/3840px-Gauguin_-_Self-Portrait_with_the_Yellow_Christ_%281890-91%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Self-Portrait_with_the_Yellow_Christ_(1890-91).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paul-gauguin/gauguin-autorretrato-cristo-amarillo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Self-Portrait_with_the_Yellow_Christ_(1890-91).jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "theodore-gericault-la-balsa-de-la-medusa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/1920px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/theodore-gericault-la-balsa-de-la-medusa.webp",
       "title": "La balsa de la Medusa",
       "year": 1818,
       "description": "Monumental escena inspirada en un naufragio real ocurrido frente a la costa africana. Géricault transforma la tragedia contemporánea en una imagen de abandono, esperanza y denuncia política.",
@@ -17,12 +17,13 @@
         "width": 716,
         "height": 491
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/3840px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre%2C_1818-19).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/theodore-gericault-la-balsa-de-la-medusa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre%2C_1818-19).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "theodore-gericault-oficial-de-cazadores-a-caballo-de-la-guardia-imperial",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_%28Louvre_INV_4885%29.jpg/1920px-An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_%28Louvre_INV_4885%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/theodore-gericault-oficial-de-cazadores-a-caballo-de-la-guardia-imperial.webp",
       "title": "Oficial de cazadores a caballo de la Guardia Imperial a la carga",
       "year": 1812,
       "description": "Retrato ecuestre de energía turbulenta, presentado en el Salón de 1812. La diagonal del caballo y la mirada del oficial convierten la escena militar en una imagen temprana del dramatismo romántico.",
@@ -30,12 +31,13 @@
         "width": 266,
         "height": 349
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_%28Louvre_INV_4885%29.jpg/3840px-An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_%28Louvre_INV_4885%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_(Louvre_INV_4885).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/theodore-gericault-oficial-de-cazadores-a-caballo-de-la-guardia-imperial.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_(Louvre_INV_4885).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "theodore-gericault-coracero-herido-abandonando-el-campo-de-batalla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Cuirassier_bless%C3%A9_quittant_le_feu_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4886.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/theodore-gericault-coracero-herido-abandonando-el-campo-de-batalla.webp",
       "title": "Coracero herido abandonando el campo de batalla",
       "year": 1814,
       "description": "Figura monumental de un soldado derrotado que se retira con su caballo. La obra invierte la retórica heroica napoleónica y subraya el cansancio físico y moral de la guerra.",
@@ -43,11 +45,13 @@
         "width": 294,
         "height": 358
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cuirassier_bless%C3%A9_quittant_le_feu_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4886.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cuirassier_bless%C3%A9_quittant_le_feu_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4886.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/theodore-gericault-coracero-herido-abandonando-el-campo-de-batalla.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "theodore-gericault-derbi-de-epsom",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708.jpg/1280px-Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/theodore-gericault-derbi-de-epsom.webp",
       "title": "El derbi de Epsom",
       "year": 1821,
       "description": "Escena de carreras realizada tras la estancia inglesa de Géricault. La silueta suspendida de los caballos expresa velocidad moderna y anticipa el interés por captar el movimiento.",
@@ -55,12 +59,13 @@
         "width": 123,
         "height": 92
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/theodore-gericault-derbi-de-epsom.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gericault-boxeadores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Th%C3%A9odore_G%C3%A9ricault_-_The_Boxers_-_Google_Art_Project.jpg/1280px-Th%C3%A9odore_G%C3%A9ricault_-_The_Boxers_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/gericault-boxeadores.webp",
       "title": "Los boxeadores",
       "year": 1818,
       "description": "Dos luchadores se enfrentan en un ring con cuerpos tensos y miradas fijas. Géricault captura la violencia atlética con realismo y energía romántica.",
@@ -68,12 +73,13 @@
         "width": 56,
         "height": 43
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Th%C3%A9odore_G%C3%A9ricault_-_The_Boxers_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_The_Boxers_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/gericault-boxeadores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_The_Boxers_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gericault-caballos-roma",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Th%C3%A9odore_G%C3%A9ricault_-_Riderless_Racers_at_Rome_-_Google_Art_Project.jpg/1280px-Th%C3%A9odore_G%C3%A9ricault_-_Riderless_Racers_at_Rome_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/gericault-caballos-roma.webp",
       "title": "Caballos sin jinete en Roma",
       "year": 1817,
       "description": "Corceles desbocados en la Campagna romana levantan polvo bajo un cielo amplio. La escena anticipa el interés moderno por el movimiento y la velocidad.",
@@ -81,12 +87,13 @@
         "width": 59.5,
         "height": 44.9
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Th%C3%A9odore_G%C3%A9ricault_-_Riderless_Racers_at_Rome_-_Google_Art_Project.jpg/3840px-Th%C3%A9odore_G%C3%A9ricault_-_Riderless_Racers_at_Rome_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_Riderless_Racers_at_Rome_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/gericault-caballos-roma.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_Riderless_Racers_at_Rome_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gericault-anciana-italiana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Th%C3%A9odore_G%C3%A9ricault_-_The_Old_Italian_Woman_-_Google_Art_Project.jpg/1280px-Th%C3%A9odore_G%C3%A9ricault_-_The_Old_Italian_Woman_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/gericault-anciana-italiana.webp",
       "title": "La anciana italiana",
       "year": 1818,
       "description": "Retrato de mujer mayor con mirada directa y manos enlazadas. Géricault sustituye la idealización académica por una presencia humana intensa.",
@@ -94,12 +101,13 @@
         "width": 50,
         "height": 62
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Th%C3%A9odore_G%C3%A9ricault_-_The_Old_Italian_Woman_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_The_Old_Italian_Woman_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/gericault-anciana-italiana.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_The_Old_Italian_Woman_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gericault-satyr-nymph",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Th%C3%A9odore_G%C3%A9ricault_-_Satyr_and_Nymph_-_Google_Art_Project.jpg/1280px-Th%C3%A9odore_G%C3%A9ricault_-_Satyr_and_Nymph_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/theodore-gericault/gericault-satyr-nymph.webp",
       "title": "Sátiro y ninfa",
       "year": 1817,
       "description": "Pareja mítica abrazada en un paisaje clásico de gran sensualidad. Géricault aborda el tema antiguo con energía romántica y anatomía expresiva.",
@@ -107,8 +115,9 @@
         "width": 18,
         "height": 22
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Th%C3%A9odore_G%C3%A9ricault_-_Satyr_and_Nymph_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_Satyr_and_Nymph_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/theodore-gericault/gericault-satyr-nymph.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_G%C3%A9ricault_-_Satyr_and_Nymph_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

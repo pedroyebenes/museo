@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "alberto-durero-autorretrato-con-pelliza",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg/1280px-Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alberto-durero/alberto-durero-autorretrato-con-pelliza.webp",
       "title": "Autorretrato con pelliza",
       "year": 1500,
       "description": "Durero se representa de frente, con una presencia solemne reservada tradicionalmente a imágenes sagradas. El retrato afirma la dignidad intelectual y espiritual del artista.",
@@ -17,12 +17,13 @@
         "width": 48.9,
         "height": 67.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg/3840px-Albrecht_D%C3%BCrer_-_1500_self-portrait_%28High_resolution_and_detail%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alberto-durero/alberto-durero-autorretrato-con-pelliza.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "alberto-durero-melencolia-i",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project.jpg/1280px-Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alberto-durero/alberto-durero-melencolia-i.webp",
       "title": "Melencolia I",
       "year": 1514,
       "description": "Figura alada rodeada de instrumentos, formas geométricas y objetos de medición. La estampa medita sobre el conocimiento, la creación artística y los límites de la razón humana.",
@@ -30,12 +31,13 @@
         "width": 18.8,
         "height": 24.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alberto-durero/alberto-durero-melencolia-i.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "durero-adam-eva",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg/1920px-Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alberto-durero/durero-adam-eva.webp",
       "title": "Adán y Eva",
       "year": 1507,
       "description": "Primeros padres en simetría perfecta ante un bosque habitado por animales simbólicos. Durero sintetiza proporción renacentista italiana y minuciosidad nórdica en un desnudo ideal.",
@@ -43,12 +45,13 @@
         "width": 162.5,
         "height": 209
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg/3840px-Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alberto-durero/durero-adam-eva.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adam_and_Eve_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "durero-caballero-muerte",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Knight%2C_Death_and_the_Devil.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alberto-durero/durero-caballero-muerte.webp",
       "title": "Caballero, la Muerte y el Diablo",
       "year": 1513,
       "description": "Grabado donde un caballero avanza impasible entre la muerte esquelética y un demonio. Alegoría moral de la virtud cristiana frente a la tentación y la mortalidad.",
@@ -56,11 +59,12 @@
         "width": 19,
         "height": 24
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knight%2C_Death_and_the_Devil.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knight%2C_Death_and_the_Devil.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "durero-autorretrato-26",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Albrecht_D%C3%BCrer%27s_Self-portrait_at_26_%281498%29%2C_Prado_Museum_%28Madrid%29.jpg/1280px-Albrecht_D%C3%BCrer%27s_Self-portrait_at_26_%281498%29%2C_Prado_Museum_%28Madrid%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alberto-durero/durero-autorretrato-26.webp",
       "title": "Autorretrato a los veintiséis años",
       "year": 1498,
       "description": "Durero se presenta con melena y ropaje elegante ante un paisaje alpino. Autorretrato temprano que afirma la dignidad del artista renacentista.",
@@ -68,12 +72,13 @@
         "width": 39,
         "height": 52
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Albrecht_D%C3%BCrer%27s_Self-portrait_at_26_%281498%29%2C_Prado_Museum_%28Madrid%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer's_Self-portrait_at_26_(1498)%2C_Prado_Museum_(Madrid).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alberto-durero/durero-autorretrato-26.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer's_Self-portrait_at_26_(1498)%2C_Prado_Museum_(Madrid).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "durero-oracion-mano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Albrecht_D%C3%BCrer_-_Praying_Hands%2C_1508_-_Google_Art_Project.jpg/1280px-Albrecht_D%C3%BCrer_-_Praying_Hands%2C_1508_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alberto-durero/durero-oracion-mano.webp",
       "title": "Manos en oración",
       "year": 1508,
       "description": "Estudio de manos entrelazadas en oración, preparatorio para un retablo. Símbolo universal de fe y uno de los dibujos más reproducidos del arte occidental.",
@@ -81,12 +86,13 @@
         "width": 20,
         "height": 29
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Albrecht_D%C3%BCrer_-_Praying_Hands%2C_1508_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Praying_Hands%2C_1508_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alberto-durero/durero-oracion-mano.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Praying_Hands%2C_1508_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "durero-cuatro-apostoles",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Albrecht_D%C3%BCrer_-_The_Four_Apostles%2C_Saints_John%2C_Peter%2C_Mark_and_Paul.jpg/1280px-Albrecht_D%C3%BCrer_-_The_Four_Apostles%2C_Saints_John%2C_Peter%2C_Mark_and_Paul.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alberto-durero/durero-cuatro-apostoles.webp",
       "title": "Los cuatro apóstoles",
       "year": 1526,
       "description": "San Juan, Pedro, Marcos y Pablo en dos paneles monumentales. Obra testamentaria donde Durero expresa su fe con gravedad y precisión nórdica.",
@@ -94,8 +100,9 @@
         "width": 150,
         "height": 212
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Albrecht_D%C3%BCrer_-_The_Four_Apostles%2C_Saints_John%2C_Peter%2C_Mark_and_Paul.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_The_Four_Apostles%2C_Saints_John%2C_Peter%2C_Mark_and_Paul.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alberto-durero/durero-cuatro-apostoles.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_The_Four_Apostles%2C_Saints_John%2C_Peter%2C_Mark_and_Paul.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

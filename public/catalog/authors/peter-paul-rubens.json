@@ -16,13 +16,14 @@
         "width": 421,
         "height": 246.5
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg/1920px-Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg/3840px-Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-descendimiento.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-descendimiento.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "peter-paul-rubens-las-tres-gracias",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg/1280px-The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/peter-paul-rubens-las-tres-gracias.webp",
       "title": "Las tres Gracias",
       "year": 1630,
       "description": "Las diosas aparecen enlazadas en una composición circular de cuerpos luminosos. Rubens celebra la abundancia, la sensualidad y el ideal barroco de belleza viva.",
@@ -30,12 +31,13 @@
         "width": 182,
         "height": 220.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg/3840px-The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/peter-paul-rubens-las-tres-gracias.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-juicio-de-paris",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Rubens_-_Judgement_of_Paris.jpg/1280px-Rubens_-_Judgement_of_Paris.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-juicio-de-paris.webp",
       "title": "El juicio de Paris",
       "year": 1636,
       "description": "Rubens convierte el certamen mitológico entre las diosas en un despliegue de cuerpos, telas y paisaje. La escena resume su gusto tardío por la sensualidad clásica y el movimiento teatral.",
@@ -43,12 +45,13 @@
         "width": 193.7,
         "height": 144.8
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Rubens_-_Judgement_of_Paris.jpg/3840px-Rubens_-_Judgement_of_Paris.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubens_-_Judgement_of_Paris.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-juicio-de-paris.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubens_-_Judgement_of_Paris.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-jardin-del-amor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/El_Jard%C3%ADn_del_Amor_%28Rubens%29_%28alta_resoluci%C3%B3n%29.jpg/1920px-El_Jard%C3%ADn_del_Amor_%28Rubens%29_%28alta_resoluci%C3%B3n%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-jardin-del-amor.webp",
       "title": "El jardín del amor",
       "year": 1633,
       "description": "Escena cortesana y festiva en la que parejas, amorcillos y arquitectura se funden en una celebración del deseo. Su atmósfera luminosa anticipa la elegancia galante del siglo XVIII.",
@@ -56,12 +59,13 @@
         "width": 286,
         "height": 199
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/El_Jard%C3%ADn_del_Amor_%28Rubens%29_%28alta_resoluci%C3%B3n%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Jard%C3%ADn_del_Amor_(Rubens)_(alta_resoluci%C3%B3n).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-jardin-del-amor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Jard%C3%ADn_del_Amor_(Rubens)_(alta_resoluci%C3%B3n).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-caida-de-faeton",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg/1280px-Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-caida-de-faeton.webp",
       "title": "La caída de Faetón",
       "year": 1604,
       "description": "El mito de Faetón se transforma en una escena de vértigo, con caballos desbocados y figuras precipitándose en diagonal. La obra muestra el dramatismo que Rubens desarrolló tras su contacto con Italia.",
@@ -69,12 +73,13 @@
         "width": 131.2,
         "height": 98.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg/3840px-Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Fall_of_Phaeton_(National_Gallery_of_Art).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-caida-de-faeton.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Fall_of_Phaeton_(National_Gallery_of_Art).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-abundancia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Peter_Paul_Rubens_-_Abundance_%28Abundantia%29_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_Abundance_%28Abundantia%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-abundancia.webp",
       "title": "La Abundancia",
       "year": 1630,
       "description": "Figura femenina alegórica derrama frutos y flores en un paisaje fecundo. Rubens celebra la opulencia barroca con carnaciones luminosas y movimiento circular.",
@@ -82,12 +87,13 @@
         "width": 45.8,
         "height": 63.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Peter_Paul_Rubens_-_Abundance_%28Abundantia%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Abundance_(Abundantia)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-abundancia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Abundance_(Abundantia)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-daniel-leones",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg/1920px-Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-daniel-leones.webp",
       "title": "Daniel en el foso de los leones",
       "year": 1615,
       "description": "El profeta ora impávido mientras los leones lo rodean en la penumbra. Rubens dramatiza la fe con claroscuro teatral y anatomías poderosas.",
@@ -95,12 +101,13 @@
         "width": 330.5,
         "height": 224.2
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg/3840px-Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-daniel-leones.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-jabali-calydon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-jabali-calydon.webp",
       "title": "La caza del jabalí de Calidón",
       "year": 1612,
       "description": "Héroes y amazonas caen sobre el jabalí en una espiral de cuerpos y lanza. Obra apoteósica del barroco flamenco que convierte el mito en espectáculo dinámico.",
@@ -108,12 +115,13 @@
         "width": 89.7,
         "height": 59.2
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg/3840px-Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-jabali-calydon.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Calydonian_Boar_Hunt_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-venus-adonis",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-venus-adonis.webp",
       "title": "Venus y Adonis",
       "year": 1635,
       "description": "Venus intenta retener a Adonis antes de la caza fatal. Rubens funde erotismo mitológico y paisaje boscoso en una escena de despedida apasionada.",
@@ -121,12 +129,13 @@
         "width": 183,
         "height": 276
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-venus-adonis.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Venus_and_Adonis_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-bacanal",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-bacanal.webp",
       "title": "Bacanal",
       "year": 1615,
       "description": "Sátiros y ninfas danzan en un bosque de celebración pagana. Rubens despliega su energía carnavalesca y su dominio del cuerpo en movimiento.",
@@ -134,12 +143,13 @@
         "width": 107,
         "height": 91
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg/3840px-Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-bacanal.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Bacchanalia_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rubens-marte-venus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg/1280px-Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/peter-paul-rubens/rubens-marte-venus.webp",
       "title": "Marte desarmado por Venus",
       "year": 1610,
       "description": "Venus desarma a Marte mientras amorcillos juegan con sus armas. Rubens alegoriza la paz amorosa con carnaciones sensuales y composición dinámica.",
@@ -147,8 +157,9 @@
         "width": 163.5,
         "height": 127.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg/3840px-Peter_Paul_Rubens_%28Flemish%29_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_(Flemish)_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/peter-paul-rubens/rubens-marte-venus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_(Flemish)_-_The_Return_from_War-_Mars_Disarmed_by_Venus_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

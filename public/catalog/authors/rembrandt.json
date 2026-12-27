@@ -16,9 +16,10 @@
         "width": 437,
         "height": 363
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/1920px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/3840px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-ronda-noche.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rembrandt/rembrandt-ronda-noche.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-autorretrato",
@@ -29,9 +30,10 @@
         "width": 66,
         "height": 85
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg/1280px-Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg/3840px-Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-autorretrato.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rembrandt/rembrandt-autorretrato.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-sindicos",
@@ -42,12 +44,13 @@
         "width": 279,
         "height": 192
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker%27s_Guild.jpg/1920px-Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker%27s_Guild.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker's_Guild.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-sindicos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_De_Staalmeesters_-_The_Syndics_of_the_Clothmaker's_Guild.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-novia-judia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-novia-judia.webp",
       "title": "La novia judía",
       "year": 1667,
       "description": "Pareja en un abrazo tierno con pincelada espesa de oro y rojo. Rembrandt pinta el amor conyugal con una intimidad que trasciende el retrato convencional.",
@@ -55,11 +58,12 @@
         "width": 167,
         "height": 122
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-danae",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Rembrandt_van_Rijn_-_Dana%C3%AB_1636-1643.jpg/1280px-Rembrandt_van_Rijn_-_Dana%C3%AB_1636-1643.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-danae.webp",
       "title": "Danae",
       "year": 1636,
       "description": "La princesa recibe a Zeus transformado en lluvia de oro. Rembrandt dramatiza el mito con luz dorada que inunda el lecho y una sensualidad barroca contenida.",
@@ -67,12 +71,13 @@
         "width": 203,
         "height": 185
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Rembrandt_van_Rijn_-_Dana%C3%AB_1636-1643.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Dana%C3%AB_1636-1643.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rembrandt/rembrandt-danae.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Dana%C3%AB_1636-1643.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-hijo-prodigo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg/1280px-Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-hijo-prodigo.webp",
       "title": "El regreso del hijo pródigo",
       "year": 1669,
       "description": "Padre e hijo arrodillados en un abrazo de perdón ante figuras secundarias. Una de las cumbres espirituales de Rembrandt, pintada con materia espesa y luz interior.",
@@ -80,12 +85,13 @@
         "width": 205,
         "height": 262
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg/3840px-Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rembrandt/rembrandt-hijo-prodigo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-rapto-europa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg/1280px-Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-rapto-europa.webp",
       "title": "El rapto de Europa",
       "year": 1632,
       "description": "Zeus, transformado en toro, arrastra a Europa hacia el mar mientras sus acompañantes reaccionan. Rembrandt combina mitología clásica con paisaje tempestuoso y humor narrativo.",
@@ -93,12 +99,13 @@
         "width": 79,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg/3840px-Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rembrandt/rembrandt-rapto-europa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Abduction_of_Europa_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-lazaro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg/1280px-Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-lazaro.webp",
       "title": "La resurrección de Lázaro",
       "year": 1630,
       "description": "Cristo ordena salir de la tumba a Lázaro envuelto en sudario. Escena nocturna de fe y milagro donde el claroscuro concentra la atención en el gesto salvador.",
@@ -106,12 +113,13 @@
         "width": 81,
         "height": 96
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg/3840px-Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rembrandt/rembrandt-lazaro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rembrandt-jeremias",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Rembrandt_-_Jeremiah_lamenting.jpg/1280px-Rembrandt_-_Jeremiah_lamenting.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rembrandt/rembrandt-jeremias.webp",
       "title": "Jeremías lamentando la destrucción de Jerusalén",
       "year": 1630,
       "description": "El profeta contempla la ruina de la ciudad santa con gesto de duelo profundo. Rembrandt convierte la profecía bíblica en meditación sobre la pérdida histórica.",
@@ -119,8 +127,9 @@
         "width": 47,
         "height": 58
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Rembrandt_-_Jeremiah_lamenting.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Jeremiah_lamenting.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rembrandt/rembrandt-jeremias.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Jeremiah_lamenting.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

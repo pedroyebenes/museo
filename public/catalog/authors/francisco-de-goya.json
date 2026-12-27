@@ -16,9 +16,10 @@
         "width": 345,
         "height": 266
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/El_tres_de_mayo_de_1808_en_Madrid.jpg/1920px-El_tres_de_mayo_de_1808_en_Madrid.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/El_tres_de_mayo_de_1808_en_Madrid.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_tres_de_mayo_de_1808_en_Madrid.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-tres-de-mayo.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-tres-de-mayo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_tres_de_mayo_de_1808_en_Madrid.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-maja-desnuda",
@@ -29,9 +30,10 @@
         "width": 191,
         "height": 98
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/La_Maja_desnuda_por_Goya.jpg/1920px-La_Maja_desnuda_por_Goya.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/La_Maja_desnuda_por_Goya.jpg/3840px-La_Maja_desnuda_por_Goya.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Maja_desnuda_por_Goya.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-maja-desnuda.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-maja-desnuda.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Maja_desnuda_por_Goya.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-sueno-razon",
@@ -42,9 +44,10 @@
         "width": 15,
         "height": 22
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_%28No._43%29%2C_from_Los_Caprichos_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_(No._43)%2C_from_Los_Caprichos_-_Google_Art_Project.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-sueno-razon.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-sueno-razon.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_sleep_of_reason_produces_monsters_(No._43)%2C_from_Los_Caprichos_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-saturno",
@@ -55,13 +58,14 @@
         "width": 81,
         "height": 143
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg/1280px-Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_(1819-1823).jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-saturno.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-saturno.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_(1819-1823).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "francisco-de-goya-la-familia-de-carlos-iv",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/La_familia_de_Carlos_IV%2C_por_Francisco_de_Goya.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/francisco-de-goya-la-familia-de-carlos-iv.webp",
       "title": "La familia de Carlos IV",
       "year": 1800,
       "description": "Retrato colectivo de la familia real española en una disposición frontal y ceremonial. La precisión de rostros, telas y miradas introduce una lectura compleja del poder cortesano.",
@@ -69,11 +73,13 @@
         "width": 336,
         "height": 280
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_familia_de_Carlos_IV%2C_por_Francisco_de_Goya.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_familia_de_Carlos_IV%2C_por_Francisco_de_Goya.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/francisco-de-goya-la-familia-de-carlos-iv.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-maja-vestida",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maja_vestida_%28Prado%29.jpg/1920px-Maja_vestida_%28Prado%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-maja-vestida.webp",
       "title": "La maja vestida",
       "year": 1800,
       "description": "Pareja de La maja desnuda, muestra a la misma figura reclinada con traje popular y mirada directa. La obra combina sensualidad, retrato cortesano y ambigüedad social en torno al Madrid de finales del siglo XVIII.",
@@ -81,12 +87,13 @@
         "width": 188,
         "height": 95
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maja_vestida_%28Prado%29.jpg/3840px-Maja_vestida_%28Prado%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maja_vestida_(Prado).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-maja-vestida.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maja_vestida_(Prado).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-duelo-a-garrotazos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg/1920px-Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-duelo-a-garrotazos.webp",
       "title": "Duelo a garrotazos",
       "year": 1823,
       "description": "Una de las Pinturas negras de la Quinta del Sordo, representa a dos hombres enfrentados en un combate brutal. La escena se ha interpretado como imagen amarga de la violencia fratricida y la obstinación humana.",
@@ -94,12 +101,13 @@
         "width": 261,
         "height": 125
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-duelo-a-garrotazos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Duelo_a_garrotazos.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-perro-semihundido",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Goya_Dog.jpg/1280px-Goya_Dog.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-perro-semihundido.webp",
       "title": "Perro semihundido",
       "year": 1823,
       "description": "Pintura negra de composición radical, con la cabeza de un perro aislada bajo un gran campo vacío. Su economía visual la convierte en una de las imágenes más modernas y enigmáticas de Goya.",
@@ -107,12 +115,13 @@
         "width": 79,
         "height": 131
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Goya_Dog.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goya_Dog.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-perro-semihundido.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goya_Dog.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-dos-mayo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/El_dos_de_mayo_de_1808_en_Madrid.jpg/1920px-El_dos_de_mayo_de_1808_en_Madrid.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-dos-mayo.webp",
       "title": "El dos de mayo de 1808 en Madrid",
       "year": 1814,
       "description": "Goya conmemora la sublevación popular madrileña contra las tropas napoleónicas con una escena caótica de lucha cuerpo a cuerpo en la Puerta del Sol.",
@@ -120,12 +129,13 @@
         "width": 347,
         "height": 268
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/El_dos_de_mayo_de_1808_en_Madrid.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_dos_de_mayo_de_1808_en_Madrid.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-dos-mayo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_dos_de_mayo_de_1808_en_Madrid.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-autorretrato-caballete",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg/1280px-Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-autorretrato-caballete.webp",
       "title": "Autorretrato ante el caballete",
       "year": 1795,
       "description": "Goya se representa pintando ante un caballete en un interior sombrío. El autorretrato afirma la dignidad del artista moderno con pincelada directa y mirada intensa.",
@@ -133,12 +143,13 @@
         "width": 94,
         "height": 146
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-autorretrato-caballete.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_Autorretrato_ante_el_caballete_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-escena-inquisicion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg/1280px-Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-escena-inquisicion.webp",
       "title": "Escena de la Inquisición",
       "year": 1816,
       "description": "Condemados con sambenitos y capirote en una escena de autos de fe. Goya denuncia la crueldad institucional con una composición densa y claustrofóbica.",
@@ -146,12 +157,13 @@
         "width": 73,
         "height": 46
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg/3840px-Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-escena-inquisicion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_Escena_de_Inquisici%C3%B3n_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-ciego-cantor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg/1280px-Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-ciego-cantor.webp",
       "title": "El ciego cantor",
       "year": 1820,
       "description": "Músico ciego acompañado por jóvenes en un paisaje abierto. La escena mezcla costumbrismo, compasión y una mirada crítica sobre la precariedad.",
@@ -159,12 +171,13 @@
         "width": 32,
         "height": 40
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-ciego-cantor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goya_y_Lucientes%2C_Francisco_de_-_The_Blind_Singer_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "goya-modos-volar",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg/1280px-Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-goya/goya-modos-volar.webp",
       "title": "Modos de volar",
       "year": 1816,
       "description": "Estampa de los Disparates con figuras que intentan elevarse mediante artilugios imposibles. Goya convierte la ambición humana en sátira fantástica.",
@@ -172,8 +185,9 @@
         "width": 35,
         "height": 24
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg/3840px-Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-goya/goya-modos-volar.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Ways_of_Flying_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

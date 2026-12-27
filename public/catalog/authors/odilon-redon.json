@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "redon-ciclope",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Odilon_Redon_-_The_Cyclops%2C_c._1914.jpg/1280px-Odilon_Redon_-_The_Cyclops%2C_c._1914.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-ciclope.webp",
       "title": "El cíclope",
       "year": 1914,
       "description": "Una cabeza gigantesca observa con ternura a Galatea dormida entre flores. Redon transforma el mito en una visión simbolista donde lo monstruoso se vuelve contemplativo y casi melancólico.",
@@ -20,13 +20,13 @@
       "collection": "Kröller-Müller Museum, Otterlo",
       "medium": "Óleo sobre cartón montado sobre panel",
       "movement": "Simbolismo",
-      "imageLicense": "Public domain",
+      "imageLicense": "Dominio público",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_The_Cyclops,_c._1914.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Odilon_Redon_-_The_Cyclops%2C_c._1914.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-ciclope.webp"
     },
     {
       "id": "redon-barco-flores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/La_barque_aux_deux_femmes_blanches_-_Odilon_Redon.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-barco-flores.webp",
       "title": "Barco con dos cuervos",
       "year": 1900,
       "description": "Embarcación fantasmal surcando un mar de flores bajo un cielo rosado. Redon sitúa la imaginación simbolista por encima de la descripción naturalista.",
@@ -34,11 +34,12 @@
         "width": 65,
         "height": 54
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_barque_aux_deux_femmes_blanches_-_Odilon_Redon.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_barque_aux_deux_femmes_blanches_-_Odilon_Redon.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-apolo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Odilon_Redon_-_Der_Wagen_des_Apolls.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-apolo.webp",
       "title": "El carro de Apolo",
       "year": 1912,
       "description": "Dios solar surcando un cielo de color pastel entre nubes doradas. Redon transforma la mitología clásica en un sueño luminoso de formas flotantes.",
@@ -46,11 +47,13 @@
         "width": 77,
         "height": 91.5
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Der_Wagen_des_Apolls.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Der_Wagen_des_Apolls.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-apolo.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-ojo-globo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/To_Edgar_Poe_%28The_Eye%2C_Like_a_Strange_Balloon%2C_Mounts_toward_Infinity%29_%28A_Edgar_Poe_%28L%27oeil%2C_comme_un_ballon_bizarre_se_dirige_vers_l%27infini%29%29_LACMA_AC1997.14.1.1.jpg/1280px-thumbnail.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-ojo-globo.webp",
       "title": "El ojo, como un globo extraño, se dirige hacia el infinito",
       "year": 1882,
       "description": "Globo ocular surca un cielo gris sobre un mar desolado. Redon condensa el simbolismo finisecular en una imagen onírica de visión y misterio.",
@@ -58,12 +61,13 @@
         "width": 44,
         "height": 55
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/To_Edgar_Poe_%28The_Eye%2C_Like_a_Strange_Balloon%2C_Mounts_toward_Infinity%29_%28A_Edgar_Poe_%28L%27oeil%2C_comme_un_ballon_bizarre_se_dirige_vers_l%27infini%29%29_LACMA_AC1997.14.1.1.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:To_Edgar_Poe_(The_Eye%2C_Like_a_Strange_Balloon%2C_Mounts_toward_Infinity)_(A_Edgar_Poe_(L'oeil%2C_comme_un_ballon_bizarre_se_dirige_vers_l'infini))_LACMA_AC1997.14.1.1.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-ojo-globo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:To_Edgar_Poe_(The_Eye%2C_Like_a_Strange_Balloon%2C_Mounts_toward_Infinity)_(A_Edgar_Poe_(L'oeil%2C_comme_un_ballon_bizarre_se_dirige_vers_l'infini))_LACMA_AC1997.14.1.1.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-orfeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg/1280px-Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-orfeo.webp",
       "title": "Orfeo",
       "year": 1903,
       "description": "Cabeza flotante de Orfeo cantando entre nubes rosadas. Redon transforma el mito en poema visual de color pastel y forma imaginaria.",
@@ -71,12 +75,13 @@
         "width": 54,
         "height": 67
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Odilon_Redon_-_Orpheus%27_Kopf_auf_dem_Wasser_treibend.jpeg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Orpheus'_Kopf_auf_dem_Wasser_treibend.jpeg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-orfeo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Orpheus'_Kopf_auf_dem_Wasser_treibend.jpeg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-ojos-cerrados",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg/1280px-Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-ojos-cerrados.webp",
       "title": "Ojos cerrados",
       "year": 1890,
       "description": "Cabeza femenina de ojos cerrados flota en un fondo floral difuso. Redon invita a la contemplación interior y al mundo onírico más allá de la vista.",
@@ -84,12 +89,13 @@
         "width": 44,
         "height": 55
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-ojos-cerrados.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Closed_Eyes_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-san-jorge",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg/1280px-Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-san-jorge.webp",
       "title": "San Jorge",
       "year": 1890,
       "description": "El santo y el dragón aparecen como visiones suspendidas en un paisaje irreal. Redon reinterpreta la hagiografía con poesía simbolista y color pastel.",
@@ -97,12 +103,13 @@
         "width": 60,
         "height": 48
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg/3840px-Odilon_Redon_-_Saint_George_and_the_Dragon_%28Saint_Georges_et_le_dragon%29_-_BF2093_-_Barnes_Foundation.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Saint_George_and_the_Dragon_(Saint_Georges_et_le_dragon)_-_BF2093_-_Barnes_Foundation.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-san-jorge.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Saint_George_and_the_Dragon_(Saint_Georges_et_le_dragon)_-_BF2093_-_Barnes_Foundation.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-nubes-flores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg/1280px-Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-nubes-flores.webp",
       "title": "Nubes floridas",
       "year": 1903,
       "description": "Rostro femenino emerge entre nubes que se confunden con pétalos. Obra tardía donde el color luminoso sustituye al carboncillo de sus inicios.",
@@ -110,12 +117,13 @@
         "width": 54,
         "height": 44
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg/3840px-Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-nubes-flores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-beatriz",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg/1280px-Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-beatriz.webp",
       "title": "Beatriz",
       "year": 1897,
       "description": "Perfil clásico de Beatriz entre flores y bruma dorada. Redon acerca la tradición dantesca a una meditación silenciosa sobre belleza y memoria.",
@@ -123,12 +131,13 @@
         "width": 45,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-beatriz.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Beatrice_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "redon-flor-campo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Odilon_redon_geraniums_et_fleurs_des_champs113847%29.jpg/1280px-Odilon_redon_geraniums_et_fleurs_des_champs113847%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/odilon-redon/redon-flor-campo.webp",
       "title": "La flor del campo",
       "year": 1900,
       "description": "Figura femenina y botánica se funden en un jardín de color intenso. Redon celebra la naturaleza como revelación espiritual y decorativa.",
@@ -136,8 +145,9 @@
         "width": 54,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Odilon_redon_geraniums_et_fleurs_des_champs113847%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_redon_geraniums_et_fleurs_des_champs113847).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/odilon-redon/redon-flor-campo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odilon_redon_geraniums_et_fleurs_des_champs113847).jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

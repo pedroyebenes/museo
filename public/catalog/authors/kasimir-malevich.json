@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "malevich-cuadrado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kasimir-malevich/malevich-cuadrado.webp",
       "title": "Cuadrado negro",
       "year": 1915,
       "description": "Cuadrado negro sobre fondo blanco. Obra fundacional del suprematismo y punto cero de la abstracción radical.",
@@ -17,11 +17,12 @@
         "width": 79,
         "height": 79
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "malevich-suprematismo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Suprematist_Composition_-_Kazimir_Malevich.jpg/1280px-Suprematist_Composition_-_Kazimir_Malevich.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kasimir-malevich/malevich-suprematismo.webp",
       "title": "Composición suprematista",
       "year": 1915,
       "description": "Formas geométricas flotantes en diagonal dinámica. Malévich busca sensación de velocidad y cosmos puro.",
@@ -29,12 +30,13 @@
         "width": 57,
         "height": 72
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Suprematist_Composition_-_Kazimir_Malevich.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suprematist_Composition_-_Kazimir_Malevich.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kasimir-malevich/malevich-suprematismo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suprematist_Composition_-_Kazimir_Malevich.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "malevich-campesinos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Rye_Harvest_%28Malevich%2C_1910%E2%80%9311%29.png/1280px-Rye_Harvest_%28Malevich%2C_1910%E2%80%9311%29.png",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kasimir-malevich/malevich-campesinos.webp",
       "title": "La cosecha",
       "year": 1929,
       "description": "Campesinos de formas geométricas en campo estilizado. Malévich adapta suprematismo a temas sociales soviéticos.",
@@ -42,12 +44,13 @@
         "width": 64.2,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Rye_Harvest_%28Malevich%2C_1910%E2%80%9311%29.png",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rye_Harvest_(Malevich%2C_1910%E2%80%9311).png"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kasimir-malevich/malevich-campesinos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rye_Harvest_(Malevich%2C_1910%E2%80%9311).png",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "malevich-aviador",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Aviator_%28Malevich%2C_1914%29_%28Painting%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kasimir-malevich/malevich-aviador.webp",
       "title": "El aviador",
       "year": 1914,
       "description": "Figura futurista fragmentada en planos de color. Etapa previa al suprematismo puro de guerra y modernidad.",
@@ -55,11 +58,12 @@
         "width": 65,
         "height": 125
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aviator_(Malevich%2C_1914)_(Painting).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aviator_(Malevich%2C_1914)_(Painting).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "malevich-circulo-blanco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/White_on_White_%28Malevich%2C_1918%29.png/1280px-White_on_White_%28Malevich%2C_1918%29.png",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kasimir-malevich/malevich-circulo-blanco.webp",
       "title": "Blanco sobre blanco",
       "year": 1918,
       "description": "Cuadrado blanco sobre fondo blanco casi imperceptible. Límite extremo de la abstracción y la espiritualidad.",
@@ -67,12 +71,13 @@
         "width": 79,
         "height": 79
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/White_on_White_%28Malevich%2C_1918%29.png",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_on_White_(Malevich%2C_1918).png"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kasimir-malevich/malevich-circulo-blanco.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_on_White_(Malevich%2C_1918).png",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "malevich-cruz",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg/1280px-Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kasimir-malevich/malevich-cruz.webp",
       "title": "Suprematismo",
       "year": 1915,
       "description": "Cruz negra y formas primarias en composición ascética. Malévich elimina profundidad y objeto reconocible.",
@@ -80,12 +85,13 @@
         "width": 71,
         "height": 81
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kasimir-malevich/malevich-cruz.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "malevich-complejo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/%D0%9A%D0%B0%D0%B7%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%B0%D0%BB%D0%B5%D0%B2%D0%B8%D1%87_%E2%80%94_%D0%92%D0%B0%D0%B6%D0%BA%D0%B5_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.jpg/1280px-%D0%9A%D0%B0%D0%B7%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%B0%D0%BB%D0%B5%D0%B2%D0%B8%D1%87_%E2%80%94_%D0%92%D0%B0%D0%B6%D0%BA%D0%B5_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kasimir-malevich/malevich-complejo.webp",
       "title": "Presentimiento complejo",
       "year": 1932,
       "description": "Figuras estilizadas en paisaje de formas simples. Obra tardía entre recuerdo figurativo y abstracción.",
@@ -93,7 +99,9 @@
         "width": 79,
         "height": 99
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%B0%D0%BB%D0%B5%D0%B2%D0%B8%D1%87_%E2%80%94_%D0%92%D0%B0%D0%B6%D0%BA%D0%B5_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%B0%D0%BB%D0%B5%D0%B2%D0%B8%D1%87_%E2%80%94_%D0%92%D0%B0%D0%B6%D0%BA%D0%B5_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kasimir-malevich/malevich-complejo.webp",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "pietro-perugino-entrega-de-las-llaves-a-san-pedro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Entrega_de_las_llaves_a_San_Pedro_%28Perugino%29.jpg/1920px-Entrega_de_las_llaves_a_San_Pedro_%28Perugino%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pietro-perugino/pietro-perugino-entrega-de-las-llaves-a-san-pedro.webp",
       "title": "Entrega de las llaves a san Pedro",
       "year": 1481,
       "description": "Cristo entrega a san Pedro las llaves de la Iglesia ante una plaza de perspectiva rigurosa. La escena combina doctrina, orden arquitectónico y serenidad narrativa.",
@@ -17,12 +17,13 @@
         "width": 550,
         "height": 335
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Entrega_de_las_llaves_a_San_Pedro_%28Perugino%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pietro-perugino/pietro-perugino-entrega-de-las-llaves-a-san-pedro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "perugino-entrega-llaves",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Perugino_-_Entrega_de_las_llaves_a_San_Pedro_%28Capilla_Sixtina%2C_1481-82%29.jpg/1920px-Perugino_-_Entrega_de_las_llaves_a_San_Pedro_%28Capilla_Sixtina%2C_1481-82%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pietro-perugino/perugino-entrega-llaves.webp",
       "title": "La entrega de las llaves a San Pedro",
       "year": 1482,
       "description": "Cristo entrega las llaves a Pedro en una plaza perspectiva flanqueada por arquitectura. Perugino establece el modelo compositivo que Rafael perfeccionará después.",
@@ -30,12 +31,13 @@
         "width": 550,
         "height": 335
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Perugino_-_Entrega_de_las_llaves_a_San_Pedro_%28Capilla_Sixtina%2C_1481-82%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perugino_-_Entrega_de_las_llaves_a_San_Pedro_(Capilla_Sixtina%2C_1481-82).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pietro-perugino/perugino-entrega-llaves.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perugino_-_Entrega_de_las_llaves_a_San_Pedro_(Capilla_Sixtina%2C_1481-82).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "perugino-madonna-collegio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Pietro_Perugino_cat30.jpg/1280px-Pietro_Perugino_cat30.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pietro-perugino/perugino-madonna-collegio.webp",
       "title": "Madonna con el Niño entronizada con santos",
       "year": 1493,
       "description": "Sacra conversazione en un paisaje apacible con santos laterales. Perugino equilibra devoción y armonía renacentista en su madurez umbria.",
@@ -43,12 +45,13 @@
         "width": 164,
         "height": 178
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Pietro_Perugino_cat30.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pietro_Perugino_cat30.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pietro-perugino/perugino-madonna-collegio.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pietro_Perugino_cat30.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "perugino-francesco-opere",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg/1280px-Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pietro-perugino/perugino-francesco-opere.webp",
       "title": "Retrato de Francesco delle Opere",
       "year": 1494,
       "description": "Banquero florentino posa ante un paisaje apacible con manos entrelazadas. Perugino traduce la dignidad civil en un retrato de calma y precisión lineal.",
@@ -56,12 +59,13 @@
         "width": 44,
         "height": 52
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pietro-perugino/perugino-francesco-opere.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "perugino-crucifixion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Crucifixion_of_Christ_by_Pietro_Perugino.jpg/1280px-Crucifixion_of_Christ_by_Pietro_Perugino.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pietro-perugino/perugino-crucifixion.webp",
       "title": "La Crucifixión",
       "year": 1496,
       "description": "Cristo en la cruz flanqueado por santos y donantes en un paisaje umbrio. Perugino organiza la escena con la serenidad compositiva que influyó en el joven Rafael.",
@@ -69,8 +73,9 @@
         "width": 165,
         "height": 185
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Crucifixion_of_Christ_by_Pietro_Perugino.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Christ_by_Pietro_Perugino.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pietro-perugino/perugino-crucifixion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Christ_by_Pietro_Perugino.jpg",
+      "imageLicense": "CC BY-SA 4.0"
     }
   ]
 }

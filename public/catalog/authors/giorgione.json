@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "giorgione-tres-filosofos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg/1280px-Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giorgione/giorgione-tres-filosofos.webp",
       "title": "Los tres filósofos",
       "year": 1509,
       "description": "Tres figuras dialogan ante un paisaje rocoso al atardecer. Giorgione convierte la escena erudita en meditación silenciosa sobre la naturaleza y el saber.",
@@ -17,12 +17,13 @@
         "width": 144,
         "height": 123
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg/3840px-Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giorgione/giorgione-tres-filosofos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Three_Philosophers_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giorgione-laura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Giorgione_-_Young_Woman_%28%E2%80%9CLaura%E2%80%9D%29_-_Google_Art_Project.jpg/1280px-Giorgione_-_Young_Woman_%28%E2%80%9CLaura%E2%80%9D%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giorgione/giorgione-laura.webp",
       "title": "Mujer joven (Laura)",
       "year": 1506,
       "description": "Retrato femenino de perfil con manto rojo y mirada introspectiva. Una de las primeras obras venecianas que funden retrato y poesía en una presencia enigmática.",
@@ -30,12 +31,13 @@
         "width": 34,
         "height": 41
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Giorgione_-_Young_Woman_%28%E2%80%9CLaura%E2%80%9D%29_-_Google_Art_Project.jpg/3840px-Giorgione_-_Young_Woman_%28%E2%80%9CLaura%E2%80%9D%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Young_Woman_(%E2%80%9CLaura%E2%80%9D)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giorgione/giorgione-laura.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Young_Woman_(%E2%80%9CLaura%E2%80%9D)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giorgione-adoracion-reyes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Giorgione_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg/1280px-Giorgione_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giorgione/giorgione-adoracion-reyes.webp",
       "title": "La adoración de los Reyes",
       "year": 1505,
       "description": "Los Magos adoran al Niño bajo ruinas clásicas y cielo tempestuoso. Giorgione dramatiza la Epifanía con color atmosférico y figuras integradas en el paisaje.",
@@ -43,12 +45,13 @@
         "width": 110,
         "height": 39.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Giorgione_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giorgione/giorgione-adoracion-reyes.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giorgione-venus-durmiente",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg/1280px-Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giorgione/giorgione-venus-durmiente.webp",
       "title": "Venus dormida",
       "year": 1510,
       "description": "La diosa yace en un paisaje campestre bajo cielo crepuscular. Obra fundacional del desnudo paisajístico veneciano, completada tras la muerte del artista.",
@@ -56,12 +59,13 @@
         "width": 175,
         "height": 108
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg/3840px-Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giorgione/giorgione-venus-durmiente.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Sleeping_Venus_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giorgione-moses-fire",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg/1280px-Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giorgione/giorgione-moses-fire.webp",
       "title": "La prueba de fuego de Moisés",
       "year": 1505,
       "description": "Moisés atraviesa la prueba del fuego ante el faraón en un paisaje dramático. Giorgione narra el episodio bíblico con atmósfera enigmática y color veneciano.",
@@ -69,12 +73,13 @@
         "width": 72,
         "height": 89
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg/3840px-Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giorgione/giorgione-moses-fire.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Mos%C3%A8_alla_prova_del_fuoco_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giorgione-castelfranco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Giorgione_-_Pala_di_Castelfranco.jpg/1280px-Giorgione_-_Pala_di_Castelfranco.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giorgione/giorgione-castelfranco.webp",
       "title": "Madonna de Castelfranco",
       "year": 1505,
       "description": "La Virgen entronizada con santos ante un paisaje apacible. Obra temprana que muestra la poesía atmosférica que hará célebre al maestro veneciano.",
@@ -82,8 +87,9 @@
         "width": 152,
         "height": 200
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Giorgione_-_Pala_di_Castelfranco.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Pala_di_Castelfranco.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giorgione/giorgione-castelfranco.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Pala_di_Castelfranco.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

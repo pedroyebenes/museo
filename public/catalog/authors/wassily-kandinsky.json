@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "kandinsky-composicion-vii",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg/1920px-Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-composicion-vii.webp",
       "title": "Composición VII",
       "year": 1913,
       "description": "Torbellino apocalíptico de formas y color sin figura narrativa. Cumbre del expresionismo abstracto previo a la Bauhaus.",
@@ -17,12 +17,13 @@
         "width": 300,
         "height": 200
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg/3840px-Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/wassily-kandinsky/kandinsky-composicion-vii.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-amarillo-rojo-azul",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Kandinsky_-_Jaune_Rouge_Bleu.jpg/1280px-Kandinsky_-_Jaune_Rouge_Bleu.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-amarillo-rojo-azul.webp",
       "title": "Amarillo-rojo-azul",
       "year": 1925,
       "description": "Formas geométricas flotantes en equilibrio cromático. Kandinsky sistematiza color y forma en la Bauhaus.",
@@ -30,12 +31,13 @@
         "width": 200,
         "height": 127
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Kandinsky_-_Jaune_Rouge_Bleu.jpg/3840px-Kandinsky_-_Jaune_Rouge_Bleu.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Jaune_Rouge_Bleu.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/wassily-kandinsky/kandinsky-amarillo-rojo-azul.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Jaune_Rouge_Bleu.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-circulo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg/1280px-Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-circulo.webp",
       "title": "Varios círculos",
       "year": 1926,
       "description": "Círculos de distintos tamaños sobre fondo oscuro. Meditación sobre unidad, cosmos y armonía abstracta.",
@@ -43,12 +45,13 @@
         "width": 140,
         "height": 140
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/wassily-kandinsky/kandinsky-circulo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-improvisacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Vasily_Kandinsky_Improvisation_28_%28second_version%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-improvisacion.webp",
       "title": "Improvisación 28",
       "year": 1912,
       "description": "Manchas y líneas de color sin anclaje figurativo. Kandinsky compara pintura y música en gesto espontáneo.",
@@ -56,11 +59,12 @@
         "width": 162,
         "height": 111
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasily_Kandinsky_Improvisation_28_(second_version).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasily_Kandinsky_Improvisation_28_(second_version).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-jinete",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Wassily_Kandinsky%2C_1903%2C_The_Blue_Rider_%28Der_Blaue_Reiter%29%2C_oil_on_canvas%2C_52.1_x_54.6_cm%2C_Stiftung_Sammlung_E.G._B%C3%BChrle%2C_Zurich.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-jinete.webp",
       "title": "El jinete azul",
       "year": 1903,
       "description": "Jinete azul galopa en paisaje de color simbólico. Obra emblema del grupo Der Blaue Reiter.",
@@ -68,11 +72,12 @@
         "width": 65,
         "height": 55
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky%2C_1903%2C_The_Blue_Rider_(Der_Blaue_Reiter)%2C_oil_on_canvas%2C_52.1_x_54.6_cm%2C_Stiftung_Sammlung_E.G._B%C3%BChrle%2C_Zurich.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky%2C_1903%2C_The_Blue_Rider_(Der_Blaue_Reiter)%2C_oil_on_canvas%2C_52.1_x_54.6_cm%2C_Stiftung_Sammlung_E.G._B%C3%BChrle%2C_Zurich.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-pequenos-placeres",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Kandinsky_-_Small_Pleasures%2C_June_1913.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-pequenos-placeres.webp",
       "title": "Pequeños placeres",
       "year": 1913,
       "description": "Composición apocalíptica de formas coloristas en conflicto. Kandinsky traduce caos y renacimiento espiritual.",
@@ -80,11 +85,12 @@
         "width": 119,
         "height": 109
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Small_Pleasures%2C_June_1913.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Small_Pleasures%2C_June_1913.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-sobre-blanco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Vassily_Kandinsky%2C_1923_-_On_White_II.jpg/1280px-Vassily_Kandinsky%2C_1923_-_On_White_II.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-sobre-blanco.webp",
       "title": "Sobre blanco II",
       "year": 1923,
       "description": "Líneas, arcos y triángulos en fondo blanco de precisión geométrica. Bauhaus en su forma más didáctica y luminosa.",
@@ -92,12 +98,13 @@
         "width": 98,
         "height": 105
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Vassily_Kandinsky%2C_1923_-_On_White_II.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1923_-_On_White_II.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/wassily-kandinsky/kandinsky-sobre-blanco.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1923_-_On_White_II.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-negro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Vassily_Kandinsky%2C_1923_-_Black_%26_Violet.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-negro.webp",
       "title": "Negro y violeta",
       "year": 1923,
       "description": "Formas flotantes sobre fondo oscuro de tensión cósmica. Kandinsky explora contraste y misterio abstracto.",
@@ -105,11 +112,12 @@
         "width": 100,
         "height": 78
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1923_-_Black_%26_Violet.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1923_-_Black_%26_Violet.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-dominante",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Vassily_Kandinsky%2C_1936_-_Courbe_dominante.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-dominante.webp",
       "title": "Curva dominante",
       "year": 1936,
       "description": "Formas orgánicas flotantes en paleta pastel parisina. Obra tardía de calma y musicalidad abstracta.",
@@ -117,11 +125,12 @@
         "width": 194,
         "height": 129
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1936_-_Courbe_dominante.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1936_-_Courbe_dominante.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "kandinsky-composicion-viii",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Kandinsky_-_Composition_8%2C_July_1923.jpg/1280px-Kandinsky_-_Composition_8%2C_July_1923.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/wassily-kandinsky/kandinsky-composicion-viii.webp",
       "title": "Composición VIII",
       "year": 1923,
       "description": "Círculos, líneas y triángulos en equilibrio dinámico. Retorno a la composición sistemática tras la guerra.",
@@ -129,8 +138,9 @@
         "width": 201,
         "height": 140
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Kandinsky_-_Composition_8%2C_July_1923.jpg/3840px-Kandinsky_-_Composition_8%2C_July_1923.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8%2C_July_1923.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/wassily-kandinsky/kandinsky-composicion-viii.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8%2C_July_1923.jpg",
+      "imageLicense": "CC0"
     }
   ]
 }

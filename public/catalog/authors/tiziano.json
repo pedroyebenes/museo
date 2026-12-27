@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "tiziano-amor-sacro-profano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Tiziano_-_Amor_Sacro_y_Amor_Profano_%28Galer%C3%ADa_Borghese%2C_Roma%2C_1514%29.jpg/1920px-Tiziano_-_Amor_Sacro_y_Amor_Profano_%28Galer%C3%ADa_Borghese%2C_Roma%2C_1514%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-amor-sacro-profano.webp",
       "title": "Amor sacro y amor profano",
       "year": 1514,
       "description": "Alegoría compleja del Renacimiento veneciano. Dos figuras femeninas, una vestida y otra desnuda, flanquean un sarcófago decorado en un paisaje arcádico.",
@@ -17,12 +17,13 @@
         "width": 279,
         "height": 118
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Tiziano_-_Amor_Sacro_y_Amor_Profano_%28Galer%C3%ADa_Borghese%2C_Roma%2C_1514%29.jpg/3840px-Tiziano_-_Amor_Sacro_y_Amor_Profano_%28Galer%C3%ADa_Borghese%2C_Roma%2C_1514%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Amor_Sacro_y_Amor_Profano_(Galer%C3%ADa_Borghese%2C_Roma%2C_1514).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-amor-sacro-profano.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Amor_Sacro_y_Amor_Profano_(Galer%C3%ADa_Borghese%2C_Roma%2C_1514).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-asuncion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Tizian_041.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-asuncion.webp",
       "title": "La Asunción de la Virgen",
       "year": 1518,
       "description": "Retablo monumental pintado para Santa María Gloriosa dei Frari de Venecia. La composición vertical en tres registros (apóstoles, Virgen ascendiendo, Padre Eterno) consagró a Tiziano como gran maestro veneciano.",
@@ -30,11 +31,13 @@
         "width": 360,
         "height": 690
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tizian_041.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tizian_041.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-asuncion.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-baco-ariadna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Titian_Bacchus_and_Ariadne.jpg/1280px-Titian_Bacchus_and_Ariadne.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-baco-ariadna.webp",
       "title": "Baco y Ariadna",
       "year": 1523,
       "description": "Parte del ciclo mitológico encargado por Alfonso d'Este para el camerino d'alabastro de Ferrara. Captura el instante en que Baco salta del carro al ver a Ariadna abandonada en Naxos.",
@@ -42,12 +45,13 @@
         "width": 191,
         "height": 176.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Titian_Bacchus_and_Ariadne.jpg/3840px-Titian_Bacchus_and_Ariadne.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_Bacchus_and_Ariadne.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-baco-ariadna.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_Bacchus_and_Ariadne.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-venus-urbino",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg/1280px-Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-venus-urbino.webp",
       "title": "Venus de Urbino",
       "year": 1538,
       "description": "Retrato de una mujer reclinada en una alcoba renacentista. Influyó en innumerables desnudos posteriores, incluida la Olimpia de Manet.",
@@ -55,12 +59,13 @@
         "width": 165,
         "height": 119
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-venus-urbino.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-carlos-v-muhlberg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Carlos_V_en_la_Batalla_de_M%C3%BChlberg%2C_por_Tiziano.jpg/1920px-Carlos_V_en_la_Batalla_de_M%C3%BChlberg%2C_por_Tiziano.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-carlos-v-muhlberg.webp",
       "title": "Carlos V en la batalla de Mühlberg",
       "year": 1548,
       "description": "Retrato ecuestre del emperador tras su victoria sobre la Liga de Esmalcalda. Modelo de retrato imperial que fija la iconografía del soberano a caballo durante siglos.",
@@ -68,12 +73,13 @@
         "width": 279,
         "height": 332
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Carlos_V_en_la_Batalla_de_M%C3%BChlberg%2C_por_Tiziano.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlos_V_en_la_Batalla_de_M%C3%BChlberg%2C_por_Tiziano.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-carlos-v-muhlberg.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlos_V_en_la_Batalla_de_M%C3%BChlberg%2C_por_Tiziano.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-venus-espejo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg/1280px-Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-venus-espejo.webp",
       "title": "Venus con espejo",
       "year": 1555,
       "description": "La diosa contempla su imagen mientras Cupido sostiene el espejo. Tiziano explora la vanidad y la sensualidad tardía con pincelada rica y atmósfera dorada.",
@@ -81,12 +87,13 @@
         "width": 106,
         "height": 124
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg/3840px-Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-venus-espejo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Venus_with_a_Mirror_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-tributo-cesar",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Titian_-_The_Tribute_Money_-_Google_Art_Project.jpg/1280px-Titian_-_The_Tribute_Money_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-tributo-cesar.webp",
       "title": "El tributo de la moneda",
       "year": 1516,
       "description": "Cristo señala la moneda del cesar ante los recaudadores en un paisaje abierto. Obra temprana que muestra la integración del color veneciano con la narrativa evangélica.",
@@ -94,12 +101,13 @@
         "width": 69.2,
         "height": 75
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Titian_-_The_Tribute_Money_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_The_Tribute_Money_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-tributo-cesar.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_The_Tribute_Money_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-schiavona",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Titian_-_Portrait_of_a_Lady_%28%27La_Schiavona%27%29_-_Google_Art_Project.jpg/1280px-Titian_-_Portrait_of_a_Lady_%28%27La_Schiavona%27%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-schiavona.webp",
       "title": "Retrato de dama (La Schiavona)",
       "year": 1510,
       "description": "Mujer de perfil sobre fondo claro con brazo apoyado en un pretil. Tiziano inaugura el retrato veneciano moderno con dignidad clásica y presencia monumental.",
@@ -107,12 +115,13 @@
         "width": 97,
         "height": 119
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Titian_-_Portrait_of_a_Lady_%28%27La_Schiavona%27%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_a_Lady_('La_Schiavona')_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-schiavona.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_a_Lady_('La_Schiavona')_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-bembo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg/1280px-Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-bembo.webp",
       "title": "Retrato del cardenal Pietro Bembo",
       "year": 1540,
       "description": "Humanista y cardenal veneciano posa con birreta roja sobre fondo oscuro. Tiziano retrata la cultura cortesana con sobriedad y profundidad psicológica.",
@@ -120,12 +129,13 @@
         "width": 77,
         "height": 94
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg/3840px-Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-bembo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_%E2%80%93_Cardinal_Pietro_Bembo_%E2%80%93_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiziano-venus-anadyomene",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Titian_%28Tiziano_Vecellio%29_-_Venus_Rising_from_the_Sea_%28%27Venus_Anadyomene%27%29_-_Google_Art_Project.jpg/1280px-Titian_%28Tiziano_Vecellio%29_-_Venus_Rising_from_the_Sea_%28%27Venus_Anadyomene%27%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/tiziano/tiziano-venus-anadyomene.webp",
       "title": "Venus anadiómena",
       "year": 1520,
       "description": "La diosa emerge del mar en un paisaje de cielo claro y figuras secundarias. Tiziano reinventa el desnudo clásico con color veneciano y movimiento sereno.",
@@ -133,8 +143,9 @@
         "width": 57,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Titian_%28Tiziano_Vecellio%29_-_Venus_Rising_from_the_Sea_%28%27Venus_Anadyomene%27%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_(Tiziano_Vecellio)_-_Venus_Rising_from_the_Sea_('Venus_Anadyomene')_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/tiziano/tiziano-venus-anadyomene.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_(Tiziano_Vecellio)_-_Venus_Rising_from_the_Sea_('Venus_Anadyomene')_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

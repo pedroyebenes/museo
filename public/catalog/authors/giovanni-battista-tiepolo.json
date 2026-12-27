@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "tiepolo-rosario",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Giovanni_Battista_Tiepolo_-_The_Institution_of_the_Rosary_-_WGA22275.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giovanni-battista-tiepolo/tiepolo-rosario.webp",
       "title": "La institución del Rosario",
       "year": 1739,
       "description": "La Virgen entrega el rosario a santo Domingo entre nubes de ángeles. Tiepolo despliega su frescura cromática y composiciones abiertas al cielo.",
@@ -17,11 +17,12 @@
         "width": 359.1,
         "height": 520
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_The_Institution_of_the_Rosary_-_WGA22275.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_The_Institution_of_the_Rosary_-_WGA22275.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiepolo-moises",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Giovanni_Battista_Tiepolo_011.jpg/1280px-Giovanni_Battista_Tiepolo_011.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giovanni-battista-tiepolo/tiepolo-moises.webp",
       "title": "El hallazgo de Moisés",
       "year": 1740,
       "description": "La hija del faraón descubre al infante en la cesta entre el Nilo y la arquitectura clásica. Tiepolo narra el episodio con elegancia teatral y color veneciano.",
@@ -29,12 +30,13 @@
         "width": 342,
         "height": 202
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Giovanni_Battista_Tiepolo_011.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_011.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giovanni-battista-tiepolo/tiepolo-moises.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_011.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiepolo-banquete-cleopatra",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg/1920px-Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giovanni-battista-tiepolo/tiepolo-banquete-cleopatra.webp",
       "title": "El banquete de Cleopatra",
       "year": 1744,
       "description": "Cleopatra disuelve una perla en vinagre ante Antonio. Escena de opulencia orientalisante pintada con pincelada ligera y humor narrativo.",
@@ -42,12 +44,13 @@
         "width": 69,
         "height": 50.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giovanni-battista-tiepolo/tiepolo-banquete-cleopatra.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiepolo_-_Banquet_de_Cl%C3%A9op%C3%A2tre_-_Mus%C3%A9e_Cognacq-Jay.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiepolo-apolo-dafne",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Giovanni_Battista_Tiepolo_-_Apollo_and_Daphne_-_WGA22293.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giovanni-battista-tiepolo/tiepolo-apolo-dafne.webp",
       "title": "Apolo y Dafne",
       "year": 1755,
       "description": "Apolo persigue a la ninfa que comienza su transformación en laurel. Tiepolo captura el instante del mito con arabescos de color y figuras etéreas.",
@@ -55,11 +58,12 @@
         "width": 79,
         "height": 96
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_Apollo_and_Daphne_-_WGA22293.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_Apollo_and_Daphne_-_WGA22293.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "tiepolo-inmaculada",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg/1920px-The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giovanni-battista-tiepolo/tiepolo-inmaculada.webp",
       "title": "La Inmaculada Concepción",
       "year": 1767,
       "description": "María se eleva entre nubes y símbolos marianos en un cielo de azul pálido. Obra tardía de devoción luminosa y movimiento ascendente.",
@@ -67,8 +71,9 @@
         "width": 155,
         "height": 281
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg/3840px-The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giovanni-battista-tiepolo/tiepolo-inmaculada.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

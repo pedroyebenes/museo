@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "seurat-domingo-grande-jatte",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg/1920px-Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-seurat/seurat-domingo-grande-jatte.webp",
       "title": "Un domingo por la tarde en la isla de La Grande Jatte",
       "year": 1886,
       "description": "Parisienses pasean y descansan a orillas del Sena en una composición monumental de puntos de color. Obra cumbre del neoimpresionismo que transformó el paisaje de ocio en laboratorio óptico.",
@@ -17,12 +17,13 @@
         "width": 308,
         "height": 207
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg/3840px-Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/georges-seurat/seurat-domingo-grande-jatte.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "seurat-circo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg/1280px-Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-seurat/seurat-circo.webp",
       "title": "El circo",
       "year": 1891,
       "description": "Acróbata ecuestre y público captados con arabescos de color puro bajo la lona del circo. Última gran obra de Seurat, inacabada a su muerte, resume su fascinación por el espectáculo moderno.",
@@ -30,12 +31,13 @@
         "width": 150,
         "height": 185
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg/3840px-Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/georges-seurat/seurat-circo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "seurat-circo-esquisses",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Seurat_parade00.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-seurat/seurat-circo-esquisses.webp",
       "title": "Parada de circo",
       "year": 1888,
       "description": "Músico y público ante la carpa del circo en una noche de luces gasistas. Seurat explora el ocio urbano parisino con contornos de color y atmósfera nocturna.",
@@ -43,7 +45,8 @@
         "width": 100,
         "height": 65
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seurat_parade00.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seurat_parade00.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

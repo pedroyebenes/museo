@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "el-bosco-el-jardin-de-las-delicias",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg/1920px-The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/el-bosco-el-jardin-de-las-delicias.webp",
       "title": "El jardín de las delicias",
       "year": 1490,
       "description": "Tríptico que pasa del paraíso a los placeres humanos y al castigo infernal. Su acumulación de figuras y episodios ofrece una visión moral del deseo, la fragilidad y la condena.",
@@ -17,12 +17,13 @@
         "width": 384.9,
         "height": 205.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg/3840px-The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/el-bosco-el-jardin-de-las-delicias.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "el-bosco-el-carro-de-heno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Bosch_-_Haywain_Triptych.jpg/1280px-Bosch_-_Haywain_Triptych.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/el-bosco-el-carro-de-heno.webp",
       "title": "El carro de heno",
       "year": 1516,
       "description": "Tríptico moralizante donde reyes, clérigos y campesinos siguen un carro de heno como símbolo de codicia y vanidad. La escena enlaza creación, pecado e infierno con la imaginación satírica característica de El Bosco.",
@@ -30,12 +31,13 @@
         "width": 200,
         "height": 135
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Bosch_-_Haywain_Triptych.jpg/3840px-Bosch_-_Haywain_Triptych.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bosch_-_Haywain_Triptych.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/el-bosco-el-carro-de-heno.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bosch_-_Haywain_Triptych.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "el-bosco-la-adoracion-de-los-magos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Hieronymus_Bosch_-_Triptych_of_the_Adoration_of_the_Magi_-_WGA2606.jpg/1280px-Hieronymus_Bosch_-_Triptych_of_the_Adoration_of_the_Magi_-_WGA2606.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/el-bosco-la-adoracion-de-los-magos.webp",
       "title": "La adoración de los Magos",
       "year": 1495,
       "description": "Tríptico del Prado que combina la escena de la Epifanía con donantes y detalles simbólicos inquietantes. Bajo su apariencia devocional aparecen signos de amenaza, herejía y redención.",
@@ -43,12 +45,13 @@
         "width": 144,
         "height": 138
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Hieronymus_Bosch_-_Triptych_of_the_Adoration_of_the_Magi_-_WGA2606.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Triptych_of_the_Adoration_of_the_Magi_-_WGA2606.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/el-bosco-la-adoracion-de-los-magos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Triptych_of_the_Adoration_of_the_Magi_-_WGA2606.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "el-bosco-las-tentaciones-de-san-antonio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Temptation_of_St_Anthony_%28Bosch%29.jpg/1280px-The_Temptation_of_St_Anthony_%28Bosch%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/el-bosco-las-tentaciones-de-san-antonio.webp",
       "title": "Las tentaciones de san Antonio",
       "year": 1501,
       "description": "Tríptico dedicado a las pruebas espirituales de san Antonio Abad. Sus criaturas híbridas y escenas fragmentadas convierten la tentación en un combate interior lleno de visiones fantásticas.",
@@ -56,12 +59,13 @@
         "width": 163.1,
         "height": 228
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Temptation_of_St_Anthony_%28Bosch%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Temptation_of_St_Anthony_(Bosch).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/el-bosco-las-tentaciones-de-san-antonio.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Temptation_of_St_Anthony_(Bosch).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bosco-muerte-avaro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg/1920px-Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/bosco-muerte-avaro.webp",
       "title": "La muerte del avaro",
       "year": 1490,
       "description": "Un moribundo elige entre un ángel y un demonio mientras la muerte entra por la ventana. Bosco advierte sobre la codicia con una escena claustrofóbica de gran simbolismo.",
@@ -69,12 +73,13 @@
         "width": 31,
         "height": 93
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg/3840px-Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/bosco-muerte-avaro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Death_and_the_Miser_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bosco-escarnio-cristo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Hieronymus_Bosch_-_Christ_Mocked_%28The_Crowning_with_Thorns%29_-_Google_Art_Project.jpg/1280px-Hieronymus_Bosch_-_Christ_Mocked_%28The_Crowning_with_Thorns%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/bosco-escarnio-cristo.webp",
       "title": "Escarnio de Cristo",
       "year": 1510,
       "description": "Soldados corona de espinas a Cristo en un interior sombrío. Bosco intensifica el sufrimiento mediante rostros grotescos y una luz que aísla la figura redentora.",
@@ -82,12 +87,13 @@
         "width": 57,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Hieronymus_Bosch_-_Christ_Mocked_%28The_Crowning_with_Thorns%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Christ_Mocked_(The_Crowning_with_Thorns)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/bosco-escarnio-cristo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Christ_Mocked_(The_Crowning_with_Thorns)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bosco-ecce-homo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hieronymus_Bosch_-_Ecce_Homo_-_Google_Art_Project.jpg/1280px-Hieronymus_Bosch_-_Ecce_Homo_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/bosco-ecce-homo.webp",
       "title": "Ecce homo",
       "year": 1475,
       "description": "Cristo presentado al pueblo entre soldados y donantes. Obra temprana donde Bosco ya muestra su gusto por figuras excéntricas y moralización implacable.",
@@ -95,12 +101,13 @@
         "width": 60,
         "height": 75
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Hieronymus_Bosch_-_Ecce_Homo_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Ecce_Homo_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/bosco-ecce-homo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_Ecce_Homo_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bosco-pedlar",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg/1920px-Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/el-bosco/bosco-pedlar.webp",
       "title": "El caminante",
       "year": 1500,
       "description": "Hombre cargado con enseres avanza por un camino entre tentaciones y peligros. Bosco convierte la vida errante en alegoría moral de fragilidad humana.",
@@ -108,8 +115,9 @@
         "width": 70,
         "height": 71
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg/3840px-Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/el-bosco/bosco-pedlar.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

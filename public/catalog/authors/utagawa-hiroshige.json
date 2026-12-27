@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "utagawa-hiroshige-lluvia-repentina-sobre-el-puente",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg/1280px-Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/utagawa-hiroshige/utagawa-hiroshige-lluvia-repentina-sobre-el-puente.webp",
       "title": "Lluvia repentina sobre el puente Shin-Ōhashi y Atake",
       "year": 1857,
       "description": "La lluvia cae en líneas oblicuas sobre un puente recorrido por figuras apresuradas. Hiroshige convierte un instante meteorológico en una composición de ritmo, encuadre y atmósfera urbana.",
@@ -17,12 +17,13 @@
         "width": 22.2,
         "height": 33.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg/3840px-Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/utagawa-hiroshige/utagawa-hiroshige-lluvia-repentina-sobre-el-puente.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiroshige%2C_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake%2C_1857.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "hiroshige-nieve-kanbara",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg/1280px-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/utagawa-hiroshige/hiroshige-nieve-kanbara.webp",
       "title": "Nieve vespertina en Kanbara",
       "year": 1833,
       "description": "De las Cincuenta y tres estaciones del Tōkaidō. Viajeros avanzan entre casas cubiertas de nieve en una escena nocturna de silencio y frío.",
@@ -30,12 +31,13 @@
         "width": 36,
         "height": 24
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg/3840px-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/utagawa-hiroshige/hiroshige-nieve-kanbara.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "hiroshige-jardin-ciruelos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/De_pruimenboomgaard_te_Kameido-Rijksmuseum_RP-P-1956-743.jpeg/1280px-De_pruimenboomgaard_te_Kameido-Rijksmuseum_RP-P-1956-743.jpeg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/utagawa-hiroshige/hiroshige-jardin-ciruelos.webp",
       "title": "Jardín de ciruelos en Kameido",
       "year": 1857,
       "description": "Ciruelos en flor sobre un estanque con puente arqueado. Hiroshige combina perspectiva occidental con sensibilidad japonesa por la estación floreciente.",
@@ -43,12 +45,13 @@
         "width": 24,
         "height": 36
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/De_pruimenboomgaard_te_Kameido-Rijksmuseum_RP-P-1956-743.jpeg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_pruimenboomgaard_te_Kameido-Rijksmuseum_RP-P-1956-743.jpeg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/utagawa-hiroshige/hiroshige-jardin-ciruelos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_pruimenboomgaard_te_Kameido-Rijksmuseum_RP-P-1956-743.jpeg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "hiroshige-lluvia-blanca-shono",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg/1280px-Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/utagawa-hiroshige/hiroshige-lluvia-blanca-shono.webp",
       "title": "Lluvia blanca en Shōno",
       "year": 1833,
       "description": "De las Cincuenta y tres estaciones del Tōkaidō. Portadores y viajeros corren bajo un aguacero diagonal mientras los bambús se curvan en silueta gris contra el papel.",
@@ -56,12 +59,13 @@
         "width": 36.8,
         "height": 24.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg/3840px-Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/utagawa-hiroshige/hiroshige-lluvia-blanca-shono.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dno_Hakuu-%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E5%BA%84%E9%87%8E_%E7%99%BD%E9%9B%A8-White_Rain_at_Sh%C5%8Dno_MET_DP123230.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "hiroshige-santuario-suijin-massaki",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg/1280px-%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/utagawa-hiroshige/hiroshige-santuario-suijin-massaki.webp",
       "title": "El bosque del santuario de Suijin y la aldea de Sekiya",
       "year": 1857,
       "description": "Vista vertical desde una ventana con ramas de cerezo en primer plano hacia el río Sumida y la ladera del monte Tsukuba, uno de los encuadres más osados de las Cien famosas vistas de Edo.",
@@ -69,8 +73,9 @@
         "width": 24.5,
         "height": 36.8
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/utagawa-hiroshige/hiroshige-santuario-suijin-massaki.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%90%8D%E6%89%80%E6%B1%9F%E6%88%B8%E7%99%BE%E6%99%AF_%E7%9C%9F%E5%B4%8E%E8%BE%BA%E3%82%88%E3%82%8A%E6%B0%B4%E7%A5%9E%E3%81%AE%E6%A3%AE%E5%86%85%E5%B7%9D%E9%96%A2%E5%B1%8B%E3%81%AE%E9%87%8C%E3%82%92%E8%A6%8B%E3%82%8B-The_Suijin_Temple_Grove%2C_Uchikawa%2C_and_the_Village_of_Sekiya_MET_DP121514.jpg",
+      "imageLicense": "CC0"
     }
   ]
 }

@@ -16,9 +16,10 @@
         "width": 279,
         "height": 173
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1920px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/3840px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/sandro-botticelli/botticelli-nacimiento-venus.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/sandro-botticelli/botticelli-nacimiento-venus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "botticelli-primavera",
@@ -29,13 +30,14 @@
         "width": 314,
         "height": 202
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/1920px-Botticelli-primavera.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/3840px-Botticelli-primavera.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/sandro-botticelli/botticelli-primavera.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/sandro-botticelli/botticelli-primavera.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "botticelli-venus-mars",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Botticelli_-_Venus_and_Mars2.jpeg/1920px-Botticelli_-_Venus_and_Mars2.jpeg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/sandro-botticelli/botticelli-venus-mars.webp",
       "title": "Venus y Marte",
       "year": 1485,
       "description": "La diosa contempla al dios de la guerra dormido mientras sátiros juegan con su armadura. Botticelli combina erotismo clásico y humor refinado.",
@@ -43,12 +45,13 @@
         "width": 173,
         "height": 69
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Botticelli_-_Venus_and_Mars2.jpeg/3840px-Botticelli_-_Venus_and_Mars2.jpeg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli_-_Venus_and_Mars2.jpeg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/sandro-botticelli/botticelli-venus-mars.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli_-_Venus_and_Mars2.jpeg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "botticelli-calumnia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sandro_Botticelli_La_calumnia_de_Apeles.jpg/1280px-Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/sandro-botticelli/botticelli-calumnia.webp",
       "title": "La calumnia de Apeles",
       "year": 1495,
       "description": "Alegoría basada en un texto de Luciano con figuras de la calumnia, la envidia y la verdad. Botticelli traduce la erudición clásica en una escena narrativa de precisión lineal.",
@@ -56,12 +59,13 @@
         "width": 91,
         "height": 62
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_La_calumnia_de_Apeles.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/sandro-botticelli/botticelli-calumnia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "botticelli-adoracion-magos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Botticelli_Adorazione_dei_magi.jpg/1280px-Botticelli_Adorazione_dei_magi.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/sandro-botticelli/botticelli-adoracion-magos.webp",
       "title": "Adoración de los Magos",
       "year": 1475,
       "description": "Epifanía con multitud de personajes entre los que aparecen miembros de la familia Médici. Botticelli combina devoción, retrato y arquitectura renacentista en un tapiz humano.",
@@ -69,12 +73,13 @@
         "width": 134,
         "height": 111
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Botticelli_Adorazione_dei_magi.jpg/3840px-Botticelli_Adorazione_dei_magi.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli_Adorazione_dei_magi.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/sandro-botticelli/botticelli-adoracion-magos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botticelli_Adorazione_dei_magi.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "botticelli-madonna-magnificat",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg/1280px-Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/sandro-botticelli/botticelli-madonna-magnificat.webp",
       "title": "Madonna del Magnificat",
       "year": 1483,
       "description": "Virgen entronizada escribe el Magnificat rodeada de ángeles y figuras celestiales. Botticelli organiza la gloria mariana con línea sinuosa y color claro.",
@@ -82,12 +87,13 @@
         "width": 118,
         "height": 119
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/sandro-botticelli/botticelli-madonna-magnificat.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_del_Magnificat_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "botticelli-madonna-granada",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg/1280px-Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/sandro-botticelli/botticelli-madonna-granada.webp",
       "title": "Madonna de la granada",
       "year": 1487,
       "description": "María sostiene al Niño y una granada símbolo de la Pasión. Tondo florentino donde Botticelli equilibra ternura maternal y erudición simbólica.",
@@ -95,8 +101,9 @@
         "width": 143,
         "height": 143
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/sandro-botticelli/botticelli-madonna-granada.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

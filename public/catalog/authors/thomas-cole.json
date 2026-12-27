@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "cole-savage-state",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg/1280px-Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-savage-state.webp",
       "title": "El curso del imperio: el estado salvaje",
       "year": 1836,
       "description": "Primera escena de la serie alegórica encargada por Luman Reed. Un paisaje primitivo bajo tormenta anuncia el ciclo civilizatorio que Cole desarrollará en los cuatro lienzos siguientes.",
@@ -17,12 +17,13 @@
         "width": 161,
         "height": 100
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-savage-state.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_The_Savage_State_1836.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-arcadian-state",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg/1280px-Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-arcadian-state.webp",
       "title": "El curso del imperio: el estado arcadio",
       "year": 1836,
       "description": "Segunda parte de la serie: un valle cultivado y templado donde la vida pastoril florece en armonía con la naturaleza, antes de la ambición urbana.",
@@ -30,12 +31,13 @@
         "width": 161,
         "height": 100
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-arcadian-state.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_The_Arcadian_or_Pastoral_State_1836.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-consummation",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg/1280px-Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-consummation.webp",
       "title": "El curso del imperio: la consumación",
       "year": 1836,
       "description": "Tercera escena: una metrópolis clásica en su apogeo, repleta de arquitectura monumental y multitudes que celebran el poder imperial.",
@@ -43,12 +45,13 @@
         "width": 193,
         "height": 130
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg/3840px-Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-consummation.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-destruction",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg/1280px-Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-destruction.webp",
       "title": "El curso del imperio: destrucción",
       "year": 1836,
       "description": "Cuarta escena: invasores saquean la ciudad mientras el fuego devora templos y palacios. Cole dramatiza el colapso de un imperio en su momento de mayor orgullo.",
@@ -56,12 +59,13 @@
         "width": 161,
         "height": 100
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-destruction.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-desolation",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg/1280px-Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-desolation.webp",
       "title": "El curso del imperio: desolación",
       "year": 1836,
       "description": "Epílogo de la serie: ruinas silenciosas bañadas por la luna mientras la naturaleza reclama lentamente el territorio conquistado por la civilización.",
@@ -69,12 +73,13 @@
         "width": 161,
         "height": 100
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg/3840px-Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-desolation.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Desolation_1836.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-oxbow",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg/1280px-View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-oxbow.webp",
       "title": "El meandro del Connecticut (Oxbow)",
       "year": 1836,
       "description": "Vista panorámica del río Connecticut desde Mount Holyoke. Cole contrapone la naturaleza salvaje a la izquierda con el paisaje agrícola ordenado a la derecha.",
@@ -82,12 +87,13 @@
         "width": 193,
         "height": 131
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg/3840px-View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-oxbow.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-001.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "cole-expulsion-eden",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg/1280px-Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-expulsion-eden.webp",
       "title": "La expulsión del Edén",
       "year": 1828,
       "description": "Paisaje apocalíptico que representa la expulsión de Adán y Eva. La composición dramatiza el contraste entre el paraíso luminoso y el mundo hostil que les espera.",
@@ -95,12 +101,13 @@
         "width": 122,
         "height": 91
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-expulsion-eden.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Expulsion_from_the_Garden_of_Eden_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-kaaterskill",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/From_the_Top_of_Kaaterskill_Falls.jpg/1280px-From_the_Top_of_Kaaterskill_Falls.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-kaaterskill.webp",
       "title": "Las cataratas de Kaaterskill",
       "year": 1826,
       "description": "Una de las primeras grandes vistas americanas de Cole. La cascada del Catskill se yergue como emblema romántico de la naturaleza sublime del Nuevo Mundo.",
@@ -108,12 +115,13 @@
         "width": 110,
         "height": 84
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/From_the_Top_of_Kaaterskill_Falls.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:From_the_Top_of_Kaaterskill_Falls.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-kaaterskill.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:From_the_Top_of_Kaaterskill_Falls.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-sueno-arquitecto",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg/1280px-Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-sueno-arquitecto.webp",
       "title": "El sueño del arquitecto",
       "year": 1840,
       "description": "Arquitecto recostado contempla un collage fantástico de civilizaciones y paisajes. Cole celebra la imaginación creativa como puente entre historia y naturaleza.",
@@ -121,12 +129,13 @@
         "width": 135,
         "height": 84
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-sueno-arquitecto.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Architect%E2%80%99s_Dream_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-sueno-arcadia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg/1280px-Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-sueno-arcadia.webp",
       "title": "Sueño de Arcadia",
       "year": 1838,
       "description": "Paisaje clásico ideal con templos, figuras y vegetación exuberante. Cole evoca la armonía utópica entre naturaleza y cultura antigua.",
@@ -134,12 +143,13 @@
         "width": 159,
         "height": 98
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-sueno-arcadia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Dream_of_Arcadia_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-molino-atardecer",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg/1280px-Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-molino-atardecer.webp",
       "title": "El molino al atardecer",
       "year": 1844,
       "description": "Molino y río bañados por la luz del ocaso en un valle apacible. La escena combina paisaje americano y melancolía romántica del paso del tiempo.",
@@ -147,12 +157,13 @@
         "width": 91.6,
         "height": 66.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-molino-atardecer.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Mill%2C_Sunset_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-prometeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg/1280px-Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-prometeo.webp",
       "title": "Prometeo encadenado",
       "year": 1847,
       "description": "Titán encadenado a la roca sufre el castigo de Zeus en un paisaje grandioso. Cole aborda el mito clásico como reflexión sobre sufrimiento y rebelión.",
@@ -160,12 +171,13 @@
         "width": 243,
         "height": 162
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg/3840px-Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-prometeo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_Prometheus_Bound_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-curso-imperio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Thomas_Cole_-_The_Consummation_of_the_Empire_-_WGA05143.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-curso-imperio.webp",
       "title": "El curso del imperio: la consunción",
       "year": 1836,
       "description": "Ciudad imperial en su apogeo bajo un cielo dorado en la serie alegórica de Cole. El paisaje americano se convierte en meditación sobre ascenso y caída de civilizaciones.",
@@ -173,11 +185,12 @@
         "width": 193,
         "height": 130
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Consummation_of_the_Empire_-_WGA05143.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Consummation_of_the_Empire_-_WGA05143.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cole-voyage-of-life",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg/1280px-Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-cole/cole-voyage-of-life.webp",
       "title": "El viaje de la vida: la juventud",
       "year": 1842,
       "description": "Joven navega por un río caudaloso hacia un palacio de nubes doradas. Cole desarrolla la alegoría moral en una serie sobre las edades del hombre.",
@@ -185,8 +198,9 @@
         "width": 193,
         "height": 134
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg/3840px-Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-cole/cole-voyage-of-life.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole%2C_The_Voyage_of_Life_-_Youth%2C_1842%2C_NGA_52451.jpg",
+      "imageLicense": "CC0"
     }
   ]
 }

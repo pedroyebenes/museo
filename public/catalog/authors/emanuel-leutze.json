@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "emanuel-leutze-washington-cruzando-el-delaware",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg/1920px-Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/emanuel-leutze/emanuel-leutze-washington-cruzando-el-delaware.webp",
       "title": "Washington cruzando el Delaware",
       "year": 1851,
       "description": "Washington aparece de pie en una barca durante una operación decisiva de la Guerra de Independencia. La escena convierte un episodio militar en icono heroico de determinación nacional.",
@@ -17,12 +17,13 @@
         "width": 647.7,
         "height": 378.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg/3840px-Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/emanuel-leutze/emanuel-leutze-washington-cruzando-el-delaware.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "leutze-westward",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg/1920px-Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/emanuel-leutze/leutze-westward.webp",
       "title": "Hacia el oeste avanza el curso del imperio",
       "year": 1862,
       "description": "Pioneros americanos abren camino hacia el Pacífico bajo la protección de figuras alegóricas. Mural que celebra la expansión continental con lenguaje romántico.",
@@ -30,12 +31,13 @@
         "width": 670,
         "height": 449.8
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/emanuel-leutze/leutze-westward.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emanuel_Leutze_-_Westward_the_Course_of_Empire_Takes_Its_Way_-_Capitol.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "leutze-columbus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Brooklyn_Museum_-_Columbus_before_the_Queen_-_Emanuel_Leutze_-_framed.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/emanuel-leutze/leutze-columbus.webp",
       "title": "Colón ante la reina",
       "year": 1843,
       "description": "El navegante expone sus planes a Isabel la Católica en un interior palaciego. Leutze dramatiza el encuentro que cambiaría la geografía del mundo moderno.",
@@ -43,11 +45,12 @@
         "width": 130,
         "height": 97
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Columbus_before_the_Queen_-_Emanuel_Leutze_-_framed.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Columbus_before_the_Queen_-_Emanuel_Leutze_-_framed.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "leutze-columbus-landing",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Leutze_Columbus.jpg/1280px-Leutze_Columbus.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/emanuel-leutze/leutze-columbus-landing.webp",
       "title": "Desembarco de Colón",
       "year": 1847,
       "description": "Colón planta la cruz en América mientras marinos e indígenas observan. Leutze dramatiza el encuentro histórico con retórica romántica y escala monumental.",
@@ -55,12 +58,13 @@
         "width": 130,
         "height": 97
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Leutze_Columbus.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leutze_Columbus.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/emanuel-leutze/leutze-columbus-landing.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leutze_Columbus.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "leutze-hudson",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/He_Comes%2C_by_Emanuel_Leutze.jpg/1280px-He_Comes%2C_by_Emanuel_Leutze.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/emanuel-leutze/leutze-hudson.webp",
       "title": "Asentamiento en el Hudson",
       "year": 1862,
       "description": "Colonos y navegantes fundan un poblado a orillas del río Hudson. Leutze celebra la expansión americana con figuras alegóricas y paisaje romántico.",
@@ -68,8 +72,9 @@
         "width": 130,
         "height": 97
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/He_Comes%2C_by_Emanuel_Leutze.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:He_Comes%2C_by_Emanuel_Leutze.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/emanuel-leutze/leutze-hudson.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:He_Comes%2C_by_Emanuel_Leutze.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

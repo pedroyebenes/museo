@@ -20,6 +20,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const authorsDir = path.join(root, 'public', 'catalog', 'authors');
 
 const USER_AGENT = 'MuseoVirtual/1.0 (https://github.com/pedroyebenes/museo)';
+const R2_MEDIA_HOST = 'https://museo-media.py-labs.cc/';
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_INSPECT_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_ASPECT_LOG_DIFF = 0.22;
@@ -28,6 +29,8 @@ const INSPECT_THUMB_MAX_W = 3840;
 const RETRY_DELAYS_MS = [0, 2000, 5000, 12000];
 const HEAD_CONCURRENCY = 2;
 const HEAD_GAP_MS = 250;
+const R2_HEAD_CONCURRENCY = 8;
+const R2_HEAD_GAP_MS = 20;
 
 const WIKI_API_BASES = {
   commons: 'https://commons.wikimedia.org/w/api.php',
@@ -146,6 +149,22 @@ function normalizeWikiThumbUrl(rawUrl) {
   } catch {
     return null;
   }
+}
+
+function parseR2Url(rawUrl) {
+  let u;
+  try {
+    u = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' || u.hostname !== 'museo-media.py-labs.cc') {
+    return null;
+  }
+  const m = u.pathname.match(/^\/artworks\/(room|inspect)\/([a-z0-9-]+)\/([a-z0-9-]+)\.webp$/);
+  if (!m) return null;
+  const [, variant, authorId, paintingId] = m;
+  return { variant, authorId, paintingId };
 }
 
 function parseWikimediaUrl(rawUrl) {
@@ -341,12 +360,16 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`Checking ${paintings.length} paintings via Wikimedia API…\n`);
-
-  // Group queries by (wiki, thumbWidth || 0) so we can verify official thumburls in batches of 50
+  // Group Wikimedia queries by (wiki, thumbWidth || 0) so we can verify official thumburls in batches of 50
   const batchGroups = new Map();
+  let r2PaintingsCount = 0;
+  let wikiPaintingsCount = 0;
   const parsedList = paintings.map((p) => {
-    const parsed = parseWikimediaUrl(p.url);
+    const r2Parsed = p.url?.startsWith(R2_MEDIA_HOST) ? parseR2Url(p.url) : null;
+    const isR2 = Boolean(p.url?.startsWith(R2_MEDIA_HOST));
+    const parsed = isR2 ? null : parseWikimediaUrl(p.url);
+    if (isR2) r2PaintingsCount += 1;
+    else wikiPaintingsCount += 1;
     if (parsed && WIKI_API_BASES[parsed.wiki]) {
       const widthKey = parsed.isThumb && parsed.thumbWidth ? parsed.thumbWidth : 0;
       const gKey = `${parsed.wiki}|${widthKey}`;
@@ -355,7 +378,9 @@ async function main() {
       }
       batchGroups.get(gKey).files.push(parsed.file);
     }
-    const inspectParsed = p.inspectUrl ? parseWikimediaUrl(p.inspectUrl) : null;
+    const inspectIsR2 = Boolean(p.inspectUrl?.startsWith(R2_MEDIA_HOST));
+    const inspectR2Parsed = inspectIsR2 ? parseR2Url(p.inspectUrl) : null;
+    const inspectParsed = p.inspectUrl && !inspectIsR2 ? parseWikimediaUrl(p.inspectUrl) : null;
     if (inspectParsed && WIKI_API_BASES[inspectParsed.wiki]) {
       const iWidthKey = inspectParsed.isThumb && inspectParsed.thumbWidth ? inspectParsed.thumbWidth : 0;
       const igKey = `${inspectParsed.wiki}|${iWidthKey}`;
@@ -364,8 +389,12 @@ async function main() {
       }
       batchGroups.get(igKey).files.push(inspectParsed.file);
     }
-    return { painting: p, parsed, inspectParsed };
+    return { painting: p, isR2, r2Parsed, parsed, inspectIsR2, inspectR2Parsed, inspectParsed };
   });
+
+  console.log(
+    `Checking ${paintings.length} paintings (${r2PaintingsCount} R2, ${wikiPaintingsCount} Wikimedia)…\n`,
+  );
 
   const groupResults = new Map();
   for (const [gKey, grp] of batchGroups) {
@@ -377,11 +406,12 @@ async function main() {
 
   const broken = [];
   const validEntries = [];
+  const validR2Entries = [];
   const urlSeen = new Map();
   const inspectUrlSeen = new Map();
 
   for (const entry of parsedList) {
-    const { painting: p, parsed, inspectParsed } = entry;
+    const { painting: p, isR2, r2Parsed, parsed, inspectIsR2, inspectR2Parsed, inspectParsed } = entry;
 
     if (urlSeen.has(p.url)) {
       broken.push({
@@ -396,6 +426,47 @@ async function main() {
     }
     urlSeen.set(p.url, p.id);
 
+    if (isR2) {
+      if (!r2Parsed || r2Parsed.variant !== 'room') {
+        broken.push({
+          authorId: p.authorId,
+          paintingId: p.id,
+          title: p.title,
+          url: p.url,
+          status: 'R2_PATH',
+          reason: 'URL de R2 no coincide con /artworks/room/<autor>/<obra>.webp',
+        });
+        continue;
+      }
+      if (p.inspectUrl) {
+        if (inspectUrlSeen.has(p.inspectUrl)) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: p.inspectUrl,
+            status: 'DUP_INSPECT',
+            reason: `inspectUrl duplicada con ${inspectUrlSeen.get(p.inspectUrl)}`,
+          });
+          continue;
+        }
+        inspectUrlSeen.set(p.inspectUrl, p.id);
+        if (!inspectIsR2 || !inspectR2Parsed || inspectR2Parsed.variant !== 'inspect') {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: p.inspectUrl,
+            status: 'INSPECT_R2_PATH',
+            reason: 'inspectUrl de R2 no coincide con /artworks/inspect/<autor>/<obra>.webp',
+          });
+          continue;
+        }
+      }
+      validR2Entries.push({ p, roomUrl: p.url, inspectUrl: p.inspectUrl || null });
+      continue;
+    }
+
     if (!parsed) {
       broken.push({
         authorId: p.authorId,
@@ -403,7 +474,7 @@ async function main() {
         title: p.title,
         url: p.url,
         status: 'HOST',
-        reason: 'URL no pertenece a upload.wikimedia.org/wikipedia/<wiki>/...',
+        reason: 'URL no pertenece a upload.wikimedia.org/wikipedia/<wiki>/... ni a museo-media.py-labs.cc',
       });
       continue;
     }
@@ -624,6 +695,101 @@ async function main() {
       }
     });
     await runPoolPaced(tasks, HEAD_CONCURRENCY, HEAD_GAP_MS);
+  }
+
+  const fullR2Check = authorFilter.length > 0 || headAllFlag;
+  const r2RoomTargets = fullR2Check
+    ? validR2Entries
+    : validR2Entries.filter((_, i) => i % Math.max(1, Math.floor(validR2Entries.length / 15)) === 0).slice(0, 15);
+  const r2InspectSampleSet = new Set(
+    fullR2Check
+      ? validR2Entries.filter((e) => e.inspectUrl).map((e) => e.p.id)
+      : validR2Entries.filter((e) => e.inspectUrl).slice(0, 10).map((e) => e.p.id),
+  );
+  const r2Targets = fullR2Check
+    ? validR2Entries
+    : [...new Map([...r2RoomTargets, ...validR2Entries.filter((e) => r2InspectSampleSet.has(e.p.id))].map((e) => [e.p.id, e])).values()];
+  const r2RoomCheckSet = new Set(r2RoomTargets.map((e) => e.p.id));
+
+  if (r2Targets.length > 0) {
+    const modeLabel = fullR2Check ? 'all filtered R2 URLs' : `${r2RoomTargets.length} room + ${r2InspectSampleSet.size} inspect sample`;
+    console.log(
+      `Running R2 HEAD + CORS checks (${modeLabel}, concurrency: ${R2_HEAD_CONCURRENCY}, gap: ${R2_HEAD_GAP_MS}ms)…`,
+    );
+    const checkOneR2 = async ({ p, roomUrl, inspectUrl }) => {
+      if (r2RoomCheckSet.has(p.id)) {
+        const head = await headCheck(roomUrl);
+        if (!head.ok || !head.type.toLowerCase().startsWith('image/webp')) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: roomUrl,
+            status: head.status || 'R2_MIME',
+            reason: `R2 room HEAD falló (${head.status} ${head.type})`,
+          });
+          return;
+        }
+        if (!head.acao) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: roomUrl,
+            status: 'CORS',
+            reason: 'Falta cabecera Access-Control-Allow-Origin en R2 room',
+          });
+          return;
+        }
+        if (head.contentLength <= 0 || head.contentLength > MAX_FILE_BYTES) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: roomUrl,
+            status: 'SIZE',
+            reason: `R2 room content-length inválido (${head.contentLength} B)`,
+          });
+          return;
+        }
+      }
+      if (inspectUrl && r2InspectSampleSet.has(p.id)) {
+        const head = await headCheck(inspectUrl);
+        if (!head.ok || !head.type.toLowerCase().startsWith('image/webp')) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: inspectUrl,
+            status: head.status || 'INSPECT_R2_MIME',
+            reason: `R2 inspect HEAD falló (${head.status} ${head.type})`,
+          });
+          return;
+        }
+        if (!head.acao) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: inspectUrl,
+            status: 'INSPECT_CORS',
+            reason: 'Falta cabecera Access-Control-Allow-Origin en R2 inspect',
+          });
+          return;
+        }
+        if (head.contentLength <= 0 || head.contentLength > MAX_INSPECT_FILE_BYTES) {
+          broken.push({
+            authorId: p.authorId,
+            paintingId: p.id,
+            title: p.title,
+            url: inspectUrl,
+            status: 'INSPECT_SIZE',
+            reason: `R2 inspect content-length inválido (${head.contentLength} B)`,
+          });
+        }
+      }
+    };
+    await runPoolPaced(r2Targets.map((entry) => () => checkOneR2(entry)), R2_HEAD_CONCURRENCY, R2_HEAD_GAP_MS);
   }
 
   const okCount = paintings.length - broken.length;

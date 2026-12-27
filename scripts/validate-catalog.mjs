@@ -10,6 +10,9 @@ const toursPath = path.join(catalogDir, 'tours.json');
 
 const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const WIKIMEDIA_HOST = 'https://upload.wikimedia.org/';
+const R2_MEDIA_HOST = 'https://museo-media.py-labs.cc/';
+const ALLOWED_IMAGE_HOSTS = [WIKIMEDIA_HOST, R2_MEDIA_HOST];
+const isAllowedImageUrl = (u) => isNonEmptyString(u) && ALLOWED_IMAGE_HOSTS.some((h) => u.startsWith(h));
 
 const errors = [];
 const warnings = [];
@@ -17,6 +20,7 @@ const categoryIds = new Set();
 const indexedAuthors = new Set();
 const paintingIds = new Set();
 let enWikiCount = 0;
+let r2Count = 0;
 let placeholder8065Count = 0;
 
 const index = await readJson(path.join(catalogDir, 'index.json'));
@@ -60,7 +64,7 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `catalog OK: ${categoryIds.size} categorías, ${indexedAuthors.size} autores, ${paintingIds.size} obras, ${tourCount} visitas guiadas (${enWikiCount} imágenes de en.wikipedia.org)`,
+  `catalog OK: ${categoryIds.size} categorías, ${indexedAuthors.size} autores, ${paintingIds.size} obras, ${tourCount} visitas guiadas (${r2Count} en R2, ${enWikiCount} imágenes de en.wikipedia.org)`,
 );
 
 async function readJson(file) {
@@ -186,14 +190,16 @@ function validatePainting(painting, file, lifespan, dimCounts) {
   if ('author' in painting) {
     fail(`${label} no debe declarar "author"; lo inyecta el cargador desde el archivo del autor.`);
   }
-  if (!isNonEmptyString(painting.url) || !painting.url.startsWith(WIKIMEDIA_HOST)) {
-    fail(`${label} necesita una "url" HTTPS en ${WIKIMEDIA_HOST}.`);
+  if (!isAllowedImageUrl(painting.url)) {
+    fail(`${label} necesita una "url" HTTPS en ${WIKIMEDIA_HOST} o ${R2_MEDIA_HOST}.`);
+  } else if (painting.url.startsWith(R2_MEDIA_HOST)) {
+    r2Count += 1;
   } else if (painting.url.includes('/wikipedia/en/')) {
     enWikiCount += 1;
   }
   if (painting.inspectUrl !== undefined) {
-    if (!isNonEmptyString(painting.inspectUrl) || !painting.inspectUrl.startsWith(WIKIMEDIA_HOST)) {
-      fail(`${label} declara un "inspectUrl" inválido (debe ser ${WIKIMEDIA_HOST}).`);
+    if (!isAllowedImageUrl(painting.inspectUrl)) {
+      fail(`${label} declara un "inspectUrl" inválido (debe ser ${WIKIMEDIA_HOST} o ${R2_MEDIA_HOST}).`);
     }
   }
   if (!isNonEmptyString(painting.title)) {

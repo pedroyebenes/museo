@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "fragonard-columpio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-columpio.webp",
       "title": "El columpio",
       "year": 1767,
       "description": "Joven en un columpio lanza su zapato mientras un cortesano oculto contempla desde la maleza. Obra cumbre del rococó erótico con luz filtrada y vegetación exuberante.",
@@ -17,12 +17,13 @@
         "width": 64,
         "height": 81
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-honore-fragonard/fragonard-columpio.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Swing_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "fragonard-beso-robado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-beso-robado.webp",
       "title": "El beso robado",
       "year": 1780,
       "description": "Pareja se besa a escondidas en un palco o pasillo íntimo. Fragonard captura el instante furtivo del deseo con color cálido y composición teatral.",
@@ -30,12 +31,13 @@
         "width": 55,
         "height": 45
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg/3840px-Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-honore-fragonard/fragonard-beso-robado.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "fragonard-lectura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Fragonard%2C_The_Reader.jpg/1280px-Fragonard%2C_The_Reader.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-lectura.webp",
       "title": "Joven leyendo",
       "year": 1776,
       "description": "Muchacha absorta en un libro sobre un diván con cojines amarillos. Retrato íntimo donde la lectura se convierte en escena de recogimiento y elegancia doméstica.",
@@ -43,12 +45,13 @@
         "width": 64.8,
         "height": 81.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Fragonard%2C_The_Reader.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fragonard%2C_The_Reader.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-honore-fragonard/fragonard-lectura.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fragonard%2C_The_Reader.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "fragonard-amor-escultor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Love_as_Folly_A10943.jpg/1280px-Love_as_Folly_A10943.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-amor-escultor.webp",
       "title": "El amor como locura",
       "year": 1775,
       "description": "Cupido como loco con campanas y figuras alegóricas en un paisaje fantástico. Fragonard mezcla mitología, teatro y humor en una escena rococó de enérgica pincelada.",
@@ -56,12 +59,13 @@
         "width": 70,
         "height": 90
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Love_as_Folly_A10943.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Love_as_Folly_A10943.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-honore-fragonard/fragonard-amor-escultor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Love_as_Folly_A10943.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "fragonard-gallina-ciega",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Jean-Honor%C3%A9_Fragonard_-_Cabra-cega.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-gallina-ciega.webp",
       "title": "Gallina ciega",
       "year": 1775,
       "description": "Jóvenes aristócratas juegan en un parque iluminado por la tarde. Fragonard captura el placer galante con pincelada vaporosa y vegetación exuberante.",
@@ -69,11 +73,12 @@
         "width": 120,
         "height": 195
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Cabra-cega.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Cabra-cega.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "fragonard-invierno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-invierno.webp",
       "title": "El invierno",
       "year": 1755,
       "description": "Figura femenina se abriga junto a un brasero en un interior íntimo. De la serie de las estaciones, traduce el frío en una escena de recogimiento doméstico.",
@@ -81,12 +86,13 @@
         "width": 93,
         "height": 42.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg/3840px-Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-honore-fragonard/fragonard-invierno.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Winter_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "fragonard-pastores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-pastores.webp",
       "title": "Paisaje con pastores y rebaño",
       "year": 1760,
       "description": "Pastores descansan junto a ovejas en un paisaje italiano idealizado. Fragonard demuestra su maestría paisajística más allá del rococó galante.",
@@ -94,12 +100,13 @@
         "width": 98,
         "height": 74
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg/3840px-Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-honore-fragonard/fragonard-pastores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Landscape_with_Shepherds_and_Flock_of_Sheep_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "fragonard-competicion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg/1280px-Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-honore-fragonard/fragonard-competicion.webp",
       "title": "La competición",
       "year": 1755,
       "description": "Jóvenes compiten en un jardín galante bajo la atenta mirada de cortesanos. Fragonard captura el espíritu lúdico del rococó con pincelada rápida y color brillante.",
@@ -107,8 +114,9 @@
         "width": 90,
         "height": 115
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-honore-fragonard/fragonard-competicion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_The_Competition_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

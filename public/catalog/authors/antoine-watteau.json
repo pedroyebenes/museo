@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "antoine-watteau-peregrinacion-a-la-isla-de-citera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Antoine_Watteau_-_Pilgrimage_to_Cythera_-_WGA25454.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/antoine-watteau/antoine-watteau-peregrinacion-a-la-isla-de-citera.webp",
       "title": "Peregrinación a la isla de Citera",
       "year": 1717,
       "description": "Escena galante en la que varias parejas parecen partir o llegar a la isla consagrada a Venus. Watteau convierte el amor cortesano en una imagen ambigua de deseo, teatro y despedida.",
@@ -17,11 +17,12 @@
         "width": 194,
         "height": 129
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_Pilgrimage_to_Cythera_-_WGA25454.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_Pilgrimage_to_Cythera_-_WGA25454.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "watteau-peregrinacion-citera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg/1280px-L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/antoine-watteau/watteau-peregrinacion-citera.webp",
       "title": "La peregrinación a la isla de Citera",
       "year": 1717,
       "description": "Parejas galantes se dirigen hacia la isla del amor en un paisaje dorado. Watteau inventa el fête galante mezclando teatro, música y melancolía rococó.",
@@ -29,12 +30,13 @@
         "width": 194,
         "height": 129
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg/3840px-L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/antoine-watteau/watteau-peregrinacion-citera.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "watteau-gilles",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Antoine_Watteau_-_Gilles_-_WGA25474.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/antoine-watteau/watteau-gilles.webp",
       "title": "Gilles",
       "year": 1718,
       "description": "Comediante de teatro aislado en el centro del lienzo con traje blanco. Retrato melancólico que traslada la escena italiana al silencio introspectivo.",
@@ -42,11 +44,12 @@
         "width": 149,
         "height": 184
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_Gilles_-_WGA25474.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_Gilles_-_WGA25474.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "watteau-comediantes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg/1280px-Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/antoine-watteau/watteau-comediantes.webp",
       "title": "Los comediantes italianos",
       "year": 1720,
       "description": "Actores de la commedia dell'arte posan en un paisaje abierto con Pierrot al centro. Watteau funde teatro, música y melancolía en la despedida de su estilo galante.",
@@ -54,12 +57,13 @@
         "width": 108,
         "height": 89
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg/3840px-Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/antoine-watteau/watteau-comediantes.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Italian_Comedians_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "watteau-mezzetin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Mezzetin_MET_DP170811.jpg/1280px-Mezzetin_MET_DP170811.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/antoine-watteau/watteau-mezzetin.webp",
       "title": "El Mezzetino",
       "year": 1718,
       "description": "Músico de teatro toca la guitarra con gesto melancólico en un parque crepuscular. Watteau retrata la soledad del personaje cómico con pincelada ligera y color poético.",
@@ -67,12 +71,13 @@
         "width": 43,
         "height": 55
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Mezzetin_MET_DP170811.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mezzetin_MET_DP170811.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/antoine-watteau/watteau-mezzetin.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mezzetin_MET_DP170811.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "watteau-embarkation-cythera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Antoine_Watteau_-_The_Embarkation_for_Cythera_%28detail%29_-_WGA25453.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/antoine-watteau/watteau-embarkation-cythera.webp",
       "title": "El embarque hacia Citera",
       "year": 1717,
       "description": "Parejas galantes se dirigen hacia la isla del amor en un paisaje dorado. Obra fundacional del rococó francés y del fête galante.",
@@ -80,11 +85,12 @@
         "width": 129,
         "height": 194
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Embarkation_for_Cythera_(detail)_-_WGA25453.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine_Watteau_-_The_Embarkation_for_Cythera_(detail)_-_WGA25453.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "watteau-fetes-venitiennes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg/1280px-Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/antoine-watteau/watteau-fetes-venitiennes.webp",
       "title": "Fiestas venecianas",
       "year": 1717,
       "description": "Figuras disfrazadas conversan y bailan en un parque de fiesta galante. Watteau mezcla teatro, música y melancolía en una escena de ocio aristocrático.",
@@ -92,8 +98,9 @@
         "width": 46,
         "height": 56
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/antoine-watteau/watteau-fetes-venitiennes.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Antoine_Watteau_-_F%C3%AAtes_Venitiennes_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

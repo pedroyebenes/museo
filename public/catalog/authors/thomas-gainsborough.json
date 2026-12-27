@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "gainsborough-william-pitt",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-william-pitt.webp",
       "title": "William Pitt",
       "year": 1787,
       "description": "Retrato del estadista británico con gesto enérgico y fondo de tormenta simbólica. Gainsborough une política y carácter psicológico en clave romántica.",
@@ -17,12 +17,13 @@
         "width": 64,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-william-pitt.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_William_Pitt_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gainsborough-ninos-marsham",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-ninos-marsham.webp",
       "title": "Los niños Marsham",
       "year": 1787,
       "description": "Retrato infantil en un paisaje campestre con ternura y naturalismo. Gainsborough captura la espontaneidad juvenil con pincelada luminosa.",
@@ -30,12 +31,13 @@
         "width": 182,
         "height": 243
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-ninos-marsham.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_The_Marsham_Children_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gainsborough-paisaje-lechera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-paisaje-lechera.webp",
       "title": "Paisaje con lechera",
       "year": 1786,
       "description": "Campesina y ganado en un paisaje veraniego de atmósfera suave. La escena idealiza la vida rural inglesa con poesía y fluidez pictórica.",
@@ -43,12 +45,13 @@
         "width": 102,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-paisaje-lechera.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_with_Milkmaid_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gainsborough-mary-heberden",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Thomas_Gainsborough_-_Mary_Heberden_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_Mary_Heberden_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-mary-heberden.webp",
       "title": "Mary Heberden",
       "year": 1764,
       "description": "Retrato femenino de gran delicadeza con sedas claras y mirada serena. Gainsborough demuestra su dominio del retrato íntimo rococó tardío.",
@@ -56,12 +59,13 @@
         "width": 62,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Thomas_Gainsborough_-_Mary_Heberden_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Mary_Heberden_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-mary-heberden.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Mary_Heberden_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gainsborough-paisaje-suffolk",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-paisaje-suffolk.webp",
       "title": "Paisaje en Suffolk",
       "year": 1748,
       "description": "Vista campestre de su tierra natal con árboles, camino y cielo abierto. Obra temprana que anticipa su poética del paisaje británico.",
@@ -69,12 +73,13 @@
         "width": 95,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-paisaje-suffolk.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_in_Suffolk_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gainsborough-rev-gainsborough",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Thomas_Gainsborough_-_The_Rev._Humphry_Gainsborough_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_The_Rev._Humphry_Gainsborough_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-rev-gainsborough.webp",
       "title": "El reverendo Humphry Gainsborough",
       "year": 1770,
       "description": "Retrato del hermano del artista con gesto reflexivo y fondo paisajístico. Gainsborough combina intimidad familiar y elegancia británica.",
@@ -82,12 +87,13 @@
         "width": 50,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Thomas_Gainsborough_-_The_Rev._Humphry_Gainsborough_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_The_Rev._Humphry_Gainsborough_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-rev-gainsborough.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_The_Rev._Humphry_Gainsborough_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gainsborough-mary-linley",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Gainsborough%2C_Thomas_-_Thomas_Linley_the_elder_-_Google_Art_Project.jpg/1280px-Gainsborough%2C_Thomas_-_Thomas_Linley_the_elder_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-mary-linley.webp",
       "title": "Thomas Linley el Viejo",
       "year": 1771,
       "description": "Retrato del compositor con elegancia musical y fondo paisajístico. Gainsborough captura la cultura artística británica con pincelada luminosa.",
@@ -95,12 +101,13 @@
         "width": 64,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Gainsborough%2C_Thomas_-_Thomas_Linley_the_elder_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gainsborough%2C_Thomas_-_Thomas_Linley_the_elder_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-mary-linley.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gainsborough%2C_Thomas_-_Thomas_Linley_the_elder_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gainsborough-ganado-paisaje",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg/1280px-Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/thomas-gainsborough/gainsborough-ganado-paisaje.webp",
       "title": "Paisaje con ganado",
       "year": 1773,
       "description": "Vacas y pastores en un prado de atmósfera suave y cielo cambiante. Gainsborough idealiza la campiña inglesa con pincelada ligera.",
@@ -108,8 +115,9 @@
         "width": 145,
         "height": 120
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg/3840px-Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/thomas-gainsborough/gainsborough-ganado-paisaje.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Landscape_with_Cattle_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "millet-espigadoras",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-espigadoras.webp",
       "title": "Las espigadoras",
       "year": 1857,
       "description": "Tres mujeres recogen restos de la cosecha en un campo dorado. Millet convierte una escena rural en símbolo de pobreza digna y resistencia silenciosa.",
@@ -17,12 +17,13 @@
         "width": 110,
         "height": 84
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-francois-millet/millet-espigadoras.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millet-angelus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-angelus.webp",
       "title": "El ángelus",
       "year": 1859,
       "description": "Campesinos interrumpen su labor al oír la oración del atardecer. La escena mezcla devoción, cansancio y paisaje normando con solemnidad popular.",
@@ -30,12 +31,13 @@
         "width": 66,
         "height": 56
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-francois-millet/millet-angelus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millet-sembrador",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-sembrador.webp",
       "title": "El sembrador",
       "year": 1850,
       "description": "Figura masculina siembra a lo lejos bajo un cielo crepuscular. Millet eleva la labranza a gesto épico y arquetípico del trabajo humano.",
@@ -43,12 +45,13 @@
         "width": 83,
         "height": 102
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-francois-millet/millet-sembrador.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millet-pastora",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Jean-Fran%C3%A7ois_Millet_-_The_Shepherdess_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_The_Shepherdess_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-pastora.webp",
       "title": "La pastora",
       "year": 1863,
       "description": "Joven guardiana de rebaño detenida en un campo bajo luz tenue. Millet subraya la soledad y la paciencia del mundo campesino.",
@@ -56,12 +59,13 @@
         "width": 101,
         "height": 81
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Jean-Fran%C3%A7ois_Millet_-_The_Shepherdess_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Shepherdess_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-francois-millet/millet-pastora.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Shepherdess_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millet-plantadores-patatas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-plantadores-patatas.webp",
       "title": "Plantadores de patatas",
       "year": 1861,
       "description": "Campesinos inclinados plantan tubérculos en un suelo oscuro. La escena destaca el esfuerzo físico repetitivo del trabajo agrícola.",
@@ -69,12 +73,13 @@
         "width": 101,
         "height": 83
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-francois-millet/millet-plantadores-patatas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Potato_Planters_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millet-ordenando-vaca",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Jean-Fran%C3%A7ois_Millet_-_Woman_Milking_a_Cow_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-ordenando-vaca.webp",
       "title": "Mujer ordeñando una vaca",
       "year": 1854,
       "description": "Campesina inclinada junto al animal en un establo de luz tenue. Millet dignifica la rutina doméstica rural con gravedad moral.",
@@ -82,11 +87,12 @@
         "width": 72,
         "height": 59
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Woman_Milking_a_Cow_-_Google_Art_Project.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Woman_Milking_a_Cow_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millet-rebano-luna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-rebano-luna.webp",
       "title": "Aprisco a la luz de la luna",
       "year": 1856,
       "description": "Pastor conduce el rebaño bajo un cielo nocturno de plata. Millet convierte la labranza en ritual silencioso y casi sagrado.",
@@ -94,12 +100,13 @@
         "width": 63,
         "height": 45
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg/3840px-Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-francois-millet/millet-rebano-luna.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Sheepfold%2C_Moonlight_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millet-acantilados-greville",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Jean-Fran%C3%A7ois_Millet_-_Cliffs_of_Gr%C3%A9ville_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_Cliffs_of_Gr%C3%A9ville_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/jean-francois-millet/millet-acantilados-greville.webp",
       "title": "Acantilados de Gréville",
       "year": 1871,
       "description": "Costa normanda con acantilados y mar gris bajo cielo pesado. Paisaje natal que muestra la unión de Millet con la tierra y el clima.",
@@ -107,8 +114,9 @@
         "width": 117,
         "height": 93
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Jean-Fran%C3%A7ois_Millet_-_Cliffs_of_Gr%C3%A9ville_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Cliffs_of_Gr%C3%A9ville_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/jean-francois-millet/millet-acantilados-greville.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Cliffs_of_Gr%C3%A9ville_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

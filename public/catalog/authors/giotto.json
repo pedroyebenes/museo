@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "giotto-maesta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Giotto%2C_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg/1280px-Giotto%2C_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giotto/giotto-maesta.webp",
       "title": "Maestà",
       "year": 1310,
       "description": "La Virgen entronizada rodeada de ángeles y santos en un trono monumental. Obra clave de Giotto que sustituye la rigidez gótica por figuras graves y arquitectura convincente.",
@@ -17,12 +17,13 @@
         "width": 200,
         "height": 320
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Giotto%2C_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto%2C_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giotto/giotto-maesta.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto%2C_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giotto-entierro-maria",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg/1280px-Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giotto/giotto-entierro-maria.webp",
       "title": "El entierro de María",
       "year": 1310,
       "description": "Apóstoles rodean el lecho de la Virgen en una escena de duelo contenido. Giotto organiza el dolor colectivo con claridad narrativa y gestos elocuentes.",
@@ -30,12 +31,13 @@
         "width": 75,
         "height": 31.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg/3840px-Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giotto/giotto-entierro-maria.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_The_Entombment_of_Mary_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giotto-polittico-badia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg/1920px-Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giotto/giotto-polittico-badia.webp",
       "title": "Políptico de Badia",
       "year": 1300,
       "description": "Retablo con la Virgen y santos en compartimentos arquitectónicos. Temprana obra florentina donde Giotto ya muestra su búsqueda de espacio y dignidad humana.",
@@ -43,12 +45,13 @@
         "width": 334,
         "height": 171.9
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg/3840px-Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giotto/giotto-polittico-badia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Polittico_di_Badia_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giotto-lamentacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg/1920px-Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giotto/giotto-lamentacion.webp",
       "title": "San Francisco recibiendo los estigmas",
       "year": 1300,
       "description": "El santo recibe las heridas de Cristo en la montaña de La Verna. Giotto narra el misterio con claridad monumental y figuras de expresión contenida.",
@@ -56,12 +59,13 @@
         "width": 162,
         "height": 314
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giotto/giotto-lamentacion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "giotto-crucifixion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Crucifixion_of_Strasbourg_-_Giotto.jpg/1280px-Crucifixion_of_Strasbourg_-_Giotto.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/giotto/giotto-crucifixion.webp",
       "title": "Crucifixión",
       "year": 1305,
       "description": "Cristo expira en la cruz ante un grupo compacto de figuras y ángeles. Fragmento paduano donde Giotto humaniza el sacrificio con gestos contenidos y espacio creíble.",
@@ -69,8 +73,9 @@
         "width": 70,
         "height": 90
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Crucifixion_of_Strasbourg_-_Giotto.jpg/3840px-Crucifixion_of_Strasbourg_-_Giotto.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Strasbourg_-_Giotto.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/giotto/giotto-crucifixion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Strasbourg_-_Giotto.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "reni-rapto-europa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Reni%2C_Guido_-_Europa_and_the_Bull_-_Google_Art_Project.jpg/1280px-Reni%2C_Guido_-_Europa_and_the_Bull_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/guido-reni/reni-rapto-europa.webp",
       "title": "El rapto de Europa",
       "year": 1637,
       "description": "Europa monta al toro de Zeus en un paisaje de nubes y mar. Reni pinta el mito con gracia clásica y color azul plateado de gran refinamiento.",
@@ -17,12 +17,13 @@
         "width": 130,
         "height": 177
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Reni%2C_Guido_-_Europa_and_the_Bull_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reni%2C_Guido_-_Europa_and_the_Bull_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/guido-reni/reni-rapto-europa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reni%2C_Guido_-_Europa_and_the_Bull_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reni-atalanta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Guido_Reni_-_Atalanta_and_Hippomenes_-_Google_Art_Project.jpg/1920px-Guido_Reni_-_Atalanta_and_Hippomenes_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/guido-reni/reni-atalanta.webp",
       "title": "Atalanta e Hipómenes",
       "year": 1625,
       "description": "Hipómenes arroja las manzanas de oro durante la carrera con Atalanta. Reni convierte la escena mitológica en danza de cuerpos idealizados y movimiento suave.",
@@ -30,12 +31,13 @@
         "width": 297,
         "height": 206
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Guido_Reni_-_Atalanta_and_Hippomenes_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Atalanta_and_Hippomenes_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/guido-reni/reni-atalanta.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Atalanta_and_Hippomenes_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reni-polifemo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Guido_Reni_-_Polyphemus_-_Google_Art_Project.jpg/1280px-Guido_Reni_-_Polyphemus_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/guido-reni/reni-polifemo.webp",
       "title": "Polifemo",
       "year": 1639,
       "description": "El ciclope cantarino aparece en un paisaje clásico con expresión melancólica. Reni humaniza al monstruo mitológico con belleza clasicista y color sobrio.",
@@ -43,12 +45,13 @@
         "width": 64,
         "height": 52
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Guido_Reni_-_Polyphemus_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Polyphemus_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/guido-reni/reni-polifemo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Polyphemus_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reni-susana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Guido_Reni_-_Susannah_and_the_Elders_NG196.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/guido-reni/reni-susana.webp",
       "title": "Susana y los viejos",
       "year": 1622,
       "description": "Susana rechaza a los ancianos que la acosan en el baño. Reni aborda el tema con sensibilidad clasicista y una figura femenina de belleza ideal.",
@@ -56,11 +59,12 @@
         "width": 145,
         "height": 120
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Susannah_and_the_Elders_NG196.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Susannah_and_the_Elders_NG196.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reni-baptism",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg/1280px-Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/guido-reni/reni-baptism.webp",
       "title": "El bautismo de Cristo",
       "year": 1623,
       "description": "Cristo recibe el bautismo de san Juan ante un cielo abierto con ángeles. Reni pinta el misterio con color claro y composición de elegancia devocional.",
@@ -68,8 +72,9 @@
         "width": 187,
         "height": 264
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg/3840px-Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/guido-reni/reni-baptism.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_The_Baptism_of_Christ_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

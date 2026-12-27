@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "vuillard-jarron-flores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg/1280px-Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-jarron-flores.webp",
       "title": "El jarrón de flores",
       "year": 1900,
       "description": "Jarrón con flores sobre un mueble ante un fondo de papel pintado. Vuillard fusiona naturaleza muerta y decoración interior en una superficie ornamental de color.",
@@ -17,12 +17,13 @@
         "width": 65,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg/3840px-Edouard_Vuillard_-_Le_Pot_de_fleurs_%28Pot_of_Flowers%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Le_Pot_de_fleurs_(Pot_of_Flowers)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-vuillard/vuillard-jarron-flores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Le_Pot_de_fleurs_(Pot_of_Flowers)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-madame-hessel",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Edouard_Vuillard_-_Madame_Hessel_au_Sofa_%28Madame_Hessel_on_the_Sofa%29_-_Google_Art_Project.jpg/1280px-Edouard_Vuillard_-_Madame_Hessel_au_Sofa_%28Madame_Hessel_on_the_Sofa%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-madame-hessel.webp",
       "title": "Madame Hessel en el sofá",
       "year": 1905,
       "description": "Lucy Hessel recostada en un sofá entre textiles y sombras. Retrato íntimo de su musa y mecenas, pintado con pincelada breve y atmósfera de salón parisino.",
@@ -30,12 +31,13 @@
         "width": 65,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Edouard_Vuillard_-_Madame_Hessel_au_Sofa_%28Madame_Hessel_on_the_Sofa%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Madame_Hessel_au_Sofa_(Madame_Hessel_on_the_Sofa)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-vuillard/vuillard-madame-hessel.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Madame_Hessel_au_Sofa_(Madame_Hessel_on_the_Sofa)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-interior-hessel",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Vuillard_-_Interior_with_Madame_Hessel_and_Her_Dog%2C_1910.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-interior-hessel.webp",
       "title": "Interior con Madame Hessel",
       "year": 1905,
       "description": "Figura femenina en un salón lleno de muebles y papeles pintados. Vuillard disuelve la figura en el decorado con la estética nabi de superficie plana.",
@@ -43,11 +45,12 @@
         "width": 65,
         "height": 54
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Interior_with_Madame_Hessel_and_Her_Dog%2C_1910.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Interior_with_Madame_Hessel_and_Her_Dog%2C_1910.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-mujer-vestido-rojo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Vuillard_-_Woman_in_a_Red_Dress%2C_or_J._R._against_a_Window%2C_1899-1900.png",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-mujer-vestido-rojo.webp",
       "title": "Mujer con vestido rojo",
       "year": 1894,
       "description": "Mujer sentada con vestido rojo intenso contra un interior de patrones florales. Vuillard equilibra figura y fondo en una armonía decorativa de rojos y verdes.",
@@ -55,11 +58,12 @@
         "width": 65,
         "height": 54
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Woman_in_a_Red_Dress%2C_or_J._R._against_a_Window%2C_1899-1900.png"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Woman_in_a_Red_Dress%2C_or_J._R._against_a_Window%2C_1899-1900.png",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-interior-verde",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/The_Green_Interior_%28Figure_Seated_by_a_Curtained_Window%29_MET_DP345575.jpg/1280px-The_Green_Interior_%28Figure_Seated_by_a_Curtained_Window%29_MET_DP345575.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-interior-verde.webp",
       "title": "El interior verde",
       "year": 1891,
       "description": "Salón parisino con figuras femeninas apenas distinguibles entre el verde de los papeles pintados. Obra nabi temprana donde el interior se convierte en campo abstracto de color.",
@@ -67,12 +71,13 @@
         "width": 44.2,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Green_Interior_%28Figure_Seated_by_a_Curtained_Window%29_MET_DP345575.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Green_Interior_(Figure_Seated_by_a_Curtained_Window)_MET_DP345575.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-vuillard/vuillard-interior-verde.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Green_Interior_(Figure_Seated_by_a_Curtained_Window)_MET_DP345575.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "vuillard-madre-hermana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg/1280px-Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-madre-hermana.webp",
       "title": "La madre y la hermana del artista",
       "year": 1893,
       "description": "La madre y la hermana de Vuillard cosen en un interior cargado de patrones. Escena autobiográfica que condensa su infancia en un taller de corsés parisino.",
@@ -80,12 +85,13 @@
         "width": 57,
         "height": 46
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-vuillard/vuillard-madre-hermana.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Interior%2C_Mother_and_Sister_of_the_Artist_1893.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-cafe",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Vuillard_-_At_the_Caf%C3%A9%2C_c._1897-1899.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-cafe.webp",
       "title": "En el café",
       "year": 1897,
       "description": "Figuras conversan en un café parisino entre espejos y madera oscura. Vuillard captura la vida social urbana con pincelada breve y atmósfera de intimidad pública.",
@@ -93,11 +99,12 @@
         "width": 61.9,
         "height": 65
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_At_the_Caf%C3%A9%2C_c._1897-1899.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_At_the_Caf%C3%A9%2C_c._1897-1899.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-jardines-publicos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg/1280px-Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-jardines-publicos.webp",
       "title": "Jardines públicos",
       "year": 1894,
       "description": "Niñeras y niños en un jardín parisino entre árboles y bancos. Vuillard observa la vida burguesa al aire libre con color suave y figuras integradas en el paisaje.",
@@ -105,12 +112,13 @@
         "width": 65,
         "height": 44.6
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-vuillard/vuillard-jardines-publicos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_Public_Gardens_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-mujer-escritorio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Vuillard_-_Woman_Sitting_at_a_Table%2C_ca._1910.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-mujer-escritorio.webp",
       "title": "Mujer en su escritorio",
       "year": 1908,
       "description": "Mujer inclinada sobre un escritorio en un interior iluminado por la ventana. Escena silenciosa de vida intelectual femenina envuelta en tonos ocres y azules.",
@@ -118,11 +126,12 @@
         "width": 65,
         "height": 54
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Woman_Sitting_at_a_Table%2C_ca._1910.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Woman_Sitting_at_a_Table%2C_ca._1910.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vuillard-comedor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg/1280px-%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-vuillard/vuillard-comedor.webp",
       "title": "El comedor",
       "year": 1895,
       "description": "Figuras alrededor de una mesa en un comedor parisino con papel pintado florido. Vuillard convierte la comida familiar en decoración donde las figuras se funden con las paredes.",
@@ -130,8 +139,9 @@
         "width": 65,
         "height": 40.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-vuillard/vuillard-comedor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Vuillard_-_La_salle_%C3%A0_manger_aux_Clayes.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

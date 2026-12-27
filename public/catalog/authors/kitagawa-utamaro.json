@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "utamaro-tres-bellezas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Utamaro1.jpg/1280px-Utamaro1.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kitagawa-utamaro/utamaro-tres-bellezas.webp",
       "title": "Tres bellezas del presente",
       "year": 1793,
       "description": "Composición piramidal que reúne a tres jóvenes célebres de Edo sobre un fondo nacarado de mica. Utamaro individualiza rasgos y actitudes dentro de la idealización clásica del ukiyo-e.",
@@ -17,12 +17,13 @@
         "width": 25.4,
         "height": 37.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Utamaro1.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Utamaro1.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kitagawa-utamaro/utamaro-tres-bellezas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Utamaro1.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "utamaro-mujer-secandose-sudor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Ase_o_fuku_onna2.jpg/1280px-Ase_o_fuku_onna2.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kitagawa-utamaro/utamaro-mujer-secandose-sudor.webp",
       "title": "Mujer secándose el sudor",
       "year": 1798,
       "description": "Con extraordinaria economía de líneas y transparencias de gasa estival, Utamaro convierte un gesto cotidiano tras el baño en una imagen de serena intimidad.",
@@ -30,12 +31,13 @@
         "width": 24.8,
         "height": 37.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Ase_o_fuku_onna2.jpg/3840px-Ase_o_fuku_onna2.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ase_o_fuku_onna2.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kitagawa-utamaro/utamaro-mujer-secandose-sudor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ase_o_fuku_onna2.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "utamaro-joven-soplando-poppin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flickr_-_%E2%80%A6trialsanderrors_-_Utamaro%2C_Young_lady_blowing_on_a_poppin%2C_1790.jpg/1280px-Flickr_-_%E2%80%A6trialsanderrors_-_Utamaro%2C_Young_lady_blowing_on_a_poppin%2C_1790.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kitagawa-utamaro/utamaro-joven-soplando-poppin.webp",
       "title": "Joven soplando un poppin de cristal",
       "year": 1792,
       "description": "De la serie Diez estudios de fisonomía femenina. La mirada curiosa y el contraste entre el kimono ajedrezado y el brillo del vidrio muestran la maestría gráfica de Utamaro.",
@@ -43,12 +45,13 @@
         "width": 25.5,
         "height": 37.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flickr_-_%E2%80%A6trialsanderrors_-_Utamaro%2C_Young_lady_blowing_on_a_poppin%2C_1790.jpg/3840px-Flickr_-_%E2%80%A6trialsanderrors_-_Utamaro%2C_Young_lady_blowing_on_a_poppin%2C_1790.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Utamaro%2C_Young_lady_blowing_on_a_poppin%2C_1790.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kitagawa-utamaro/utamaro-joven-soplando-poppin.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Utamaro%2C_Young_lady_blowing_on_a_poppin%2C_1790.jpg",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "utamaro-peluquera-kamiyui",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Kitagawa_Utamaro_-_Hairdresser_%28Kamiyui%29_-_from_the_series_%27Twelve_types_of_women%27s_handicraft_%28Fujin_tewaza_juniko%29%27_-_Google_Art_Project.jpg/1280px-Kitagawa_Utamaro_-_Hairdresser_%28Kamiyui%29_-_from_the_series_%27Twelve_types_of_women%27s_handicraft_%28Fujin_tewaza_juniko%29%27_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/kitagawa-utamaro/utamaro-peluquera-kamiyui.webp",
       "title": "Peluquera (Kamiyui)",
       "year": 1798,
       "description": "De la serie Doce oficios de mujeres. La inclinación concentrada de la artesana y el juego de negros profundos en los peinados definen el ritmo elegante de la estampa.",
@@ -56,8 +59,9 @@
         "width": 25.4,
         "height": 36.8
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Kitagawa_Utamaro_-_Hairdresser_%28Kamiyui%29_-_from_the_series_%27Twelve_types_of_women%27s_handicraft_%28Fujin_tewaza_juniko%29%27_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kitagawa_Utamaro_-_Hairdresser_(Kamiyui)_-_from_the_series_'Twelve_types_of_women's_handicraft_(Fujin_tewaza_juniko)'_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/kitagawa-utamaro/utamaro-peluquera-kamiyui.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kitagawa_Utamaro_-_Hairdresser_(Kamiyui)_-_from_the_series_'Twelve_types_of_women's_handicraft_(Fujin_tewaza_juniko)'_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

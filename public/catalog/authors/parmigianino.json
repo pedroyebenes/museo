@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "parmigianino-madonna-cuello-largo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Parmigianino_-_Madonna_dal_collo_lungo_-_Google_Art_Project.jpg/1280px-Parmigianino_-_Madonna_dal_collo_lungo_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/parmigianino/parmigianino-madonna-cuello-largo.webp",
       "title": "Madonna de cuello largo",
       "year": 1535,
       "description": "Virgen de proporciones alargadas sostiene al Niño dormido ante columnas clásicas. Obra cumbre del manierismo que convierte la gracia en abstracción elegante.",
@@ -17,11 +17,13 @@
         "width": 132,
         "height": 216
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Madonna_dal_collo_lungo_-_Google_Art_Project.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Madonna_dal_collo_lungo_-_Google_Art_Project.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/parmigianino/parmigianino-madonna-cuello-largo.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "parmigianino-venus-cupido",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Parmigianino_-_Venus_Disarming_Cupid_-_Google_Art_Project.jpg/1280px-Parmigianino_-_Venus_Disarming_Cupid_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/parmigianino/parmigianino-venus-cupido.webp",
       "title": "Venus desarma a Cupido",
       "year": 1535,
       "description": "La diosa quita las armas al dios del amor en un paisaje de ruinas. Parmigianino mezcla erotismo clásico y ironía con contornos sinuosos y color frío.",
@@ -29,12 +31,13 @@
         "width": 135,
         "height": 165
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Parmigianino_-_Venus_Disarming_Cupid_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Venus_Disarming_Cupid_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/parmigianino/parmigianino-venus-cupido.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Venus_Disarming_Cupid_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "parmigianino-amor-arco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg/1920px-Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/parmigianino/parmigianino-amor-arco.webp",
       "title": "Cupido tallando su arco",
       "year": 1535,
       "description": "El dios infantil fabrica su arma en un paisaje de atmósfera melancólica. Parmigianino explora la mitología con refinamiento y una belleza deliberadamente artificial.",
@@ -42,12 +45,13 @@
         "width": 65,
         "height": 135
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg/3840px-Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/parmigianino/parmigianino-amor-arco.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francesco_Mazzola%2C_called_Parmigianino_-_Bow-carving_Amor_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "parmigianino-virgen-nino",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Parmigianino_-_The_Madonna_and_Child_-_Google_Art_Project.jpg/1280px-Parmigianino_-_The_Madonna_and_Child_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/parmigianino/parmigianino-virgen-nino.webp",
       "title": "La Virgen y el Niño",
       "year": 1525,
       "description": "María y el Niño posan en un paisaje de colinas suaves y cielo claro. Obra temprana que anticipa la elegancia alargada de su madurez manierista.",
@@ -55,12 +59,13 @@
         "width": 34,
         "height": 45
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Parmigianino_-_The_Madonna_and_Child_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_The_Madonna_and_Child_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/parmigianino/parmigianino-virgen-nino.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_The_Madonna_and_Child_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "parmigianino-retrato-cybo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg/1280px-Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/parmigianino/parmigianino-retrato-cybo.webp",
       "title": "Retrato de Lorenzo Cybo",
       "year": 1525,
       "description": "Noble genovés posa con capa roja y expresión distante. Parmigianino aplica al retrato la misma elongación y frialdad aristocrática de sus composiciones religiosas.",
@@ -68,8 +73,9 @@
         "width": 104,
         "height": 126
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg/3840px-Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/parmigianino/parmigianino-retrato-cybo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Portrait_of_Lorenzo_Cybo_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

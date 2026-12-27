@@ -16,13 +16,14 @@
         "width": 175,
         "height": 131
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg/1280px-Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-moulin-galette.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-moulin-galette.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-remando",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg/1280px-Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-remando.webp",
       "title": "Almuerzo de los remeros",
       "year": 1881,
       "description": "Comida en la terraza del restaurante Maison Fournaise en Chatou. Renoir combina retrato, paisaje y escena de ocio con una luz festiva sobre el Sena.",
@@ -30,12 +31,13 @@
         "width": 172,
         "height": 129
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg/3840px-Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-remando.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-gran-banista",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/1280px-Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-gran-banista.webp",
       "title": "La gran bañista",
       "year": 1887,
       "description": "Desnudo femenino clásico con pincelada suave y contornos redondeados. Renoir retoma la tradición académica del baño con la sensualidad luminosa de su madurez.",
@@ -43,12 +45,13 @@
         "width": 171,
         "height": 118
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg/3840px-Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-gran-banista.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir%2C_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-mujeres-jardin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Renoir_-_two-women-in-a-garden-1895.jpg%21PinterestLarge.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-mujeres-jardin.webp",
       "title": "Mujeres en el jardín",
       "year": 1866,
       "description": "Cuatro figuras femeninas entre flores bajo la luz filtrada de un árbol. Obra temprana donde Renoir experimenta con la luz al aire libre antes del impresionismo pleno.",
@@ -56,11 +59,12 @@
         "width": 213,
         "height": 265
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_-_two-women-in-a-garden-1895.jpg!PinterestLarge.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_-_two-women-in-a-garden-1895.jpg!PinterestLarge.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-banistas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg/1280px-Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-banistas.webp",
       "title": "Las bañistas",
       "year": 1918,
       "description": "Grupo de desnudos femeninos en un paisaje arcadiano de su última etapa. Renoir condensa su ideal de belleza clásica y color carnal en una escena de ocio campestre.",
@@ -68,12 +72,13 @@
         "width": 160,
         "height": 110
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg/3840px-Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-banistas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-baile-campo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg/1280px-Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-baile-campo.webp",
       "title": "Baile en el campo",
       "year": 1883,
       "description": "Pareja baila apretada en un interior campestre mientras un sombrero cae al suelo. Renoir celebra la sensualidad y el movimiento con color cálido y pincelada fundida.",
@@ -81,12 +86,13 @@
         "width": 90,
         "height": 180
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-baile-campo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir_-_Country_Dance_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-baile-ciudad",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Pierre-Auguste_Renoir_019.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-baile-ciudad.webp",
       "title": "Baile en la ciudad",
       "year": 1883,
       "description": "Pareja elegante danza en un salón parisino con cortinas azules al fondo. Contrapunto urbano a la escena campestre, con seda, guantes y refinamiento burgués.",
@@ -94,11 +100,13 @@
         "width": 89,
         "height": 180
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_019.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_019.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-baile-ciudad.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-retrato-monet",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Renoir_-_Claude_Monet_%28sketch%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-retrato-monet.webp",
       "title": "Retrato de Claude Monet",
       "year": 1875,
       "description": "Monet fuma en una butaca con barba y boina, captado por su compañero impresionista. Retrato de amistad que documenta la generación que transformó la pintura moderna.",
@@ -106,11 +114,12 @@
         "width": 48,
         "height": 84
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_-_Claude_Monet_(sketch).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_-_Claude_Monet_(sketch).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-ninas-piano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg/1280px-Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-ninas-piano.webp",
       "title": "Muchachas al piano",
       "year": 1892,
       "description": "Dos jóvenes ensayan frente a un piano en un salón íntimo. Renoir combina intimidad doméstica y tradición académica con la luz suave de su madurez.",
@@ -118,12 +127,13 @@
         "width": 90,
         "height": 116
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg/3840px-Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-ninas-piano.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "renoir-paisaje-cagnes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Renoir_Landscape_near_Cagnes-sur-Mer.jpg/1280px-Renoir_Landscape_near_Cagnes-sur-Mer.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/pierre-auguste-renoir/renoir-paisaje-cagnes.webp",
       "title": "Paisaje en Cagnes",
       "year": 1910,
       "description": "Colinas y olivos del sur de Francia bajo un sol dorado. Paisaje tardío donde Renoir simplifica la naturaleza en manchas de color cálido y contornos redondeados.",
@@ -131,8 +141,9 @@
         "width": 65,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Renoir_Landscape_near_Cagnes-sur-Mer.jpg/3840px-Renoir_Landscape_near_Cagnes-sur-Mer.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_Landscape_near_Cagnes-sur-Mer.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/pierre-auguste-renoir/renoir-paisaje-cagnes.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renoir_Landscape_near_Cagnes-sur-Mer.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "morisot-cuna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg/1280px-Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/berthe-morisot/morisot-cuna.webp",
       "title": "La cuna",
       "year": 1872,
       "description": "Madre contempla a su hija dormida en una cuna de mimbre. Morisot transforma la escena doméstica en meditación sobre la maternidad con color claro y composición diagonal.",
@@ -17,12 +17,13 @@
         "width": 46,
         "height": 56
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg/3840px-Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/berthe-morisot/morisot-cuna.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "morisot-dia-verano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg/1280px-Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/berthe-morisot/morisot-dia-verano.webp",
       "title": "Día de verano",
       "year": 1879,
       "description": "Dos mujeres en un bote sobre un estanque parisino bajo la luz del mediodía. Morisot captura el ocio femenino al aire libre con reflejos acuáticos y pincelada suelta.",
@@ -30,12 +31,13 @@
         "width": 75,
         "height": 45
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg/3840px-Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Jour_d'%C3%A9t%C3%A9%2C_1879.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/berthe-morisot/morisot-dia-verano.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Jour_d'%C3%A9t%C3%A9%2C_1879.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "morisot-comedor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Berthe_Morisot%2C_In_the_Dining_Room%2C_1886%2C_NGA_46660.jpg/1280px-Berthe_Morisot%2C_In_the_Dining_Room%2C_1886%2C_NGA_46660.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/berthe-morisot/morisot-comedor.webp",
       "title": "En el comedor",
       "year": 1886,
       "description": "Niña y sirvienta en un interior burgués iluminado lateralmente. Morisot observa la vida privada con la misma atención psicológica que Degas dedicaba al ballet.",
@@ -43,12 +45,13 @@
         "width": 50,
         "height": 61
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Berthe_Morisot%2C_In_the_Dining_Room%2C_1886%2C_NGA_46660.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot%2C_In_the_Dining_Room%2C_1886%2C_NGA_46660.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/berthe-morisot/morisot-comedor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot%2C_In_the_Dining_Room%2C_1886%2C_NGA_46660.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "morisot-lectura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Berthe_Morisot_-_La_Lecture_%281873%29.jpg/1280px-Berthe_Morisot_-_La_Lecture_%281873%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/berthe-morisot/morisot-lectura.webp",
       "title": "Lectura",
       "year": 1873,
       "description": "Joven leyendo en un sofá junto a una ventana luminosa. Escena íntima donde la figura se funde con el ambiente mediante tonos claros y pincelada vibrante.",
@@ -56,12 +59,13 @@
         "width": 74,
         "height": 47.2
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Berthe_Morisot_-_La_Lecture_%281873%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_La_Lecture_(1873).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/berthe-morisot/morisot-lectura.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_La_Lecture_(1873).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "morisot-jardin-bougival",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Morisot_-_the-garden-at-bougival-1884.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/berthe-morisot/morisot-jardin-bougival.webp",
       "title": "El jardín en Bougival",
       "year": 1884,
       "description": "Figuras entre flores y luz veraniega en un jardín suburbano. Morisot traduce el paisaje impresionista en escena de ocio femenino al aire libre.",
@@ -69,7 +73,8 @@
         "width": 65,
         "height": 54
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morisot_-_the-garden-at-bougival-1884.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morisot_-_the-garden-at-bougival-1884.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

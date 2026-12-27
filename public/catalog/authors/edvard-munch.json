@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "munch-el-grito",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/1280px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-el-grito.webp",
       "title": "El grito",
       "year": 1893,
       "description": "Icono del expresionismo. Munch describió la inspiración como un paseo al atardecer en el que sintió un \"grito infinito que atraviesa la naturaleza\".",
@@ -17,12 +17,13 @@
         "width": 73,
         "height": 91
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-el-grito.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-madonna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg/1280px-Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-madonna.webp",
       "title": "Madonna",
       "year": 1894,
       "description": "Desnudo femenino de torso envuelto en ondas de color con un feto en la esquina. Munch explora deseo, maternidad y mortalidad con simbolismo provocador.",
@@ -30,12 +31,13 @@
         "width": 70,
         "height": 90
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-madonna.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-vida",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Edvard_Munch_-_The_dance_of_life_%281899-1900%29.jpg/1280px-Edvard_Munch_-_The_dance_of_life_%281899-1900%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-vida.webp",
       "title": "La danza de la vida",
       "year": 1899,
       "description": "Parejas bailan en una orilla nocturna mientras una figura vestida de blanco y otra de negro enmarcan la escena. Munch condensa el ciclo del deseo, la juventud y la vejez en un paisaje simbólico.",
@@ -43,12 +45,13 @@
         "width": 191,
         "height": 125
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Edvard_Munch_-_The_dance_of_life_%281899-1900%29.jpg/3840px-Edvard_Munch_-_The_dance_of_life_%281899-1900%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_dance_of_life_(1899-1900).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-vida.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_dance_of_life_(1899-1900).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-nino-enfermo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Edvard_Munch_-_The_sick_child_%281907%29_-_Tate_Modern.jpg/1280px-Edvard_Munch_-_The_sick_child_%281907%29_-_Tate_Modern.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-nino-enfermo.webp",
       "title": "La niña enferma",
       "year": 1907,
       "description": "Niña pálida en la almohada mientras una mujer acompaña su agonía. Munch revisita el recuerdo de la muerte de su hermana con color desgarrado y pincelada temblorosa.",
@@ -56,12 +59,13 @@
         "width": 118,
         "height": 121
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Edvard_Munch_-_The_sick_child_%281907%29_-_Tate_Modern.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_sick_child_(1907)_-_Tate_Modern.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-nino-enfermo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_sick_child_(1907)_-_Tate_Modern.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-ansiedad",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Edvard_Munch_-_Anxiety_-_MM.M.00515_-_Munch_Museum.jpg/1280px-Edvard_Munch_-_Anxiety_-_MM.M.00515_-_Munch_Museum.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-ansiedad.webp",
       "title": "Ansiedad",
       "year": 1894,
       "description": "Multitud de figuras verdes camina junto al fiordo de Oslo con rostros anónimos. Munch traduce la angustia colectiva en un paisaje simbolista de línea ondulante.",
@@ -69,12 +73,13 @@
         "width": 74,
         "height": 94
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Edvard_Munch_-_Anxiety_-_MM.M.00515_-_Munch_Museum.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Anxiety_-_MM.M.00515_-_Munch_Museum.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-ansiedad.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Anxiety_-_MM.M.00515_-_Munch_Museum.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-el-beso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Edvard_Munch_-_The_Kiss_-_MM.M.00064_-_Munch_Museum.jpg/1280px-Edvard_Munch_-_The_Kiss_-_MM.M.00064_-_Munch_Museum.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-el-beso.webp",
       "title": "El beso",
       "year": 1897,
       "description": "Pareja abrazada junto a la orilla en un paisaje de verano noruego. Munch condensa deseo y melancolía en el Friso de la vida con color cálido y figuras fundidas.",
@@ -82,12 +87,13 @@
         "width": 81,
         "height": 99
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Edvard_Munch_-_The_Kiss_-_MM.M.00064_-_Munch_Museum.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Kiss_-_MM.M.00064_-_Munch_Museum.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-el-beso.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Kiss_-_MM.M.00064_-_Munch_Museum.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-cenizas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/1280px-Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-cenizas.webp",
       "title": "Cenizas",
       "year": 1894,
       "description": "Mujer desnuda de pie ante un hombre sentado en un bosque sombrío. La escena evoca ruptura amorosa y culpa con pincelada expresiva y atmósfera claustrofóbica.",
@@ -95,12 +101,13 @@
         "width": 120,
         "height": 120
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/3840px-Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-cenizas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Ashes_-_NG.M.00809_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-noche-karl-johan",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg/1280px-Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-noche-karl-johan.webp",
       "title": "Tardecita en la calle Karl Johan",
       "year": 1892,
       "description": "Paseantes fantasmales avanzan bajo un cielo rojizo hacia la ciudad. Munch traduce la soledad urbana en una procesión anónima de rostros pálidos.",
@@ -108,12 +115,13 @@
         "width": 121,
         "height": 96
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg/3840px-Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Evening_on_Karl_Johan_Street_(1892).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-noche-karl-johan.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Evening_on_Karl_Johan_Street_(1892).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-celos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Edvard_Munch_-_Jealousy_%281895%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-celos.webp",
       "title": "Celos",
       "year": 1895,
       "description": "Hombre pálido observa a una pareja mientras un rostro verde acecha al fondo. Munch personifica la obsesión amorosa con color enfermizo y mirada fija.",
@@ -121,11 +129,12 @@
         "width": 100,
         "height": 67
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Jealousy_(1895).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Jealousy_(1895).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-melancolia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Edvard_Munch_-_Melancholy_%281894%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-melancolia.webp",
       "title": "Melancolía",
       "year": 1894,
       "description": "Figura sentada en la orilla contempla el mar con rostro hundido en la mano. Mundo interior de languidez y deseo no correspondido en clave simbolista.",
@@ -133,11 +142,12 @@
         "width": 91,
         "height": 74
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_(1894).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Melancholy_(1894).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "munch-vampiro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Edvard_Munch_-_Vampire_-_MM.M.00679_-_Munch_Museum.jpg/1280px-Edvard_Munch_-_Vampire_-_MM.M.00679_-_Munch_Museum.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edvard-munch/munch-vampiro.webp",
       "title": "Vampiro",
       "year": 1895,
       "description": "Mujer inclinada muerde el cuello de un hombre rendido en un bosque oscuro. Imagen de pasión destructiva que Munch vincula al amor como succión vital.",
@@ -145,8 +155,9 @@
         "width": 109,
         "height": 91
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Edvard_Munch_-_Vampire_-_MM.M.00679_-_Munch_Museum.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Vampire_-_MM.M.00679_-_Munch_Museum.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edvard-munch/munch-vampiro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Vampire_-_MM.M.00679_-_Munch_Museum.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

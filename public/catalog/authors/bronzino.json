@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "bronzino-eleonora",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg/1280px-Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bronzino/bronzino-eleonora.webp",
       "title": "Leonor de Toledo con su hijo Giovanni",
       "year": 1545,
       "description": "La duquesa posa con rios bordados junto a su hijo en un interior sobrio. Retrato de corte que fija la imagen del poder mediceo con distancia majestuosa.",
@@ -17,12 +17,13 @@
         "width": 96,
         "height": 115
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bronzino/bronzino-eleonora.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bronzino-mujer-nino",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg/1280px-Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bronzino/bronzino-mujer-nino.webp",
       "title": "Joven mujer y su hijo",
       "year": 1540,
       "description": "Madre e hijo posan con joyas y telas de color frío sobre fondo azul. Bronzino convierte el retrato familiar en emblema de linaje y refinamiento cortesano.",
@@ -30,12 +31,13 @@
         "width": 80,
         "height": 100
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bronzino/bronzino-mujer-nino.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_A_Young_Woman_and_Her_Little_Boy_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bronzino-cosimo-orfeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de%27_Medici_as_Orpheus_-_Google_Art_Project.jpg/1280px-Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de%27_Medici_as_Orpheus_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bronzino/bronzino-cosimo-orfeo.webp",
       "title": "Cosimo I de Médici como Orfeo",
       "year": 1537,
       "description": "El duque desnudo sostiene la lira en alusión al mito del poeta-músico. Retrato alegórico que une poder político y erudición clásica con frialdad intencionada.",
@@ -43,12 +45,13 @@
         "width": 67,
         "height": 93
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de%27_Medici_as_Orpheus_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de%27_Medici_as_Orpheus_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de'_Medici_as_Orpheus_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bronzino/bronzino-cosimo-orfeo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Portrait_of_Cosimo_I_de'_Medici_as_Orpheus_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bronzino-depostion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg/1920px-Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bronzino/bronzino-depostion.webp",
       "title": "El descendimiento de Cristo",
       "year": 1561,
       "description": "Cristo es bajado de la cruz en una escena de figuras entrelazadas y color pálido. Bronzino aplica al tema sacro la precisión manierista y una emoción contenida.",
@@ -56,12 +59,13 @@
         "width": 173,
         "height": 268
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bronzino/bronzino-depostion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_The_Deposition_of_Christ_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "bronzino-cosimo-armadura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg/1280px-Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/bronzino/bronzino-cosimo-armadura.webp",
       "title": "Cosimo I de Médici con armadura",
       "year": 1543,
       "description": "El duque aparece en armadura sobre fondo rojo con emblemas imperiales. Retrato de estado que combina propaganda dinástica y elegancia pictórica impecable.",
@@ -69,8 +73,9 @@
         "width": 58,
         "height": 74
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg/3840px-Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Cosimo_I_de'_Medici_in_armour_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/bronzino/bronzino-cosimo-armadura.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Cosimo_I_de'_Medici_in_armour_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

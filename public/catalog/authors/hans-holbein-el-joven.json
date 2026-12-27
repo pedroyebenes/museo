@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "holbein-embajadores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/1280px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/hans-holbein-el-joven/holbein-embajadores.webp",
       "title": "Los embajadores",
       "year": 1533,
       "description": "Dos diplomáticos franceses rodeados de instrumentos científicos y un cráneo distorsionado en anamorfosis. Obra maestra del retrato renacentista que mezcla erudición, poder y vanitas.",
@@ -17,12 +17,13 @@
         "width": 207,
         "height": 209
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/3840px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/hans-holbein-el-joven/holbein-embajadores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "holbein-enrique-viii",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg/1280px-Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/hans-holbein-el-joven/holbein-enrique-viii.webp",
       "title": "Retrato de Enrique VIII",
       "year": 1537,
       "description": "El monarca Tudor en pose majestuosa con ropas bordadas y mirada imperiosa. Holbein fijó la imagen icónica del rey que dominaría la iconografía inglesa durante siglos.",
@@ -30,12 +31,13 @@
         "width": 20,
         "height": 28
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/hans-holbein-el-joven/holbein-enrique-viii.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein%2C_the_Younger%2C_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "holbein-erasmo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg/1280px-Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/hans-holbein-el-joven/holbein-erasmo.webp",
       "title": "Erasmo de Róterdam",
       "year": 1523,
       "description": "El humanista escribe en su estudio con libros y expresión concentrada. Holbein retrata al intelectual más influyente de Europa con sobriedad y detalle casi miniaturístico.",
@@ -43,12 +45,13 @@
         "width": 32,
         "height": 43
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/hans-holbein-el-joven/holbein-erasmo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erasmus_of_Rotterdam_MET_ep1975.1.138.bw.R.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "holbein-tomas-mor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg/1280px-Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/hans-holbein-el-joven/holbein-tomas-mor.webp",
       "title": "Retrato de sir Tomás Moro",
       "year": 1527,
       "description": "El estadista y autor de Utopia posa con cadena de oro y expresión grave. Holbein captura la dignidad intelectual de uno de los hombres más cultos del Renacimiento inglés.",
@@ -56,12 +59,13 @@
         "width": 59,
         "height": 74
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg/3840px-Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/hans-holbein-el-joven/holbein-tomas-mor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "holbein-retrato-dama",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_%28Anne_Lovell%3F%29_-_Google_Art_Project.jpg/1280px-Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_%28Anne_Lovell%3F%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/hans-holbein-el-joven/holbein-retrato-dama.webp",
       "title": "Retrato de una dama",
       "year": 1520,
       "description": "Mujer anónima con tocado y joyas posa sobre fondo azul. Holbein combina precisión flamenca y elegancia cortesana en un retrato de sobria distinción.",
@@ -69,12 +73,13 @@
         "width": 26,
         "height": 35
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_%28Anne_Lovell%3F%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_(Anne_Lovell%3F)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/hans-holbein-el-joven/holbein-retrato-dama.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_the_Younger_Holbein_-_A_Lady_with_a_Squirrel_and_a_Starling_(Anne_Lovell%3F)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "holbein-jane-seymour",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg/1280px-Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/hans-holbein-el-joven/holbein-jane-seymour.webp",
       "title": "Retrato de Jane Seymour",
       "year": 1537,
       "description": "Tercera esposa de Enrique VIII posa con ricos bordados y expresión contenida. Holbein fija la imagen oficial de la reina Tudor con detalle casi miniaturístico.",
@@ -82,8 +87,9 @@
         "width": 41,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg/3840px-Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/hans-holbein-el-joven/holbein-jane-seymour.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_Jane_Seymour%2C_Queen_of_England_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

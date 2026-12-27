@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "courbet-taller",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Courbet_LAtelier_du_peintre.jpg/1920px-Courbet_LAtelier_du_peintre.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-taller.webp",
       "title": "El taller del pintor",
       "year": 1855,
       "description": "Autorretrato alegórico donde Courbet se presenta rodeado de amigos, modelos y personajes simbólicos. Manifiesto visual del realismo que explica su concepción del arte y la sociedad.",
@@ -17,12 +17,13 @@
         "width": 598,
         "height": 361
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Courbet_LAtelier_du_peintre.jpg/3840px-Courbet_LAtelier_du_peintre.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Courbet_LAtelier_du_peintre.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-taller.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Courbet_LAtelier_du_peintre.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "courbet-entierro-ornans",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg/1920px-Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-entierro-ornans.webp",
       "title": "Entierro en Ornans",
       "year": 1849,
       "description": "Funeral campesino en escala histórica que elevó la vida rural a tema digno de gran lienzo. Courbet desafió la jerarquía académica de géneros con una escena provincial sin héroes ni pathos retórico.",
@@ -30,12 +31,13 @@
         "width": 668,
         "height": 315
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-entierro-ornans.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "courbet-piedras",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Gustave_Courbet_018.jpg/1920px-Gustave_Courbet_018.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-piedras.webp",
       "title": "Los quebrantadores de piedra",
       "year": 1849,
       "description": "Dos obreros destrozando rocas en un camino rural. Courbet dignifica el trabajo manual con una escala antes reservada a la historia y provocó el rechazo del establishment artístico.",
@@ -43,12 +45,13 @@
         "width": 257,
         "height": 165
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Gustave_Courbet_018.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_018.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-piedras.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_018.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "courbet-olas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-olas.webp",
       "title": "La ola",
       "year": 1870,
       "description": "Mar embravecido que ocupa casi todo el lienzo con espuma y roca oscura. Courbet pinta la naturaleza con fuerza materialista, sin romanticismo decorativo.",
@@ -56,12 +59,13 @@
         "width": 90,
         "height": 66
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-olas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Wave_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "courbet-mediterraneo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-mediterraneo.webp",
       "title": "El Mediterráneo",
       "year": 1854,
       "description": "Mar azul y rocas bañadas por luz meridional en una escala monumental. Courbet pinta la naturaleza con materialidad directa y sin idealización académica.",
@@ -69,12 +73,13 @@
         "width": 90,
         "height": 66
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-mediterraneo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Mediterranean_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "courbet-mujer-espanola",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg/1280px-Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-mujer-espanola.webp",
       "title": "Mujer española",
       "year": 1854,
       "description": "Figura femenina en traje oscuro posa con sobriedad y fuerza. Courbet combina retrato y carácter nacional con realismo sobrio.",
@@ -82,12 +87,13 @@
         "width": 45,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg/3840px-Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-mujer-espanola.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet%2C_French_-_Spanish_Woman_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "courbet-luchadores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-luchadores.webp",
       "title": "Los luchadores",
       "year": 1853,
       "description": "Dos hombres luchan cuerpo a cuerpo con una tensión física casi escultórica. Courbet eleva un tema popular a la dignidad del gran formato.",
@@ -95,12 +101,13 @@
         "width": 80,
         "height": 120
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-luchadores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_The_Wrestlers_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "courbet-invierno-jura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg/1280px-Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-courbet/courbet-invierno-jura.webp",
       "title": "Invierno en el Jura",
       "year": 1874,
       "description": "Paisaje nevado de su tierra natal con árboles oscuros y cielo pesado. Courbet pinta el invierno con crudeza y una paleta sombría.",
@@ -108,8 +115,9 @@
         "width": 61,
         "height": 50.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg/3840px-Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-courbet/courbet-invierno-jura.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Winter_in_the_Jura_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

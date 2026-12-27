@@ -16,9 +16,10 @@
         "width": 322,
         "height": 340
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg/1920px-The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg/3840px-The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-vocacion-mateo.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-vocacion-mateo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "caravaggio-david-goliat",
@@ -29,9 +30,10 @@
         "width": 101,
         "height": 125
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg/1280px-David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg/3840px-David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-david-goliat.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-david-goliat.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "caravaggio-baco",
@@ -42,13 +44,14 @@
         "width": 85,
         "height": 95
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bacchus-Caravaggio_%281598%29.jpg/1280px-Bacchus-Caravaggio_%281598%29.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bacchus-Caravaggio_%281598%29.jpg/3840px-Bacchus-Caravaggio_%281598%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bacchus-Caravaggio_(1598).jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-baco.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-baco.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bacchus-Caravaggio_(1598).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "caravaggio-judith-holofernes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg/1280px-Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-judith-holofernes.webp",
       "title": "Judith decapitando a Holofernes",
       "year": 1599,
       "description": "Judith y su criada decapitan al general dormido con una crudeza que escandalizó a Roma. Caravaggio convierte el episodio bíblico en teatro de violencia y claroscuro extremo.",
@@ -56,12 +59,13 @@
         "width": 195,
         "height": 145
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg/3840px-Caravaggio_-_Giuditta_e_Oloferne_%28ca._1599%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Giuditta_e_Oloferne_(ca._1599).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-judith-holofernes.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Giuditta_e_Oloferne_(ca._1599).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "caravaggio-narciso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Narcissus-Caravaggio_%281594-96%29_edited.jpg/1280px-Narcissus-Caravaggio_%281594-96%29_edited.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-narciso.webp",
       "title": "Narciso",
       "year": 1597,
       "description": "El joven contempla su reflejo en el agua en una composición circular casi perfecta. Caravaggio fusiona mitología clásica y naturalismo obsesivo en una meditación sobre la vanidad.",
@@ -69,12 +73,13 @@
         "width": 92,
         "height": 114
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Narcissus-Caravaggio_%281594-96%29_edited.jpg/3840px-Narcissus-Caravaggio_%281594-96%29_edited.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Narcissus-Caravaggio_(1594-96)_edited.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-narciso.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Narcissus-Caravaggio_(1594-96)_edited.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "caravaggio-cena-emmaus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg/1280px-1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-cena-emmaus.webp",
       "title": "La cena de Emaús",
       "year": 1601,
       "description": "Cristo revelado entre dos discípulos en el instante del reconocimiento. Gestos teatrales y frutas precarias sobre la mesa condensan la fe barroca en una escena de taverna.",
@@ -82,12 +87,13 @@
         "width": 196,
         "height": 141
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg/3840px-1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-cena-emmaus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "caravaggio-martirio-mateo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg/1920px-Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-martirio-mateo.webp",
       "title": "El martirio de san Mateo",
       "year": 1600,
       "description": "El apóstol cae bajo la espada del asesino en una iglesia llena de testigos. Caravaggio dramatiza la violencia sagrada con teatralidad y luz que cae desde lo alto.",
@@ -95,12 +101,13 @@
         "width": 323,
         "height": 343
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg/3840px-Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-martirio-mateo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_%E2%80%94_The_Martyrdom_of_Saint_Matthew.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "caravaggio-conversione-saulo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg/1280px-The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/caravaggio/caravaggio-conversione-saulo.webp",
       "title": "La conversión de san Pablo",
       "year": 1601,
       "description": "Saulo cae de su caballo bajo un rayo divino mientras un criado observa. Caravaggio reduce el milagro a un cuerpo pesado en el suelo y una luz sobrenatural.",
@@ -108,8 +115,9 @@
         "width": 175,
         "height": 230
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg/3840px-The_Conversion_of_Saint_Paul-Caravaggio_%28c._1600-1%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Conversion_of_Saint_Paul-Caravaggio_(c._1600-1).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/caravaggio/caravaggio-conversione-saulo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Conversion_of_Saint_Paul-Caravaggio_(c._1600-1).jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

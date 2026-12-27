@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "pissarro-bulevar-montmartre",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg/1280px-Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-bulevar-montmartre.webp",
       "title": "Bulevar Montmartre, primavera",
       "year": 1897,
       "description": "Serie sobre el bulevar parisino desde la ventana del hotel de Pissarro. Carruajes, árboles y edificios se disuelven en pinceladas rápidas que captan la atmósfera cambiante de la ciudad moderna.",
@@ -17,12 +17,13 @@
         "width": 81,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-bulevar-montmartre.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "pissarro-tejados-rojos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Camille_Pissarro_011.jpg/1280px-Camille_Pissarro_011.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-tejados-rojos.webp",
       "title": "Los tejados rojos",
       "year": 1877,
       "description": "Tejados y chimeneas de un pueblo vistos desde una ladera. Pissarro traduce el paisaje rural francés con color constructivo y una perspectiva elevada típica de su madurez impresionista.",
@@ -30,12 +31,13 @@
         "width": 65,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Camille_Pissarro_011.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_011.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-tejados-rojos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_011.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "pissarro-teatro-frances",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg/1280px-Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-teatro-frances.webp",
       "title": "Plaza del Teatro Francés, París",
       "year": 1898,
       "description": "Vista urbana con carruajes y peatones ante el teatro parisino. Pissarro explora la serie pictórica sobre la metrópolis con la misma atención que Monet dedicó a la catedral de Rouen.",
@@ -43,12 +45,13 @@
         "width": 91.4,
         "height": 73.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg/3840px-Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-teatro-frances.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Place_du_Thtre_Franais%2C_Paris_Rain_-_18.19_-_Minneapolis_Institute_of_Arts.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "pissarro-huerto-eragny",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/The_Artist%27s_Garden_at_Eragny.jpg/1280px-The_Artist%27s_Garden_at_Eragny.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-huerto-eragny.webp",
       "title": "El jardín del artista en Éragny",
       "year": 1898,
       "description": "Huerto floreciente en la granja normanda donde Pissarro pasó sus últimos años. Luz suave y pincelada divisionista unen naturaleza cultivada y intimidad doméstica.",
@@ -56,12 +59,13 @@
         "width": 73,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/The_Artist%27s_Garden_at_Eragny.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Artist's_Garden_at_Eragny.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-huerto-eragny.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Artist's_Garden_at_Eragny.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "pissarro-carretera-versailles",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Road_to_Versailles_at_Louveciennes_1869_Camille_Pissarro.jpg/1280px-Road_to_Versailles_at_Louveciennes_1869_Camille_Pissarro.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-carretera-versailles.webp",
       "title": "El camino de Versalles en Louveciennes",
       "year": 1869,
       "description": "Camino suburbano con figuras y casas bajo un cielo invernal. Paisaje temprano donde Pissarro observa la vida rural cercana a París con tonos claros y pincelada constructiva.",
@@ -69,12 +73,13 @@
         "width": 65,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Road_to_Versailles_at_Louveciennes_1869_Camille_Pissarro.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_to_Versailles_at_Louveciennes_1869_Camille_Pissarro.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-carretera-versailles.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_to_Versailles_at_Louveciennes_1869_Camille_Pissarro.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "pissarro-cosecha-heno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg/1280px-Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-cosecha-heno.webp",
       "title": "Hacendado en Éragny",
       "year": 1887,
       "description": "Campesinos recogen heno en la granja normanda de Éragny. Pissarro une impresionismo y puntillismo tardío en una escena de trabajo rural armoniosa.",
@@ -82,12 +87,13 @@
         "width": 81.3,
         "height": 65.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-cosecha-heno.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "pissarro-avenida-opera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Camille_Pissarro_003.jpg/1280px-Camille_Pissarro_003.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-avenida-opera.webp",
       "title": "La avenida de la Ópera, París",
       "year": 1898,
       "description": "Vista desde un balcón sobre la avenida de la Ópera con carruajes y árboles. Serie urbana donde Pissarro captura la metrópolis moderna desde múltiples ventanas.",
@@ -95,12 +101,13 @@
         "width": 81,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Camille_Pissarro_003.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_003.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-avenida-opera.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_003.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "pissarro-jardin-pontoise",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Public_Garden_at_Pontoise_MET_DT1868.jpg/1280px-The_Public_Garden_at_Pontoise_MET_DT1868.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-jardin-pontoise.webp",
       "title": "El jardín en Pontoise",
       "year": 1877,
       "description": "Figura camina por un jardín cercado con árboles y cielo abierto. Paisaje impresionista clásico donde Pissarro equilibra naturaleza cultivada y vida cotidiana.",
@@ -108,12 +115,13 @@
         "width": 65,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Public_Garden_at_Pontoise_MET_DT1868.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Public_Garden_at_Pontoise_MET_DT1868.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-jardin-pontoise.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Public_Garden_at_Pontoise_MET_DT1868.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "pissarro-plaza-carrousel",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Place_du_Carrousel%2C_Paris.jpg/1280px-Place_du_Carrousel%2C_Paris.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/camille-pissarro/pissarro-plaza-carrousel.webp",
       "title": "Plaza del Carrousel, París",
       "year": 1900,
       "description": "La plaza del Carrousel con el Louvre al fondo bajo un cielo gris. Pissarro pinta la ciudad imperial desde su hotel con pincelada divisionista y atmósfera cambiante.",
@@ -121,8 +129,9 @@
         "width": 65.4,
         "height": 54.9
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Place_du_Carrousel%2C_Paris.jpg/3840px-Place_du_Carrousel%2C_Paris.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_du_Carrousel%2C_Paris.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/camille-pissarro/pissarro-plaza-carrousel.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_du_Carrousel%2C_Paris.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

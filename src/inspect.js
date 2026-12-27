@@ -183,6 +183,7 @@ export function createInspectModal({
     const parts = [];
     if (painting.collection) parts.push(`<span>${escapeHtml(painting.collection)}</span>`);
     if (painting.medium) parts.push(`<span>${escapeHtml(painting.medium)}</span>`);
+    if (painting.imageLicense) parts.push(`<span>${escapeHtml(painting.imageLicense)}</span>`);
     if (painting.sourceUrl && /^https:\/\//.test(painting.sourceUrl)) {
       parts.push(
         `<a class="inspect-source-link" href="${escapeHtml(painting.sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver ficha en Wikimedia</a>`,

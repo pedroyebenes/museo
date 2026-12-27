@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "miguel-angel-tondo-doni",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg/1280px-Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-tondo-doni.webp",
       "title": "Tondo Doni",
       "year": 1506,
       "description": "Único panel al óleo autógrafo conservado de Miguel Ángel, encargado por Agnolo Doni. La Sagrada Familia ocupa el centro del tondo; los desnudos del fondo, en un paisaje de ruinas clásicas, anticipan el manierismo.",
@@ -17,12 +17,13 @@
         "width": 120,
         "height": 120
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/miguel-angel/miguel-angel-tondo-doni.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-creacion-adan",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/1920px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-creacion-adan.webp",
       "title": "La creación de Adán",
       "year": 1512,
       "description": "Fresco del techo de la Capilla Sixtina: Dios y Adán se inclinan el uno hacia el otro en el instante previo al contacto de los dedos. La escena sintetiza el humanismo renacentista y es una de las imágenes más reproducidas de la historia del arte.",
@@ -30,12 +31,13 @@
         "width": 570,
         "height": 280
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/miguel-angel/miguel-angel-creacion-adan.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-creacion-eva",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Michelangelo%2C_Creation_of_Eve_01.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-creacion-eva.webp",
       "title": "La creación de Eva",
       "year": 1510,
       "description": "Fresco del techo sixtino en el que Dios, rodeado de ángeles, extrae a Eva del costado dormido de Adán. La composición en arco y el contraste de escala entre las figuras refuerzan el dramatismo del episodio bíblico.",
@@ -43,11 +45,12 @@
         "width": 260,
         "height": 170
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Creation_of_Eve_01.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Creation_of_Eve_01.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-diluvio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/El_Diluvio.jpg/1920px-El_Diluvio.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-diluvio.webp",
       "title": "El diluvio universal",
       "year": 1509,
       "description": "Fresco del techo de la Capilla Sixtina que narra el diluvio del Génesis. Decenas de cuerpos se agolpan en una composición densa y torcida, buscando refugio antes de la ira divina.",
@@ -55,12 +58,13 @@
         "width": 520,
         "height": 346.9
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/El_Diluvio.jpg/3840px-El_Diluvio.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Diluvio.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/miguel-angel/miguel-angel-diluvio.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Diluvio.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-expulsion-paraiso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Michelangelo%2C_Fall_and_Expulsion_from_Garden_of_Eden_00.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-expulsion-paraiso.webp",
       "title": "La expulsión del Paraíso",
       "year": 1510,
       "description": "Fresco del techo sixtino que reúne la tentación y la expulsión de Adán y Eva. A la izquierda, la serpiente; a la derecha, el ángel armado las expulsa del Edén en un gesto de desesperación corporal.",
@@ -68,11 +72,13 @@
         "width": 570,
         "height": 280
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Fall_and_Expulsion_from_Garden_of_Eden_00.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Fall_and_Expulsion_from_Garden_of_Eden_00.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/miguel-angel/miguel-angel-expulsion-paraiso.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-juicio-final",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Michelangelo%2C_Giudizio_Universale_02.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-juicio-final.webp",
       "title": "El Juicio Final",
       "year": 1541,
       "description": "Fresco de la pared del altar de la Capilla Sixtina, encargado por Clemente VII y terminado bajo Paulo III. Cristo juzga a la humanidad en una masa de cuerpos ascendentes y caídos que define el lenguaje del manierismo tardío.",
@@ -80,11 +86,13 @@
         "width": 1220,
         "height": 1370
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Giudizio_Universale_02.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Giudizio_Universale_02.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/miguel-angel/miguel-angel-juicio-final.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-la-sibila-delfica",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Michelangelo_Buonarroti_027.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-la-sibila-delfica.webp",
       "title": "La sibila délfica",
       "year": 1509,
       "description": "Figura profética de la Capilla Sixtina, representada con energía juvenil y torsión monumental. Su gesto suspendido concentra tensión física y autoridad espiritual.",
@@ -92,11 +100,12 @@
         "width": 276.9,
         "height": 380
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_027.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_027.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-tormento-san-antonio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg/1280px-Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-tormento-san-antonio.webp",
       "title": "El tormento de san Antonio Abad",
       "year": 1487,
       "description": "Obra juvenil en la que demonios arrastran al eremita por los aires. Miguel Ángel demuestra ya su dominio del cuerpo en movimiento y del drama espiritual.",
@@ -104,12 +113,13 @@
         "width": 35,
         "height": 47
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/miguel-angel/miguel-angel-tormento-san-antonio.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "miguel-angel-anunciacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg/1280px-Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/miguel-angel/miguel-angel-anunciacion.webp",
       "title": "Anunciación a la Virgen",
       "year": 1508,
       "description": "El ángel anuncia a María en un interior de arquitectura clásica. Panel temprano que anticipa la gravedad escultórica de su madurez florentina.",
@@ -117,8 +127,9 @@
         "width": 88,
         "height": 115
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg/3840px-Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/miguel-angel/miguel-angel-anunciacion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_Annunciation_to_the_Virgin_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

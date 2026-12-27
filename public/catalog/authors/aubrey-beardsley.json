@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "aubrey-beardsley-the-peacock-skirt",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/The_Peacock_Skirt_-_Aubrey_Beardsley.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/aubrey-beardsley/aubrey-beardsley-the-peacock-skirt.webp",
       "title": "The Peacock Skirt",
       "year": 1893,
       "description": "Ilustración de líneas sinuosas y fuertes contrastes en blanco y negro. Beardsley transforma el motivo decorativo en una imagen elegante, teatral y cargada de ambigüedad.",
@@ -17,11 +17,12 @@
         "width": 16,
         "height": 22.5
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Peacock_Skirt_-_Aubrey_Beardsley.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Peacock_Skirt_-_Aubrey_Beardsley.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "beardsley-john-y-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Aubrey_Beardsley_-_The_Climax.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/aubrey-beardsley/beardsley-john-y-salome.webp",
       "title": "El clímax",
       "year": 1893,
       "description": "Ilustración para Salomé de Wilde: la heroína sostiene la cabeza del Bautista en una escena de contornos extremos. Beardsley condensa erotismo y violencia en el arte nouveau británico.",
@@ -29,11 +30,12 @@
         "width": 18,
         "height": 23
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley_-_The_Climax.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley_-_The_Climax.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "beardsley-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Aubrey_Beardsley%27s_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg/1280px-Aubrey_Beardsley%27s_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/aubrey-beardsley/beardsley-salome.webp",
       "title": "Salomé",
       "year": 1893,
       "description": "Salomé en traje decorativo con motivos florales y arabescos negros. Beardsley define el art nouveau británico con línea pura y erotismo simbólico finisecular.",
@@ -41,12 +43,13 @@
         "width": 18,
         "height": 23
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Aubrey_Beardsley%27s_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley's_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/aubrey-beardsley/beardsley-salome.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley's_Illustrations_to_Salome_by_Oscar_Wilde_MET_DP863680.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "beardsley-recompensa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Aubrey_Beardsley_-_The_Dancer%27s_Reward.jpg/1280px-Aubrey_Beardsley_-_The_Dancer%27s_Reward.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/aubrey-beardsley/beardsley-recompensa.webp",
       "title": "La recompensa de la bailarina",
       "year": 1893,
       "description": "Salomé recibe la cabeza del Bautista en una estampa de línea extrema. Beardsley condensa teatro, erotismo y violencia en blanco y negro puro.",
@@ -54,12 +57,13 @@
         "width": 18,
         "height": 23
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Aubrey_Beardsley_-_The_Dancer%27s_Reward.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley_-_The_Dancer's_Reward.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/aubrey-beardsley/beardsley-recompensa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aubrey_Beardsley_-_The_Dancer's_Reward.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "beardsley-herodias",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Enter_Herodias_LACMA_M.73.49.jpg/1280px-Enter_Herodias_LACMA_M.73.49.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/aubrey-beardsley/beardsley-herodias.webp",
       "title": "Entra Herodías",
       "year": 1893,
       "description": "Herodías avanza en traje de contornos sinuosos para la Salomé de Wilde. Dibujo de siluetas planas que define el art nouveau británico.",
@@ -67,8 +71,9 @@
         "width": 18,
         "height": 23
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Enter_Herodias_LACMA_M.73.49.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enter_Herodias_LACMA_M.73.49.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/aubrey-beardsley/beardsley-herodias.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enter_Herodias_LACMA_M.73.49.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

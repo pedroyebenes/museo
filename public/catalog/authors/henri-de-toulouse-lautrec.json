@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "lautrec-moulin-rouge",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg/1280px-Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/henri-de-toulouse-lautrec/lautrec-moulin-rouge.webp",
       "title": "En el Moulin Rouge",
       "year": 1892,
       "description": "Escena nocturna del cabaret parisino con figuras de perfil y rostro en primer plano. Lautrec retrata la vida bohemia con recortes compositivos inspirados en la fotografía y el ukiyo-e.",
@@ -17,12 +17,13 @@
         "width": 141,
         "height": 123
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg/3840px-Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/henri-de-toulouse-lautrec/lautrec-moulin-rouge.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "lautrec-baile-moulin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg/1280px-HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/henri-de-toulouse-lautrec/lautrec-baile-moulin.webp",
       "title": "El baile en el Moulin Rouge",
       "year": 1890,
       "description": "Parejas bailan bajo las luces del local mientras el público observa desde las mesas. Lautrec condensa el movimiento y el bullicio del ocio popular montmartrense.",
@@ -30,12 +31,13 @@
         "width": 150,
         "height": 115
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/henri-de-toulouse-lautrec/lautrec-baile-moulin.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HenriDeToulouse-Lautrec-AtTheMoulinRouge-TheDance-1889-90-VR.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "lautrec-jane-avril",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg/1280px-Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/henri-de-toulouse-lautrec/lautrec-jane-avril.webp",
       "title": "Jane Avril",
       "year": 1891,
       "description": "Retrato de la célebre bailarina del Moulin Rouge con falda en movimiento. Lautrec captura su elegancia nerviosa y la energía del espectáculo parisino en contornos sinuosos.",
@@ -43,12 +45,13 @@
         "width": 97,
         "height": 130
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/henri-de-toulouse-lautrec/lautrec-jane-avril.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_Jane_Avril_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "lautrec-cama",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Lautrec_in_bed_1892.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/henri-de-toulouse-lautrec/lautrec-cama.webp",
       "title": "En la cama",
       "year": 1893,
       "description": "Dos figuras abrazadas bajo sábanas blancas en un interior íntimo. Lautrec retrata la intimidad sin idealización, con una sensibilidad poco habitual en la pintura de cabaret.",
@@ -56,11 +59,12 @@
         "width": 43.6,
         "height": 70
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lautrec_in_bed_1892.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lautrec_in_bed_1892.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "lautrec-circo-fernando",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg/1280px-Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/henri-de-toulouse-lautrec/lautrec-circo-fernando.webp",
       "title": "En el circo Fernando",
       "year": 1888,
       "description": "Jinete ecuestre y payaso en el circo parisino captados con recorte audaz. Lautrec documenta el espectáculo popular con la inmediatez del cartel moderno.",
@@ -68,8 +72,9 @@
         "width": 100,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg/3840px-Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_Equestrienne_(At_the_Cirque_Fernando)_-_1925.523_-_Art_Institute_of_Chicago.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/henri-de-toulouse-lautrec/lautrec-circo-fernando.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_Equestrienne_(At_the_Cirque_Fernando)_-_1925.523_-_Art_Institute_of_Chicago.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

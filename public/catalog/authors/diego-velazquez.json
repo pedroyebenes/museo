@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "velazquez-meninas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Las_Meninas_01.jpg/1920px-Las_Meninas_01.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-meninas.webp",
       "title": "Las meninas",
       "year": 1656,
       "description": "Una de las obras más analizadas de la historia del arte. Velázquez se autorretrata pintando, mientras la infanta Margarita y sus damas posan en el primer plano.",
@@ -17,12 +17,13 @@
         "width": 279.1,
         "height": 320.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Las_Meninas_01.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Las_Meninas_01.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/velazquez-meninas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Las_Meninas_01.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "diego-velazquez-la-rendicion-de-breda",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Vel%C3%A1zquez_-_de_Breda_o_Las_Lanzas_%28Museo_del_Prado%2C_1634-35%29.jpg/1920px-Vel%C3%A1zquez_-_de_Breda_o_Las_Lanzas_%28Museo_del_Prado%2C_1634-35%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/diego-velazquez-la-rendicion-de-breda.webp",
       "title": "La rendición de Breda",
       "year": 1634,
       "description": "La entrega de las llaves se muestra como un gesto de cortesía entre vencedores y vencidos. Velázquez evita el triunfalismo y convierte la escena militar en una reflexión sobre honor y humanidad.",
@@ -30,12 +31,13 @@
         "width": 371.5,
         "height": 307.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Vel%C3%A1zquez_-_de_Breda_o_Las_Lanzas_%28Museo_del_Prado%2C_1634-35%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_de_Breda_o_Las_Lanzas_(Museo_del_Prado%2C_1634-35).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/diego-velazquez-la-rendicion-de-breda.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_de_Breda_o_Las_Lanzas_(Museo_del_Prado%2C_1634-35).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "velazquez-las-hilanderas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Velazquez-las_hilanderas.jpg/1920px-Velazquez-las_hilanderas.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-las-hilanderas.webp",
       "title": "Las hilanderas",
       "year": 1657,
       "description": "También conocida como La fábula de Aracne, combina una escena de taller con un episodio mitológico. Su compleja profundidad espacial y su pincelada libre la sitúan entre las obras tardías más audaces de Velázquez.",
@@ -43,12 +45,13 @@
         "width": 289,
         "height": 220
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Velazquez-las_hilanderas.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Velazquez-las_hilanderas.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/velazquez-las-hilanderas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Velazquez-las_hilanderas.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "velazquez-venus-del-espejo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg/1280px-Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-venus-del-espejo.webp",
       "title": "La Venus del espejo",
       "year": 1651,
       "description": "Único desnudo femenino conservado de Velázquez, muestra a Venus recostada mientras Cupido sostiene el espejo. La obra transforma el tema mitológico en una imagen íntima y ambigua sobre mirada y representación.",
@@ -56,12 +59,13 @@
         "width": 177,
         "height": 122.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg/3840px-Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/velazquez-venus-del-espejo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "velazquez-inocencio-x",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Innocent-x-velazquez.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-inocencio-x.webp",
       "title": "Retrato del papa Inocencio X",
       "year": 1650,
       "description": "Pintado durante el segundo viaje italiano del artista, es uno de los retratos más penetrantes del Barroco europeo. La intensidad psicológica del pontífice se sostiene con una gama dominante de rojos y blancos.",
@@ -69,11 +73,12 @@
         "width": 119,
         "height": 141
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Innocent-x-velazquez.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Innocent-x-velazquez.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "velazquez-musicos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Diego_Vel%C3%A1zquez_-_The_Three_Musicians_-_Google_Art_Project.jpg/1280px-Diego_Vel%C3%A1zquez_-_The_Three_Musicians_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-musicos.webp",
       "title": "Los músicos",
       "year": 1618,
       "description": "Grupo de figuras con instrumentos en un interior sevillano de claroscuro. Obra temprana que muestra el naturalismo y la atención al detalle cotidiano del Velázquez juvenil.",
@@ -81,12 +86,13 @@
         "width": 50,
         "height": 42
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Diego_Vel%C3%A1zquez_-_The_Three_Musicians_-_Google_Art_Project.jpg/3840px-Diego_Vel%C3%A1zquez_-_The_Three_Musicians_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_The_Three_Musicians_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/velazquez-musicos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_The_Three_Musicians_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "velazquez-infanta-azul",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg/1280px-Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-infanta-azul.webp",
       "title": "Infanta Margarita Teresa en azul",
       "year": 1659,
       "description": "Retrato de corte de la infanta con vestido azul y enagua blanca. Velázquez captura la presencia regia con pincelada suelta y economía cromática.",
@@ -94,12 +100,13 @@
         "width": 107,
         "height": 127
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg/3840px-Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/velazquez-infanta-azul.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "velazquez-san-pablo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Diego_Vel%C3%A1zquez_-_Saint_Paul_-_Google_Art_Project.jpg/1280px-Diego_Vel%C3%A1zquez_-_Saint_Paul_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-san-pablo.webp",
       "title": "San Pablo",
       "year": 1619,
       "description": "El apóstol aparece en un interior modesto con espada y libros. Retrato devocional temprano donde la luz lateral modela la figura con sobriedad sevillana.",
@@ -107,12 +114,13 @@
         "width": 83,
         "height": 102
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Diego_Vel%C3%A1zquez_-_Saint_Paul_-_Google_Art_Project.jpg/3840px-Diego_Vel%C3%A1zquez_-_Saint_Paul_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Saint_Paul_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/velazquez-san-pablo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Saint_Paul_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "velazquez-juan-mateos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Vel%C3%A1zquez_-_Don_Juan_Mateos_%28d.1643%29_-_Google_Art_Project.jpg/1280px-Vel%C3%A1zquez_-_Don_Juan_Mateos_%28d.1643%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/diego-velazquez/velazquez-juan-mateos.webp",
       "title": "Don Juan Mateos",
       "year": 1632,
       "description": "Retrato ecuestre de un personaje de la corte con caballo y paisaje. Velázquez aplica su sobriedad aristocrática al retrato ecuestre antes de las meninas.",
@@ -120,8 +128,9 @@
         "width": 106,
         "height": 133
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Vel%C3%A1zquez_-_Don_Juan_Mateos_%28d.1643%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_Don_Juan_Mateos_(d.1643)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/diego-velazquez/velazquez-juan-mateos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_Don_Juan_Mateos_(d.1643)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

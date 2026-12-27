@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "van-dyck-carlos-caza",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Sir_Anthony_Van_Dyck_-_Charles_I_%281600-49%29_-_Google_Art_Project.jpg/1280px-Sir_Anthony_Van_Dyck_-_Charles_I_%281600-49%29_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/anthony-van-dyck/van-dyck-carlos-caza.webp",
       "title": "Carlos I de Inglaterra",
       "year": 1635,
       "description": "El monarca posa con elegancia sobre fondo paisajístico en uno de sus retratos más emblemáticos. Van Dyck define la imagen regia del Stuart con distancia distinguida.",
@@ -17,12 +17,13 @@
         "width": 104,
         "height": 84
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Sir_Anthony_Van_Dyck_-_Charles_I_%281600-49%29_-_Google_Art_Project.jpg/3840px-Sir_Anthony_Van_Dyck_-_Charles_I_%281600-49%29_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_Van_Dyck_-_Charles_I_(1600-49)_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/anthony-van-dyck/van-dyck-carlos-caza.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_Van_Dyck_-_Charles_I_(1600-49)_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-dyck-autorretrato",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Anthony_van_Dyck_-_Self_portrait.jpg/1280px-Anthony_van_Dyck_-_Self_portrait.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/anthony-van-dyck/van-dyck-autorretrato.webp",
       "title": "Autorretrato",
       "year": 1621,
       "description": "La obra retrata a su creador a principios de sus veinte años.",
@@ -30,12 +31,13 @@
         "width": 88,
         "height": 120
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Anthony_van_Dyck_-_Self_portrait.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self_portrait.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/anthony-van-dyck/van-dyck-autorretrato.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self_portrait.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-dyck-girasol",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg/1280px-Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/anthony-van-dyck/van-dyck-girasol.webp",
       "title": "Autorretrato con girasol",
       "year": 1632,
       "description": "Van Dyck posa junto a un girasol en alusión a la fama y la veneración artística. Retrato alegórico de gran sophistication flamenca.",
@@ -43,12 +45,13 @@
         "width": 73,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/anthony-van-dyck/van-dyck-girasol.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-dyck-isabela",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Sir_Anthony_van_Dyck%2C_Queen_Henrietta_Maria_with_Sir_Jeffrey_Hudson%2C_1633%2C_NGA_41651.jpg/1280px-Sir_Anthony_van_Dyck%2C_Queen_Henrietta_Maria_with_Sir_Jeffrey_Hudson%2C_1633%2C_NGA_41651.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/anthony-van-dyck/van-dyck-isabela.webp",
       "title": "Retrato de la reina Enriqueta María",
       "year": 1635,
       "description": "La reina consorte inglesa posa con elegancia y mirada distante. Van Dyck define el retrato cortesano femenino con telas fluidas y color sobrio.",
@@ -56,12 +59,13 @@
         "width": 135,
         "height": 219
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Sir_Anthony_van_Dyck%2C_Queen_Henrietta_Maria_with_Sir_Jeffrey_Hudson%2C_1633%2C_NGA_41651.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_van_Dyck%2C_Queen_Henrietta_Maria_with_Sir_Jeffrey_Hudson%2C_1633%2C_NGA_41651.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/anthony-van-dyck/van-dyck-isabela.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_van_Dyck%2C_Queen_Henrietta_Maria_with_Sir_Jeffrey_Hudson%2C_1633%2C_NGA_41651.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "van-dyck-jabach",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/0386Ha._Anthony_van_Dyck._Portrait_of_Everhard_Jabach.jpg/1280px-0386Ha._Anthony_van_Dyck._Portrait_of_Everhard_Jabach.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/anthony-van-dyck/van-dyck-jabach.webp",
       "title": "Retrato de Everhard Jabach",
       "year": 1634,
       "description": "El coleccionista alemán posa entre obras de arte y telas ricas. Van Dyck retrata al mecenas ilustrado con la elegancia que definió la élite europea del Seicento.",
@@ -69,8 +73,9 @@
         "width": 91,
         "height": 113
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/0386Ha._Anthony_van_Dyck._Portrait_of_Everhard_Jabach.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0386Ha._Anthony_van_Dyck._Portrait_of_Everhard_Jabach.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/anthony-van-dyck/van-dyck-jabach.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0386Ha._Anthony_van_Dyck._Portrait_of_Everhard_Jabach.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -16,13 +16,14 @@
         "width": 97,
         "height": 169
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg/1280px-Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-zurbaran/zurbaran-santa-casilda.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-zurbaran/zurbaran-santa-casilda.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "zurbaran-agno-dios",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_006.jpg/1280px-Francisco_de_Zurbar%C3%A1n_006.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-zurbaran/zurbaran-agno-dios.webp",
       "title": "Agnus Dei",
       "year": 1635,
       "description": "Cordero atado sobre un altar oscuro, símbolo del sacrificio cristo. Zurbarán convierte un bodegón animal en meditación sobria de fe barroca española.",
@@ -30,12 +31,13 @@
         "width": 62,
         "height": 37.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Francisco_de_Zurbar%C3%A1n_006.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_006.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-zurbaran/zurbaran-agno-dios.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_006.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "zurbaran-francisco-exaltacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Francisco_de_Zurbar%C3%A1n_009.jpg/1280px-Francisco_de_Zurbar%C3%A1n_009.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/francisco-de-zurbaran/zurbaran-francisco-exaltacion.webp",
       "title": "San Francisco en meditación",
       "year": 1639,
       "description": "San Francisco alza la mirada y abre una mano mientras sostiene una calavera. La luz recorta el hábito y el rostro contra el fondo oscuro.",
@@ -43,8 +45,9 @@
         "width": 137,
         "height": 162
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Francisco_de_Zurbar%C3%A1n_009.jpg/3840px-Francisco_de_Zurbar%C3%A1n_009.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_009.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/francisco-de-zurbaran/zurbaran-francisco-exaltacion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_009.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

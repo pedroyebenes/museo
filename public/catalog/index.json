@@ -89,23 +89,12 @@
     {
       "id": "arte-moderno-siglo-xx",
       "label": "Arte moderno del siglo XX",
-      "description": "Vanguardias, cubismo, surrealismo y modernidad americana.",
+      "description": "Vanguardias históricas, abstracción geométrica, expresionismo y modernidad del siglo XX.",
       "authors": [
-        "pablo-picasso",
-        "henri-matisse",
-        "georges-braque",
-        "salvador-dali",
-        "rene-magritte",
-        "joan-miro",
         "wassily-kandinsky",
         "piet-mondrian",
         "amedeo-modigliani",
-        "marc-chagall",
-        "edward-hopper",
-        "georgia-o-keeffe",
         "kasimir-malevich",
-        "frida-kahlo",
-        "andrew-wyeth",
         "grant-wood"
       ]
     },
@@ -142,7 +131,6 @@
         "henri-de-toulouse-lautrec",
         "berthe-morisot",
         "alfred-sisley",
-        "pierre-bonnard",
         "edouard-vuillard",
         "paul-signac"
       ]

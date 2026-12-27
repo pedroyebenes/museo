@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "millais-ofelia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-ofelia.webp",
       "title": "Ofelia",
       "year": 1852,
       "description": "Ofelia flota entre flores y agua antes de ahogarse, según la tragedia de Shakespeare. Millais pinta la naturaleza con detalle botánico y melancolía lírica.",
@@ -17,12 +17,13 @@
         "width": 112,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/3840px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-ofelia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millais-mariana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/John_Everett_Millais_-_Mariana_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Mariana_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-mariana.webp",
       "title": "Mariana",
       "year": 1851,
       "description": "Mujer solitaria se estira tras bordar en un interior otoñal. La escena traduce un personaje shakespeariano en símbolo de espera y deseo.",
@@ -30,12 +31,13 @@
         "width": 50,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/John_Everett_Millais_-_Mariana_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Mariana_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-mariana.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Mariana_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millais-valle-descanso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/John_Everett_Millais_-_The_Vale_of_Rest_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_The_Vale_of_Rest_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-valle-descanso.webp",
       "title": "El valle del descanso",
       "year": 1858,
       "description": "Monjas cavando tumbas en un cementerio al atardecer. Millais combina quietud religiosa y luz crepuscular en clave prerrafaelita.",
@@ -43,12 +45,13 @@
         "width": 173,
         "height": 103
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/John_Everett_Millais_-_The_Vale_of_Rest_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_Vale_of_Rest_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-valle-descanso.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_Vale_of_Rest_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millais-isabella",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-isabella.webp",
       "title": "Isabel",
       "year": 1849,
       "description": "Escena narrativa inspirada en un poema de Keats con gestos teatrales y color intenso. Obra temprana manifiesto del grupo prerrafaelita.",
@@ -56,12 +59,13 @@
         "width": 142,
         "height": 103
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg/3840px-John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-isabella.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Isabella_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millais-paz-concluida",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Sir_John_Everett_Millais_-_Peace_Concluded_-_Google_Art_Project.jpg/1280px-Sir_John_Everett_Millais_-_Peace_Concluded_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-paz-concluida.webp",
       "title": "Paz concluida",
       "year": 1856,
       "description": "Familia reunida tras la guerra de Crimea en un interior victoriano cargado de símbolos. Millais narra reconciliación y alivio doméstico.",
@@ -69,12 +73,13 @@
         "width": 91,
         "height": 117
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Sir_John_Everett_Millais_-_Peace_Concluded_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_John_Everett_Millais_-_Peace_Concluded_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-paz-concluida.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_John_Everett_Millais_-_Peace_Concluded_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millais-martir-solway",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/John_Everett_Millais_-_The_Martyr_of_the_Solway_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_The_Martyr_of_the_Solway_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-martir-solway.webp",
       "title": "El mártir del Solway",
       "year": 1871,
       "description": "Margaret Wilson condenada por su fe presa en la marea del fiordo escocés. Millais dramatiza persecución religiosa con paisaje y pathos victoriano.",
@@ -82,12 +87,13 @@
         "width": 57,
         "height": 71
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/John_Everett_Millais_-_The_Martyr_of_the_Solway_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_Martyr_of_the_Solway_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-martir-solway.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_Martyr_of_the_Solway_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millais-rescate",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-rescate.webp",
       "title": "El rescate",
       "year": 1855,
       "description": "Hombre salva a dos niños del agua en una escena de urgencia doméstica. Millais combina narrativa sentimental y precisión prerrafaelita.",
@@ -95,12 +101,13 @@
         "width": 84,
         "height": 122
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg/3840px-John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-rescate.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_rescue_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "millais-paso-noroeste",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/John_Everett_Millais_-_The_North-West_Passage_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_The_North-West_Passage_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-everett-millais/millais-paso-noroeste.webp",
       "title": "El paso del Noroeste",
       "year": 1874,
       "description": "Marinero anciano contempla un mapa polar con gesto melancólico. Millais alude a la aventura imperial británica y al paso del tiempo.",
@@ -108,8 +115,9 @@
         "width": 222,
         "height": 177
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/John_Everett_Millais_-_The_North-West_Passage_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_North-West_Passage_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-everett-millais/millais-paso-noroeste.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_The_North-West_Passage_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

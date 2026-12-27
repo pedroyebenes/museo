@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "hokusai-gran-ola",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/1280px-The_Great_Wave_off_Kanagawa.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/katsushika-hokusai/hokusai-gran-ola.webp",
       "title": "La gran ola de Kanagawa",
       "year": 1831,
       "description": "Grabado en madera (ukiyo-e) de la serie \"Treinta y seis vistas del monte Fuji\". Muestra una ola gigantesca a punto de romper sobre tres barcas, con el Fuji al fondo.",
@@ -17,12 +17,13 @@
         "width": 37.9,
         "height": 25.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/3840px-The_Great_Wave_off_Kanagawa.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/katsushika-hokusai/hokusai-gran-ola.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "katsushika-hokusai-viento-del-sur-cielo-claro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Red_Fuji_southern_wind_clear_morning.jpg/1280px-Red_Fuji_southern_wind_clear_morning.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/katsushika-hokusai/katsushika-hokusai-viento-del-sur-cielo-claro.webp",
       "title": "Viento del sur, cielo claro",
       "year": 1830,
       "description": "El monte Fuji aparece teñido de rojo bajo un cielo limpio y nubes ligeras. Hokusai reduce el paisaje a una imagen poderosa de color, estación y presencia monumental.",
@@ -30,12 +31,13 @@
         "width": 38.1,
         "height": 25.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Red_Fuji_southern_wind_clear_morning.jpg/3840px-Red_Fuji_southern_wind_clear_morning.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Fuji_southern_wind_clear_morning.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/katsushika-hokusai/katsushika-hokusai-viento-del-sur-cielo-claro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Fuji_southern_wind_clear_morning.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "hokusai-tormenta-cumbre",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Lightnings_below_the_summit.jpg/1280px-Lightnings_below_the_summit.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/katsushika-hokusai/hokusai-tormenta-cumbre.webp",
       "title": "Tormenta bajo la cumbre",
       "year": 1831,
       "description": "De la serie Treinta y seis vistas del monte Fuji. Un relámpago zigzaguea en la base sombría del volcán mientras su cima permanece despejada sobre las nubes.",
@@ -43,12 +45,13 @@
         "width": 38.1,
         "height": 25.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Lightnings_below_the_summit.jpg/3840px-Lightnings_below_the_summit.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lightnings_below_the_summit.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/katsushika-hokusai/hokusai-tormenta-cumbre.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lightnings_below_the_summit.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "hokusai-kajikazawa-kai",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Kajikazawa_in_Kai_province.jpg/1280px-Kajikazawa_in_Kai_province.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/katsushika-hokusai/hokusai-kajikazawa-kai.webp",
       "title": "Kajikazawa en la provincia de Kai",
       "year": 1831,
       "description": "Un pescador lanza sus redes desde un promontorio rocoso sobre las aguas bravas del río Fuji, cuyo perfil triangular repite la silueta del monte al fondo en azul de Prusia.",
@@ -56,12 +59,13 @@
         "width": 38.1,
         "height": 25.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Kajikazawa_in_Kai_province.jpg/3840px-Kajikazawa_in_Kai_province.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kajikazawa_in_Kai_province.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/katsushika-hokusai/hokusai-kajikazawa-kai.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kajikazawa_in_Kai_province.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "hokusai-paso-mishima-kai",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Mishima_pass_in_Kai_province.jpg/1280px-Mishima_pass_in_Kai_province.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/katsushika-hokusai/hokusai-paso-mishima-kai.webp",
       "title": "El paso de Mishima en la provincia de Kai",
       "year": 1831,
       "description": "Tres viajeros rodean el tronco monumental de un ciprés cuyas ramas enmarcan la cumbre nevada del Fuji con un audaz equilibrio geométrico.",
@@ -69,8 +73,9 @@
         "width": 38.1,
         "height": 25.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Mishima_pass_in_Kai_province.jpg/3840px-Mishima_pass_in_Kai_province.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mishima_pass_in_Kai_province.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/katsushika-hokusai/hokusai-paso-mishima-kai.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mishima_pass_in_Kai_province.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

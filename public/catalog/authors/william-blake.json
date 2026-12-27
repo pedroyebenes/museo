@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "william-blake-the-ancient-of-days",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/The_Ancient_of_Days_by_William_Blake.jpg/1280px-The_Ancient_of_Days_by_William_Blake.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/william-blake/william-blake-the-ancient-of-days.webp",
       "title": "El anciano de los días",
       "year": 1794,
       "description": "Una figura divina se inclina desde una esfera luminosa para medir el mundo con un compás. Blake representa la creación como acto visionario de orden, energía y poder simbólico.",
@@ -17,11 +17,13 @@
         "width": 16.8,
         "height": 23.3
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ancient_of_Days_by_William_Blake.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ancient_of_Days_by_William_Blake.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/william-blake/william-blake-the-ancient-of-days.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "blake-newton",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Newton-WilliamBlake.jpg/1280px-Newton-WilliamBlake.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/william-blake/blake-newton.webp",
       "title": "Newton",
       "year": 1795,
       "description": "El científico agachado traza figuras sobre un pergamino en el fondo del mar. Blake critica la razón deshumanizada que reduce la creación a medida geométrica.",
@@ -29,12 +31,13 @@
         "width": 60,
         "height": 46
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Newton-WilliamBlake.jpg/3840px-Newton-WilliamBlake.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newton-WilliamBlake.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/william-blake/blake-newton.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newton-WilliamBlake.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "blake-nebuchadnezzar",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg/1280px-William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/william-blake/blake-nebuchadnezzar.webp",
       "title": "Nabucodonosor",
       "year": 1795,
       "description": "Rey babilonio convertido en bestia según el relato bíblico. Blake pinta el castigo de la soberbia con un cuerpo contorsionado y una mirada de terror animal.",
@@ -42,12 +45,13 @@
         "width": 62,
         "height": 45
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg/3840px-William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/william-blake/blake-nebuchadnezzar.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Nebuchadnezzar_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "blake-fantasma-pulga",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg/1280px-William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/william-blake/blake-fantasma-pulga.webp",
       "title": "El fantasma de una pulga",
       "year": 1819,
       "description": "Criatura híbrida musculosa avanza con lanceta y cuenco en una visión nocturna. Blake traduce lo grotesco en imaginería profética.",
@@ -55,12 +59,13 @@
         "width": 16.2,
         "height": 21.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/william-blake/blake-fantasma-pulga.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "blake-dragon-rojo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg/1280px-William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/william-blake/blake-dragon-rojo.webp",
       "title": "El gran dragón rojo y la mujer vestida de sol",
       "year": 1805,
       "description": "Escena apocalíptica inspirada en el Apocalipsis con color rojo violento. Blake expresa la lucha cósmica entre fuerzas destructivas y la gracia.",
@@ -68,12 +73,13 @@
         "width": 34.8,
         "height": 43.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/william-blake/blake-dragon-rojo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "blake-job-llagas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/William_Blake_-_Satan_Smiting_Job_with_Sore_Boils_-_Google_Art_Project.jpg/1280px-William_Blake_-_Satan_Smiting_Job_with_Sore_Boils_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/william-blake/blake-job-llagas.webp",
       "title": "Satanás hiere a Job con llagas",
       "year": 1826,
       "description": "Job postrado mientras Satanás descarga sobre él un sufrimiento extremo. Blake convierte el relato bíblico en teatro visionario de dolor y fe.",
@@ -81,12 +87,13 @@
         "width": 43,
         "height": 33
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/William_Blake_-_Satan_Smiting_Job_with_Sore_Boils_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Satan_Smiting_Job_with_Sore_Boils_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/william-blake/blake-job-llagas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Satan_Smiting_Job_with_Sore_Boils_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "blake-gran-dragon-rojo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Blakebeast1bg.jpg/1280px-Blakebeast1bg.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/william-blake/blake-gran-dragon-rojo.webp",
       "title": "El gran dragón rojo",
       "year": 1805,
       "description": "Bestia apocalíptica se alza sobre un mar tempestuoso en una acuarela profética. Blake visualiza el Apocalipsis con imaginación visionaria lejos del naturalismo.",
@@ -94,8 +101,9 @@
         "width": 35.6,
         "height": 40.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Blakebeast1bg.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blakebeast1bg.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/william-blake/blake-gran-dragon-rojo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blakebeast1bg.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

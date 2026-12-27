@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "correggio-noche-santa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg/1920px-Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/correggio/correggio-noche-santa.webp",
       "title": "La noche santa",
       "year": 1529,
       "description": "Pastores y ángeles contemplan al Niño iluminado por una luz sobrenatural. Correggio inventa una escena nocturna de intimidad radiante y movimiento circular.",
@@ -17,12 +17,13 @@
         "width": 188,
         "height": 256
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/correggio/correggio-noche-santa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "correggio-jupiter-io",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Antonio_Allegri%2C_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg/1920px-Antonio_Allegri%2C_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/correggio/correggio-jupiter-io.webp",
       "title": "Júpiter e Io",
       "year": 1530,
       "description": "El dios, transformado en nube, abraza a la ninfa en un paisaje de atmósfera sensual. Correggio pinta el mito con ternura erótica y color de seda.",
@@ -30,12 +31,13 @@
         "width": 70,
         "height": 164
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Antonio_Allegri%2C_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonio_Allegri%2C_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/correggio/correggio-jupiter-io.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonio_Allegri%2C_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "correggio-leda-cisne",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg/1280px-Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/correggio/correggio-leda-cisne.webp",
       "title": "Leda y el cisne",
       "year": 1531,
       "description": "Leda recibe a Zeus metamorfoseado en un paisaje campestre. Obra mitológica donde la suavidad carnal se funde con un naturalismo luminoso.",
@@ -43,12 +45,13 @@
         "width": 191,
         "height": 152
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg/3840px-Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/correggio/correggio-leda-cisne.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_Leda_and_the_Swan_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "correggio-venus-cupido",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Correggio_-_Venus_and_Cupid_-_Google_Art_Project.jpg/1280px-Correggio_-_Venus_and_Cupid_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/correggio/correggio-venus-cupido.webp",
       "title": "Venus y Cupido",
       "year": 1525,
       "description": "La diosa del amor juega con su hijo en un paisaje de nubes y luz. Correggio convierte la mitología en escena de gracia y movimiento ascendente.",
@@ -56,12 +59,13 @@
         "width": 91,
         "height": 155
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Correggio_-_Venus_and_Cupid_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_Venus_and_Cupid_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/correggio/correggio-venus-cupido.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_-_Venus_and_Cupid_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "correggio-cabeza-cristo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Correggio_%28Antonio_Allegri%29_%28Italian%29_-_Head_of_Christ_-_Google_Art_Project.jpg/1280px-Correggio_%28Antonio_Allegri%29_%28Italian%29_-_Head_of_Christ_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/correggio/correggio-cabeza-cristo.webp",
       "title": "Cabeza de Cristo",
       "year": 1525,
       "description": "Rostro de Cristo de mirada baja y expresión compungida. Estudio devocional de gran intimidad donde la luz modela la carne con suavidad casi imperceptible.",
@@ -69,8 +73,9 @@
         "width": 24,
         "height": 28
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Correggio_%28Antonio_Allegri%29_%28Italian%29_-_Head_of_Christ_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_(Antonio_Allegri)_(Italian)_-_Head_of_Christ_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/correggio/correggio-cabeza-cristo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Correggio_(Antonio_Allegri)_(Italian)_-_Head_of_Christ_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "gentileschi-judith-holofernes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Judith_Beheading_Holofernes.jpg/1280px-Judith_Beheading_Holofernes.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/artemisia-gentileschi/gentileschi-judith-holofernes.webp",
       "title": "Judith decapitando a Holofernes",
       "year": 1620,
       "description": "Judith y su criada decapitan al general asirio con una violencia física sin precedentes. Gentileschi convierte el episodio bíblico en drama barroco de acción y claroscuro tenso.",
@@ -17,12 +17,13 @@
         "width": 180.2,
         "height": 199
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Judith_Beheading_Holofernes.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/artemisia-gentileschi/gentileschi-judith-holofernes.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gentileschi-judith-sirvienta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Artemisia_gentileschi%2C_giuditta_con_la_testa_di_oloferne%2C_1613-18.jpg/1280px-Artemisia_gentileschi%2C_giuditta_con_la_testa_di_oloferne%2C_1613-18.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/artemisia-gentileschi/gentileschi-judith-sirvienta.webp",
       "title": "Judith y su criada",
       "year": 1613,
       "description": "Las dos mujeres ocultan la cabeza de Holofernes mientras escuchan un ruido en la oscuridad. Gentileschi concentra la tensión en gestos contenidos y luz lateral caravaggesca.",
@@ -30,12 +31,13 @@
         "width": 93,
         "height": 114
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Artemisia_gentileschi%2C_giuditta_con_la_testa_di_oloferne%2C_1613-18.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_gentileschi%2C_giuditta_con_la_testa_di_oloferne%2C_1613-18.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/artemisia-gentileschi/gentileschi-judith-sirvienta.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_gentileschi%2C_giuditta_con_la_testa_di_oloferne%2C_1613-18.jpg",
+      "imageLicense": "CC BY-SA 4.0"
     },
     {
       "id": "gentileschi-susana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg/1280px-Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/artemisia-gentileschi/gentileschi-susana.webp",
       "title": "Susana y los viejos",
       "year": 1610,
       "description": "Susana rechaza a los ancianos que la espían en el baño. Obra temprana que ya muestra la capacidad de Gentileschi para dramatizar la vulnerabilidad y la resistencia femeninas.",
@@ -43,12 +45,13 @@
         "width": 119,
         "height": 170
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg/3840px-Susanna_and_the_Elders_%281610%29%2C_Artemisia_Gentileschi.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Susanna_and_the_Elders_(1610)%2C_Artemisia_Gentileschi.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/artemisia-gentileschi/gentileschi-susana.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Susanna_and_the_Elders_(1610)%2C_Artemisia_Gentileschi.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gentileschi-autorretrato-pintura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg/1280px-Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/artemisia-gentileschi/gentileschi-autorretrato-pintura.webp",
       "title": "Autorretrato como alegoría de la Pintura",
       "year": 1638,
       "description": "La artista se representa como la Pintura personificada, con delantal manchado y brazo en movimiento. Autorretrato programático que afirma su lugar entre los grandes pintores de su tiempo.",
@@ -56,12 +59,13 @@
         "width": 74,
         "height": 96
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Self-portrait_as_the_Allegory_of_Painting_%28La_Pittura%29_-_Artemisia_Gentileschi.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Self-portrait_as_the_Allegory_of_Painting_(La_Pittura)_-_Artemisia_Gentileschi.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/artemisia-gentileschi/gentileschi-autorretrato-pintura.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Self-portrait_as_the_Allegory_of_Painting_(La_Pittura)_-_Artemisia_Gentileschi.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gentileschi-jael",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Jael_and_Sisera_by_Artemisia_Gentileschi.jpg/1280px-Jael_and_Sisera_by_Artemisia_Gentileschi.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/artemisia-gentileschi/gentileschi-jael.webp",
       "title": "Jael y Sísara",
       "year": 1620,
       "description": "Jael clava una estaca en el cráneo del general cananeo. Gentileschi elige de nuevo una heroína bíblica que actúa con determinación en una escena de violencia justificada.",
@@ -69,12 +73,13 @@
         "width": 105,
         "height": 86
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Jael_and_Sisera_by_Artemisia_Gentileschi.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jael_and_Sisera_by_Artemisia_Gentileschi.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/artemisia-gentileschi/gentileschi-jael.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jael_and_Sisera_by_Artemisia_Gentileschi.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gentileschi-lautista",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_%28ca._1615-18%29.jpg/1280px-Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_%28ca._1615-18%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/artemisia-gentileschi/gentileschi-lautista.webp",
       "title": "Autorretrato como laúdista",
       "year": 1616,
       "description": "La artista posa con laúd y vestido orientalizante en actitud de interpretación. Gentileschi se presenta como musa activa, no como mera modelo pasiva.",
@@ -82,12 +87,13 @@
         "width": 71,
         "height": 77
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_%28ca._1615-18%29.jpg/3840px-Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_%28ca._1615-18%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_(ca._1615-18).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/artemisia-gentileschi/gentileschi-lautista.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Autoritratto_come_suonatrice_di_liuto_(ca._1615-18).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "gentileschi-danae",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Artemisia_Gentileschi_-_Dana%C3%AB.jpg/1280px-Artemisia_Gentileschi_-_Dana%C3%AB.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/artemisia-gentileschi/gentileschi-danae.webp",
       "title": "Danae",
       "year": 1612,
       "description": "La princesa recibe la lluvia de oro de Zeus en su alcoba. Gentileschi aborda el mito clásico con sensualidad contenida y claroscuro caravaggesco.",
@@ -95,8 +101,9 @@
         "width": 161,
         "height": 130
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Artemisia_Gentileschi_-_Dana%C3%AB.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Dana%C3%AB.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/artemisia-gentileschi/gentileschi-danae.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Dana%C3%AB.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

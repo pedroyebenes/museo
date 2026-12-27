@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "cranach-jardin-eden",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg/1280px-Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/lucas-cranach-el-viejo/cranach-jardin-eden.webp",
       "title": "El jardín del Edén",
       "year": 1530,
       "description": "Adán y Eva en un paraíso de animales y árboles exuberantes. Cranach pinta la creación con detalle miniaturístico y una sensualidad contenida típica del Renacimiento nórdico.",
@@ -17,12 +17,13 @@
         "width": 118,
         "height": 80
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg/3840px-Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/lucas-cranach-el-viejo/cranach-jardin-eden.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_The_Garden_of_Eden_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cranach-apolo-diana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg/1280px-Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/lucas-cranach-el-viejo/cranach-apolo-diana.webp",
       "title": "Apolo y Diana",
       "year": 1520,
       "description": "Los dioses gemelos posan en un bosque de ciervos y paisaje azul. Cranach traduce la mitología clásica con elegancia cortesana y fondos de bosque germánico.",
@@ -30,12 +31,13 @@
         "width": 57,
         "height": 84
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg/3840px-Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/lucas-cranach-el-viejo/cranach-apolo-diana.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_Apollo_and_Diana_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cranach-edad-oro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg/1280px-Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/lucas-cranach-el-viejo/cranach-edad-oro.webp",
       "title": "La Edad de Oro",
       "year": 1530,
       "description": "Humanos viven en armonía con la naturaleza antes de la caída. Alegoría de plenitud primitiva pintada con el paisaje idealizado y la paleta fría del artista.",
@@ -43,12 +45,13 @@
         "width": 104,
         "height": 75
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg/3840px-Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/lucas-cranach-el-viejo/cranach-edad-oro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_The_Golden_Age_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cranach-juicio-paris",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_%28Statens_Museum_for_Kunst%29.jpg/1280px-Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_%28Statens_Museum_for_Kunst%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/lucas-cranach-el-viejo/cranach-juicio-paris.webp",
       "title": "El juicio de Paris",
       "year": 1528,
       "description": "Paris elige entre Juno, Minerva y Venus en un paisaje boscoso. Cranach convierte el mito en escena galante de color brillante y figuras esbeltas.",
@@ -56,12 +59,13 @@
         "width": 71,
         "height": 102
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_%28Statens_Museum_for_Kunst%29.jpg/3840px-Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_%28Statens_Museum_for_Kunst%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_(Statens_Museum_for_Kunst).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/lucas-cranach-el-viejo/cranach-juicio-paris.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Das_Urteil_des_Paris_(Statens_Museum_for_Kunst).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cranach-corte-venus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Lucas_Cranach_the_Elder_-_Venus_with_Cupid_Stealing_Honey_-_Google_Art_Project.jpg/1280px-Lucas_Cranach_the_Elder_-_Venus_with_Cupid_Stealing_Honey_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/lucas-cranach-el-viejo/cranach-corte-venus.webp",
       "title": "La corte de Venus",
       "year": 1518,
       "description": "Venus entronizada recibe a cortesanos y amorcillos en un paisaje de bosque. Cranach mezcla mitología clásica y erotismo cortesano con elegancia nórdica.",
@@ -69,12 +73,13 @@
         "width": 54,
         "height": 81
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Lucas_Cranach_the_Elder_-_Venus_with_Cupid_Stealing_Honey_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_Venus_with_Cupid_Stealing_Honey_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/lucas-cranach-el-viejo/cranach-corte-venus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_the_Elder_-_Venus_with_Cupid_Stealing_Honey_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "cranach-venus-cupido",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Lucas_Cranach_d.%C3%84._-_Venus_und_Amor_%28Hermitage%29.jpg/1280px-Lucas_Cranach_d.%C3%84._-_Venus_und_Amor_%28Hermitage%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/lucas-cranach-el-viejo/cranach-venus-cupido.webp",
       "title": "Venus y Cupido",
       "year": 1525,
       "description": "Venus desnuda sostiene a Cupido bajo un dosel de seda. Cranach repite el tema mitológico con erotismo refinado y contornos alargados de estilo manierista nórdico.",
@@ -82,8 +87,9 @@
         "width": 102,
         "height": 213
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Lucas_Cranach_d.%C3%84._-_Venus_und_Amor_%28Hermitage%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Venus_und_Amor_(Hermitage).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/lucas-cranach-el-viejo/cranach-venus-cupido.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Venus_und_Amor_(Hermitage).jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "veronese-bodas-cana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg/1920px-Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paolo-veronese/veronese-bodas-cana.webp",
       "title": "Las bodas de Caná",
       "year": 1563,
       "description": "Monumental escena bíblica encargada para el refectorio de San Giorgio Maggiore de Venecia. Veronese convierte el milagro de las bodas en un banquete veneciano de más de ciento treinta personajes, con una prodigiosa armonía de color y arquitectura.",
@@ -17,12 +17,13 @@
         "width": 994,
         "height": 677
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg/3840px-Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paolo-veronese/veronese-bodas-cana.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "veronese-familia-dario",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg/1920px-Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paolo-veronese/veronese-familia-dario.webp",
       "title": "La familia de Darío ante Alejandro",
       "year": 1565,
       "description": "Encuentro histórico entre conquistador y realeza persa en un escenario teatral. Veronese demuestra su dominio del retrato colectivo y del color veneciano.",
@@ -30,12 +31,13 @@
         "width": 475,
         "height": 236
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paolo-veronese/veronese-familia-dario.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_The_Family_of_Darius_before_Alexander_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "veronese-marte-venus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg/1280px-Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paolo-veronese/veronese-marte-venus.webp",
       "title": "Marte y Venus unidos por el amor",
       "year": 1578,
       "description": "Alegoría mitológica donde Cupido ata a los dioses del amor y la guerra. Veronese despliega sedas, armaduras y paisaje veneciano con elegancia decorativa.",
@@ -43,12 +45,13 @@
         "width": 161,
         "height": 206
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paolo-veronese/veronese-marte-venus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Mars_and_Venus_United_by_Love_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "veronese-cena-emmaus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Paolo_Veronese_-_Supper_in_Emmaus_-_WGA24854.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paolo-veronese/veronese-cena-emmaus.webp",
       "title": "La cena de Emaús",
       "year": 1559,
       "description": "Cristo revelado en un banquete aristocrático veneciano. Veronese eleva el episóngelico con arquitectura clásica, sirvientes y un despliegue de color y seda.",
@@ -56,11 +59,13 @@
         "width": 415,
         "height": 241
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Supper_in_Emmaus_-_WGA24854.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Supper_in_Emmaus_-_WGA24854.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paolo-veronese/veronese-cena-emmaus.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "veronese-cena-levi",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg/1920px-The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/paolo-veronese/veronese-cena-levi.webp",
       "title": "La cena en casa de Leví",
       "year": 1573,
       "description": "Banquete bíblico convertido en escena de lujo veneciano con decenas de personajes. Veronese desafió la Inquisición y amplió la escena sagrada hasta límites teatrales.",
@@ -68,8 +73,9 @@
         "width": 1309,
         "height": 555
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg/3840px-The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_%28edited_2%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_(edited_2).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/paolo-veronese/veronese-cena-levi.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_(edited_2).jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

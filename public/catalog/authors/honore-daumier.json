@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "daumier-familia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Honor%C3%A9_Daumier_-_The_Family_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_The_Family_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-familia.webp",
       "title": "La familia",
       "year": 1863,
       "description": "Grupo familiar modesto reunido en un interior parisino de penumbra. Daumier observa la intimidad obrera con empatía y sobriedad pictórica.",
@@ -17,12 +17,13 @@
         "width": 19.4,
         "height": 17.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Honor%C3%A9_Daumier_-_The_Family_-_Google_Art_Project.jpg/3840px-Honor%C3%A9_Daumier_-_The_Family_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_The_Family_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-familia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_The_Family_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "daumier-alegato-defensa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Honor%C3%A9_Daumier_-_Plea_for_the_Defense_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_Plea_for_the_Defense_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-alegato-defensa.webp",
       "title": "Alegato de la defensa",
       "year": 1865,
       "description": "Abogado apasionado defiende a su cliente ante un tribunal. Daumier captura el drama jurídico y la retórica del mundo urbano moderno.",
@@ -30,12 +31,13 @@
         "width": 80,
         "height": 52.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Honor%C3%A9_Daumier_-_Plea_for_the_Defense_-_Google_Art_Project.jpg/3840px-Honor%C3%A9_Daumier_-_Plea_for_the_Defense_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Plea_for_the_Defense_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-alegato-defensa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Plea_for_the_Defense_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "daumier-saltimbanquis",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Honor%C3%A9_Daumier_-_Two_Saltimbanques_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_Two_Saltimbanques_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-saltimbanquis.webp",
       "title": "Dos saltimbanquis",
       "year": 1865,
       "description": "Artistas callejeros descansan con rostros cansados y miradas distantes. La escena subraya la precariedad del espectáculo popular parisino.",
@@ -43,12 +45,13 @@
         "width": 51.9,
         "height": 80
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Honor%C3%A9_Daumier_-_Two_Saltimbanques_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Two_Saltimbanques_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-saltimbanquis.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Two_Saltimbanques_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "daumier-puente-noche",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Honor%C3%A9_Daumier_-_On_a_Bridge_at_Night_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_On_a_Bridge_at_Night_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-puente-noche.webp",
       "title": "En un puente de noche",
       "year": 1847,
       "description": "Figuras solitarias cruzan un puente bajo luz tenue y bruma. Daumier convierte la ciudad nocturna en escena de soledad y desplazamiento.",
@@ -56,12 +59,13 @@
         "width": 21.9,
         "height": 27.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Honor%C3%A9_Daumier_-_On_a_Bridge_at_Night_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_On_a_Bridge_at_Night_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-puente-noche.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_On_a_Bridge_at_Night_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "daumier-publico-teatro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Honor%C3%A9_Daumier_-_Theater_Audience_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_Theater_Audience_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-publico-teatro.webp",
       "title": "Público de teatro",
       "year": 1856,
       "description": "Espectadores observan la escena desde palcos y butacas con gestos diversos. Daumier satiriza y humaniza a la sociedad parisina del espectáculo.",
@@ -69,12 +73,13 @@
         "width": 34.4,
         "height": 29.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Honor%C3%A9_Daumier_-_Theater_Audience_-_Google_Art_Project.jpg/3840px-Honor%C3%A9_Daumier_-_Theater_Audience_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Theater_Audience_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-publico-teatro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Theater_Audience_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "daumier-tres-abogados",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Honor%C3%A9_Daumier_-_Three_Lawyers_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_Three_Lawyers_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-tres-abogados.webp",
       "title": "Tres abogados",
       "year": 1856,
       "description": "Magistrados debaten con gestos exagerados en un tribunal parisino. Daumier satiriza el mundo jurídico con humor mordaz y realismo expresivo.",
@@ -82,12 +87,13 @@
         "width": 32.3,
         "height": 40.6
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Honor%C3%A9_Daumier_-_Three_Lawyers_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Three_Lawyers_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-tres-abogados.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_Three_Lawyers_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "daumier-calle",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Honor%C3%A9_Daumier_-_To_the_Street_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_To_the_Street_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-calle.webp",
       "title": "A la calle",
       "year": 1845,
       "description": "Figuras urbanas avanzan bajo la lluvia con paraguas y prisa. Daumier captura el ritmo cotidiano de la ciudad moderna con empatía obrera.",
@@ -95,12 +101,13 @@
         "width": 21.6,
         "height": 27.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Honor%C3%A9_Daumier_-_To_the_Street_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_To_the_Street_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-calle.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_To_the_Street_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "daumier-pintor-caballete",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Honor%C3%A9_Daumier_-_The_Painter_at_His_Easel_-_Google_Art_Project.jpg/1280px-Honor%C3%A9_Daumier_-_The_Painter_at_His_Easel_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/honore-daumier/daumier-pintor-caballete.webp",
       "title": "El pintor ante su caballete",
       "year": 1870,
       "description": "Artista trabaja en un interior modesto con modelos y objetos dispersos. Daumier rinde homenaje irónico y tierno a la condición del creador.",
@@ -108,8 +115,9 @@
         "width": 26.4,
         "height": 34
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Honor%C3%A9_Daumier_-_The_Painter_at_His_Easel_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_The_Painter_at_His_Easel_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/honore-daumier/daumier-pintor-caballete.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_The_Painter_at_His_Easel_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

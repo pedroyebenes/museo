@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "canaletto-entrada-gran-canal",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg/1280px-Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/canaletto/canaletto-entrada-gran-canal.webp",
       "title": "La entrada al Gran Canal",
       "year": 1730,
       "description": "Góndolas y palacios se alinean en la desembocadura del canal mayor. Canaletto combina precisión arquitectónica y atmósfera luminosa en una veduta emblemática.",
@@ -17,12 +17,13 @@
         "width": 118,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg/3840px-Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/canaletto/canaletto-entrada-gran-canal.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Entrance_to_the_Grand_Canal%2C_Venice_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "canaletto-riva-schiavoni",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg/1280px-Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/canaletto/canaletto-riva-schiavoni.webp",
       "title": "La Riva degli Schiavoni",
       "year": 1730,
       "description": "Vista panorámica del muelle veneciano con barcos y figuras diminutas. Canaletto registra la vida urbana con claridad casi cartográfica y cielo sereno.",
@@ -30,12 +31,13 @@
         "width": 165,
         "height": 123
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg/3840px-Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/canaletto/canaletto-riva-schiavoni.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal%2C_called_Canaletto_-_View_of_the_Riva_degli_Schiavoni%2C_Venice_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "canaletto-thames",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg/1280px-Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/canaletto/canaletto-thames.webp",
       "title": "El Támesis desde Somerset House",
       "year": 1750,
       "description": "Vista londinense con el río, la ciudad y el cielo abierto. Durante su estancia inglesa, Canaletto aplicó su vedutismo veneciano a la metrópolis británica.",
@@ -43,12 +45,13 @@
         "width": 118,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg/3840px-Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/canaletto/canaletto-thames.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_London-_The_Thames_from_Somerset_House_Terrace_towards_the_City_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "canaletto-patio-canteros",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Canaletto_-_The_Stonemason%27s_Yard.jpg/1280px-Canaletto_-_The_Stonemason%27s_Yard.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/canaletto/canaletto-patio-canteros.webp",
       "title": "El patio de los canteros",
       "year": 1725,
       "description": "Obreros trabajan junto al canal en una Venecia cotidiana y soleada. Veduta temprana donde la precisión topográfica convive con escenas de vida laboral.",
@@ -56,12 +59,13 @@
         "width": 163,
         "height": 124
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Canaletto_-_The_Stonemason%27s_Yard.jpg/3840px-Canaletto_-_The_Stonemason%27s_Yard.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Stonemason's_Yard.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/canaletto/canaletto-patio-canteros.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Stonemason's_Yard.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "canaletto-san-marco",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg/1280px-Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/canaletto/canaletto-san-marco.webp",
       "title": "La plaza de San Marcos",
       "year": 1730,
       "description": "La plaza y la basílica se despliegan bajo un cielo limpio con figuras paseando. Canaletto fija la imagen icónica de Venecia con luz diáfana y perspectiva rigurosa.",
@@ -69,8 +73,9 @@
         "width": 192,
         "height": 107.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg/3840px-Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/canaletto/canaletto-san-marco.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Piazza_San_Marco%2C_Venice_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "whistler-madre-artista",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist%27s_Mother_-_Google_Art_Project.jpg/1280px-James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist%27s_Mother_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-madre-artista.webp",
       "title": "Arreglo en gris y negro n.º 1 (Retrato de la madre del artista)",
       "year": 1871,
       "description": "La madre de Whistler posa de perfil ante un fondo austero. El retrato se convirtió en icono de la dignidad silenciosa y la composición moderna.",
@@ -17,12 +17,13 @@
         "width": 162,
         "height": 144
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist%27s_Mother_-_Google_Art_Project.jpg/3840px-James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist%27s_Mother_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist's_Mother_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-madre-artista.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist's_Mother_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "whistler-nocturno-azul-plata",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-nocturno-azul-plata.webp",
       "title": "Nocturno azul y plata",
       "year": 1872,
       "description": "Río y cielo fundidos en una bruma azulada con luces lejanas. Whistler reduce el paisaje a armonía cromática casi abstracta.",
@@ -30,12 +31,13 @@
         "width": 74,
         "height": 50
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg/3840px-James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-nocturno-azul-plata.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "whistler-biombo-dorado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-biombo-dorado.webp",
       "title": "Capricho en púrpura y oro: el biombo dorado",
       "year": 1864,
       "description": "Modelo vestida con kimono posa ante un biombo japonés decorado. Whistler fusiona estética oriental y armonía cromática en clave esteticista.",
@@ -43,12 +45,13 @@
         "width": 69,
         "height": 50
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg/3840px-James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-biombo-dorado.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Caprice_in_Purple_and_Gold-_The_Golden_Screen_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "whistler-mar-lluvia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/James_McNeill_Whistler_-_Sea_and_Rain_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_Sea_and_Rain_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-mar-lluvia.webp",
       "title": "Mar y lluvia",
       "year": 1865,
       "description": "Figura diminuta contempla mar gris bajo lluvia en la costa de Valparaíso. Whistler condensa atmósfera, soledad y economía pictórica.",
@@ -56,12 +59,13 @@
         "width": 73,
         "height": 51
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/James_McNeill_Whistler_-_Sea_and_Rain_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Sea_and_Rain_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-mar-lluvia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Sea_and_Rain_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "whistler-tamesis-helado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/James_McNeill_Whistler_-_The_Thames_in_Ice_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_The_Thames_in_Ice_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-tamesis-helado.webp",
       "title": "El Támesis helado",
       "year": 1860,
       "description": "Hielo y humo industrial envuelven embarcaciones en el río londinense. El paisaje urbano se vuelve poema visual sobre frío y modernidad.",
@@ -69,12 +73,13 @@
         "width": 55,
         "height": 75
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/James_McNeill_Whistler_-_The_Thames_in_Ice_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_The_Thames_in_Ice_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-tamesis-helado.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_The_Thames_in_Ice_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "whistler-puerta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/James_McNeill_Whistler_-_The_Doorway_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_The_Doorway_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-puerta.webp",
       "title": "La puerta",
       "year": 1879,
       "description": "Fachada veneciana de arco decorado captada con economía cromática. Whistler transforma arquitectura en armonía de tonos azules y dorados.",
@@ -82,12 +87,13 @@
         "width": 20,
         "height": 29
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/James_McNeill_Whistler_-_The_Doorway_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_The_Doorway_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-puerta.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_The_Doorway_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "whistler-nocturno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-nocturno.webp",
       "title": "Nocturno",
       "year": 1870,
       "description": "Paisaje nocturno reducido a veladuras de azul y oro sobre el Támesis. Whistler lleva la pintura hacia la abstricción atmosférica.",
@@ -95,12 +101,13 @@
         "width": 63,
         "height": 40
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg/3840px-James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-nocturno.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "whistler-rotherhithe",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/James_McNeill_Whistler_-_Rotherhithe_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_Rotherhithe_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/james-mcneill-whistler/whistler-rotherhithe.webp",
       "title": "Rotherhithe",
       "year": 1860,
       "description": "Vista del Támesis desde Rotherhithe con figuras diminutas y bruma industrial. Whistler observa la ciudad moderna con poesía visual contenida.",
@@ -108,8 +115,9 @@
         "width": 20,
         "height": 27
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/James_McNeill_Whistler_-_Rotherhithe_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Rotherhithe_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/james-mcneill-whistler/whistler-rotherhithe.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Rotherhithe_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

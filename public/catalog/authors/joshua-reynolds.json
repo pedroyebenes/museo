@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "reynolds-autorretrato",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_%282315517%29.jpg/1280px-Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_%282315517%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-autorretrato.webp",
       "title": "Autorretrato",
       "year": 1780,
       "description": "Reynolds se representa con bata oscura y mirada reflexiva. El autorretrato afirma la dignidad intelectual del pintor académico británico.",
@@ -17,12 +17,13 @@
         "width": 74,
         "height": 91
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_%282315517%29.jpg/3840px-Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_%282315517%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_(2315517).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-autorretrato.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Self-Portrait_-_Google_Art_Project_(2315517).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reynolds-mrs-robinson",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Sir_Joshua_Reynolds_-_Mrs._Robinson_-_Google_Art_Project.jpg/1280px-Sir_Joshua_Reynolds_-_Mrs._Robinson_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-mrs-robinson.webp",
       "title": "Mrs. Robinson",
       "year": 1782,
       "description": "Retrato de la actriz Perdita Robinson con elegancia teatral y mirada seductora. Reynolds combina encanto social y precisión pictórica.",
@@ -30,12 +31,13 @@
         "width": 64,
         "height": 74
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Sir_Joshua_Reynolds_-_Mrs._Robinson_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Mrs._Robinson_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-mrs-robinson.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Mrs._Robinson_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reynolds-anne-damer",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg/1280px-Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-anne-damer.webp",
       "title": "Anne Seymour Damer",
       "year": 1773,
       "description": "Escultora y mujer de letras posando con actitud intelectual y vestido clásico. El retrato subraya la cultura femenina de la élite ilustrada.",
@@ -43,12 +45,13 @@
         "width": 99,
         "height": 126
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg/3840px-Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-anne-damer.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Anne_Seymour_Damer_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reynolds-cardenal-beaufort",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Reynolds%2C_Sir_Joshua_-_Death_of_Cardinal_Beaufort_-_Google_Art_Project.jpg/1280px-Reynolds%2C_Sir_Joshua_-_Death_of_Cardinal_Beaufort_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-cardenal-beaufort.webp",
       "title": "Muerte del cardenal Beaufort",
       "year": 1789,
       "description": "Escena histórica de agonía y tentación espiritual inspirada en Shakespeare. Reynolds eleva el retrato hacia la pintura de historia dramática.",
@@ -56,12 +59,13 @@
         "width": 219,
         "height": 158
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Reynolds%2C_Sir_Joshua_-_Death_of_Cardinal_Beaufort_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reynolds%2C_Sir_Joshua_-_Death_of_Cardinal_Beaufort_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-cardenal-beaufort.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reynolds%2C_Sir_Joshua_-_Death_of_Cardinal_Beaufort_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reynolds-charles-carroll",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg/1280px-Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-charles-carroll.webp",
       "title": "Charles Carroll de Carrollton",
       "year": 1772,
       "description": "Retrato del patriota americano con elegancia sobria y fondo paisajístico. Reynolds documenta la élite atlántica con equilibrio clásico.",
@@ -69,12 +73,13 @@
         "width": 64,
         "height": 77
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg/3840px-Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-charles-carroll.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Charles_Carroll_of_Carrollton_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reynolds-sordo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Sir_Joshua_Reynolds_-_Self-Portrait_as_a_Deaf_Man_-_Google_Art_Project.jpg/1280px-Sir_Joshua_Reynolds_-_Self-Portrait_as_a_Deaf_Man_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-sordo.webp",
       "title": "Autorretrato como hombre sordo",
       "year": 1775,
       "description": "Reynolds posa con gesto de escucha atenta pese a su sordera progresiva. Autorretrato introspectivo sobre limitación y dignidad artística.",
@@ -82,12 +87,13 @@
         "width": 62,
         "height": 75
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sir_Joshua_Reynolds_-_Self-Portrait_as_a_Deaf_Man_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Self-Portrait_as_a_Deaf_Man_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-sordo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Self-Portrait_as_a_Deaf_Man_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reynolds-llamamiento-samuel",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Reynolds%2C_Sir_Joshua_-_The_Calling_of_Samuel_-_Google_Art_Project.jpg/1280px-Reynolds%2C_Sir_Joshua_-_The_Calling_of_Samuel_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-llamamiento-samuel.webp",
       "title": "El llamamiento de Samuel",
       "year": 1776,
       "description": "Samuel niño despierta ante la voz divina en un interior nocturno. Reynolds aborda la escena bíblica con ternura y claridad narrativa.",
@@ -95,12 +101,13 @@
         "width": 69,
         "height": 90
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Reynolds%2C_Sir_Joshua_-_The_Calling_of_Samuel_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reynolds%2C_Sir_Joshua_-_The_Calling_of_Samuel_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-llamamiento-samuel.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reynolds%2C_Sir_Joshua_-_The_Calling_of_Samuel_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "reynolds-lady-sondes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Joshua_Reynolds_-_Lady_Sondes_-_Google_Art_Project.jpg/1280px-Joshua_Reynolds_-_Lady_Sondes_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joshua-reynolds/reynolds-lady-sondes.webp",
       "title": "Lady Sondes",
       "year": 1760,
       "description": "Retrato aristocrático con vestido claro y mirada serena en un paisaje suave. Reynolds combina elegancia cortesana y naturalismo psicológico.",
@@ -108,8 +115,9 @@
         "width": 60,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Joshua_Reynolds_-_Lady_Sondes_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joshua_Reynolds_-_Lady_Sondes_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joshua-reynolds/reynolds-lady-sondes.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joshua_Reynolds_-_Lady_Sondes_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

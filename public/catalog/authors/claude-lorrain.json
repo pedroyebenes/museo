@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "claude-puerto-clasico",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg/1280px-Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/claude-lorrain/claude-puerto-clasico.webp",
       "title": "Puerto clásico al atardecer",
       "year": 1644,
       "description": "Embarcaciones y arquitectura antigua se recortan contra un sol poniente. Claude convierte el puerto mediterráneo en escena de paz clásica bañada por luz dorada.",
@@ -17,12 +17,13 @@
         "width": 137,
         "height": 103
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg/3840px-Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/claude-lorrain/claude-puerto-clasico.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_-_Classical_Seaport_at_Sunset_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "claude-columna-paisaje",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg/1280px-Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/claude-lorrain/claude-columna-paisaje.webp",
       "title": "Paisaje con columna y figuras",
       "year": 1645,
       "description": "Pastores descansan junto a una columna clásica en un valle iluminado. Obra típica donde la arquitectura antigua ordena el paisaje ideal.",
@@ -30,12 +31,13 @@
         "width": 137,
         "height": 103
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg/3840px-Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/claude-lorrain/claude-columna-paisaje.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_-_Landscape_with_a_Column_and_Figures_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "claude-pastores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Lorrain%2C_Claude_-_Landscape_with_Shepherd_and_Herd_%281630_-_1635%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/claude-lorrain/claude-pastores.webp",
       "title": "Paisaje con pastores",
       "year": 1630,
       "description": "Pastores y rebaño descansan en un valle de árboles altos y cielo claro. Obra temprana que muestra la búsqueda de Claude por la armonía entre figura y naturaleza.",
@@ -43,11 +45,12 @@
         "width": 130,
         "height": 97
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lorrain%2C_Claude_-_Landscape_with_Shepherd_and_Herd_(1630_-_1635).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lorrain%2C_Claude_-_Landscape_with_Shepherd_and_Herd_(1630_-_1635).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "claude-embarque-sheba",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg/1280px-Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/claude-lorrain/claude-embarque-sheba.webp",
       "title": "El embarque de la reina de Saba",
       "year": 1648,
       "description": "La reina parte hacia Jerusalén en un puerto de arquitectura clásica. Claude narra el episodio bíblico como ceremonia luminosa junto al mar.",
@@ -55,12 +58,13 @@
         "width": 196,
         "height": 149
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg/3840px-Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/claude-lorrain/claude-embarque-sheba.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "claude-ursula",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg/1280px-Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/claude-lorrain/claude-ursula.webp",
       "title": "Puerto con el embarque de santa Úrsula",
       "year": 1641,
       "description": "Santa Úrsula y sus doncellas zarpan en un puerto bañado por la luz matinal. Paisaje histórico donde la atmósfera prevalece sobre la acción.",
@@ -68,8 +72,9 @@
         "width": 149,
         "height": 113
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg/3840px-Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/claude-lorrain/claude-ursula.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_Saint_Ursula.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

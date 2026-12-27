@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "mondrian-rojo-azul",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/1280px-Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-rojo-azul.webp",
       "title": "Composición con rojo, azul y amarillo",
       "year": 1930,
       "description": "Rectángulos primarios separados por líneas negras en fondo blanco. Síntesis del neoplasticismo y de la búsqueda de orden universal.",
@@ -17,12 +17,13 @@
         "width": 46,
         "height": 46
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg/3840px-Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-rojo-azul.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-broadway",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg/1280px-Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-broadway.webp",
       "title": "Broadway Boogie Woogie",
       "year": 1942,
       "description": "Cuadrícula vibrante inspirada en Manhattan y el jazz. Obra tardía que humaniza el rigor geométrico con ritmo y luz.",
@@ -30,12 +31,13 @@
         "width": 127,
         "height": 127
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg/3840px-Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-broadway.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-arbol",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Gray_Tree_1911.jpg/1280px-Gray_Tree_1911.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-arbol.webp",
       "title": "Árbol gris",
       "year": 1911,
       "description": "Árbol simplificado en ramas negras sobre fondo gris. Paso clave hacia abstracción desde naturaleza.",
@@ -43,12 +45,13 @@
         "width": 109.1,
         "height": 79.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Gray_Tree_1911.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray_Tree_1911.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-arbol.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray_Tree_1911.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-victory",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Piet_Mondriaan_Victory_Boogie_Woogie.jpg/1280px-Piet_Mondriaan_Victory_Boogie_Woogie.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-victory.webp",
       "title": "Victory Boogie Woogie",
       "year": 1944,
       "description": "Cuadrícula inacabada de color y ritmo urbano. Testamento visual de Mondrian sobre energía y armonía moderna.",
@@ -56,12 +59,13 @@
         "width": 127,
         "height": 127
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Piet_Mondriaan_Victory_Boogie_Woogie.jpg/3840px-Piet_Mondriaan_Victory_Boogie_Woogie.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_Victory_Boogie_Woogie.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-victory.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_Victory_Boogie_Woogie.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-tableau",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Piet_Mondriaan_-_Composition_with_large_red_plane%2C_blue%2C_gray%2C_black_and_yellow_-_B124_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-tableau.webp",
       "title": "Composición con plano azul grande",
       "year": 1921,
       "description": "Transición hacia neoplasticismo con planos de color y líneas irregulares. Mondrian acerca forma y espiritualidad.",
@@ -69,11 +73,12 @@
         "width": 50,
         "height": 60.5
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_-_Composition_with_large_red_plane%2C_blue%2C_gray%2C_black_and_yellow_-_B124_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_-_Composition_with_large_red_plane%2C_blue%2C_gray%2C_black_and_yellow_-_B124_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-flor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg/1280px-Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-flor.webp",
       "title": "Crisantemo",
       "year": 1908,
       "description": "Flor analizada en color postimpresionista antes de la abstracción total. Etapa naturalista de Mondrian.",
@@ -81,12 +86,13 @@
         "width": 50,
         "height": 33.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-flor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_mondrian%2C_crisantemo%2C_1906-42_ca%2C_02.jpg",
+      "imageLicense": "CC BY 3.0"
     },
     {
       "id": "mondrian-oval",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg/1280px-Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-oval.webp",
       "title": "Composición con óvalo",
       "year": 1914,
       "description": "Líneas y color dentro de marco ovalado. Fase cubista-neerlandesa en camino hacia la abstracción.",
@@ -94,12 +100,13 @@
         "width": 79,
         "height": 108
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-oval.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Compositie_in_ovaal_met_kleurvlakken_2%2C_1914.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-new-york",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg/1280px-Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-new-york.webp",
       "title": "Nueva York I",
       "year": 1942,
       "description": "Bandas de color que anticipan Broadway Boogie Woogie. Mondrian traduce ritmo urbano en geometría luminosa.",
@@ -107,12 +114,13 @@
         "width": 115,
         "height": 120
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg/3840px-Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-new-york.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan%2C_1942_-_New_York_City_I.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-diamond",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg/1280px-Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-diamond.webp",
       "title": "Composición en diamante",
       "year": 1921,
       "description": "Composición en losange con planos primarios. Mondrian explora forma cuadrada rotada y equilibrio dinámico.",
@@ -120,12 +128,13 @@
         "width": 60,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/piet-mondrian/mondrian-diamond.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mondrian-planes",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Piet_Mondriaan_-_Composition_with_color_planes_and_gray_lines_2_-_B93_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/piet-mondrian/mondrian-planes.webp",
       "title": "Composición con planos de color",
       "year": 1917,
       "description": "Rectángulos de color sin líneas negras definitivas. Etapa de transición hacia el neoplasticismo maduro.",
@@ -133,7 +142,8 @@
         "width": 61.2,
         "height": 49
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_-_Composition_with_color_planes_and_gray_lines_2_-_B93_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_-_Composition_with_color_planes_and_gray_lines_2_-_B93_-_Piet_Mondrian%2C_catalogue_raisonn%C3%A9.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

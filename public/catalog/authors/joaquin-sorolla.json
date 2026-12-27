@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "sorolla-pescado-caro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-pescado-caro.webp",
       "title": "¡Y aún dicen que el pescado es caro!",
       "year": 1894,
       "description": "Lienzo de denuncia social: dos pescadores asisten a un compañero herido en la sentina de una barca. Sorolla obtuvo con él la primera medalla en la Exposición Nacional de Madrid.",
@@ -17,12 +17,13 @@
         "width": 204,
         "height": 151.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-pescado-caro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-regreso-pesca",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg/1920px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-regreso-pesca.webp",
       "title": "El regreso de la pesca",
       "year": 1894,
       "description": "Dos bueyes remolcan un barco de vela latina en la playa del Cabañal, mientras pescadores coordinan la maniobra bajo una luz mediterránea intensa. Obra clave de la etapa social del pintor, adquirida por el Estado francés en el Salón de 1895.",
@@ -30,12 +31,13 @@
         "width": 403.5,
         "height": 265
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-regreso-pesca.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-triste-herencia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_%281899%29.jpg/1920px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_%281899%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-triste-herencia.webp",
       "title": "Triste herencia",
       "year": 1899,
       "description": "Niños tullidos bañándose en la playa del Cabañal, vigilados por un sacerdote. Premio en la Exposición Universal de París (1900) y consagración internacional del pintor.",
@@ -43,12 +45,13 @@
         "width": 288,
         "height": 208
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_%281899%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_(1899).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-triste-herencia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Triste_Herencia_(1899).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-paseo-orilla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-paseo-orilla.webp",
       "title": "Paseo a orillas del mar",
       "year": 1909,
       "description": "Clotilde y su hija María pasean por la playa con sombrillas y vestidos blancos. Una de las obras más reconocibles del luminismo sorollesco.",
@@ -56,12 +59,13 @@
         "width": 205,
         "height": 200
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-paseo-orilla.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-chicos-playa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg/1280px-Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-chicos-playa.webp",
       "title": "Chicos en la playa",
       "year": 1909,
       "description": "Tres niños tumbados en la orilla, reflejados en la película de agua. Composición casi cenital y pincelada vibrante que captura el sol del Mediterráneo.",
@@ -69,12 +73,13 @@
         "width": 185,
         "height": 118
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-chicos-playa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-bano-caballo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Joaqu%C3%ADn_Sorolla_y_Bastida_-_El_ba%C3%B1o_del_caballo.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-bano-caballo.webp",
       "title": "El baño del caballo",
       "year": 1909,
       "description": "Un mozo guía a su caballo blanco al mar bajo la luz cegadora del mediodía valenciano. Ejercicio magistral de reflejos y movimiento del agua.",
@@ -82,11 +87,12 @@
         "width": 282,
         "height": 205
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_El_ba%C3%B1o_del_caballo.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_El_ba%C3%B1o_del_caballo.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-despues-bano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-despues-bano.webp",
       "title": "Después del baño",
       "year": 1919,
       "description": "Niño envuelto en toalla sobre la arena mientras el mar resplandece detrás. Intimidad veraniega captada con empaste suelto y reflejos de agua casi abstractos.",
@@ -94,12 +100,13 @@
         "width": 150.5,
         "height": 130
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-despues-bano.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-madre",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-madre.webp",
       "title": "Madre",
       "year": 1895,
       "description": "Madre abraza a su hijo en la orilla del mar con gesto protector y mirada serena. Sorolla une intimidad maternal y luminismo mediterráneo en una escena de ternura contenida.",
@@ -107,12 +114,13 @@
         "width": 169,
         "height": 125
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-madre.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Mother_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-jardines-casa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-jardines-casa.webp",
       "title": "Los jardines de la casa familiar Sorolla",
       "year": 1920,
       "description": "Jardín de la casa-museo madrileña con fuentes, azulejos y vegetación exuberante. Sorolla pinta su refugio personal como paraíso de luz y color mediterráneo.",
@@ -120,12 +128,13 @@
         "width": 87.5,
         "height": 104
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg/3840px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-jardines-casa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Gardens_at_the_Sorolla_Family_House_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-barcas-playa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_%281894%29.jpg/1280px-Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_%281894%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-barcas-playa.webp",
       "title": "Barcas en la playa, Valencia",
       "year": 1894,
       "description": "Barcas varadas en la arena valenciana bajo un sol intenso. Paisaje luminista donde Sorolla captura el brillo del mar y la vida pesquera del Levante español.",
@@ -133,12 +142,13 @@
         "width": 94,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_%281894%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_(1894).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-barcas-playa.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Barcas_en_la_Playa%2C_Valencia_(1894).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-buscando-mariscos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg/1280px-Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-buscando-mariscos.webp",
       "title": "Buscando mariscos, playa de Valencia",
       "year": 1907,
       "description": "Figuras inclinadas recogen mariscos en la orilla mientras la luz ciega sobre el agua. Escena de labor cotidiana elevada a poema de sol, sal y movimiento.",
@@ -146,12 +156,13 @@
         "width": 95,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-buscando-mariscos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Buscando_Mariscos%2C_Playa_de_Valencia.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-corriendo-playa",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Running_along_the_Beach_by_Joaqu%C3%ADn_Sorolla_y_Bastida%2C_1908.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-corriendo-playa.webp",
       "title": "Corriendo por la playa",
       "year": 1908,
       "description": "Niños corren desnudos hacia el mar en un estallido de luz y movimiento. Una de las escenas más celebradas del luminismo sorollesco, donde la infancia y el Mediterráneo se funden.",
@@ -159,11 +170,13 @@
         "width": 166.5,
         "height": 90
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Running_along_the_Beach_by_Joaqu%C3%ADn_Sorolla_y_Bastida%2C_1908.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Running_along_the_Beach_by_Joaqu%C3%ADn_Sorolla_y_Bastida%2C_1908.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-corriendo-playa.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "sorolla-pescadores-valencia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_%281895%29.jpg/1280px-Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_%281895%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/joaquin-sorolla/sorolla-pescadores-valencia.webp",
       "title": "Pescadores de Valencia",
       "year": 1908,
       "description": "Pescadores valencianos con redes y barcas bajo la luz meridiana. Sorolla dignifica el trabajo manual con color puro y composición dinámica típica de su madurez luminista.",
@@ -171,8 +184,9 @@
         "width": 200,
         "height": 150
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_%281895%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_(1895).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/joaquin-sorolla/sorolla-pescadores-valencia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Los_pescadores_valencianos_(1895).jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

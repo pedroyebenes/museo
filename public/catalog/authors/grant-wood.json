@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "wood-gotico",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg/1280px-Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/grant-wood/wood-gotico.webp",
       "title": "Gótico americano",
       "year": 1930,
       "description": "Campesinos frontales ante casa de estilo gótico rural. Emblema del regionalismo americano y de la mirada austera al Medio Oeste.",
@@ -17,12 +17,13 @@
         "width": 62,
         "height": 74
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg/3840px-Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/grant-wood/wood-gotico.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "wood-cena",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Grant_Wood_-_Dinner_for_Threshers.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/grant-wood/wood-cena.webp",
       "title": "Cena para trilladores",
       "year": 1934,
       "description": "Trabajadores rurales en comida vista desde arriba. Panorama del trabajo agrícola americano en detalle casi miniaturista.",
@@ -30,11 +31,12 @@
         "width": 202,
         "height": 50
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_Dinner_for_Threshers.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_Dinner_for_Threshers.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "wood-virgin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Midnight_Ride_of_Paul_Revere.jpg/1280px-Midnight_Ride_of_Paul_Revere.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/grant-wood/wood-virgin.webp",
       "title": "La medianoche de Paul Revere",
       "year": 1931,
       "description": "Leyenda americana en paisaje nocturno de estilo ingenuo. Wood reinterpreta historia nacional con perspectiva infantil.",
@@ -42,12 +44,13 @@
         "width": 50,
         "height": 40
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Midnight_Ride_of_Paul_Revere.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Midnight_Ride_of_Paul_Revere.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/grant-wood/wood-virgin.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Midnight_Ride_of_Paul_Revere.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "wood-plow",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Grant_Wood_-_Fall_Plowing.jpg/1280px-Grant_Wood_-_Fall_Plowing.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/grant-wood/wood-plow.webp",
       "title": "Arado otoñal",
       "year": 1931,
       "description": "Campos ondulados de Iowa en curvas rítmicas. Paisaje regionalista que convierte labranza en decoración nacional.",
@@ -55,8 +58,9 @@
         "width": 50,
         "height": 40
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Grant_Wood_-_Fall_Plowing.jpg/3840px-Grant_Wood_-_Fall_Plowing.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_Fall_Plowing.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/grant-wood/wood-plow.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_Fall_Plowing.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

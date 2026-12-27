@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "van-gogh-noche-estrellada",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Vincent_van_Gogh%2C_The_Starry_Night_%281889%29%2C_MoMA.jpg/1280px-Vincent_van_Gogh%2C_The_Starry_Night_%281889%29%2C_MoMA.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-noche-estrellada.webp",
       "title": "La noche estrellada",
       "year": 1889,
       "description": "Óleo sobre lienzo pintado durante su estancia en el sanatorio de Saint-Rémy-de-Provence. La obra representa la vista nocturna desde su ventana, transformada por una imaginación turbulenta.",
@@ -17,8 +17,9 @@
         "width": 92.1,
         "height": 73.7
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Vincent_van_Gogh%2C_The_Starry_Night_%281889%29%2C_MoMA.jpg/3840px-Vincent_van_Gogh%2C_The_Starry_Night_%281889%29%2C_MoMA.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh%2C_The_Starry_Night_(1889)%2C_MoMA.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-noche-estrellada.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh%2C_The_Starry_Night_(1889)%2C_MoMA.jpg",
+      "imageLicense": "CC BY 2.0"
     },
     {
       "id": "vangogh-girasoles",
@@ -29,13 +30,14 @@
         "width": 73,
         "height": 92
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg/1280px-Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/vangogh-girasoles.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/vangogh-girasoles.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-autorretrato",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-autorretrato.webp",
       "title": "Autorretrato",
       "year": 1889,
       "description": "Van Gogh se representa con barba y bata azul de pintor durante su estancia en Saint-Rémy. La pincelada ondulante refleja la inquietud de su último periodo.",
@@ -43,12 +45,13 @@
         "width": 54,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-autorretrato.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-dormitorio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-dormitorio.webp",
       "title": "La habitación",
       "year": 1888,
       "description": "Dormitorio en Arlés simplificado en planos de color puro. Van Gogh buscaba descanso y orden interior mediante amarillos, azules y verdes intensos.",
@@ -56,12 +59,13 @@
         "width": 90,
         "height": 72
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg/3840px-Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-dormitorio.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-lirios",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Vincent_van_Gogh_-_Irises_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_Irises_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-lirios.webp",
       "title": "Lirios",
       "year": 1889,
       "description": "Macizo de lirios azules pintado en el jardín del asilo de Saint-Rémy. Obra de transición entre la observación directa y la abstracción del color.",
@@ -69,12 +73,13 @@
         "width": 71,
         "height": 93
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Vincent_van_Gogh_-_Irises_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Irises_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-lirios.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Irises_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-comedores-patatas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg/1280px-Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-comedores-patatas.webp",
       "title": "Los comedores de patatas",
       "year": 1885,
       "description": "Campesinos brabanzones cenan a la luz de una lámpara de petróleo. Van Gogh buscaba dignidad en la tierra oscura y las manos toscas antes de descubrir el color meridional.",
@@ -82,12 +87,13 @@
         "width": 114,
         "height": 82
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg/3840px-Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-comedores-patatas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-campo-trigo-cuervos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg/1920px-Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-campo-trigo-cuervos.webp",
       "title": "Campo de trigo con cuervos",
       "year": 1890,
       "description": "Senda que se pierde entre trigo dorado bajo un cielo tormentoso y bandadas de cuervos. Una de las últimas obras de Auvers, leída a menudo como presagio de su muerte.",
@@ -95,12 +101,13 @@
         "width": 103,
         "height": 50.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg/3840px-Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-campo-trigo-cuervos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-iglesia-auvers",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-iglesia-auvers.webp",
       "title": "La iglesia de Auvers",
       "year": 1890,
       "description": "La iglesia gótica de Auvers-sur-Oise se alza como bloque violeta bajo un cielo azul intenso. Van Gogh deforma la arquitectura con líneas ondulantes que expresan inquietud interior.",
@@ -108,12 +115,13 @@
         "width": 74,
         "height": 94
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-iglesia-auvers.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-vina-roja",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Vincent_van_Gogh_-_Red_Vineyard_at_Arles_%281888%29.jpg/1280px-Vincent_van_Gogh_-_Red_Vineyard_at_Arles_%281888%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-vina-roja.webp",
       "title": "La viña roja",
       "year": 1888,
       "description": "Vendimiadores trabajan entre hileras teñidas de rojo bajo un sol de otoño. Única obra vendida en vida del artista, pintada en Arlés con color empastado.",
@@ -121,12 +129,13 @@
         "width": 91,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Vincent_van_Gogh_-_Red_Vineyard_at_Arles_%281888%29.jpg/3840px-Vincent_van_Gogh_-_Red_Vineyard_at_Arles_%281888%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Red_Vineyard_at_Arles_(1888).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-vina-roja.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Red_Vineyard_at_Arles_(1888).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-olivos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-olivos.webp",
       "title": "Olivos",
       "year": 1889,
       "description": "Olivos retorcidos bajo un sol meridiano en Saint-Rémy. Van Gogh traduce el paisaje provenzal en arabescos de verde, violeta y amarillo que vibran con la fuerza del viento.",
@@ -134,12 +143,13 @@
         "width": 92,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg/3840px-Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-olivos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-cipreses",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Cypresses_MET_DP130999.jpg/1280px-Cypresses_MET_DP130999.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-cipreses.webp",
       "title": "Cipreses",
       "year": 1889,
       "description": "Cipreses como llamas verdes se alzan contra un cielo remolineado. Van Gogh convierte el árbol emblemático de Provenza en signo de ascensión y angustia espiritual.",
@@ -147,12 +157,13 @@
         "width": 74,
         "height": 93.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Cypresses_MET_DP130999.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cypresses_MET_DP130999.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-cipreses.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cypresses_MET_DP130999.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "van-gogh-noche-estrellada-rhone",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-noche-estrellada-rhone.webp",
       "title": "Noche estrellada sobre el Ródano",
       "year": 1888,
       "description": "Reflejos de gas y estrellas sobre el río en Arlés mientras parejas pasean por el muelle. Antecedente nocturno de La noche estrellada, con azules profundos y puntos de luz sobre el agua.",
@@ -160,12 +171,13 @@
         "width": 92,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/3840px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/vincent-van-gogh/van-gogh-noche-estrellada-rhone.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-zapatos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Vincent_Willem_van_Gogh_118.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-zapatos.webp",
       "title": "Zapatos",
       "year": 1886,
       "description": "Par de zapatos gastados sobre un suelo ocre. Van Gogh eleva un objeto humilde a símbolo de la vida del trabajador, anticipando el interés moderno por lo cotidiano.",
@@ -173,11 +185,12 @@
         "width": 45,
         "height": 37.5
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_118.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_118.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "van-gogh-retrato-pere-tanguy",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Van_Gogh_-_Portrait_of_Pere_Tanguy_1887-8.JPG",
+      "url": "https://museo-media.py-labs.cc/artworks/room/vincent-van-gogh/van-gogh-retrato-pere-tanguy.webp",
       "title": "Retrato del père Tanguy",
       "year": 1887,
       "description": "El marchante parisino posa ante estampas japonesas con mirada tranquila. Van Gogh rinde homenaje a quien apoyó a los impresionistas y a su pasión por el ukiyo-e.",
@@ -185,7 +198,8 @@
         "width": 75,
         "height": 92
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Portrait_of_Pere_Tanguy_1887-8.JPG"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Portrait_of_Pere_Tanguy_1887-8.JPG",
+      "imageLicense": "Dominio público"
     }
   ]
 }

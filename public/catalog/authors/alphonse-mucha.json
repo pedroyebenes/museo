@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "mucha-job",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg/1280px-Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-job.webp",
       "title": "Job",
       "year": 1896,
       "description": "Cartel icónico con figura femenina de cabello sinuoso sosteniendo cartas de Job. Mucha inventa el art nouveau comercial con línea decorativa y color pastel.",
@@ -17,12 +17,13 @@
         "width": 40,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-job.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-primavera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Alfons_Mucha_-_The_Seasons_-_Spring_%281896%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-primavera.webp",
       "title": "Primavera",
       "year": 1896,
       "description": "Musa estacional rodeada de flores y arabescos en panel vertical. Mucha personifica las estaciones con gracia simbolista y ornamentación fluida.",
@@ -30,11 +31,13 @@
         "width": 36.3,
         "height": 70
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Spring_(1896).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Spring_(1896).jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-primavera.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-verano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Alfons_Mucha_-_The_Seasons_-_Summer_%281896%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-verano.webp",
       "title": "Verano",
       "year": 1896,
       "description": "Figura femenina entre frutos y hojas en composición estrecha y elegante. Mucha convierte el ciclo natural en decoración modernista.",
@@ -42,11 +45,13 @@
         "width": 36.4,
         "height": 70
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Summer_(1896).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Summer_(1896).jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-verano.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-otono",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Alfons_Mucha_-_The_Seasons_-_Autumn_%281896%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-otono.webp",
       "title": "Otoño",
       "year": 1896,
       "description": "Dama otoñal con uvas y hojas secas en marco floral. Panel decorativo que resume la estética art nouveau de Mucha.",
@@ -54,11 +59,13 @@
         "width": 37,
         "height": 70
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Autumn_(1896).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Autumn_(1896).jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-otono.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-invierno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Alfons_Mucha_-_The_Seasons_-_Winter_%281896%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-invierno.webp",
       "title": "Invierno",
       "year": 1896,
       "description": "Figura envuelta en manto invernal entre ramas desnudas. Mucha equilibra frialdad estacional y calidez ornamental.",
@@ -66,11 +73,13 @@
         "width": 37.2,
         "height": 70
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Winter_(1896).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Winter_(1896).jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-invierno.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-luna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Alfons_Mucha_-_The_Moon_and_the_Stars%2C_1902.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-luna.webp",
       "title": "La luna y las estrellas",
       "year": 1902,
       "description": "Figuras celestes en medallones decorativos de contorno sinuoso. Mucha eleva cartel publicitario a poema visual simbolista.",
@@ -78,11 +87,13 @@
         "width": 30.9,
         "height": 80
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Moon_and_the_Stars%2C_1902.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Moon_and_the_Stars%2C_1902.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-luna.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-madonna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Alfons_Mucha_-_Madonna_of_the_Lilies_%281905%29.jpg/1280px-Alfons_Mucha_-_Madonna_of_the_Lilies_%281905%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-madonna.webp",
       "title": "Madonna de los lirios",
       "year": 1905,
       "description": "Virgen entre lirios en panel de devoción modernista. Mucha reinterpreta lo sacro con ornamentación checa y línea serena.",
@@ -90,12 +101,13 @@
         "width": 50,
         "height": 80
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Alfons_Mucha_-_Madonna_of_the_Lilies_%281905%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Madonna_of_the_Lilies_(1905).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-madonna.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Madonna_of_the_Lilies_(1905).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-slavia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Alfons_Mucha_-_Portrait_of_Josephine_Crane_Bradley_as_Slavia_%281908%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-slavia.webp",
       "title": "Slavia",
       "year": 1908,
       "description": "Alegoría de la nación eslava con corona y laurel en composición monumental. Mucha vincula identidad nacional y decoración simbólica.",
@@ -103,11 +115,12 @@
         "width": 60,
         "height": 80
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Portrait_of_Josephine_Crane_Bradley_as_Slavia_(1908).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Portrait_of_Josephine_Crane_Bradley_as_Slavia_(1908).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-reverie",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Reverie_1897.jpg/1280px-Reverie_1897.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-reverie.webp",
       "title": "Ensoñación",
       "year": 1897,
       "description": "Mujer pensativa en marco floral de ensueño. Cartel que condensa la feminidad art nouveau en mirada distante y arabescos.",
@@ -115,12 +128,13 @@
         "width": 40,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Reverie_1897.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reverie_1897.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-reverie.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reverie_1897.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-bieres",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Alfons_Mucha_-_1897_-_Bi%C3%A8res_de_la_Meuse.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-bieres.webp",
       "title": "Cervezas de la Meuse",
       "year": 1897,
       "description": "Figura femenina monumental enmarca publicidad de cerveza con lujo decorativo. Mucha transforma producto comercial en icono modernista.",
@@ -128,11 +142,13 @@
         "width": 40,
         "height": 60
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1897_-_Bi%C3%A8res_de_la_Meuse.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1897_-_Bi%C3%A8res_de_la_Meuse.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-bieres.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-sarah",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg/1280px-Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-sarah.webp",
       "title": "Sarah Bernhardt en Gismonda",
       "year": 1894,
       "description": "Cartel que lanzó la fama de Mucha con la diva en arco decorativo. Obra fundacional del art nouveau y del retrato escénico moderno.",
@@ -140,12 +156,13 @@
         "width": 21.2,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Poster_for_Victorien_Sardou's_Gismonda_starring_Sarah_Bernhardt.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/alphonse-mucha/mucha-sarah.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Poster_for_Victorien_Sardou's_Gismonda_starring_Sarah_Bernhardt.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mucha-flores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/%27Language_of_Flowers%27_by_Alphonse_Mucha.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/alphonse-mucha/mucha-flores.webp",
       "title": "Flores",
       "year": 1898,
       "description": "Panel floral con figura femenina entre pétalos y arabescos. Mucha celebra naturaleza y decoración en unidad indisoluble.",
@@ -153,7 +170,8 @@
         "width": 60,
         "height": 40
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:'Language_of_Flowers'_by_Alphonse_Mucha.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:'Language_of_Flowers'_by_Alphonse_Mucha.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

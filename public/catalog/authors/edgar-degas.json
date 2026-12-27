@@ -16,13 +16,14 @@
         "width": 75,
         "height": 85
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Edgar_Degas_The_Dance_Class.jpg/1280px-Edgar_Degas_The_Dance_Class.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Edgar_Degas_The_Dance_Class.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_The_Dance_Class.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-clase-ballet.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-clase-ballet.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_The_Dance_Class.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "degas-absenta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Edgar_Degas_-_Absinthe.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-absenta.webp",
       "title": "En un café (La absenta)",
       "year": 1876,
       "description": "Pareja absorta en un café parisino, separada por la mesa y el vaso verde de absenta. Degas retrata la soledad compartida de la vida moderna sin moralina.",
@@ -30,11 +31,12 @@
         "width": 68,
         "height": 92
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Absinthe.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Absinthe.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "degas-estrella",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Edgar_Degas_-_Ballet_%28L%27%C3%89toile%29.jpg/1280px-Edgar_Degas_-_Ballet_%28L%27%C3%89toile%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-estrella.webp",
       "title": "La estrella (Bailarina en escena)",
       "year": 1878,
       "description": "Bailarina en pointe bajo un foco de gas mientras el telón cae. Pastel sobre monotipo que captura el instante efímero del aplauso y la fatiga del espectáculo.",
@@ -42,12 +44,13 @@
         "width": 42,
         "height": 58
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Edgar_Degas_-_Ballet_%28L%27%C3%89toile%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Ballet_(L'%C3%89toile).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-estrella.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Ballet_(L'%C3%89toile).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "degas-repeticion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg/1280px-The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-repeticion.webp",
       "title": "Ensayo de ballet en escena",
       "year": 1874,
       "description": "Bailarinas ensayan en escena mientras figuras del teatro observan desde la oscuridad. Degas captura el instante casual del espectáculo con recortes audaces y pastel sobre monotipo.",
@@ -55,12 +58,13 @@
         "width": 73,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-repeticion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Rehearsal_of_the_Ballet_Onstage_MET_DT1565.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "degas-peinado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Edgar_Degas_-_Woman_Combing_Her_Hair_%28MET_56.231%29.jpg/1280px-Edgar_Degas_-_Woman_Combing_Her_Hair_%28MET_56.231%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-peinado.webp",
       "title": "Peinándose",
       "year": 1888,
       "description": "Degas superpone capas de pastel para modelar la figura de una mujer que se peina. Los trazos verdes contrastan con los tonos rosados de la piel.",
@@ -68,12 +72,13 @@
         "width": 46,
         "height": 61.3
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Edgar_Degas_-_Woman_Combing_Her_Hair_%28MET_56.231%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Woman_Combing_Her_Hair_(MET_56.231).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-peinado.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Woman_Combing_Her_Hair_(MET_56.231).jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "degas-familia-bellelli",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg/1280px-Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-familia-bellelli.webp",
       "title": "La familia Bellelli",
       "year": 1867,
       "description": "Retrato de grupo de la familia de su tía en Florencia, marcado por la rigidez y la pena. Obra temprana maestra donde Degas combina retrato psicológico y composición clásica.",
@@ -81,12 +86,13 @@
         "width": 250,
         "height": 200
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg/3840px-Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-familia-bellelli.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Bellelli_Family_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "degas-carreras-caballos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Race_Horses_MET_DP131000.jpg/1280px-Race_Horses_MET_DP131000.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-carreras-caballos.webp",
       "title": "Carreras de caballos",
       "year": 1885,
       "description": "Jinetes y pur-sang en pleno galope vistos con recorte audaz y polvo levantado. Degas aplica al turf aristocrático la misma atención al movimiento que dedica al ballet.",
@@ -94,12 +100,13 @@
         "width": 65,
         "height": 54
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Race_Horses_MET_DP131000.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Race_Horses_MET_DP131000.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-carreras-caballos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Race_Horses_MET_DP131000.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "degas-orquesta-opera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Degas_l%27orchestre.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-orquesta-opera.webp",
       "title": "La orquesta de la Ópera",
       "year": 1870,
       "description": "Músicos en el foso vistos desde arriba mientras una bailarina aparece en escena. Composición teatral que superpone realidad y espectáculo con perspectiva inclinada.",
@@ -107,11 +114,13 @@
         "width": 46,
         "height": 56
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Degas_l'orchestre.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Degas_l'orchestre.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-orquesta-opera.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "degas-mujer-banandose",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg/1280px-Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-mujer-banandose.webp",
       "title": "Mujer bañándose en una bañera poco profunda",
       "year": 1885,
       "description": "Desnudo femenino inclinado sobre una bañera en un interior íntimo. Degas observa el cuerpo sin idealizarlo, con pastel seco y encuadres que recortan como una fotografía.",
@@ -119,12 +128,13 @@
         "width": 60,
         "height": 83
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-mujer-banandose.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_Bathing_in_a_Shallow_Tub_MET_DT1047.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "degas-bailarinas-rosa-verde",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dancers%2C_Pink_and_Green_MET_DT1853.jpg/1280px-Dancers%2C_Pink_and_Green_MET_DT1853.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-bailarinas-rosa-verde.webp",
       "title": "Bailarinas en rosa y verde",
       "year": 1890,
       "description": "Grupo de bailarinas ajusta sus tutús en un camerino. Pastel sobre papel donde el rosa y el verde vibran contra el fondo oscuro del teatro.",
@@ -132,12 +142,13 @@
         "width": 60,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Dancers%2C_Pink_and_Green_MET_DT1853.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dancers%2C_Pink_and_Green_MET_DT1853.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edgar-degas/degas-bailarinas-rosa-verde.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dancers%2C_Pink_and_Green_MET_DT1853.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "degas-cuadro-carreras",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Edgar_Degas_-_At_the_Races.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edgar-degas/degas-cuadro-carreras.webp",
       "title": "En las carreras",
       "year": 1877,
       "description": "Caballos y jinetes se agrupan antes de la salida en un paisaje abierto. Degas captura la tensión previa al arranque con figuras recortadas y horizonte bajo.",
@@ -145,7 +156,8 @@
         "width": 92,
         "height": 62
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_At_the_Races.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_At_the_Races.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

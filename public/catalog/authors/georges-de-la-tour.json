@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "la-tour-tramposo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg/1280px-Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-de-la-tour/la-tour-tramposo.webp",
       "title": "El tramposo con el as de trébol",
       "year": 1635,
       "description": "Jugadores de cartas engañan a un joven mientras una criada observa. La Tour dramatiza el engaño con luz de vela y gestos contenidos de gran tensión psicológica.",
@@ -17,12 +17,13 @@
         "width": 146,
         "height": 106
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg/3840px-Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/georges-de-la-tour/la-tour-tramposo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_The_Cheat_with_the_Ace_of_Clubs_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "la-tour-magdalena",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Georges_de_La_Tour_006.jpg/1280px-Georges_de_La_Tour_006.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-de-la-tour/la-tour-magdalena.webp",
       "title": "Magdalena con la llama humeante",
       "year": 1640,
       "description": "Magdalena medita ante un cráneo y una vela que se apaga. Obra nocturna de recogimiento espiritual donde la luz define la materia con minimalismo casi abstracto.",
@@ -30,12 +31,13 @@
         "width": 94,
         "height": 128
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Georges_de_La_Tour_006.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_006.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/georges-de-la-tour/la-tour-magdalena.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_006.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "la-tour-nino-nuevo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg/1280px-Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-de-la-tour/la-tour-nino-nuevo.webp",
       "title": "El recién nacido",
       "year": 1645,
       "description": "Madre e hija contemplan al bebé a la luz de una vela. Escena íntima de maternidad donde La Tour convierte lo doméstico en devoción silenciosa.",
@@ -43,12 +45,13 @@
         "width": 91,
         "height": 76
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg/3840px-Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/georges-de-la-tour/la-tour-nino-nuevo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "la-tour-joseph-carpintero",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Saint_Joseph_Charpentier.jpg/1280px-Saint_Joseph_Charpentier.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-de-la-tour/la-tour-joseph-carpintero.webp",
       "title": "San José carpintero",
       "year": 1645,
       "description": "José trabaja la madera mientras el Niño sostiene una vela. La escena une trabajo manual y misterio cristiano en un claroscuro de gran serenidad.",
@@ -56,12 +59,13 @@
         "width": 102,
         "height": 137
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Saint_Joseph_Charpentier.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Joseph_Charpentier.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/georges-de-la-tour/la-tour-joseph-carpintero.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Joseph_Charpentier.jpg",
+      "imageLicense": "CC BY-SA 4.0"
     },
     {
       "id": "la-tour-job",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/La_Tour_Job_IMG_4267-1.jpg/1280px-La_Tour_Job_IMG_4267-1.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/georges-de-la-tour/la-tour-job.webp",
       "title": "Job",
       "year": 1650,
       "description": "El patriarca sufriente medita en la penumbra junto a su esposa. La Tour reduce la escena bíblica a figuras esenciales iluminadas por una luz interior.",
@@ -69,8 +73,9 @@
         "width": 110,
         "height": 145
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/La_Tour_Job_IMG_4267-1.jpg/3840px-La_Tour_Job_IMG_4267-1.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_Job_IMG_4267-1.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/georges-de-la-tour/la-tour-job.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_Job_IMG_4267-1.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

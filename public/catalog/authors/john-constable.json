@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "constable-carro-heno",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/John_Constable_-_The_Hay_Wain_%281821%29.jpg/1280px-John_Constable_-_The_Hay_Wain_%281821%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-constable/constable-carro-heno.webp",
       "title": "El carro de heno",
       "year": 1821,
       "description": "Carro atravesando un vado del río Stour con un molino al fondo. Obra emblemática del paisaje inglés que Constable presentó en París y que influyó en los románticos franceses.",
@@ -17,12 +17,13 @@
         "width": 185,
         "height": 130
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/John_Constable_-_The_Hay_Wain_%281821%29.jpg/3840px-John_Constable_-_The_Hay_Wain_%281821%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-constable/constable-carro-heno.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "constable-valle-dedham",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg/1280px-John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-constable/constable-valle-dedham.webp",
       "title": "Valle de Dedham",
       "year": 1828,
       "description": "Vista panorámica del valle natal con campos, árboles y la torre de la iglesia al fondo. Constable captura la atmósfera húmeda del Suffolk con nubes cargadas de lluvia.",
@@ -30,12 +31,13 @@
         "width": 145,
         "height": 122
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-constable/constable-valle-dedham.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Dedham_Vale_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "constable-campo-maiz",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Constable_-_The_Cornfield.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-constable/constable-campo-maiz.webp",
       "title": "El campo de maíz",
       "year": 1826,
       "description": "Pastor con rebaño avanza por un sendero entre campos de trigo y un arroyo. Constable idealiza el campo inglés con naturalismo poético y detalle botánico.",
@@ -43,11 +45,12 @@
         "width": 122,
         "height": 143
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constable_-_The_Cornfield.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constable_-_The_Cornfield.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "constable-salisbury",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg/1280px-John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-constable/constable-salisbury.webp",
       "title": "Catedral de Salisbury desde los prados",
       "year": 1831,
       "description": "La catedral gótica surge tras un prado mojado bajo un arcoíris tormentoso. Constable combina topografía precisa y drama romántico del cielo.",
@@ -55,12 +58,13 @@
         "width": 190,
         "height": 152
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg/3840px-John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-constable/constable-salisbury.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Salisbury_Cathedral_from_the_Meadows_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "constable-wivenhoe",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg/1920px-John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-constable/constable-wivenhoe.webp",
       "title": "Parque de Wivenhoe, Essex",
       "year": 1816,
       "description": "Lago, árboles y figuras dispersas en un paisaje veraniego apacible. Constable observa la luz campestre con naturalismo poético.",
@@ -68,12 +72,13 @@
         "width": 101,
         "height": 56
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg/3840px-John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-constable/constable-wivenhoe.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Wivenhoe_Park%2C_Essex_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "constable-hadleigh",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg/1280px-John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-constable/constable-hadleigh.webp",
       "title": "Castillo de Hadleigh",
       "year": 1829,
       "description": "Ruinas medievales sobre acantilados frente a un cielo tormentoso. Constable une topografía precisa y drama romántico del clima inglés.",
@@ -81,12 +86,13 @@
         "width": 165,
         "height": 122
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-constable/constable-hadleigh.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "constable-paisaje-ingles",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/John_Constable_-_English_Landscape_-_Google_Art_Project.jpg/1280px-John_Constable_-_English_Landscape_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/john-constable/constable-paisaje-ingles.webp",
       "title": "Paisaje inglés",
       "year": 1809,
       "description": "Escena rural con camino, árboles y cielo cambiante en tonos verdes y grises. Constable captura la atmósfera húmeda del campo británico.",
@@ -94,8 +100,9 @@
         "width": 31.7,
         "height": 24.1
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/John_Constable_-_English_Landscape_-_Google_Art_Project.jpg/3840px-John_Constable_-_English_Landscape_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_English_Landscape_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/john-constable/constable-paisaje-ingles.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Constable_-_English_Landscape_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -16,13 +16,14 @@
         "width": 770,
         "height": 500
       },
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/The_School_of_Athens-Vatican.jpg/1920px-The_School_of_Athens-Vatican.jpg",
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/The_School_of_Athens-Vatican.jpg/3840px-The_School_of_Athens-Vatican.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_School_of_Athens-Vatican.jpg"
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-escuela-atenas.webp",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-escuela-atenas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_School_of_Athens-Vatican.jpg",
+      "imageLicense": "CC BY 4.0"
     },
     {
       "id": "rafael-la-belle-jardiniere",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/La_Vierge_%C3%A0_l%27Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg/1280px-La_Vierge_%C3%A0_l%27Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-la-belle-jardiniere.webp",
       "title": "La Belle Jardinière",
       "year": 1507,
       "description": "La Virgen, el Niño y san Juan Bautista aparecen en un paisaje claro y ordenado. Rafael equilibra naturalidad afectiva, armonía compositiva y devoción serena.",
@@ -30,12 +31,13 @@
         "width": 80,
         "height": 122
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/La_Vierge_%C3%A0_l%27Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg/3840px-La_Vierge_%C3%A0_l%27Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Vierge_%C3%A0_l'Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-la-belle-jardiniere.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Vierge_%C3%A0_l'Enfant_avec_le_petit_saint_Jean_Baptiste_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_602_%3B_MR_433.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rafael-la-disputa-del-sacramento",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Raphaels_Disputation_of_the_Holy_Sacrament.jpg/1920px-Raphaels_Disputation_of_the_Holy_Sacrament.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-la-disputa-del-sacramento.webp",
       "title": "La disputa del Sacramento",
       "year": 1509,
       "description": "Fresco de la Stanza della Segnatura que organiza cielo y tierra alrededor de la Eucaristía. La composición presenta la teología cristiana como un orden visual claro y jerárquico.",
@@ -43,12 +45,13 @@
         "width": 770,
         "height": 500
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Raphaels_Disputation_of_the_Holy_Sacrament.jpg/3840px-Raphaels_Disputation_of_the_Holy_Sacrament.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphaels_Disputation_of_the_Holy_Sacrament.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-la-disputa-del-sacramento.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphaels_Disputation_of_the_Holy_Sacrament.jpg",
+      "imageLicense": "CC BY-SA 4.0"
     },
     {
       "id": "rafael-el-parnaso",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Raffael_073.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-el-parnaso.webp",
       "title": "El Parnaso",
       "year": 1509,
       "description": "Apolo, las musas y poetas antiguos y modernos ocupan el monte sagrado de la poesía. Rafael integra cultura clásica y humanismo renacentista en una escena de equilibrio ideal.",
@@ -56,11 +59,12 @@
         "width": 542.9,
         "height": 670
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffael_073.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffael_073.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rafael-alba-madonna",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg/1280px-Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-alba-madonna.webp",
       "title": "La Madonna del alba",
       "year": 1510,
       "description": "Tondo en el que la Virgen, el Niño y san Juan forman una pirámide de ternura sobre un fondo paisajístico. Rafael condensa su ideal de armonía clásica en una de las madonnas más equilibradas del Alto Renacimiento.",
@@ -68,12 +72,13 @@
         "width": 94.5,
         "height": 94.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg/3840px-Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-alba-madonna.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Alba_Madonna_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rafael-madonna-cardellino",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg/1280px-Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-madonna-cardellino.webp",
       "title": "Madonna del cardellino",
       "year": 1506,
       "description": "María entronizada sostiene al Niño mientras san Juan le ofrece un pinzón. La escena une devoción florentina y paisaje umbrio en una composición de claridad serena.",
@@ -81,12 +86,13 @@
         "width": 77,
         "height": 107
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg/3840px-Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-madonna-cardellino.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rafael-transfiguracion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg/1920px-Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-transfiguracion.webp",
       "title": "La Transfiguración",
       "year": 1520,
       "description": "Última gran obra de Rafael, alterna la gloria de Cristo transfigurado con el milagro del lunático poseso abajo. Resume la síntesis teológica y visual del artista en su madurez.",
@@ -94,12 +100,13 @@
         "width": 278,
         "height": 405
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-transfiguracion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Transfiguration_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rafael-bindo-altoviti",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg/1280px-Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-bindo-altoviti.webp",
       "title": "Retrato de Bindo Altoviti",
       "year": 1514,
       "description": "Joven banquero florentino posa con elegancia sobre fondo azul. Rafael combina la psicología del retrato con la suavidad veneciana del color en una obra de exquisita refinación.",
@@ -107,12 +114,13 @@
         "width": 44,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-bindo-altoviti.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_Bindo_Altoviti_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "rafael-madonna-prado",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg/1280px-Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/rafael/rafael-madonna-prado.webp",
       "title": "Madonna del prado",
       "year": 1506,
       "description": "La Virgen y el Niño en un prado con san Juan Bautista. Rafael equilibra ternura maternal y paisaje luminoso en una de sus madonnas más celebradas.",
@@ -120,8 +128,9 @@
         "width": 88,
         "height": 113
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg/3840px-Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/rafael/rafael-madonna-prado.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

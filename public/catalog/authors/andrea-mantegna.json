@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "mantegna-san-sebastian",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Andrea_Mantegna_-_St_Sebastian_-_WGA13975.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/andrea-mantegna/mantegna-san-sebastian.webp",
       "title": "San Sebastián",
       "year": 1480,
       "description": "El mártir clavado a una columna clásica recibe las flechas en un paisaje de ruinas. Mantegna fusiona erudición arqueológica y cuerpo escultórico en una escena de heroísmo sereno.",
@@ -17,11 +17,13 @@
         "width": 68,
         "height": 107
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_St_Sebastian_-_WGA13975.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_St_Sebastian_-_WGA13975.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/andrea-mantegna/mantegna-san-sebastian.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mantegna-presentacion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Andrea_Mantegna_-_Presentation_at_the_Temple_%28detail%29_-_WGA13964.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/andrea-mantegna/mantegna-presentacion.webp",
       "title": "La Presentación en el Templo",
       "year": 1460,
       "description": "Simón recibe al Niño Jesús en un interior de arquitectura clásica. Mantegna organiza la escena con perspectiva rigurosa y figuras de relieve casi escultórico.",
@@ -29,11 +31,12 @@
         "width": 67,
         "height": 86
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_Presentation_at_the_Temple_(detail)_-_WGA13964.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_Presentation_at_the_Temple_(detail)_-_WGA13964.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mantegna-retrato-hombre",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg/1280px-Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/andrea-mantegna/mantegna-retrato-hombre.webp",
       "title": "Retrato de un hombre",
       "year": 1470,
       "description": "Hombre de perfil sobre fondo claro con expresión severa. Mantegna aplica al retrato la precisión lineal y la dignidad clásica propias de su formación paduana.",
@@ -41,12 +44,13 @@
         "width": 28,
         "height": 32
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/andrea-mantegna/mantegna-retrato-hombre.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna%2C_Portrait_of_a_Man%2C_c._1470%2C_NGA_41584.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "mantegna-redentor",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg/1280px-Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/andrea-mantegna/mantegna-redentor.webp",
       "title": "Cristo como Redentor sufriente",
       "year": 1500,
       "description": "Cristo resucitado muestra sus heridas en un paisaje apocalíptico. Obra tardía de intensa devoción donde la anatomía clásica sirve a la meditación sobre el sacrificio.",
@@ -54,12 +58,13 @@
         "width": 47.5,
         "height": 78
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg/3840px-Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/andrea-mantegna/mantegna-redentor.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_Christ_as_the_Suffering_Redeemer_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mantegna-virgen-nino",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg/1280px-Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/andrea-mantegna/mantegna-virgen-nino.webp",
       "title": "La Virgen y el Niño",
       "year": 1490,
       "description": "María sostiene al Niño ante un paraje de rocas y cielo despejado. Mantegna equilibra ternura maternal y solidez monumental en una madonna de carácter escultórico.",
@@ -67,12 +72,13 @@
         "width": 32,
         "height": 43
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg/3840px-Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/andrea-mantegna/mantegna-virgen-nino.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_The_Virgin_and_Child_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "mantegna-triunfo-senadores",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg/1280px-Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/andrea-mantegna/mantegna-triunfo-senadores.webp",
       "title": "Triunfo de los senadores",
       "year": 1500,
       "description": "Figuras clásicas desfilan en un friso de arquitectura romana. Mantegna evoca la antigüedad con precisión arqueológica y relieve casi escultórico.",
@@ -80,8 +86,9 @@
         "width": 64.6,
         "height": 68
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/andrea-mantegna/mantegna-triunfo-senadores.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Workshop_of_Andrea_Mantegna%2C_The_Triumph_of_Caesar_-_The_Senators%2C_c._1485-1490%2C_NGA_73836.jpg",
+      "imageLicense": "CC0"
     }
   ]
 }

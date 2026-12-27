@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "moreau-jupiter-semele",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Jupiter_and_Semele_by_Gustave_Moreau.jpg/1280px-Jupiter_and_Semele_by_Gustave_Moreau.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-jupiter-semele.webp",
       "title": "Júpiter y Semele",
       "year": 1895,
       "description": "El dios se revela a Semele en un torbellino de fuego y ornamentación. Moreau condensa mito, pasión y destrucción en un universo simbolista abrumador.",
@@ -17,12 +17,13 @@
         "width": 118,
         "height": 213
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Jupiter_and_Semele_by_Gustave_Moreau.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_and_Semele_by_Gustave_Moreau.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-jupiter-semele.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_and_Semele_by_Gustave_Moreau.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-aparicion",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg/1280px-Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-aparicion.webp",
       "title": "La aparición",
       "year": 1876,
       "description": "Salomé ve surgir la cabeza del Bautista en un palacio fantasmagórico. Obra cumbre del simbolismo que funde erotismo, misterio y preciosismo.",
@@ -30,12 +31,13 @@
         "width": 72,
         "height": 106
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg/3840px-Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-aparicion.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-salome",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Salome_Dancing_before_Herod_by_Gustave_Moreau.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-salome.webp",
       "title": "Salomé danzando ante Herodes",
       "year": 1876,
       "description": "La bailarina gira ante el trono mientras la aparición se insinúa al fondo. Moreau multiplica detalles arquitectónicos y joyas en escena teatral.",
@@ -43,11 +45,13 @@
         "width": 92,
         "height": 143
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salome_Dancing_before_Herod_by_Gustave_Moreau.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salome_Dancing_before_Herod_by_Gustave_Moreau.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-salome.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-galatea",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Gustave_Moreau_-_Galat%C3%A9e_%28Museo_Thyssen-Bornemisza%29.jpg/1280px-Gustave_Moreau_-_Galat%C3%A9e_%28Museo_Thyssen-Bornemisza%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-galatea.webp",
       "title": "Galatea",
       "year": 1880,
       "description": "La ninfa emerge del mar ante un paisaje mineral y arquitectónico. Moreau transforma el mito clásico en visión interior de belleza inaccesible.",
@@ -55,12 +59,13 @@
         "width": 80,
         "height": 100
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Gustave_Moreau_-_Galat%C3%A9e_%28Museo_Thyssen-Bornemisza%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Galat%C3%A9e_(Museo_Thyssen-Bornemisza).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-galatea.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Galat%C3%A9e_(Museo_Thyssen-Bornemisza).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-edipo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg/1280px-Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-edipo.webp",
       "title": "Edipo y la esfinge",
       "year": 1864,
       "description": "Enfrentamiento mortal entre héroe y criatura en un desierto simbólico. Moreau convierte la escena griega en meditación sobre enigma y destino.",
@@ -68,12 +73,13 @@
         "width": 105,
         "height": 206
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-edipo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "moreau-prometeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg/1280px-Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-prometeo.webp",
       "title": "Prometeo",
       "year": 1868,
       "description": "Titán encadenado ante águila y rocas de un paisaje fantástico. Moreau eleva la rebeldía mítica con color rico y figuras escultóricas.",
@@ -81,12 +87,13 @@
         "width": 35,
         "height": 43
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg/1920px-Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_%28avec_cadre%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_(avec_cadre).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-prometeo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau%2C_%22Prom%C3%A9th%C3%A9e%22_(avec_cadre).jpg",
+      "imageLicense": "CC BY-SA 4.0"
     },
     {
       "id": "moreau-unicornios",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Gustave_Moreau_Les_Licornes.jpg/1280px-Gustave_Moreau_Les_Licornes.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-unicornios.webp",
       "title": "Los unicornios",
       "year": 1885,
       "description": "Criaturas legendarias en un claro mítico de vegetación y luz dorada. Moreau pinta la fantasía medieval con acabado de miniatura ampliada.",
@@ -94,12 +101,13 @@
         "width": 90,
         "height": 115
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Gustave_Moreau_Les_Licornes.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_Les_Licornes.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-unicornios.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_Les_Licornes.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-hercules",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG/1280px-Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-hercules.webp",
       "title": "Hércules y la hidra de Lerna",
       "year": 1876,
       "description": "Héroe combate la hidra en un pantano de formas serpentinas. Moreau dramatiza el mito con detalle joyero y atmósfera de pesadilla clásica.",
@@ -107,12 +115,13 @@
         "width": 154,
         "height": 179
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-hercules.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hercules_and_the_Lernaean_Hydra%2C_1875-1876%2C_by_Gustave_Moreau_-_Art_Institute_of_Chicago_-_DSC09590.JPG",
+      "imageLicense": "CC0"
     },
     {
       "id": "moreau-orfeo",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg/1280px-Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-orfeo.webp",
       "title": "Orfeo",
       "year": 1865,
       "description": "Cabeza del poeta flotando en un paisaje de ruinas y vegetación. Moreau anticipa visiones surrealistas desde la tradición simbolista francesa.",
@@ -120,12 +129,13 @@
         "width": 100,
         "height": 154
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-orfeo.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Orpheus_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-chimera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg/1280px-Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-chimera.webp",
       "title": "Las quimeras",
       "year": 1884,
       "description": "Criaturas híbridas habitan un acantilado de ensueño. Moreau explora lo monstruoso y lo fabuloso con minuciosidad casi arqueológica.",
@@ -133,12 +143,13 @@
         "width": 135,
         "height": 178
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-chimera.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Chim%C3%A8res_-_The_Chimaeras_-_Gustave_Moreau.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-pieta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Gustave_Moreau_-_Piet%C3%A0.jpg/1280px-Gustave_Moreau_-_Piet%C3%A0.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-pieta.webp",
       "title": "Piedad",
       "year": 1876,
       "description": "Cristo muerto sostenido por la Virgen en un paisaje de roca y luz irreal. Moreau reinterpreta la escena sagrada con lirismo decorativo.",
@@ -146,12 +157,13 @@
         "width": 103,
         "height": 82
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Gustave_Moreau_-_Piet%C3%A0.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Piet%C3%A0.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-pieta.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Piet%C3%A0.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "moreau-sirenas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg/1280px-The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/gustave-moreau/moreau-sirenas.webp",
       "title": "Las sirenas",
       "year": 1882,
       "description": "Criaturas marinas cantan ante un navegante en aguas de fantasía. Moreau convierte el mito en poema visual de seducción y muerte.",
@@ -159,8 +171,9 @@
         "width": 95,
         "height": 75
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/gustave-moreau/moreau-sirenas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sirens_by_Gustave_Moreau%2C_Mus%C3%A9e_Gustave_Moreau%2C_Paris.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

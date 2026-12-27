@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "menzel-laminadora-hierro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-laminadora-hierro.webp",
       "title": "La laminadora de hierro (Cíclopes modernos)",
       "year": 1875,
       "description": "Obreros y maquinaria iluminados por el resplandor del metal fundido. Menzel dignifica la industria moderna con precisión casi documental.",
@@ -17,12 +17,13 @@
         "width": 120,
         "height": 80
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-laminadora-hierro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "menzel-concierto-flauta",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Adolph_Menzel_-_Fl%C3%B6tenkonzert_Friedrichs_des_Gro%C3%9Fen_in_Sanssouci_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Fl%C3%B6tenkonzert_Friedrichs_des_Gro%C3%9Fen_in_Sanssouci_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-concierto-flauta.webp",
       "title": "El concierto de flauta de Federico el Grande en Sanssouci",
       "year": 1852,
       "description": "Federico el Grande toca flauta en Sanssouci rodeado de cortesanos en penumbra. Menzel recrea la vida íntima de la corte prusiana.",
@@ -30,12 +31,13 @@
         "width": 120,
         "height": 80
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Adolph_Menzel_-_Fl%C3%B6tenkonzert_Friedrichs_des_Gro%C3%9Fen_in_Sanssouci_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Fl%C3%B6tenkonzert_Friedrichs_des_Gro%C3%9Fen_in_Sanssouci_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-concierto-flauta.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Fl%C3%B6tenkonzert_Friedrichs_des_Gro%C3%9Fen_in_Sanssouci_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "menzel-habitacion-balcon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Adolph_Menzel_-_Das_Balkonzimmer_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Das_Balkonzimmer_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-habitacion-balcon.webp",
       "title": "La habitación del balcón",
       "year": 1845,
       "description": "Interior berlinés vacío con luz filtrada por cortinas y ventanal abierto. Menzel convierte un cuarto modesto en meditación sobre la soledad urbana.",
@@ -43,12 +45,13 @@
         "width": 47,
         "height": 58
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Adolph_Menzel_-_Das_Balkonzimmer_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Das_Balkonzimmer_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-habitacion-balcon.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Das_Balkonzimmer_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "menzel-muro-estudio",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Adolph_Menzel_-_Atelierwand_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Atelierwand_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-muro-estudio.webp",
       "title": "Muro del estudio",
       "year": 1852,
       "description": "Superficie del estudio cubierta de apuntes, recortes y objetos acumulados. La obra funciona como autorretrato indirecto del taller del artista.",
@@ -56,12 +59,13 @@
         "width": 44,
         "height": 61
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Adolph_Menzel_-_Atelierwand_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Atelierwand_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-muro-estudio.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Atelierwand_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "menzel-ferrocarril-berlin",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Adolph_Menzel_-_Die_Berlin-Potsdamer_Bahn_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Die_Berlin-Potsdamer_Bahn_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-ferrocarril-berlin.webp",
       "title": "El ferrocarril Berlín-Potsdam",
       "year": 1847,
       "description": "Tren de vapor atraviesa un paisaje suburbano con humo y figuras diminutas. Menzel documenta la modernidad industrial prusiana con mirada precisa.",
@@ -69,12 +73,13 @@
         "width": 52,
         "height": 42
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Adolph_Menzel_-_Die_Berlin-Potsdamer_Bahn_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Die_Berlin-Potsdamer_Bahn_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-ferrocarril-berlin.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Die_Berlin-Potsdamer_Bahn_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "menzel-ballsouper",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Adolph_Menzel_-_Das_Ballsouper_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Das_Ballsouper_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-ballsouper.webp",
       "title": "El banquete de baile",
       "year": 1878,
       "description": "Multitud aristocrática en un salón imperial durante un baile oficial. Menzel registra la vida cortesana prusiana con detalle casi fotográfico.",
@@ -82,12 +87,13 @@
         "width": 120,
         "height": 80
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Adolph_Menzel_-_Das_Ballsouper_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Das_Ballsouper_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-ballsouper.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Das_Ballsouper_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "menzel-teatro-gymnase",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Adolph_Menzel_-_Th%C3%A9%C3%A2tre_du_Gymnase_in_Paris_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Th%C3%A9%C3%A2tre_du_Gymnase_in_Paris_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-teatro-gymnase.webp",
       "title": "Teatro del Gymnase en París",
       "year": 1856,
       "description": "Espectadores y escenario captados desde la platea con luz de gas. Menzel observa la vida teatral parisina con precisión documental.",
@@ -95,12 +101,13 @@
         "width": 62,
         "height": 46
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Adolph_Menzel_-_Th%C3%A9%C3%A2tre_du_Gymnase_in_Paris_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Th%C3%A9%C3%A2tre_du_Gymnase_in_Paris_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-teatro-gymnase.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Th%C3%A9%C3%A2tre_du_Gymnase_in_Paris_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "menzel-verona",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Adolph_Menzel_-_Piazza_d%E2%80%99Erbe_in_Verona_-_Google_Art_Project.jpg/1280px-Adolph_Menzel_-_Piazza_d%E2%80%99Erbe_in_Verona_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/adolph-menzel/menzel-verona.webp",
       "title": "Plaza de las Erbe en Verona",
       "year": 1884,
       "description": "Plaza italiana bulliciosa con arquitectura histórica y puestos de mercado. Menzel combina viaje, topografía y vitalidad urbana.",
@@ -108,8 +115,9 @@
         "width": 80,
         "height": 46.4
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Adolph_Menzel_-_Piazza_d%E2%80%99Erbe_in_Verona_-_Google_Art_Project.jpg/3840px-Adolph_Menzel_-_Piazza_d%E2%80%99Erbe_in_Verona_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Piazza_d%E2%80%99Erbe_in_Verona_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/adolph-menzel/menzel-verona.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Piazza_d%E2%80%99Erbe_in_Verona_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "nicolas-poussin-et-in-arcadia-ego",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Nicolas_Poussin_-_Et_in_Arcadia_ego_%28deuxi%C3%A8me_version%29.jpg/1280px-Nicolas_Poussin_-_Et_in_Arcadia_ego_%28deuxi%C3%A8me_version%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/nicolas-poussin/nicolas-poussin-et-in-arcadia-ego.webp",
       "title": "Et in Arcadia ego",
       "year": 1637,
       "description": "Unos pastores descubren una tumba en un paisaje idealizado. La inscripción recuerda que incluso en la Arcadia, símbolo de armonía, la muerte está presente.",
@@ -17,12 +17,13 @@
         "width": 121,
         "height": 85
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Nicolas_Poussin_-_Et_in_Arcadia_ego_%28deuxi%C3%A8me_version%29.jpg/3840px-Nicolas_Poussin_-_Et_in_Arcadia_ego_%28deuxi%C3%A8me_version%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Et_in_Arcadia_ego_(deuxi%C3%A8me_version).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/nicolas-poussin/nicolas-poussin-et-in-arcadia-ego.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Et_in_Arcadia_ego_(deuxi%C3%A8me_version).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "poussin-rapto-sabinas",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/L%27Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg/1280px-L%27Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/nicolas-poussin/poussin-rapto-sabinas.webp",
       "title": "El rapto de las sabinas",
       "year": 1637,
       "description": "Romulo y sus hombres arrebatan a las mujeres sabinas en una espiral compositiva perfecta. Poussin ordena la violencia mitológica con geometría clásica.",
@@ -30,12 +31,13 @@
         "width": 206,
         "height": 159
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/L%27Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg/3840px-L%27Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/nicolas-poussin/poussin-rapto-sabinas.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'Enl%C3%A8vement_des_Sabines_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7290_%3B_MR_2335.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "poussin-orfeo-euridice",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg/1280px-Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/nicolas-poussin/poussin-orfeo-euridice.webp",
       "title": "Paisaje con Orfeo y Eurídice",
       "year": 1650,
       "description": "Orfeo mira atrás hacia Eurídice en un paisaje clásico de árboles y ruinas. Poussin convierte el mito en meditación sobre el deseo, la pérdida y la mirada.",
@@ -43,12 +45,13 @@
         "width": 200,
         "height": 124
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg/3840px-Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/nicolas-poussin/poussin-orfeo-euridice.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orph%C3%A9e_et_Eurydice_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7307.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "poussin-santa-cena",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Nicolas_Poussin_-_The_Institution_of_the_Eucharist_-_WGA18310.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/nicolas-poussin/poussin-santa-cena.webp",
       "title": "La institución de la Eucaristía",
       "year": 1640,
       "description": "Cristo consagra el pan ante los apóstoles en un interior clásico. Poussin traduce la escena sacramental con claridad racional y figuras escultóricas.",
@@ -56,11 +59,12 @@
         "width": 260,
         "height": 325
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_The_Institution_of_the_Eucharist_-_WGA18310.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_The_Institution_of_the_Eucharist_-_WGA18310.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "poussin-imperio-flora",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg/1280px-Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/nicolas-poussin/poussin-imperio-flora.webp",
       "title": "El imperio de Flora",
       "year": 1631,
       "description": "Flora reina sobre un reino de flores, mitos y transformaciones vegetales. Poussin ordena la mitología clásica con geometría serena y color mineral.",
@@ -68,12 +72,13 @@
         "width": 181,
         "height": 131
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg/3840px-Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/nicolas-poussin/poussin-imperio-flora.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_The_Empire_of_Flora_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "poussin-marte-venus",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_%28559039%29.jpg/1280px-Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_%28559039%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/nicolas-poussin/poussin-marte-venus.webp",
       "title": "Marte y Venus",
       "year": 1630,
       "description": "Los dioses del amor y la guerra descansan en un paisaje clásico. Poussin equilibra pasión y razón en una escena de elegancia neoclásica avant la lettre.",
@@ -81,12 +86,13 @@
         "width": 215,
         "height": 155
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_%28559039%29.jpg/3840px-Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_%28559039%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_(559039).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/nicolas-poussin/poussin-marte-venus.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_-_Mars_and_Venus_-_Google_Art_Project_(559039).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "poussin-adoracion-magos",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg/1280px-Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/nicolas-poussin/poussin-adoracion-magos.webp",
       "title": "La adoración de los Magos",
       "year": 1633,
       "description": "Los Reyes Magos adoran al Niño en un paisaje clásico de ruinas y cielo sereno. Poussin narra la Epifanía con claridad racional y figuras escultóricas.",
@@ -94,8 +100,9 @@
         "width": 182,
         "height": 160
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg/3840px-Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/nicolas-poussin/poussin-adoracion-magos.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poussin%2C_Nicolas_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

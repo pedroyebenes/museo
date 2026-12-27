@@ -43,8 +43,8 @@
           "note": "Pan de oro, mosaico geométrico y erotismo simbolista en la cumbre del Modernismo vienés."
         },
         {
-          "paintingId": "picasso-guernica",
-          "note": "En blanco, negro y gris, el mural de Picasso condensa el horror antibelicista del siglo XX."
+          "paintingId": "kandinsky-composicion-vii",
+          "note": "La cumbre de la abstracción temprana: color, ritmo y tensión emocional liberados de la figuración."
         }
       ]
     },
@@ -83,15 +83,15 @@
           "note": "El mediodía mediterráneo vibra sobre la espuma y las muselinas blancas con pincelada rápida."
         },
         {
-          "paintingId": "hopper-nighthawks",
-          "note": "En la América moderna, el neón fluorescente sustituye a la vela y subraya la soledad urbana."
+          "paintingId": "munch-noche-karl-johan",
+          "note": "La luz fría del crepúsculo y las ventanas iluminadas convierten la avenida moderna en un retrato de soledad urbana."
         }
       ]
     },
     {
       "id": "mujeres-artistas",
       "title": "Mujeres artistas",
-      "description": "Un recorrido por pintoras fundamentales que renovaron el relato del arte desde el siglo XVII al XX.",
+      "description": "Un recorrido por pintoras fundamentales que renovaron el relato del arte del Barroco al Impresionismo.",
       "durationLabel": "7 min",
       "stops": [
         {
@@ -115,12 +115,12 @@
           "note": "Planos de color audaces y perspectiva elevada sobre el azul intenso del mar."
         },
         {
-          "paintingId": "kahlo-dos-fridas",
-          "note": "Doble autorretrato que entrelaza identidad, memoria, dolor físico y raíces culturales."
+          "paintingId": "morisot-dia-verano",
+          "note": "Pincelada suelta, luz vibrante sobre el agua y modernidad al aire libre en una de las obras cumbre de Morisot."
         },
         {
-          "paintingId": "okeeffe-cuernos",
-          "note": "El desierto del suroeste estadounidense transformado en un emblema monumental y depurado."
+          "paintingId": "cassatt-palco",
+          "note": "Una espectadora observa la ópera con prismáticos mientras es observada: una inversión moderna y aguda de la mirada."
         }
       ]
     },
@@ -155,8 +155,8 @@
           "note": "Planos de color puro y contornos firmes, herederos declarados de la estampa japonesa."
         },
         {
-          "paintingId": "matisse-armonia-rojo",
-          "note": "Perspectiva aplanada y patrón ornamental continuo: la emancipación total del color."
+          "paintingId": "gauguin-vision-sermon",
+          "note": "Un tronco diagonal parte el plano rojo puro en dos mundos: la lección directa de la estampa japonesa."
         },
         {
           "paintingId": "mondrian-rojo-azul",

@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "edouard-manet-boating",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Boating_by_Edouard_Manet_at_Metropolitan_Museum_of_Art.jpg/1280px-Boating_by_Edouard_Manet_at_Metropolitan_Museum_of_Art.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/edouard-manet-boating.webp",
       "title": "Boating",
       "year": 1874,
       "description": "Una pareja aparece en una barca bajo una luz plana y moderna. Manet simplifica el espacio y convierte una escena de ocio en estudio de color, encuadre y vida contemporánea.",
@@ -17,12 +17,13 @@
         "width": 130.2,
         "height": 97.2
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Boating_by_Edouard_Manet_at_Metropolitan_Museum_of_Art.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boating_by_Edouard_Manet_at_Metropolitan_Museum_of_Art.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/edouard-manet-boating.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boating_by_Edouard_Manet_at_Metropolitan_Museum_of_Art.jpg",
+      "imageLicense": "CC BY-SA 4.0"
     },
     {
       "id": "manet-olympia",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg/1280px-Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-olympia.webp",
       "title": "Olympia",
       "year": 1863,
       "description": "Prostituta reclinada mira directamente al espectador mientras una criada trae un ramo. Manet provocó escándalo al modernizar el desnudo académico con realismo urbano.",
@@ -30,12 +31,13 @@
         "width": 190,
         "height": 130
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-olympia.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Olympia_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-almuerzo-hierba",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg/1920px-Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-almuerzo-hierba.webp",
       "title": "Almuerzo sobre la hierba",
       "year": 1863,
       "description": "Picnic parisino donde una mujer desnuda almuerza con dos hombres vestidos. Manet cita a los maestros del pasado con una escena contemporánea que desconcertó al Salón.",
@@ -43,12 +45,13 @@
         "width": 264,
         "height": 208
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-almuerzo-hierba.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-folies-bergere",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Edouard_Manet%2C_A_Bar_at_the_Folies-Berg%C3%A8re.jpg/1280px-Edouard_Manet%2C_A_Bar_at_the_Folies-Berg%C3%A8re.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-folies-bergere.webp",
       "title": "El bar del Folies-Bergère",
       "year": 1882,
       "description": "Camarera detrás de un mostrador abarrotado mientras el espejo multiplica el local y un hombre conversa con ella. Manet explora la modernidad parisina, la mirada y la ilusión pictórica.",
@@ -56,12 +59,13 @@
         "width": 130,
         "height": 96
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Edouard_Manet%2C_A_Bar_at_the_Folies-Berg%C3%A8re.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet%2C_A_Bar_at_the_Folies-Berg%C3%A8re.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-folies-bergere.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet%2C_A_Bar_at_the_Folies-Berg%C3%A8re.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-ejecucion-maximiliano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/The_Execution_of_the_Emperor_Maximilian_%28L%27ex%C3%A9cution_de_Maximilien%29_MET_DP137538.jpg/1920px-The_Execution_of_the_Emperor_Maximilian_%28L%27ex%C3%A9cution_de_Maximilien%29_MET_DP137538.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-ejecucion-maximiliano.webp",
       "title": "La ejecución del emperador Maximiliano",
       "year": 1867,
       "description": "Fusilamiento del emperador austriaco en México captado con frialdad casi reportística. Manet denuncia la política imperial con una escena que evoca a Goya y anticipa el arte moderno.",
@@ -69,12 +73,13 @@
         "width": 305,
         "height": 250
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/The_Execution_of_the_Emperor_Maximilian_%28L%27ex%C3%A9cution_de_Maximilien%29_MET_DP137538.jpg/3840px-The_Execution_of_the_Emperor_Maximilian_%28L%27ex%C3%A9cution_de_Maximilien%29_MET_DP137538.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Execution_of_the_Emperor_Maximilian_(L'ex%C3%A9cution_de_Maximilien)_MET_DP137538.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-ejecucion-maximiliano.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Execution_of_the_Emperor_Maximilian_(L'ex%C3%A9cution_de_Maximilien)_MET_DP137538.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "manet-musicos-calle",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Edouard_Manet_-_Street_Singer_-_Google_Art_Project.jpg/1280px-Edouard_Manet_-_Street_Singer_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-musicos-calle.webp",
       "title": "Los cantantes callejeros",
       "year": 1862,
       "description": "Niña canta con dos músicos en una calle parisina mientras un hombre escucha desde un portal. Manet captura la vida urbana con realismo directo y composición recortada.",
@@ -82,12 +87,13 @@
         "width": 49.2,
         "height": 81
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Edouard_Manet_-_Street_Singer_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Street_Singer_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-musicos-calle.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Street_Singer_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-balcon",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg/1280px-Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-balcon.webp",
       "title": "El balcón",
       "year": 1868,
       "description": "Berthe Morisot y figuras parisinas posan en un balcón verde con miradas desviadas. Manet cita a Goya y traduce la modernidad burguesa en una escena de distancia psicológica.",
@@ -95,12 +101,13 @@
         "width": 124,
         "height": 170
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-balcon.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_The_Balcony_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-pifano",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_%282%29.jpg/1280px-Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_%282%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-pifano.webp",
       "title": "El pífano",
       "year": 1866,
       "description": "Joven militar toca el pífano contra un fondo plano y neutro. Manet elimina la profundidad ilusionista para centrar la atención en la figura y el color uniforme rojo.",
@@ -108,12 +115,13 @@
         "width": 97,
         "height": 160
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_%282%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_(2).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-pifano.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_(2).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-corrida",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/The_Bullfight_1864_Edouard_Manet.jpg/1280px-The_Bullfight_1864_Edouard_Manet.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-corrida.webp",
       "title": "La corrida de toros",
       "year": 1864,
       "description": "Escena taurina con toro, picadores y multitud en un encuadre fragmentado. Manet importa la estética española a París con pincelada suelta y color audaz.",
@@ -121,12 +129,13 @@
         "width": 90,
         "height": 39.9
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Bullfight_1864_Edouard_Manet.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bullfight_1864_Edouard_Manet.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-corrida.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bullfight_1864_Edouard_Manet.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-retrato-emile-zola",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg/1280px-Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-retrato-emile-zola.webp",
       "title": "Retrato de Émile Zola",
       "year": 1868,
       "description": "El escritor posa entre estampas japonesas, libros y objetos simbólicos. Manet rinde homenaje a su defensor intelectual y al gusto moderno por el arte oriental.",
@@ -134,12 +143,13 @@
         "width": 118,
         "height": 146
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-retrato-emile-zola.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manet%2C_Edouard_-_Portrait_of_Emile_Zola.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "manet-mujer-loro",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Young_Lady_in_1866_MET_DP273977.jpg/1280px-Young_Lady_in_1866_MET_DP273977.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-mujer-loro.webp",
       "title": "Mujer con loro",
       "year": 1866,
       "description": "Mujer semidesnuda posa con un loro posado en su mano extendida. Manet provoca al espectador con una escena de seducción ambigua y pincelada suelta.",
@@ -147,12 +157,13 @@
         "width": 97,
         "height": 160
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Young_Lady_in_1866_MET_DP273977.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_Lady_in_1866_MET_DP273977.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-mujer-loro.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_Lady_in_1866_MET_DP273977.jpg",
+      "imageLicense": "CC0"
     },
     {
       "id": "manet-ferrocarril",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg/1280px-Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/edouard-manet/manet-ferrocarril.webp",
       "title": "El ferrocarril",
       "year": 1873,
       "description": "Victorine Meurent y una niña contemplan el paso de un tren tras una verja. Manet convierte la modernidad industrial en escena enigmática de miradas cruzadas.",
@@ -160,8 +171,9 @@
         "width": 114,
         "height": 93
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/edouard-manet/manet-ferrocarril.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_The_Railway_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

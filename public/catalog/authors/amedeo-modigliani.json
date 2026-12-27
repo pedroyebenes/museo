@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "modigliani-retrato",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Amedeo_Modigliani_-_Portrait_of_Jeanne_Hebuterne%2C_Seated%2C_1918_-_Google_Art_Project.jpg/1280px-Amedeo_Modigliani_-_Portrait_of_Jeanne_Hebuterne%2C_Seated%2C_1918_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-retrato.webp",
       "title": "Retrato de Jeanne Hébuterne",
       "year": 1918,
       "description": "Compañera del artista con rostro ovalado y mirada melancólica. Retrato íntimo de línea elegante y color cálido.",
@@ -17,12 +17,13 @@
         "width": 37.8,
         "height": 55
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Amedeo_Modigliani_-_Portrait_of_Jeanne_Hebuterne%2C_Seated%2C_1918_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Portrait_of_Jeanne_Hebuterne%2C_Seated%2C_1918_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-retrato.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Portrait_of_Jeanne_Hebuterne%2C_Seated%2C_1918_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-mujer",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/1917_Modigliani_Reclining_nude_anagoria.JPG/1280px-1917_Modigliani_Reclining_nude_anagoria.JPG",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-mujer.webp",
       "title": "Desnudo reclinado",
       "year": 1917,
       "description": "Figura femenina tumbada de contornos alargados. Modigliani moderniza el desnudo académico con sensualidad serena.",
@@ -30,12 +31,13 @@
         "width": 92,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/1917_Modigliani_Reclining_nude_anagoria.JPG",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1917_Modigliani_Reclining_nude_anagoria.JPG"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-mujer.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1917_Modigliani_Reclining_nude_anagoria.JPG",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-nino",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Modigliani%2C_Amedeo_-_Young_Girl_with_a_Striped_Blouse2.jpg/1280px-Modigliani%2C_Amedeo_-_Young_Girl_with_a_Striped_Blouse2.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-nino.webp",
       "title": "Retrato de una joven",
       "year": 1917,
       "description": "Niña sentada de ojos almendrados y expresión grave. Modigliani condensa inocencia y solemnidad en línea pura.",
@@ -43,12 +45,13 @@
         "width": 60,
         "height": 92
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Modigliani%2C_Amedeo_-_Young_Girl_with_a_Striped_Blouse2.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani%2C_Amedeo_-_Young_Girl_with_a_Striped_Blouse2.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-nino.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani%2C_Amedeo_-_Young_Girl_with_a_Striped_Blouse2.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-autorretrato",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Selbstbildnis_Modigliani.jpg/1280px-Selbstbildnis_Modigliani.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-autorretrato.webp",
       "title": "Autorretrato",
       "year": 1919,
       "description": "Rostro alargado y mirada directa en tonos ocres. Testimonio tardío de un artista de vida breve e intensa.",
@@ -56,12 +59,13 @@
         "width": 38,
         "height": 46
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Selbstbildnis_Modigliani.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Selbstbildnis_Modigliani.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-autorretrato.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Selbstbildnis_Modigliani.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-chaika",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Amedeo_modigliani_-_retrato_de_leopoldo_zborowski_03.jpg/1280px-Amedeo_modigliani_-_retrato_de_leopoldo_zborowski_03.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-chaika.webp",
       "title": "Retrato de Léopold Zborowski",
       "year": 1919,
       "description": "Mercader y mecenas con manos entrelazadas y rostro estilizado. Modigliani retrata el mundo bohemio parisino.",
@@ -69,12 +73,13 @@
         "width": 47.3,
         "height": 73
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Amedeo_modigliani_-_retrato_de_leopoldo_zborowski_03.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_modigliani_-_retrato_de_leopoldo_zborowski_03.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-chaika.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_modigliani_-_retrato_de_leopoldo_zborowski_03.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-madame",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Modigliani_-_Blue_Eyes_%28Portrait_of_Madame_Jeanne_H%C3%A9buterne%29%2C_1917.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-madame.webp",
       "title": "Madame Hébuterne",
       "year": 1918,
       "description": "Jeanne sentada con elegancia escultural y fondo sobrio. Retrato de armonía y tristeza contenida.",
@@ -82,11 +87,13 @@
         "width": 73,
         "height": 92
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Blue_Eyes_(Portrait_of_Madame_Jeanne_H%C3%A9buterne)%2C_1917.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Blue_Eyes_(Portrait_of_Madame_Jeanne_H%C3%A9buterne)%2C_1917.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-madame.webp",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-caryatid",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Modigliani_-_Standing_Caryatid%2C_1913.jpg/1280px-Modigliani_-_Standing_Caryatid%2C_1913.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-caryatid.webp",
       "title": "Cariátide",
       "year": 1913,
       "description": "Figura escultórica de cuerpo alargado y rostro enmascarado. Puente entre escultura primitiva y pintura parisina.",
@@ -94,12 +101,13 @@
         "width": 32.9,
         "height": 60
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Modigliani_-_Standing_Caryatid%2C_1913.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Standing_Caryatid%2C_1913.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-caryatid.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Standing_Caryatid%2C_1913.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-joven",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Modigliani_-_Young_woman_in_a_yellow_dress_%28Ren%C3%A9e_Modot%29.jpg/1280px-Modigliani_-_Young_woman_in_a_yellow_dress_%28Ren%C3%A9e_Modot%29.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-joven.webp",
       "title": "Joven con vestido amarillo",
       "year": 1918,
       "description": "Retrato de color cálido y cuello esbelto. Modigliani combina elegancia y melancolía en la París de posguerra.",
@@ -107,12 +115,13 @@
         "width": 60,
         "height": 92
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Modigliani_-_Young_woman_in_a_yellow_dress_%28Ren%C3%A9e_Modot%29.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Young_woman_in_a_yellow_dress_(Ren%C3%A9e_Modot).jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-joven.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani_-_Young_woman_in_a_yellow_dress_(Ren%C3%A9e_Modot).jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-paul",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg/1280px-Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-paul.webp",
       "title": "Retrato de Paul Guillaume",
       "year": 1916,
       "description": "Joven marchante con rostro ovalado y fondo azul. Modigliani retrata al mundo del arte con línea depurada.",
@@ -120,12 +129,13 @@
         "width": 54,
         "height": 65
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg/3840px-Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-paul.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_-_Paul_Guillaume_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "modigliani-diego",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Modigliani-Amedeo-Portrait-de-Diego-Rivera_Kunstsammlung_NRW_1024.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/amedeo-modigliani/modigliani-diego.webp",
       "title": "Retrato de Diego Rivera",
       "year": 1914,
       "description": "Rivera joven con rostro alargado y fondo cálido. Encuentro entre artistas de la bohemia parisina.",
@@ -133,7 +143,9 @@
         "width": 46,
         "height": 55
       },
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani-Amedeo-Portrait-de-Diego-Rivera_Kunstsammlung_NRW_1024.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modigliani-Amedeo-Portrait-de-Diego-Rivera_Kunstsammlung_NRW_1024.jpg",
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/amedeo-modigliani/modigliani-diego.webp",
+      "imageLicense": "Dominio público"
     }
   ]
 }

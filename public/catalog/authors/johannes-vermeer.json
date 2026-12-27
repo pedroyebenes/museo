@@ -9,7 +9,7 @@
   "paintings": [
     {
       "id": "vermeer-joven-perla",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/1280px-1665_Girl_with_a_Pearl_Earring.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/johannes-vermeer/vermeer-joven-perla.webp",
       "title": "La joven de la perla",
       "year": 1665,
       "description": "Conocida como la \"Mona Lisa del Norte\", esta tronie capta a una joven anónima que gira hacia el espectador. La luz, el turbante azul y la perla convierten un estudio de expresión en una presencia íntima y enigmática.",
@@ -17,12 +17,13 @@
         "width": 39,
         "height": 44.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/3840px-1665_Girl_with_a_Pearl_Earring.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/johannes-vermeer/vermeer-joven-perla.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vermeer-lechera",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/1280px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/johannes-vermeer/vermeer-lechera.webp",
       "title": "La lechera",
       "year": 1658,
       "description": "Servidora vertiendo leche junto a una mesa con pan y cesta. Vermeer eleva una escena doméstica mediante luz lateral y detalle casi táctil.",
@@ -30,12 +31,13 @@
         "width": 41,
         "height": 45.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/3840px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/johannes-vermeer/vermeer-lechera.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vermeer-diana",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg/1280px-Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/johannes-vermeer/vermeer-diana.webp",
       "title": "Diana y sus compañeras",
       "year": 1655,
       "description": "Diana y sus ninfas descansan en un paisaje clásico con luz suave. Obra temprana donde Vermeer aún dialoga con la pintura de historia antes de especializarse en escenas domésticas.",
@@ -43,12 +45,13 @@
         "width": 105,
         "height": 98.5
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg/3840px-Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/johannes-vermeer/vermeer-diana.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vermeer-arte-pintura",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg/1280px-Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/johannes-vermeer/vermeer-arte-pintura.webp",
       "title": "El arte de la pintura",
       "year": 1668,
       "description": "Pintor retrata a una modelo vestida de Clío ante un mapa y un candelabro. Vermeer medita sobre su propio oficio con una escena enigmática de luz y perspectiva.",
@@ -56,12 +59,13 @@
         "width": 100,
         "height": 120
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg/3840px-Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/johannes-vermeer/vermeer-arte-pintura.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vermeer-vista-delft",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg/1280px-Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/johannes-vermeer/vermeer-vista-delft.webp",
       "title": "Vista de Delft",
       "year": 1661,
       "description": "Panorama de la ciudad natal bajo un cielo nublado con reflejos en el agua. Obra cumbre del paisaje holandés donde la luz define la identidad urbana.",
@@ -69,12 +73,13 @@
         "width": 117,
         "height": 97
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg/3840px-Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/johannes-vermeer/vermeer-vista-delft.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg",
+      "imageLicense": "Dominio público"
     },
     {
       "id": "vermeer-concierto",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg/1280px-Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg",
+      "url": "https://museo-media.py-labs.cc/artworks/room/johannes-vermeer/vermeer-concierto.webp",
       "title": "La lección de música",
       "year": 1665,
       "description": "Maestro y alumna junto a un clave en un interior bañado de luz lateral. Vermeer captura la intimidad educativa con geometría silenciosa y color sobrio.",
@@ -82,8 +87,9 @@
         "width": 64,
         "height": 74
       },
-      "inspectUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg/3840px-Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_%27The_Music_Lesson%27_-_Google_Art_Project.jpg",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_'The_Music_Lesson'_-_Google_Art_Project.jpg"
+      "inspectUrl": "https://museo-media.py-labs.cc/artworks/inspect/johannes-vermeer/vermeer-concierto.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman%2C_'The_Music_Lesson'_-_Google_Art_Project.jpg",
+      "imageLicense": "Dominio público"
     }
   ]
 }

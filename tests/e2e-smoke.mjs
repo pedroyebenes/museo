@@ -34,8 +34,8 @@ try {
         return orig.call(this, type, ...args);
       };
     });
-    // Intercept external Wikimedia image requests so E2E is fast & offline-safe
-    await page.route('https://upload.wikimedia.org/**', (route) =>
+    // Intercept external image requests so E2E is fast & offline-safe
+    await page.route(/^https:\/\/(upload\.wikimedia\.org|museo-media\.py-labs\.cc)\//, (route) =>
       route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#865"/></svg>' }),
     );
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
@@ -68,7 +68,7 @@ try {
       }
     });
 
-    await page.route('https://upload.wikimedia.org/**', (route) =>
+    await page.route(/^https:\/\/(upload\.wikimedia\.org|museo-media\.py-labs\.cc)\//, (route) =>
       route.fulfill({
         status: 200,
         contentType: 'image/svg+xml',
@@ -262,7 +262,7 @@ try {
   for (const reducedMotion of ['no-preference', 'reduce']) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion });
     const page = await ctx.newPage();
-    await page.route('https://upload.wikimedia.org/**', (route) =>
+    await page.route(/^https:\/\/(upload\.wikimedia\.org|museo-media\.py-labs\.cc)\//, (route) =>
       route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160"><rect width="200" height="160" fill="#7a6244"/></svg>' }),
     );
     await page.goto(
