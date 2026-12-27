@@ -1,15 +1,17 @@
 import * as THREE from 'three';
 
-// Wings are walked without teleports: each author room hangs behind its own portal, in the
-// coordinate system of the nave. Neighbouring rooms overlap on plan (they are wider than
-// the bays), so the room manager only ever mounts one of them at a time.
+// The museum is walked without teleports. The atrium sets the coordinates of the world, each
+// wing hangs behind its portal, and each author room behind a portal of its wing. Rooms
+// overlap on plan, so the room manager only mounts the current one and one neighbour.
 
 // Distance between the nave wall and the south wall of the author room.
 export const PASSAGE_LENGTH = 2.2;
+// Between the atrium and a wing. Both ends have leaves, which swing into the passage.
+export const LOBBY_LENGTH = 3.2;
 
-/** World placement of an author room whose exit (+Z local) must face the nave. */
-export function computeAuthorPlacement(door, roomDepth, passageLength = PASSAGE_LENGTH) {
-  const back = passageLength + roomDepth / 2;
+/** World placement of a room whose exit (+Z local) must face a door. */
+export function computePlacement(door, roomDepth) {
+  const back = door.passageLength + roomDepth / 2;
   return {
     x: door.position.x - door.normalX * back,
     z: door.position.z - door.normalZ * back,
@@ -67,6 +69,37 @@ export function segmentsToWorld(placement, segments) {
   });
 }
 
+/** Doors are built in the coordinates of their room. */
+export function moveDoorToWorld(door, placement) {
+  const p = localToWorld(placement, door.position.x, door.position.z);
+  door.position.x = p.x;
+  door.position.z = p.z;
+  const turn = { x: 0, z: 0, yaw: placement.yaw };
+  const normal = localToWorld(turn, door.normalX, door.normalZ);
+  const tangent = localToWorld(turn, door.tangentX, door.tangentZ);
+  door.normalX = normal.x;
+  door.normalZ = normal.z;
+  door.tangentX = tangent.x;
+  door.tangentZ = tangent.z;
+}
+
+/** Point to go round a circular obstacle at the origin, or null when the way is clear. */
+export function detourAround(radius, from, to) {
+  const dx = to.x - from.x;
+  const dz = to.z - from.z;
+  const length2 = dx * dx + dz * dz;
+  if (length2 < 1e-6) return null;
+  const s = Math.max(0, Math.min(1, -(from.x * dx + from.z * dz) / length2));
+  const x = from.x + dx * s;
+  const z = from.z + dz * s;
+  const distance = Math.hypot(x, z);
+  if (distance >= radius) return null;
+  // Straight through the middle either side will do.
+  const length = Math.sqrt(length2);
+  const [ux, uz] = distance > 1e-3 ? [x / distance, z / distance] : [-dz / length, dx / length];
+  return { x: ux * radius * 1.25, z: uz * radius * 1.25 };
+}
+
 /** `n`: metres in front of the door (negative once inside the passage). `t`: sideways. */
 export function doorCoordinates(door, position) {
   const dx = position.x - door.position.x;
@@ -90,10 +123,10 @@ export function doorwaySegment(door, n) {
   return { ax: a.x, az: a.z, bx: b.x, bz: b.z };
 }
 
-export function passageSegments(door, passageLength = PASSAGE_LENGTH) {
+export function passageSegments(door) {
   return [-1, 1].map((dir) => {
     const a = doorPoint(door, 0, (dir * door.width) / 2);
-    const b = doorPoint(door, -passageLength, (dir * door.width) / 2);
+    const b = doorPoint(door, -door.passageLength, (dir * door.width) / 2);
     return { ax: a.x, az: a.z, bx: b.x, bz: b.z };
   });
 }

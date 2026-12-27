@@ -30,11 +30,9 @@ try {
     await Promise.all(Object.keys(MODEL_PATHS).map(key => loadModelTemplate(key)));
     const geometries = new WeakSet();
     let room;
-    let crossings = 0;
     let walks = 0;
     let poses = 0;
     let segments = [];
-    const { PASSAGE_LENGTH } = await import('/src/continuous.js');
     const manager = createRoomManager({
       scene, camera, renderer, catalog,
       controls: {
@@ -57,22 +55,6 @@ try {
         });
       },
     });
-    function cross(index, target) {
-      const door = room.doorControllers[index];
-      if (!door || door.openProgress !== 0) throw Error(`Missing or open door to ${target}`);
-      const { x, z } = door.position;
-      camera.position.set(x + door.normalX, 1.6, z + door.normalZ);
-      camera.lookAt(x, 1.6, z);
-      for (let i = 0; i < 20; i++) manager.update(.05);
-      if (door.leftHinge.rotation.y < 1 || door.rightHinge.rotation.y > -1 || !door.interior.visible) {
-        throw Error(`Blocked door to ${target}`);
-      }
-      camera.position.set(x, 1.6, z);
-      manager.update(.05);
-      if (room.group.name !== target) throw Error(`Expected ${target}, reached ${room.group.name}`);
-      crossings++;
-    }
-
     function clearance() {
       const { x, z } = camera.position;
       return Math.min(...segments.map(s => {
@@ -82,12 +64,10 @@ try {
       }));
     }
 
-    // Inside a wing: walk through the door at normal speed, never teleported or blocked.
-    function walk(id, gallery) {
-      const nave = manager.getCurrentRoom();
-      const target = 'room:author:' + id;
-      const door = nave.authorDoors.get(id);
-      const mounted = () => scene.children.filter(o => o.name.startsWith('room:author:'));
+    // Walk through the door at normal speed, never teleported or blocked.
+    function walk(door, target) {
+      const start = manager.getCurrentRoom();
+      const mounted = () => scene.children.filter(o => o.name.startsWith('room:'));
       const at = n => camera.position.set(
         door.position.x + door.normalX * n, 1.6, door.position.z + door.normalZ * n);
       const look = sign => camera.lookAt(
@@ -98,41 +78,42 @@ try {
           at(n);
           look(sign);
           manager.update(1 / 60);
-          if (mounted().length > 1) throw Error(`Overlapping rooms at ${id}`);
-          if (clearance() < .32) throw Error(`Blocked passage to ${id} at ${n.toFixed(2)} m`);
+          if (mounted().length > 2) throw Error(`Overlapping rooms at ${target}`);
+          if (clearance() < .32) throw Error(`Blocked passage to ${target} at ${n.toFixed(2)} m`);
         }
       };
       const posesBefore = poses;
-      const inside = -PASSAGE_LENGTH - 2.4;
+      const inside = -door.passageLength - 2.4;
       // Leave time for the previous door to shut, as walking between doors does.
       at(5);
       look(1);
       for (let i = 0; i < 60; i++) manager.update(1 / 60);
-      if (mounted().length) throw Error(`A room stayed mounted before ${id}`);
+      if (mounted().length !== 1) throw Error(`A room stayed mounted before ${target}`);
       step(5, inside);
       room = manager.getCurrentRoom();
       if (room.group.name !== target) throw Error(`Walked to ${room.group.name}, not ${target}`);
-      if (nave.group.visible) throw Error(`Nave drawn while facing away from it in ${id}`);
+      if (start.group.visible) throw Error(`Room drawn while facing away from it in ${target}`);
       look(-1);
       manager.update(1 / 60);
-      if (!nave.group.visible) throw Error(`Nave missing through the door of ${id}`);
+      if (!start.group.visible) throw Error(`Nothing behind the door of ${target}`);
       return () => {
         step(inside, 5);
         room = manager.getCurrentRoom();
-        if (room.group.name !== gallery) throw Error(`Walked back to ${room.group.name}`);
-        if (poses !== posesBefore) throw Error(`Teleported at ${id}`);
+        if (room !== start) throw Error(`Walked back to ${room.group.name}`);
+        if (poses !== posesBefore) throw Error(`Teleported at ${target}`);
         walks++;
       };
     }
 
     await manager.loadHub();
     renderer.render(scene, camera);
+    const hub = manager.getCurrentRoom();
     for (const [i, category] of catalog.categories.entries()) {
-      const gallery = 'room:category:' + category.id;
-      cross(i, gallery);
+      const backToHub = walk(hub.doorControllers[i], 'room:category:' + category.id);
       renderer.render(scene, camera);
+      const nave = room;
       for (const id of category.authorIds) {
-        const back = walk(id, gallery);
+        const back = walk(nave.authorDoors.get(id), 'room:author:' + id);
         const paintings = catalog.paintingsByAuthor[id];
         if (room.slots.length !== paintings.length) throw Error(`Missing paintings in ${id}`);
         for (const p of paintings) {
@@ -143,11 +124,11 @@ try {
         }
         back();
       }
-      cross(room.doorControllers.length - 1, 'room:hub');
+      backToHub();
     }
     await manager.loadAuthor(catalog.authors[0].id);
     renderer.render(scene, camera);
-    return { crossings, walks, authors: catalog.authors.length, models: Object.keys(MODEL_PATHS).length };
+    return { walks, authors: catalog.authors.length, models: Object.keys(MODEL_PATHS).length };
   });
   if (errors.length) throw Error(errors.join('\n'));
   console.log('Rooms OK', summary);

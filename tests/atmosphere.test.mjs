@@ -6,6 +6,7 @@ import {
   cycleAtmosphereMode,
   getAtmosphereMode,
   getAtmosphereVisualParams,
+  mixLighting,
   normalizeAtmosphereMode,
   setAtmosphereMode,
 } from '../src/atmosphere.js';
@@ -79,4 +80,14 @@ test('getAtmosphereVisualParams returns stronger washes and sconces at night', (
   assert.ok(night.bloomStrength > day.bloomStrength);
   assert.ok(night.skylightOverride !== null);
   assert.equal(day.skylightOverride, null);
+});
+
+test('mixLighting goes from one wing to the other through every field', () => {
+  const from = { bg: '#000000', exposure: 1 };
+  const to = { bg: '#ffffff', exposure: 2 };
+  assert.equal(mixLighting(from, to, 0), from);
+  assert.equal(mixLighting(from, to, 1), to);
+  const half = mixLighting(from, to, 0.5);
+  assert.equal(half.exposure, 1.5);
+  assert.match(half.bg, /^#(..)\1\1$/);
 });

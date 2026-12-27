@@ -2,102 +2,16 @@ import { moulding, TrimBatch } from './architecture.js';
 import { getQualityProfile } from './qualityProfile.js';
 import { CPU_CANVAS } from './textureUtils.js';
 import { getTemplateMeshParts } from './modelLoader.js';
+import { PASSAGE_LENGTH } from './continuous.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const DEFAULT_SIGN_WIDTH = 1.85;
-const _doorCamDir = new THREE.Vector3();
 const _doorLeafMat = new THREE.Matrix4();
 
-let portalBackdropMat = null;
-let returnBackdropMat = null;
 let vestibuleFloorShadowMat = null;
 const signCache = new Map();
 const leafGeoCache = new Map();
-
-export function getPortalGlowMaterial() {
-  if (portalBackdropMat) return portalBackdropMat;
-  portalBackdropMat = makeBackdropMaterial('#847a6e', '#a69c8e', '#746b60');
-  return portalBackdropMat;
-}
-
-export function getReturnPortalGlowMaterial() {
-  if (returnBackdropMat) return returnBackdropMat;
-  returnBackdropMat = makeBackdropMaterial('#80766a', '#a19789', '#70675c');
-  return returnBackdropMat;
-}
-
-function makeBackdropMaterial(topColor, midColor, bottomColor) {
-  const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 512;
-  const ctx = c.getContext('2d');
-  const W = c.width;
-  const H = c.height;
-  const dadoY = Math.round(H * 0.62);
-
-  // Upper plaster wall field in soft architectural penumbra
-  const upperGrad = ctx.createLinearGradient(0, 0, 0, dadoY);
-  upperGrad.addColorStop(0.0, topColor);
-  upperGrad.addColorStop(0.45, midColor);
-  upperGrad.addColorStop(1.0, '#968c7e');
-  ctx.fillStyle = upperGrad;
-  ctx.fillRect(0, 0, W, dadoY);
-
-  // Lower receding wainscot/dado field
-  const dadoGrad = ctx.createLinearGradient(0, dadoY, 0, H);
-  dadoGrad.addColorStop(0.0, '#877d70');
-  dadoGrad.addColorStop(1.0, bottomColor);
-  ctx.fillStyle = dadoGrad;
-  ctx.fillRect(0, dadoY, W, H - dadoY);
-
-  // Faint horizontal chair-rail horizon band at dadoY
-  ctx.fillStyle = 'rgba(42, 34, 26, 0.16)';
-  ctx.fillRect(0, dadoY - 3, W, 6);
-
-  // Soft ambient-occlusion vignettes around side, top, and floor edges
-  const sideVig = ctx.createLinearGradient(0, 0, W, 0);
-  sideVig.addColorStop(0.0, 'rgba(26, 20, 15, 0.38)');
-  sideVig.addColorStop(0.22, 'rgba(26, 20, 15, 0)');
-  sideVig.addColorStop(0.78, 'rgba(26, 20, 15, 0)');
-  sideVig.addColorStop(1.0, 'rgba(26, 20, 15, 0.38)');
-  ctx.fillStyle = sideVig;
-  ctx.fillRect(0, 0, W, H);
-
-  const topVig = ctx.createLinearGradient(0, 0, 0, H * 0.2);
-  topVig.addColorStop(0.0, 'rgba(26, 20, 15, 0.34)');
-  topVig.addColorStop(1.0, 'rgba(26, 20, 15, 0)');
-  ctx.fillStyle = topVig;
-  ctx.fillRect(0, 0, W, H * 0.2);
-
-  const botVig = ctx.createLinearGradient(0, H * 0.88, 0, H);
-  botVig.addColorStop(0.0, 'rgba(24, 19, 14, 0)');
-  botVig.addColorStop(1.0, 'rgba(24, 19, 14, 0.24)');
-  ctx.fillStyle = botVig;
-  ctx.fillRect(0, H * 0.88, W, H * 0.12);
-
-  // Very gentle matte depth lift in upper-middle passage without glowing
-  const rad = ctx.createRadialGradient(128, 175, 16, 128, 175, 148);
-  rad.addColorStop(0, 'rgba(225, 214, 198, 0.16)');
-  rad.addColorStop(1, 'rgba(225, 214, 198, 0)');
-  ctx.fillStyle = rad;
-  ctx.fillRect(0, 0, W, H);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.userData.shared = true;
-  const mat = new THREE.MeshStandardMaterial({
-    map: tex,
-    color: 0xffffff,
-    roughness: 0.92,
-    metalness: 0.0,
-    envMapIntensity: 0.25,
-    emissive: new THREE.Color(0x3a332a),
-    emissiveIntensity: 0.22,
-  });
-  mat.userData.shared = true;
-  return mat;
-}
 
 function getVestibuleFloorShadowMaterial() {
   if (vestibuleFloorShadowMat) return vestibuleFloorShadowMat;
@@ -296,7 +210,6 @@ export function buildRecessedPortal(parent, opts) {
     rotationY = 0,
     width = 1.9,
     height = 2.8,
-    recessDepth = 1.28,
     lintelH = 2.4,
     arched = true,
     isReturn = false,
@@ -309,7 +222,9 @@ export function buildRecessedPortal(parent, opts) {
     materials,
     signYOffset = 0,
     leaves = true,
-    passageLength = null,
+    // Length of passage built here, and of the whole way to the next room.
+    passageDepth = PASSAGE_LENGTH,
+    passageLength = passageDepth,
     farOpeningHeight = height,
   } = opts;
 
@@ -421,15 +336,14 @@ export function buildRecessedPortal(parent, opts) {
   surround.box(trimMat, width + .12, .016, .32, 0, .008, -.02);
   surround.finish(portal, 'portal-surround');
 
-  // Far end of a walkable passage: the leaves and the passage belong to the nave portal.
+  // Far end of a passage: the leaves and the passage belong to the portal of the nave.
   if (!leaves) {
     parent.add(portal);
     return portal;
   }
 
   const passage = new TrimBatch();
-  const walkable = passageLength !== null;
-  const depth = walkable ? passageLength : recessDepth + 2.4;
+  const depth = passageDepth;
   const stone = stoneMat.clone();
   stone.color.multiplyScalar(.71);
   stone.envMapIntensity = .25;
@@ -447,19 +361,11 @@ export function buildRecessedPortal(parent, opts) {
   passage.add(getVestibuleFloorShadowMaterial(),
     new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2), 0, .0085, -depth / 2);
   passage.box(materials.skylightGlassMat, width * .7, .036, 1.6, 0, height, -depth * .6);
-  if (walkable) {
+  if (farOpeningHeight < height) {
     // Close the step between this ceiling and the lower opening of the author room.
     const headerY = farOpeningHeight + .05;
     passage.box(stone, width + .16, height + .05 - headerY, .1, 0,
       (height + .05 + headerY) / 2, -depth + .06);
-  } else {
-    const backdrop = (isReturn ? getReturnPortalGlowMaterial() : getPortalGlowMaterial()).clone();
-    backdrop.color.copy(stoneMat.color).lerp(new THREE.Color('#d8cfc2'), .35);
-    backdrop.emissive.copy(stoneMat.color).multiplyScalar(.24);
-    backdrop.emissiveIntensity = .26;
-    backdrop.userData = { shared: false };
-    passage.add(backdrop, new THREE.PlaneGeometry(width, height), 0, height / 2, -depth + .02);
-    passage.frame(stoneMat, width - .24, height - .21, .14, .09, 0, height / 2 - .09, -depth + .31);
   }
   const interior = passage.finish(portal, 'passage');
   interior.visible = false;
@@ -551,10 +457,10 @@ export function buildRecessedPortal(parent, opts) {
     interior,
     leafBindings: null,
     openProgress: 0,
-    maxAngle: walkable ? 1.52 : 1.15,
-    walkable,
-    // Set by the room manager on walkable doors; null keeps the proximity behaviour.
-    override: null,
+    maxAngle: 1.52,
+    passageLength,
+    // Set by the room manager, which mounts the room behind before opening.
+    open: false,
     closeRate: 4.2,
     syncLeaves() {
       if (!this.leafBindings) return;
@@ -569,7 +475,7 @@ export function buildRecessedPortal(parent, opts) {
       }
     },
     snapOpen() {
-      this.override = true;
+      this.open = true;
       this.openProgress = 1;
       this.interior.visible = true;
       this.leftHinge.rotation.y = this.maxAngle;
@@ -577,7 +483,7 @@ export function buildRecessedPortal(parent, opts) {
       this.syncLeaves();
     },
     reset() {
-      this.override = null;
+      this.open = false;
       this.closeRate = 4.2;
       const wasDirty =
         this.openProgress !== 0 ||
@@ -689,30 +595,12 @@ export function batchDoorLeaves(root, doorControllers, getClusterKey = null) {
   }
 }
 
-export function updateDoorControllers(controllers, camera, dt) {
+export function updateDoorControllers(controllers, dt) {
   if (!controllers || controllers.length === 0) return false;
-  camera.getWorldDirection(_doorCamDir);
   let changed = false;
 
   for (const c of controllers) {
-    let shouldOpen = c.override;
-    if (shouldOpen === null) {
-      if (c.walkable) {
-        shouldOpen = false;
-      } else {
-        const dx = camera.position.x - c.position.x;
-        const dz = camera.position.z - c.position.z;
-        const alongN = dx * c.normalX + dz * c.normalZ;
-        const alongT = dx * c.tangentX + dz * c.tangentZ;
-        const facingDoor = -(_doorCamDir.x * c.normalX + _doorCamDir.z * c.normalZ);
-        shouldOpen =
-          camera.position.y <= c.height + 0.5 &&
-          Math.abs(alongT) <= c.width * 0.72 &&
-          alongN >= -0.6 &&
-          (alongN <= 1.25 || (alongN <= 2.45 && facingDoor > 0.18));
-      }
-    }
-
+    const shouldOpen = c.open;
     const prevProgress = c.openProgress;
     if (!shouldOpen && prevProgress === 0) continue;
     if (shouldOpen && prevProgress === 1) continue;
@@ -899,13 +787,6 @@ export function applyQualityToDoorAssets(
     if (tex && tex.anisotropy !== targetAniso) {
       tex.anisotropy = targetAniso;
       tex.needsUpdate = true;
-    }
-  }
-  for (const mat of [portalBackdropMat, returnBackdropMat]) {
-    if (!mat?.map) continue;
-    if (mat.map.anisotropy !== targetAniso) {
-      mat.map.anisotropy = targetAniso;
-      mat.map.needsUpdate = true;
     }
   }
 }

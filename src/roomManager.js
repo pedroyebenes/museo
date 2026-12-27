@@ -5,7 +5,7 @@ import {
   computePaintingViewPose,
   getOrderedPaintingEntries,
 } from './museum.js';
-import { buildHub } from './hub.js';
+import { buildHub, getWingPortal } from './hub.js';
 import { buildCategoryGallery } from './galleryHall.js';
 import {
   placePaintingsProgressive,
@@ -26,10 +26,12 @@ import { prefersReducedMotion } from './deviceUtils.js';
 import { preloadCoreModels, applyQualityToModelTemplates } from './modelLoader.js';
 import {
   PASSAGE_LENGTH,
-  computeAuthorPlacement,
+  computePlacement,
+  detourAround,
   doorCoordinates,
   doorPoint,
   doorwaySegment,
+  moveDoorToWorld,
   passageSegments,
   roomPoseToWorld,
   segmentsToWorld,
@@ -50,10 +52,17 @@ const LINK_CLOSE_RATE = 9;
 // Rooms cost a few frames to build: only the door the visitor is facing gets one.
 const PREPARE_DISTANCE = 8;
 const PREFETCH_DISTANCE = 10;
+// Time per frame for building a wing or the atrium ahead of the visitor.
+const BUILD_BUDGET_MS = 4;
+// Closer than this, a door opens even if the room behind it is not completely ready.
+const LAST_CALL_DISTANCE = 0.9;
 const WARM_TEXTURES_PER_FRAME = 3;
 // Controls keep the eyes 0.55 m below the ceiling; the far opening is 2.7 m high.
 const PASSAGE_CEILING = 2.9;
 const PASSAGE_MAX_EYE_Y = PASSAGE_CEILING - 0.55;
+
+// Reaches across the atrium, and as far into the wing.
+const LOBBY_SHADOW_SIZE = 47;
 
 const _dir = new THREE.Vector3();
 const _point = new THREE.Vector3();
@@ -68,9 +77,10 @@ export function createRoomManager({
   renderer,
   catalog,
   onRoomChanged,
-  onRoomBounds,
+  onShadowBounds,
   onRoomSwapped,
   onCeilingHeight,
+  onLightingMix,
   usesHdrPipeline = () => false,
   onStreamProgress,
   onPaintingStateChange,
@@ -83,7 +93,6 @@ export function createRoomManager({
   let interactables = [];
   let transitioning = false;
   let pendingNav = null;
-  let triggerCooldown = 0;
 
   function drainPendingNav() {
     if (transitioning || !pendingNav) return;
@@ -92,14 +101,15 @@ export function createRoomManager({
     return next();
   }
 
-  const hubCache = { room: null, interactables: [] };
+  let hubEntry = null;
   const categoryCache = new Map();
   const authorCache = new Map();
   const prefetchedAuthors = new Set();
 
-  // `wing` is the nave entry that sets the coordinate system, and `link`
-  // the only author room hanging behind one of its doors ({ entry, authorId, door }).
-  let wing = null;
+  // `base` is the atrium or the nave the visitor is in or came from, and `link` the only
+  // room behind one of its doors ({ entry, door, farDoor }): an author room, or the atrium
+  // for a nave and the other way round. Those two swap places halfway through the passage.
+  let base = null;
   let link = null;
   let preparedAuthorId = null;
   let prepareCheckIn = 0;
@@ -107,6 +117,12 @@ export function createRoomManager({
   let warmCheckIn = 0;
   const warmCamera = new THREE.PerspectiveCamera(90, 1, 0.05, 100);
   let warmTarget = null;
+  // Rooms being built a little per frame: destination key -> generator.
+  const builds = new Map();
+  let buildingAhead = null;
+  let shadowKey = '';
+  // 0 in the light of the atrium, 1 in the light of the wing.
+  let lightMix = { categoryId: null, value: 0 };
   let segmentsKey = '';
   let ceilingKey = '';
 
@@ -117,35 +133,12 @@ export function createRoomManager({
     }
     transitioning = true;
     try {
-      if (!hubCache.room) {
-        hubCache.room = buildHub(scene, {
-          id: 'hub',
-          items: catalog.categories.map((category) => {
-            const catAuthors = catalog.authorsByCategory[category.id] || [];
-            return {
-              id: category.id,
-              label: category.label,
-              subtitle: `${catAuthors.length} ${catAuthors.length === 1 ? 'artista' : 'artistas'}`,
-              colorKey: category.id,
-              destination: { kind: 'category', categoryId: category.id },
-              doorInfo: {
-                id: `door:category:${category.id}`,
-                title: category.label,
-                subtitle: `${catAuthors.length} ${catAuthors.length === 1 ? 'artista' : 'artistas'}`,
-                description: category.description ?? null,
-                items: catAuthors.map((a) => a.name),
-              },
-            };
-          }),
-        });
-        scene.remove(hubCache.room.group);
-        hubCache.interactables = hubCache.room.doorInteractables || [];
-      }
-      swapRoom(hubCache.room, hubCache.interactables, null);
+      const entry = getEntry({ kind: 'hub' });
+      swapRoom(entry, { nextBase: entry });
       currentKind = 'hub';
       currentCategoryId = null;
       currentAuthorId = null;
-      placeAtSpawn(spawnKey, hubCache.room);
+      placeAtSpawn(spawnKey, entry.room);
       onStreamProgress?.({ loaded: 0, total: 0, authorId: null });
       announce({ kind: 'hub', author: null });
     } finally {
@@ -154,20 +147,49 @@ export function createRoomManager({
     }
   }
 
-  function getCategoryEntry(categoryId) {
-    const cachedEntry = categoryCache.get(categoryId);
-    if (cachedEntry) return cachedEntry;
+  function* hubSteps() {
+    const room = yield* buildHub({
+      id: 'hub',
+      items: catalog.categories.map((category) => {
+        const catAuthors = catalog.authorsByCategory[category.id] || [];
+        const subtitle = `${catAuthors.length} ${catAuthors.length === 1 ? 'artista' : 'artistas'}`;
+        return {
+          id: category.id,
+          label: category.label,
+          subtitle,
+          colorKey: category.id,
+          destination: { kind: 'category', categoryId: category.id },
+          doorInfo: {
+            id: `door:category:${category.id}`,
+            title: category.label,
+            subtitle,
+            description: category.description ?? null,
+            items: catAuthors.map((a) => a.name),
+          },
+        };
+      }),
+    });
+    room.shadowBounds = { x: 0, z: 0, ...room.dimensions };
+    hubEntry = {
+      kind: 'hub',
+      room,
+      interactables: room.doorInteractables || [],
+      categoryId: null,
+      worldSegments: room.segments,
+    };
+    return hubEntry;
+  }
+
+  function* categorySteps(categoryId) {
     const category = catalog.categoriesById[categoryId];
     const authors = catalog.authorsByCategory[categoryId] || [];
     const paintCountsByAuthor = Object.fromEntries(
       authors.map((a) => [a.id, (catalog.paintingsByAuthor[a.id] || []).length]),
     );
-    const room = buildCategoryGallery(scene, {
-      category,
-      authors,
-      paintCountsByAuthor,
-    });
-    scene.remove(room.group);
+    const room = yield* buildCategoryGallery({ category, authors, paintCountsByAuthor });
+    const portal = getWingPortal(catalog.categories.indexOf(category), catalog.categories.length);
+    const placement = placeRoom(room, portal);
+    for (const door of room.doorControllers) moveDoorToWorld(door, placement);
     // One shadow frustum for the nave and any room behind its doors, so that neither
     // mounting a room nor walking into it moves the shadows.
     const reach = Math.max(
@@ -176,10 +198,70 @@ export function createRoomManager({
         (a) => PASSAGE_LENGTH + computeAuthorRoomSize(catalog.paintingsByAuthor[a.id] || []).depth,
       ),
     );
-    room.shadowDimensions = { ...room.dimensions, width: room.dimensions.width + reach * 2 };
-    const entry = { room, interactables: room.doorInteractables || [], categoryId };
+    room.shadowBounds = {
+      ...room.dimensions,
+      x: placement.x,
+      z: placement.z,
+      width: room.dimensions.width + reach * 2,
+    };
+    const entry = {
+      kind: 'category',
+      room,
+      interactables: room.doorInteractables || [],
+      categoryId,
+      worldSegments: segmentsToWorld(placement, room.segments),
+    };
     categoryCache.set(categoryId, entry);
     return entry;
+  }
+
+  function placeRoom(room, door) {
+    const placement = computePlacement(door, room.dimensions.depth);
+    room.group.position.set(placement.x, 0, placement.z);
+    room.group.rotation.y = placement.yaw;
+    room.group.updateMatrixWorld(true);
+    return placement;
+  }
+
+  function findBuilt(destination) {
+    if (destination.kind === 'hub') return hubEntry;
+    if (destination.kind === 'category') return categoryCache.get(destination.categoryId) ?? null;
+    return authorCache.get(destination.authorId) ?? null;
+  }
+
+  /** Works on the atrium or a wing for up to `budgetMs`. Returns its entry once built. */
+  function buildRoom(destination, budgetMs = Infinity) {
+    const built = findBuilt(destination);
+    if (built) return built;
+    const key = destination.kind === 'hub' ? 'hub' : destination.categoryId;
+    if (!builds.has(key)) {
+      builds.set(key, key === 'hub' ? hubSteps() : categorySteps(destination.categoryId));
+    }
+    const steps = builds.get(key);
+    const start = performance.now();
+    do {
+      const { done, value } = steps.next();
+      if (done) {
+        builds.delete(key);
+        return value;
+      }
+    } while (performance.now() - start < budgetMs);
+    return null;
+  }
+
+  /** Half-built rooms are in no cache, so global changes would miss them. */
+  function finishBuilds() {
+    for (const key of [...builds.keys()]) {
+      buildRoom(key === 'hub' ? { kind: 'hub' } : { kind: 'category', categoryId: key });
+    }
+    buildingAhead = null;
+  }
+
+  function getEntry(destination) {
+    if (destination.kind === 'author') {
+      return getAuthorEntry(catalog.authorsById[destination.authorId]);
+    }
+    return buildRoom(destination);
   }
 
   async function loadCategory(categoryId, spawnKey = 'initial') {
@@ -192,8 +274,8 @@ export function createRoomManager({
 
     transitioning = true;
     try {
-      const entry = getCategoryEntry(categoryId);
-      swapRoom(entry.room, entry.interactables, null, { nextWing: entry });
+      const entry = getEntry({ kind: 'category', categoryId });
+      swapRoom(entry, { nextBase: entry });
       currentKind = 'category';
       currentCategoryId = categoryId;
       currentAuthorId = null;
@@ -254,6 +336,7 @@ export function createRoomManager({
     scene.remove(room.group);
 
     const entry = {
+      kind: 'author',
       room,
       authorId: author.id,
       interactables: [],
@@ -296,20 +379,14 @@ export function createRoomManager({
       ...streamer.interactables,
       ...(room.doorInteractables || []),
     ];
-    placeBehindDoor(entry, getCategoryEntry(author.category));
+    const nave = getEntry({ kind: 'category', categoryId: author.category });
+    entry.worldSegments = segmentsToWorld(
+      placeRoom(room, nave.room.authorDoors.get(author.id)),
+      room.segments,
+    );
     retainTextures(entry.urls);
     authorCache.set(author.id, entry);
     return entry;
-  }
-
-  function placeBehindDoor(entry, naveEntry) {
-    const { room } = entry;
-    const door = naveEntry.room.authorDoors.get(entry.authorId);
-    const placement = computeAuthorPlacement(door, room.dimensions.depth);
-    room.group.position.set(placement.x, 0, placement.z);
-    room.group.rotation.y = placement.yaw;
-    room.group.updateMatrixWorld(true);
-    entry.worldSegments = segmentsToWorld(placement, room.segments);
   }
 
   async function loadAuthor(authorId, options = {}) {
@@ -327,14 +404,10 @@ export function createRoomManager({
 
     try {
       const entry = getAuthorEntry(author, priorityPaintingId);
-      const naveEntry = getCategoryEntry(author.category);
-      swapRoom(entry.room, entry.interactables, entry, {
-        nextWing: naveEntry,
-        nextLink: {
-          entry,
-          authorId: author.id,
-          door: naveEntry.room.authorDoors.get(author.id),
-        },
+      const naveEntry = getEntry({ kind: 'category', categoryId: author.category });
+      swapRoom(entry, {
+        nextBase: naveEntry,
+        nextLink: { entry, door: naveEntry.room.authorDoors.get(author.id), farDoor: null },
       });
       currentKind = 'author';
       currentCategoryId = author.category;
@@ -387,72 +460,75 @@ export function createRoomManager({
 
   /** Takes everything off the scene. Rooms stay in their caches. */
   function clearStage() {
-    currentCachedAuthor?.streamer?.pause();
     unmountLink();
-    if (wing) scene.remove(wing.room.group);
-    if (currentRoom?.group) scene.remove(currentRoom.group);
-    wing = null;
+    if (base) scene.remove(base.room.group);
+    base = null;
     currentRoom = null;
     currentCachedAuthor = null;
     preparedAuthorId = null;
+    buildingAhead = null;
   }
 
-  function swapRoom(
-    room,
-    newInteractables,
-    cachedAuthor = null,
-    { nextWing = null, nextLink = null } = {},
-  ) {
+  /** Replaces everything on the scene: for jumps, not for walking through a door. */
+  function swapRoom(entry, { nextBase, nextLink = null }) {
     clearStage();
+    const { room } = entry;
+    base = nextBase;
     currentRoom = room;
-    currentCachedAuthor = cachedAuthor;
-    interactables = newInteractables;
-    for (const c of room.doorControllers || []) c.reset();
-    scene.add(room.group);
-    room.group.visible = true;
-    if (nextWing) {
-      wing = nextWing;
-      if (nextWing.room !== room) {
-        for (const c of nextWing.room.doorControllers || []) c.reset();
-        scene.add(nextWing.room.group);
-        nextWing.room.group.visible = true;
-      }
-      if (nextLink) {
-        link = nextLink;
-        link.door.snapOpen();
-      }
+    currentCachedAuthor = entry.kind === 'author' ? entry : null;
+    interactables = entry.interactables;
+    for (const c of base.room.doorControllers) c.reset();
+    scene.add(base.room.group);
+    base.room.group.visible = true;
+    if (nextLink) {
+      link = nextLink;
+      link.door.snapOpen();
+      scene.add(room.group);
+      room.group.visible = true;
     }
     if (renderer && !room._shadersCompiled) {
       withPipelineTarget(() => renderer.compile(scene, camera));
       room._shadersCompiled = true;
     }
-    markShadowsDirty();
     segmentsKey = '';
-    ceilingKey = '';
-    if (!wing) controls.setSegments(room.segments);
-    onRoomBounds?.(room.dimensions, wing?.room.shadowDimensions);
-    triggerCooldown = 0.5;
+    ceilingKey = room.group.name;
+    onCeilingHeight?.(room.dimensions.ceilingHeight);
+    shadowKey = '';
+    lightMix = { categoryId: base.categoryId, value: base.kind === 'hub' ? 0 : 1 };
+    updateShadowBounds();
+    markShadowsDirty();
     onRoomSwapped?.(room);
   }
 
-  // --- Walking inside a wing --------------------------------------------------------
+  // --- Walking through doors --------------------------------------------------------
 
   function mountLink(door) {
-    const author = catalog.authorsById[door.authorId];
-    const entry = getAuthorEntry(author);
-    link = { entry, authorId: author.id, door };
+    const entry = getEntry(door.destination);
+    link = { entry, door, farDoor: null };
     door.closeRate = LINK_CLOSE_RATE;
+    if (entry.kind === 'author') {
+      startStreaming(entry);
+      enforceAuthorCacheLimit();
+    } else {
+      // The leaves of the other end are out of sight until this door opens.
+      for (const c of entry.room.doorControllers) c.reset();
+      link.farDoor =
+        entry.kind === 'hub'
+          ? entry.room.doorControllers.find((c) => c.destination.categoryId === base.categoryId)
+          : entry.room.returnDoor;
+      link.farDoor.snapOpen();
+      link.farDoor.closeRate = LINK_CLOSE_RATE;
+    }
     scene.add(entry.room.group);
-    startStreaming(entry);
-    enforceAuthorCacheLimit();
     markShadowsDirty();
   }
 
   function unmountLink() {
     if (!link) return;
-    link.entry.streamer.pause();
+    link.entry.streamer?.pause();
     scene.remove(link.entry.room.group);
     link.door.reset();
+    link.farDoor?.reset();
     link = null;
   }
 
@@ -467,6 +543,12 @@ export function createRoomManager({
     } finally {
       renderer.setRenderTarget(previous);
     }
+  }
+
+  function isWarm(entry) {
+    return (
+      entry.room._warmedSize !== undefined && !warming.some((job) => job.entry === entry)
+    );
   }
 
   /**
@@ -531,7 +613,7 @@ export function createRoomManager({
    */
   function drawOutOfSight(room, yaw, withReflection) {
     const { group, floorReflection } = room;
-    const others = [wing.room.group, link?.entry.room.group].filter((g) => g && g !== group);
+    const others = [base.room.group, link?.entry.room.group].filter((g) => g && g !== group);
     const shown = others.map((g) => g.visible);
     const wasVisible = group.visible;
     const wasReflecting = floorReflection?.visible;
@@ -559,28 +641,24 @@ export function createRoomManager({
   }
 
   /** Changes which room is current without touching the scene or the camera. */
-  function crossOnFoot(kind) {
-    const author = catalog.authorsById[link.authorId];
-    if (kind === 'author') {
-      currentRoom = link.entry.room;
-      currentCachedAuthor = link.entry;
-      interactables = link.entry.interactables;
-      currentKind = 'author';
-      currentAuthorId = author.id;
-      onStreamProgress?.({
-        loaded: link.entry.streamer.getLoadedCount(),
-        total: link.entry.streamer.total,
-        authorId: author.id,
-      });
-      announceAuthor(author, { onFoot: true });
+  function crossOnFoot(entry) {
+    currentRoom = entry.room;
+    interactables = entry.interactables;
+    currentKind = entry.kind;
+    currentAuthorId = entry.authorId ?? null;
+    currentCachedAuthor = entry.kind === 'author' ? entry : null;
+    if (entry.kind !== 'author') currentCategoryId = entry.categoryId;
+    onStreamProgress?.({
+      loaded: entry.streamer?.getLoadedCount() ?? 0,
+      total: entry.streamer?.total ?? 0,
+      authorId: currentAuthorId,
+    });
+    if (entry.kind === 'author') {
+      announceAuthor(catalog.authorsById[entry.authorId], { onFoot: true });
+    } else if (entry.kind === 'category') {
+      announceCategory(catalog.categoriesById[entry.categoryId], { onFoot: true });
     } else {
-      currentRoom = wing.room;
-      currentCachedAuthor = null;
-      interactables = wing.interactables;
-      currentKind = 'category';
-      currentAuthorId = null;
-      onStreamProgress?.({ loaded: 0, total: 0, authorId: null });
-      announceCategory(catalog.categoriesById[wing.categoryId], { onFoot: true });
+      announce({ kind: 'hub', author: null, onFoot: true });
     }
   }
 
@@ -588,97 +666,181 @@ export function createRoomManager({
     const { position } = camera;
     if (position.y > PASSAGE_MAX_EYE_Y) return null;
     camera.getWorldDirection(_dir);
-    for (const door of wing.room.authorDoors.values()) {
+    for (const door of base.room.doorControllers) {
       const { n, t } = doorCoordinates(door, position);
-      if (n < -PASSAGE_LENGTH || n > DOOR_OPEN_DISTANCE || Math.abs(t) > door.width * 0.72) continue;
+      if (n < -door.passageLength || n > DOOR_OPEN_DISTANCE || Math.abs(t) > door.width * 0.72) {
+        continue;
+      }
       const facing = -(_dir.x * door.normalX + _dir.z * door.normalZ);
       if (n <= 1.25 || facing > 0.18) return door;
     }
     return null;
   }
 
-  /** Builds the room behind the door the visitor is heading to before it has to open. */
+  /** Whether opening this door now would not make the visitor notice the work behind it. */
+  function isReadyToOpen(door) {
+    if (door.destination.kind === 'author') return true;
+    if (doorCoordinates(door, camera.position).n < LAST_CALL_DISTANCE) return true;
+    const entry = findBuilt(door.destination);
+    return Boolean(entry) && (!renderer || isWarm(entry));
+  }
+
+  /** Gets the room behind the door the visitor is heading to ready before it has to open. */
   function prepareNearbyRooms(dt) {
     prepareCheckIn -= dt;
-    if (prepareCheckIn > 0 || currentKind !== 'category') return;
+    if (prepareCheckIn > 0 || currentKind === 'author') return;
     prepareCheckIn = 0.15;
     camera.getWorldDirection(_dir);
     let best = null;
     let bestScore = Infinity;
-    for (const door of wing.room.authorDoors.values()) {
+    for (const door of base.room.doorControllers) {
+      const { destination } = door;
       const dx = door.position.x - camera.position.x;
       const dz = door.position.z - camera.position.z;
       const dist = Math.hypot(dx, dz) || 1e-3;
-      if (dist <= PREFETCH_DISTANCE) prefetchAuthor(door.authorId);
+      if (destination.kind === 'author' && dist <= PREFETCH_DISTANCE) {
+        prefetchAuthor(destination.authorId);
+      }
       const facing = (dx * _dir.x + dz * _dir.z) / dist;
-      if (dist > PREPARE_DISTANCE || facing < 0.55) continue;
+      // Wings take longer to build: from the atrium, start as soon as they are looked at.
+      if ((base.kind !== 'hub' && dist > PREPARE_DISTANCE) || facing < 0.55) continue;
       const score = dist * (2 - facing);
       if (score < bestScore) {
         best = door;
         bestScore = score;
       }
     }
-    if (!best || best.authorId === preparedAuthorId || best.authorId === link?.authorId) return;
+    // With nothing else to do in a wing, have the way back ready.
+    const destination = best?.destination ?? (base.kind === 'category' ? { kind: 'hub' } : null);
+    if (!destination) return;
+    if (destination.kind !== 'author') {
+      buildingAhead = destination;
+      return;
+    }
+    const { authorId } = destination;
+    if (authorId === preparedAuthorId || authorId === link?.entry.authorId) return;
     const previous = authorCache.get(preparedAuthorId);
-    if (previous && preparedAuthorId !== link?.authorId) previous.streamer.pause();
-    preparedAuthorId = best.authorId;
-    const entry = getAuthorEntry(catalog.authorsById[best.authorId]);
+    if (previous && preparedAuthorId !== link?.entry.authorId) previous.streamer.pause();
+    preparedAuthorId = authorId;
+    const entry = getEntry(destination);
     warmRoom(entry);
     startStreaming(entry);
     enforceAuthorCacheLimit();
   }
 
-  function updateContinuousWing(dt) {
+  function buildAhead() {
+    if (!buildingAhead) return;
+    const entry = buildRoom(buildingAhead, BUILD_BUDGET_MS);
+    if (!entry) return;
+    buildingAhead = null;
+    warmRoom(entry);
+  }
+
+  function updateWalk(dt) {
     let coords = link ? doorCoordinates(link.door, camera.position) : null;
     const inPassage = () =>
-      Boolean(link) && coords.n < 0 && coords.n > -PASSAGE_LENGTH && Math.abs(coords.t) < link.door.width / 2;
+      Boolean(link) &&
+      coords.n < 0 &&
+      coords.n > -link.door.passageLength &&
+      Math.abs(coords.t) < link.door.width / 2;
 
     if (link) {
-      const middle = -PASSAGE_LENGTH / 2;
+      const middle = -link.door.passageLength / 2;
       const aligned = Math.abs(coords.t) < link.door.width;
-      if (currentKind === 'category' && aligned && coords.n < middle - 0.2) crossOnFoot('author');
-      else if (currentKind === 'author' && coords.n > middle + 0.2) crossOnFoot('category');
+      if (currentKind !== 'author' && aligned && coords.n < middle - 0.2) {
+        const { entry, door, farDoor } = link;
+        if (farDoor) {
+          link = { entry: base, door: farDoor, farDoor: door };
+          base = entry;
+          coords = doorCoordinates(link.door, camera.position);
+        }
+        crossOnFoot(entry);
+      } else if (currentKind === 'author' && coords.n > middle + 0.2) {
+        crossOnFoot(base);
+      }
     }
 
     // Doors: one room at a time, so the previous one shuts before the next one opens.
     const wanted = currentKind === 'author' || inPassage() ? link.door : findApproachedDoor();
     if (link && link.door !== wanted) {
-      link.door.override = false;
+      link.door.open = false;
       if (link.door.openProgress < 0.02) unmountLink();
     }
-    if (wanted && !link) mountLink(wanted);
-    if (link && link.door === wanted) link.door.override = true;
+    if (wanted && !link) {
+      if (isReadyToOpen(wanted)) mountLink(wanted);
+      else buildingAhead ??= wanted.destination;
+    }
+    if (link && link.door === wanted) link.door.open = true;
     if (!wanted) prepareNearbyRooms(dt);
+    buildAhead();
 
     coords = link ? doorCoordinates(link.door, camera.position) : null;
-    updateDoorControllers(wing.room.doorControllers, camera, dt);
-    updateWingCollisions(coords, inPassage());
-    updateWingVisibility(coords);
+    updateDoorControllers(base.room.doorControllers, dt);
+    if (link?.farDoor) updateDoorControllers([link.farDoor], dt);
+    updateShadowBounds();
+    updateCollisions(coords, inPassage());
+    updateVisibility(coords);
+    updateLightMix(coords, dt);
     warmCheckIn -= dt;
     if (warmCheckIn <= 0) {
       warmCheckIn = 0.5;
       if (link) warmRoom(link.entry);
-      warmRoom(wing);
+      warmRoom(base);
     }
     if (warming.length) warmNextSlice();
   }
 
-  function updateWingCollisions(coords, inPassage) {
+  /** Around the portal between the atrium and a wing, the shadows have to reach both. */
+  function updateShadowBounds() {
+    const key = `${base.categoryId}|${link?.farDoor ? 'both' : ''}`;
+    if (key === shadowKey) return;
+    shadowKey = key;
+    const own = base.room.shadowBounds;
+    onShadowBounds?.(
+      link?.farDoor
+        ? {
+            x: link.door.position.x,
+            z: link.door.position.z,
+            width: LOBBY_SHADOW_SIZE,
+            depth: LOBBY_SHADOW_SIZE,
+            height: Math.max(own.height, link.entry.room.shadowBounds.height),
+          }
+        : own,
+    );
+  }
+
+  /** The lights belong to the scene, so they change from one room to the other in the passage. */
+  function updateLightMix(coords, dt) {
+    const between = Boolean(link?.farDoor);
+    const behind = between
+      ? THREE.MathUtils.smoothstep(-coords.n / link.door.passageLength, 0, 1)
+      : 0;
+    const target = base.kind === 'hub' ? behind : 1 - behind;
+    const categoryId = base.categoryId ?? (between ? link.entry.categoryId : lightMix.categoryId);
+    if (target === lightMix.value && categoryId === lightMix.categoryId) return;
+    // Leaving the doorway sideways must not switch the light at once.
+    let value = lightMix.value + (target - lightMix.value) * (1 - Math.exp(-14 * dt));
+    if (Math.abs(target - value) < 0.002) value = target;
+    lightMix = { categoryId, value };
+    if (categoryId) onLightingMix?.(categoryId, value);
+  }
+
+  function updateCollisions(coords, inPassage) {
     const tooHigh = camera.position.y > PASSAGE_MAX_EYE_Y + 0.02;
     const passable = Boolean(link) && (inPassage || (!tooHigh && link.door.openProgress > 0.3));
-    const key = `${link?.authorId ?? ''}|${passable}|${currentKind}`;
+    const key = `${link?.entry.room.group.name ?? ''}|${passable}|${currentRoom.group.name}`;
     if (key !== segmentsKey) {
       segmentsKey = key;
-      const segments = [...wing.room.segments];
-      for (const door of wing.room.authorDoors.values()) {
-        if (door !== link?.door || (!passable && currentKind === 'category')) {
+      const segments = [...base.worldSegments];
+      for (const door of base.room.doorControllers) {
+        if (door !== link?.door || (!passable && currentKind !== 'author')) {
           segments.push(doorwaySegment(door, 0));
         }
       }
       if (link) {
         segments.push(...passageSegments(link.door), ...link.entry.worldSegments);
         if (!passable && currentKind === 'author') {
-          segments.push(doorwaySegment(link.door, -PASSAGE_LENGTH));
+          segments.push(doorwaySegment(link.door, -link.door.passageLength));
         }
       }
       controls.setSegments(segments);
@@ -692,21 +854,21 @@ export function createRoomManager({
   }
 
   /** From either side, the other room can only be seen through the doorway. */
-  function updateWingVisibility(coords) {
-    const nave = wing.room;
+  function updateVisibility(coords) {
+    const near = base.room;
     const room = link?.entry.room;
     if (!room) {
-      nave.group.visible = true;
-      setReflectionFade(nave, 1);
+      near.group.visible = true;
+      setReflectionFade(near, 1);
       return;
     }
     const { door } = link;
-    const behind = -coords.n / PASSAGE_LENGTH;
+    const behind = -coords.n / door.passageLength;
     const reflections = getQualityProfile().enableFloorReflections;
     // Floors mirror the doorway, so its reflection counts as seeing it.
     const halfT = door.width / 2 + 0.3;
     _doorBox.makeEmpty();
-    for (const n of [0.3, -PASSAGE_LENGTH - 0.3]) {
+    for (const n of [0.3, -door.passageLength - 0.3]) {
       for (const t of [-halfT, halfT]) {
         const p = doorPoint(door, n, t);
         _doorBox.expandByPoint(_point.set(p.x, reflections ? -door.height - 0.3 : -0.1, p.z));
@@ -720,12 +882,12 @@ export function createRoomManager({
     // A shadow map drawn while a room is hidden would lose the shadows of that room.
     const doorwayVisible =
       _frustum.intersectsBox(_doorBox) || Boolean(renderer?.shadowMap?.needsUpdate);
-    nave.group.visible = behind < 1 || doorwayVisible;
+    near.group.visible = behind < 1 || doorwayVisible;
     room.group.visible = behind > 0 || (link.door.openProgress > 0 && doorwayVisible);
 
     // Each reflective floor renders the scene again: hand over from one to the other
     // halfway through the passage, where neither fills the view.
-    setReflectionFade(nave, 1 - THREE.MathUtils.smoothstep(behind, 0, 0.5));
+    setReflectionFade(near, 1 - THREE.MathUtils.smoothstep(behind, 0, 0.5));
     setReflectionFade(room, THREE.MathUtils.smoothstep(behind, 0.5, 1));
   }
 
@@ -736,22 +898,35 @@ export function createRoomManager({
     reflection.visible = fade > 0.001 && Boolean(getQualityProfile().enableFloorReflections);
   }
 
-  /** Two-leg route through a walkable door, or null when it has to be a teleport. */
+  /** Poses to walk to a neighbouring room, or null when it has to be a jump. */
   function getWalkThrough(destination) {
-    if (!wing || !destination) return null;
-    const entering = destination.kind === 'author' && currentKind === 'category';
-    const leaving = destination.kind === 'category' && currentKind === 'author';
-    if (!entering && !leaving) return null;
-    const door = wing.room.authorDoors.get(entering ? destination.authorId : currentAuthorId);
+    if (!base || !destination) return null;
+    const leaving = currentKind === 'author';
+    const door = leaving
+      ? destination.categoryId === base.categoryId && link?.door
+      : base.room.doorControllers.find(
+          ({ destination: d }) =>
+            d.kind === destination.kind &&
+            d.authorId === destination.authorId &&
+            d.categoryId === destination.categoryId,
+        );
     if (!door) return null;
     const pose = (n) => {
       const p = doorPoint(door, n);
-      const yaw = Math.atan2(door.normalX, door.normalZ) + (entering ? 0 : Math.PI);
+      const yaw = Math.atan2(door.normalX, door.normalZ) + (leaving ? Math.PI : 0);
       return { position: new THREE.Vector3(p.x, 1.6, p.z), yaw, pitch: 0 };
     };
-    return entering
-      ? { approach: pose(1.7), through: pose(-PASSAGE_LENGTH - 1.9) }
-      : { approach: pose(-PASSAGE_LENGTH - 1.5), through: pose(2.6) };
+    const { passageLength } = door;
+    if (leaving) return [pose(-passageLength - 1.5), pose(2.6)];
+    if (destination.kind !== 'author' && !findBuilt(destination)) buildingAhead = destination;
+    const route = [pose(1.7), pose(-passageLength - 1.9)];
+    const { obstacleRadius } = base.room;
+    const via =
+      obstacleRadius && detourAround(obstacleRadius, camera.position, route[0].position);
+    if (via) {
+      route.unshift({ position: new THREE.Vector3(via.x, 1.6, via.z), yaw: route[0].yaw, pitch: 0 });
+    }
+    return route;
   }
 
   // ----------------------------------------------------------------------------------
@@ -760,7 +935,7 @@ export function createRoomManager({
     if (authorCache.size <= maxRooms) return;
     for (const id of [...authorCache.keys()]) {
       if (authorCache.size <= maxRooms) break;
-      if (id === currentAuthorId || id === link?.authorId || id === preparedAuthorId) continue;
+      if (id === currentAuthorId || id === link?.entry.authorId || id === preparedAuthorId) continue;
       const cached = authorCache.get(id);
       authorCache.delete(id);
       disposeRoom(cached);
@@ -799,14 +974,14 @@ export function createRoomManager({
     quality = getQualityProfile(),
     { forceMaterialUpdate = false, dropInactiveRooms = false } = {},
   ) {
+    finishBuilds();
     if (dropInactiveRooms) {
-      if (hubCache.room && hubCache.room !== currentRoom) {
-        disposeRoom({ room: hubCache.room });
-        hubCache.room = null;
-        hubCache.interactables = [];
+      if (hubEntry && hubEntry !== base && hubEntry !== link?.entry) {
+        disposeRoom(hubEntry);
+        hubEntry = null;
       }
       for (const [id, entry] of [...categoryCache.entries()]) {
-        if (entry.room === currentRoom || entry === wing) continue;
+        if (entry === base || entry === link?.entry) continue;
         categoryCache.delete(id);
         disposeRoom(entry);
       }
@@ -817,9 +992,7 @@ export function createRoomManager({
       }
     }
 
-    if (hubCache.room) {
-      applyQualityToRoomGroup(hubCache.room.group, quality, forceMaterialUpdate);
-    }
+    applyQualityToRoomGroup(hubEntry?.room.group, quality, forceMaterialUpdate);
     for (const entry of categoryCache.values()) {
       applyQualityToRoomGroup(entry.room?.group, quality, forceMaterialUpdate);
     }
@@ -847,11 +1020,9 @@ export function createRoomManager({
     };
 
     clearStage();
-    if (hubCache.room) {
-      disposeRoom({ room: hubCache.room });
-      hubCache.room = null;
-      hubCache.interactables = [];
-    }
+    finishBuilds();
+    disposeRoom(hubEntry);
+    hubEntry = null;
     for (const entry of categoryCache.values()) {
       disposeRoom(entry);
     }
@@ -960,9 +1131,8 @@ export function createRoomManager({
     syncAtmosphereUniforms(mode);
     applyAtmosphereToPaintingSharedMaterials(mode);
     applyAtmosphereToProps(mode);
-    if (hubCache.room?.group) {
-      applyAtmosphereToRoomMaterials(hubCache.room.group, mode);
-    }
+    finishBuilds();
+    applyAtmosphereToRoomMaterials(hubEntry?.room.group, mode);
     for (const entry of categoryCache.values()) {
       applyAtmosphereToRoomMaterials(entry.room?.group, mode);
     }
@@ -977,32 +1147,12 @@ export function createRoomManager({
   }
 
   function update(dt) {
-    const fadingEntry = link?.entry ?? currentCachedAuthor;
-    fadingEntry?.streamer?.updateFadeIns(dt);
-    if (wing) {
-      updateContinuousWing(dt);
-    } else if (currentRoom?.doorControllers?.length) {
-      updateDoorControllers(currentRoom.doorControllers, camera, dt);
-    }
-    const animTargets = currentRoom?.animatedTargets;
-    if (animTargets?.length && dt > 0 && !prefersReducedMotion()) {
-      for (let i = 0; i < animTargets.length; i++) {
-        animTargets[i].rotation.y += dt * 0.11;
-      }
-    }
-    if (triggerCooldown > 0) {
-      triggerCooldown -= dt;
-      return;
-    }
-    if (!currentRoom || transitioning) return;
-    const pos = camera.position;
-    for (const t of currentRoom.triggers) {
-      const hit = t.contains
-        ? t.contains(pos.x, pos.z)
-        : pos.x >= t.minX && pos.x <= t.maxX && pos.z >= t.minZ && pos.z <= t.maxZ;
-      if (hit) {
-        handleDestination(t.destination);
-        return;
+    if (!base || !currentRoom) return;
+    link?.entry.streamer?.updateFadeIns(dt);
+    updateWalk(dt);
+    if (dt > 0 && !prefersReducedMotion()) {
+      for (const room of [base.room, link?.entry.room]) {
+        for (const target of room?.animatedTargets ?? []) target.rotation.y += dt * 0.11;
       }
     }
   }

@@ -15,6 +15,8 @@ let activeAtmosphereMode = 'day';
 const envTargetCache = new Map();
 let lastRoomDims = { width: 27, depth: 27, height: 12 };
 let lastBaseLighting = null;
+// From the centre of the lit area towards the sun.
+const keyOffset = new THREE.Vector3(10, 22, 12);
 
 export function createScene() {
   const quality = getQualityProfile();
@@ -212,12 +214,8 @@ export function applyRoomLighting(
     }
     if (Array.isArray(lighting.keyPos) && lighting.keyPos.length === 3) {
       const [kx, ky, kz] = lighting.keyPos;
-      if (
-        activeKeyLight.position.x !== kx ||
-        activeKeyLight.position.y !== ky ||
-        activeKeyLight.position.z !== kz
-      ) {
-        activeKeyLight.position.set(kx, ky, kz);
+      if (keyOffset.x !== kx || keyOffset.y !== ky || keyOffset.z !== kz) {
+        keyOffset.set(kx, ky, kz);
         updateRoomShadowBounds();
       }
     }
@@ -391,13 +389,19 @@ export function createMuseumEnvironment(atmosphereMode = 'day') {
   return env;
 }
 
+/** Centres the key light on a room, or on several, and fits its shadow map to them. */
 export function updateRoomShadowBounds(dimensions = {}) {
   lastRoomDims = {
+    x: dimensions.x ?? lastRoomDims.x ?? 0,
+    z: dimensions.z ?? lastRoomDims.z ?? 0,
     width: dimensions.width || lastRoomDims.width || 24,
     depth: dimensions.depth || lastRoomDims.depth || 24,
     height: dimensions.height || lastRoomDims.height || 10,
   };
-  if (!activeKeyLight || !activeKeyLight.castShadow) return;
+  if (!activeKeyLight) return;
+  activeKeyLight.target.position.set(lastRoomDims.x, 0, lastRoomDims.z);
+  activeKeyLight.position.copy(activeKeyLight.target.position).add(keyOffset);
+  if (!activeKeyLight.castShadow) return;
   const { width, depth, height } = lastRoomDims;
   const span = Math.min(38, Math.max(12, Math.hypot(width, depth) * 0.45));
   const cam = activeKeyLight.shadow.camera;
@@ -406,9 +410,10 @@ export function updateRoomShadowBounds(dimensions = {}) {
   cam.top = span;
   cam.bottom = -span;
   // Low sun and long wings: some casters lie behind the light, so `near` may be negative.
-  const { x, y, z } = activeKeyLight.position;
-  const distance = Math.hypot(x, y, z);
-  const reach = (Math.abs(x) * width * 0.5 + Math.abs(z) * depth * 0.5) / distance;
+  // Wings are turned towards the atrium, so count on the light coming along the diagonal.
+  const { x, y, z } = keyOffset;
+  const distance = keyOffset.length();
+  const reach = (Math.hypot(x, z) * Math.hypot(width, depth) * 0.5) / distance;
   cam.near = Math.min(1, distance - reach - (y * height) / distance);
   cam.far = Math.max(80, distance + reach + 2);
   cam.updateProjectionMatrix();

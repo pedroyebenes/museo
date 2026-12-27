@@ -9,29 +9,31 @@ import { addSconces, addVelvetBarrier, addPlanters } from './museumProps.js';
 import { mountInstancedModels } from './modelLoader.js';
 import { createVolumetricBeamMaterial, createDustMotes } from './atmosphere.js';
 import { createFloorReflection } from './floorReflection.js';
+import { LOBBY_LENGTH } from './continuous.js';
 
-const DOOR_W = 2.1;
-const DOOR_H = 3.0;
-const RECESS_DEPTH = 1.35;
+export const DOOR_W = 2.1;
+export const DOOR_H = 3.0;
+export const WALL_INSET = 0.05;
 const WAINSCOT_H = 1.15;
 const PLASTER_TILE_W = 1.6;
 const TRAVERTINE_TILE = 2.4;
 const MAX_WALL_PANEL_ARC = 0.22;
 
-export function buildRotundaShell(group, opts) {
+/** A generator, so that it can be built over several frames while the visitor walks. */
+export function* buildRotundaShell(group, opts) {
   const { radius, height, doors, materials } = opts;
   const quality = getQualityProfile();
   const mats = materials;
   const segments = [];
-  const triggers = [];
 
   const floorMesh = addFloor(group, radius, mats, quality);
+  let floorReflection = null;
   if (quality.enableFloorReflections) {
-    const refl = createFloorReflection(
+    floorReflection = createFloorReflection(
       new THREE.CircleGeometry(radius - 0.08, quality.floorSegments),
       { surface: 'marble', quality },
     );
-    if (refl) group.add(refl);
+    if (floorReflection) group.add(floorReflection);
   }
   addFloorInlays(group, radius, mats, quality);
   const staticArch = new THREE.Group();
@@ -43,6 +45,7 @@ export function buildRotundaShell(group, opts) {
     return [1.93 * Math.cos(a), 1.93 * Math.sin(a)];
   });
   addVelvetBarrier(group, posts, mats, true);
+  yield;
   const { oculusY } = addClerestoryAndDome(group, staticArch, radius, height, mats, quality);
   if (quality.enableDustMotes) {
     group.add(
@@ -55,11 +58,12 @@ export function buildRotundaShell(group, opts) {
       }),
     );
   }
+  yield;
   addColumns(group, radius, height, doors, mats, quality);
   addRotundaPlanters(group, radius, doors);
   const doorControllers = [];
   const sconceSpecs = [];
-  const doorInteractables = buildCurvedWalls(
+  const doorInteractables = yield* buildCurvedWalls(
     group,
     staticArch,
     mats,
@@ -67,15 +71,16 @@ export function buildRotundaShell(group, opts) {
     height,
     doors,
     segments,
-    triggers,
     doorControllers,
     sconceSpecs,
   );
   addSconces(group, sconceSpecs);
 
+  yield;
   batchArchitecture(group);
+  yield;
   batchDoorLeaves(group, doorControllers);
-  return { floorMesh, segments, triggers, doorInteractables, doorControllers };
+  return { floorMesh, floorReflection, segments, doorInteractables, doorControllers };
 }
 
 function addFloor(group, radius, mats, quality) {
@@ -394,16 +399,17 @@ function addRotundaPlanters(group, radius, doors) {
   addPlanters(group, planterSpecs);
 }
 
-function buildCurvedWalls(group, staticArch, mats, radius, height, doors, segments, triggers, doorControllers, sconceSpecs) {
+function* buildCurvedWalls(group, staticArch, mats, radius, height, doors, segments, doorControllers, sconceSpecs) {
   const sorted = [...doors].sort((a, b) => a.angle - b.angle);
   const n = sorted.length;
-  const wallR = radius - 0.05;
+  const wallR = radius - WALL_INSET;
   // Adjacent facets share endpoints with the tangent plane of each doorway.
   const halfDoor = Math.atan2(DOOR_W / 2, wallR);
   const vertexR = Math.hypot(wallR, DOOR_W / 2);
   const doorInteractables = [];
 
   for (let i = 0; i < n; i++) {
+    yield;
     const door = sorted[i];
     const hitbox = addOrientedDoor(
       group,
@@ -412,8 +418,6 @@ function buildCurvedWalls(group, staticArch, mats, radius, height, doors, segmen
       door,
       wallR,
       height,
-      triggers,
-      segments,
       doorControllers,
     );
     if (hitbox) doorInteractables.push(hitbox);
@@ -455,7 +459,7 @@ function buildCurvedWalls(group, staticArch, mats, radius, height, doors, segmen
   return doorInteractables;
 }
 
-function addOrientedDoor(group, staticArch, mats, door, radius, height, triggers, segments, doorControllers) {
+function addOrientedDoor(group, staticArch, mats, door, radius, height, doorControllers) {
   const {
     angle,
     label,
@@ -469,7 +473,6 @@ function addOrientedDoor(group, staticArch, mats, door, radius, height, triggers
   const isReturn = destination?.kind === 'hub' || signShape === 'return';
   const rotY = facingYaw(angle);
   const normalIn = inwardNormal(angle);
-  const tangent = tangentVector(angle);
   const wallCenter = wallPoint(angle, radius, 0);
   const lintelH = height - DOOR_H;
 
@@ -486,7 +489,8 @@ function addOrientedDoor(group, staticArch, mats, door, radius, height, triggers
     rotationY: rotY,
     width: DOOR_W,
     height: DOOR_H,
-    recessDepth: RECESS_DEPTH,
+    passageDepth: LOBBY_LENGTH / 2,
+    passageLength: LOBBY_LENGTH,
     lintelH,
     arched: true,
     isReturn,
@@ -498,18 +502,9 @@ function addOrientedDoor(group, staticArch, mats, door, radius, height, triggers
     borderColor: borderColor || '#c9a66b',
     materials: mats,
   });
-  if (doorControllers && portal?.userData?.doorController) {
-    doorControllers.push(portal.userData.doorController);
-  }
-
-  // Side collision segments inside the recessed vestibule
-  for (const dir of [-1, 1]) {
-    const pEntrance = wallCenter.clone().add(tangent.clone().multiplyScalar(dir * (DOOR_W / 2)));
-    const pBack = pEntrance.clone().add(normalIn.clone().multiplyScalar(-RECESS_DEPTH));
-    segments.push({ ax: pEntrance.x, az: pEntrance.z, bx: pBack.x, bz: pBack.z });
-  }
-
-  triggers.push(makeRadialTrigger(wallCenter, normalIn, tangent, destination));
+  const controller = portal.userData.doorController;
+  controller.destination = destination;
+  doorControllers.push(controller);
 
   if (door.doorInfo) {
     const hitbox = new THREE.Mesh(
@@ -528,23 +523,6 @@ function addOrientedDoor(group, staticArch, mats, door, radius, height, triggers
   return null;
 }
 
-function makeRadialTrigger(wallCenter, normalIn, tangent, destination) {
-  const halfW = DOOR_W / 2 + 0.05;
-  const minDepth = -RECESS_DEPTH + 0.05;
-  const maxDepth = 0.25;
-  return {
-    destination,
-    contains(x, z) {
-      const dx = x - wallCenter.x;
-      const dz = z - wallCenter.z;
-      const alongN = dx * normalIn.x + dz * normalIn.z;
-      if (alongN < minDepth || alongN > maxDepth) return false;
-      const alongT = dx * tangent.x + dz * tangent.z;
-      return Math.abs(alongT) <= halfW;
-    },
-  };
-}
-
 function wallPoint(angle, radius, y) {
   return new THREE.Vector3(
     radius * Math.sin(angle),
@@ -555,10 +533,6 @@ function wallPoint(angle, radius, y) {
 
 function inwardNormal(angle) {
   return new THREE.Vector3(-Math.sin(angle), 0, Math.cos(angle));
-}
-
-function tangentVector(angle) {
-  return new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle));
 }
 
 function facingYaw(angle) {

@@ -333,6 +333,42 @@ try {
     console.log(`E2E Test 4 OK: continuous wing walk (longest step ${jump.toFixed(2)} m)`);
     await ctx.close();
   }
+
+  // Test 5: atrium -> click the door behind the armillary sphere, walk round it and into the wing
+  {
+    const ctx = await browser.newContext({ viewport: { width: 640, height: 360 }, reducedMotion: 'no-preference' });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`${baseUrl}?calidad=low`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 25000 });
+    await page.click('#enter-btn');
+    await page.waitForSelector('body.playing', { timeout: 5000 });
+    await page.evaluate(() => {
+      window.__walk = { jump: 0, nearest: Infinity, last: window.__museoCamera.getPose().position };
+      requestAnimationFrame(function track() {
+        const { position, room } = window.__museoCamera.getPose();
+        const walk = window.__walk;
+        walk.jump = Math.max(walk.jump, Math.hypot(position[0] - walk.last[0], position[2] - walk.last[2]));
+        if (room === 'room:hub') walk.nearest = Math.min(walk.nearest, Math.hypot(position[0], position[2]));
+        walk.last = position;
+        requestAnimationFrame(track);
+      });
+    });
+    await page.mouse.click(320, 180);
+    await page.waitForFunction(
+      () => window.__museoCamera.getPose().room === 'room:category:renacimiento-manierismo',
+      null,
+      { timeout: 25000 },
+    );
+    await page.waitForURL(/categoria=renacimiento-manierismo/, { timeout: 5000 });
+    const { jump, nearest } = await page.evaluate(() => window.__walk);
+    if (jump > 0.5) throw new Error(`Teleported ${jump.toFixed(2)} m out of the atrium`);
+    if (nearest < 2) throw new Error(`Walked through the armillary sphere (${nearest.toFixed(2)} m)`);
+    if (errors.length) throw new Error(errors.join('\n'));
+    console.log(`E2E Test 5 OK: atrium to wing on foot (longest step ${jump.toFixed(2)} m)`);
+    await ctx.close();
+  }
 } finally {
   await browser?.close();
   await server.close();

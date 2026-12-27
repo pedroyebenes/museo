@@ -221,7 +221,6 @@ export function buildAuthorRoom(scene, config) {
     paintings,
     slots,
     segments,
-    triggers: [],
     doorInteractables,
     dimensions,
     author,

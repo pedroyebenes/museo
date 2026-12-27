@@ -204,6 +204,20 @@ function mixHexColor(baseHex, targetHex, amount) {
   return `#${base.lerp(target, amount).getHexString()}`;
 }
 
+/** Lighting between that of two rooms: 0 is `from` and 1 is `to`. */
+export function mixLighting(from, to, amount) {
+  if (amount <= 0) return from;
+  if (amount >= 1) return to;
+  const mixed = {};
+  for (const [key, value] of Object.entries(from)) {
+    mixed[key] =
+      typeof value === 'number'
+        ? THREE.MathUtils.lerp(value, to[key], amount)
+        : mixHexColor(value, to[key], amount);
+  }
+  return mixed;
+}
+
 /**
  * Pure function mapping a category theme's base lighting object to an atmosphere preset.
  * Safe to call in Node tests without DOM/WebGL.

@@ -25,8 +25,9 @@ import { mountAsyncModel } from './modelLoader.js';
 import { createDustMotes } from './atmosphere.js';
 import { CPU_CANVAS } from './textureUtils.js';
 import { createFloorReflection } from './floorReflection.js';
-import { PASSAGE_LENGTH } from './continuous.js';
+import { LOBBY_LENGTH, PASSAGE_LENGTH } from './continuous.js';
 import { DOOR_HEIGHT as AUTHOR_DOOR_H } from './wallBuilder.js';
+import { DOOR_W as RETURN_DOOR_W, DOOR_H as RETURN_DOOR_H } from './rotunda.js';
 
 const SIDE_ORNAMENT_MAP = {
   'renacimiento-manierismo': 'obelisk_classical',
@@ -55,9 +56,6 @@ const BAY_SPACING = 4.8;
 const HEADER_MARGIN = 4.2;
 const DOOR_W = 2.0;
 const DOOR_H = 2.9;
-const RETURN_DOOR_W = 2.2;
-const RETURN_DOOR_H = 3.0;
-const RECESS_DEPTH = 1.3;
 const PLAYER_Y = 1.6;
 
 const WAINSCOT_H = 1.12;
@@ -70,8 +68,9 @@ const TRAVERTINE_TILE = 2.4;
  * Builds a longitudinal Louvre/Prado-style Category Gallery nave with pairs of
  * author portals along the West and East walls, a skylit barrel vault, a return
  * portal on the South wall, and a monumental lunette termination on the North wall.
+ * A generator, so that it can be built over several frames while the visitor walks.
  */
-export function buildCategoryGallery(scene, config) {
+export function* buildCategoryGallery(config) {
   const { category, authors = [], paintCountsByAuthor = {} } = config;
   const materials = getCategoryRoomMaterials(category.id);
 
@@ -83,7 +82,6 @@ export function buildCategoryGallery(scene, config) {
   group.name = `room:category:${category.id}`;
 
   const segments = [];
-  const triggers = [];
   const doorInteractables = [];
   const doorControllers = [];
   const authorDoors = new Map();
@@ -116,6 +114,7 @@ export function buildCategoryGallery(scene, config) {
       }),
     );
   }
+  yield;
   const { glassY } = addVaultAndSkylight(group, staticArch, width, depth, bayCount, materials);
 
   const chandelierKey =
@@ -142,6 +141,8 @@ export function buildCategoryGallery(scene, config) {
       z: depth / 2 - HEADER_MARGIN - b * BAY_SPACING,
     })),
   );
+
+  yield;
 
   // Pair authors along W and E walls from South to North
   const westDoors = [];
@@ -176,7 +177,7 @@ export function buildCategoryGallery(scene, config) {
   }
 
   // Build West & East longitudinal walls with bay pilasters
-  buildLongWall(group, {
+  yield* buildLongWall(group, {
     side: 'W',
     authorDoors,
     width,
@@ -185,14 +186,13 @@ export function buildCategoryGallery(scene, config) {
     bayCount,
     materials,
     segments,
-    triggers,
     doorInteractables,
     doorControllers,
     staticArch,
     sconceSpecs,
   });
 
-  buildLongWall(group, {
+  yield* buildLongWall(group, {
     side: 'E',
     authorDoors,
     width,
@@ -201,7 +201,6 @@ export function buildCategoryGallery(scene, config) {
     bayCount,
     materials,
     segments,
-    triggers,
     doorInteractables,
     doorControllers,
     staticArch,
@@ -224,20 +223,23 @@ export function buildCategoryGallery(scene, config) {
     );
   }
 
+  yield;
+
   // South wall: Return portal to Gran Atrio + Category title/era plaque
-  buildSouthWall(group, {
+  const returnDoor = buildSouthWall(group, {
     width,
     depth,
     category,
     authorCount: authors.length,
     materials,
     segments,
-    triggers,
     doorInteractables,
     doorControllers,
     staticArch,
     sconceSpecs,
   });
+
+  yield;
 
   // North wall: Focal architectural niche, pedestal, and lunette skylight
   buildNorthFocalWall(group, {
@@ -249,6 +251,8 @@ export function buildCategoryGallery(scene, config) {
     staticArch,
     sconceSpecs,
   });
+
+  yield;
 
   // North header side alcove niches with era-specific pedestals & ornaments
   const northSideZ = -depth / 2 + HEADER_MARGIN / 2;
@@ -267,6 +271,8 @@ export function buildCategoryGallery(scene, config) {
   );
 
   addSconces(group, sconceSpecs, { modelKey: getSconceModelKey(category.id) });
+
+  yield;
 
   // Welcome directory lectern & museum glass vitrine inside the South gallery entrance
   addLecterns(group, [{ x: 2.05, z: depth / 2 - 2.35, yaw: -0.35 }]);
@@ -294,10 +300,12 @@ export function buildCategoryGallery(scene, config) {
     });
   }
 
+  yield;
   batchArchitecture(group);
+  yield;
   batchDoorLeaves(group, doorControllers);
+  yield;
   freezeStaticRoom(group, doorControllers);
-  scene.add(group);
 
   const initialSpawn = {
     position: new THREE.Vector3(0, PLAYER_Y, depth / 2 - 2.9),
@@ -309,9 +317,9 @@ export function buildCategoryGallery(scene, config) {
     floorMesh,
     floorReflection,
     authorDoors,
+    returnDoor,
     slots: [],
     segments,
-    triggers,
     doorInteractables,
     doorControllers,
     dimensions: { width, depth, height: WALL_H + VAULT_RISE, ceilingHeight: WALL_H },
@@ -424,7 +432,7 @@ function addVaultAndSkylight(group, staticArch, width, depth, bayCount, material
   return { glassY };
 }
 
-function buildLongWall(
+function* buildLongWall(
   group,
   {
     side,
@@ -435,7 +443,6 @@ function buildLongWall(
     bayCount,
     materials,
     segments,
-    triggers,
     doorInteractables,
     doorControllers,
     staticArch,
@@ -494,6 +501,7 @@ function buildLongWall(
   addCornice(group, materials, new THREE.Vector3(fixedX, 0, 0), rotY, depth, WALL_H);
 
   for (const d of sortedDoors) {
+    yield;
     const lintelH = WALL_H - DOOR_H;
     const offsetU = ((isWest ? -d.position : d.position) - DOOR_W / 2 + depth / 2) / PLASTER_TILE;
     const lintelGeo = plaster(DOOR_W, DOOR_H, WALL_H, WAINSCOT_H, offsetU);
@@ -516,13 +524,13 @@ function buildLongWall(
       textColor: d.textColor,
       borderColor: d.borderColor,
       materials,
-      passageLength: PASSAGE_LENGTH,
+      passageDepth: PASSAGE_LENGTH,
       farOpeningHeight: AUTHOR_DOOR_H,
     });
     const controller = portal?.userData?.doorController;
     if (controller) {
       doorControllers.push(controller);
-      controller.authorId = d.destination.authorId;
+      controller.destination = d.destination;
       authorDoors.set(d.destination.authorId, controller);
     }
 
@@ -550,7 +558,6 @@ function buildSouthWall(
     authorCount,
     materials,
     segments,
-    triggers,
     doorInteractables,
     doorControllers,
     staticArch,
@@ -591,7 +598,8 @@ function buildSouthWall(
     rotationY: rotY,
     width: RETURN_DOOR_W,
     height: RETURN_DOOR_H,
-    recessDepth: RECESS_DEPTH,
+    passageDepth: LOBBY_LENGTH / 2,
+    passageLength: LOBBY_LENGTH,
     lintelH,
     arched: true,
     isReturn: true,
@@ -600,22 +608,9 @@ function buildSouthWall(
     signShape: 'return',
     materials,
   });
-  if (doorControllers && portal?.userData?.doorController) {
-    doorControllers.push(portal.userData.doorController);
-  }
-
-  // Vestibule side colliders & trigger
-  for (const dir of [-1, 1]) {
-    const xSide = dir * halfDoor;
-    segments.push({ ax: xSide, az: fixedZ, bx: xSide, bz: fixedZ + RECESS_DEPTH });
-  }
-  triggers.push({
-    minX: -halfDoor - 0.05,
-    maxX: halfDoor + 0.05,
-    minZ: fixedZ - 0.25,
-    maxZ: fixedZ + RECESS_DEPTH - 0.05,
-    destination: { kind: 'hub' },
-  });
+  const returnDoor = portal.userData.doorController;
+  returnDoor.destination = { kind: 'hub' };
+  doorControllers.push(returnDoor);
 
   if (doorInteractables) {
     const hitbox = new THREE.Mesh(
@@ -657,6 +652,7 @@ function buildSouthWall(
     rotationY: rotY,
     materials,
   });
+  return returnDoor;
 }
 
 function buildNorthFocalWall(group, { width, depth, categoryId, materials, segments, staticArch, sconceSpecs }) {

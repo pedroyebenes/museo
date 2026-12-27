@@ -1,15 +1,18 @@
 import * as THREE from 'three';
-import { buildRotundaShell } from './rotunda.js';
+import { WALL_INSET, buildRotundaShell } from './rotunda.js';
+import { LOBBY_LENGTH } from './continuous.js';
 import { freezeStaticRoom } from './architecture.js';
 import { getHubMaterials, getReadableHashTextColor } from './materials.js';
 import { createArmillaryCenterpiece, addLecterns } from './museumProps.js';
 
 const HEIGHT = 6.8;
 const RADIUS = 13.5;
+const WALL_RADIUS = RADIUS - WALL_INSET;
 const PLAYER_Y = 1.6;
 const SPAWN_OFFSET = 3.2;
 
-export function buildHub(scene, config) {
+/** A generator, so that it can be built over several frames while the visitor walks. */
+export function* buildHub(config) {
   const { id, items } = normalizeConfig(config);
   const group = new THREE.Group();
   group.name = `room:${id}`;
@@ -33,7 +36,13 @@ export function buildHub(scene, config) {
 
   const materials = getHubMaterials();
 
-  const { floorMesh, segments, triggers, doorInteractables, doorControllers } = buildRotundaShell(group, {
+  const {
+    floorMesh,
+    floorReflection,
+    segments,
+    doorInteractables,
+    doorControllers,
+  } = yield* buildRotundaShell(group, {
     radius: RADIUS,
     height: HEIGHT,
     doors,
@@ -45,8 +54,8 @@ export function buildHub(scene, config) {
 
   addLecterns(group, [{ x: 1.55, z: 7.6, yaw: -0.22 }]);
 
+  yield;
   freezeStaticRoom(group, doorControllers);
-  scene.add(group);
 
   const spawnFromItem = {};
   layout.forEach((slot, i) => {
@@ -56,9 +65,11 @@ export function buildHub(scene, config) {
   return {
     group,
     floorMesh,
+    floorReflection,
+    // The barrier around the armillary sphere, which walks on their own go round.
+    obstacleRadius: 2.4,
     slots: [],
     segments,
-    triggers,
     doorInteractables,
     doorControllers,
     animatedTargets: centerpiece.animatedTargets,
@@ -90,6 +101,17 @@ function computeDoorLayout(n) {
     layout.push({ angle: (i / n) * Math.PI * 2 });
   }
   return layout;
+}
+
+/** Where the portal of a wing is, whether or not the atrium has been built. */
+export function getWingPortal(index, count) {
+  const { angle } = computeDoorLayout(count)[index];
+  return {
+    position: { x: WALL_RADIUS * Math.sin(angle), z: -WALL_RADIUS * Math.cos(angle) },
+    normalX: -Math.sin(angle),
+    normalZ: Math.cos(angle),
+    passageLength: LOBBY_LENGTH,
+  };
 }
 
 function computeDoorSpawn(slot) {

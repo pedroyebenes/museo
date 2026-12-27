@@ -87,6 +87,7 @@ function waitFrames(n) {
 (async () => {
   const THREE = await import('three');
   const { loadCatalogData } = await import('/src/catalogData.js');
+  const { roomPoseToWorld } = await import('/src/continuous.js');
   const { createScene, createMuseumEnvironment, updateRoomShadowBounds, applyRoomLighting } = await import('/src/scene.js');
   const { initMaterialRenderer } = await import('/src/proceduralTextureUtils.js');
   const { getCategoryTheme } = await import('/src/materials.js');
@@ -145,12 +146,10 @@ function waitFrames(n) {
     renderer,
     catalog,
     controls: { setSegments() {}, setPose },
-    onRoomBounds(dims) {
-      activeRoomDims = dims;
-      updateRoomShadowBounds(dims);
-    },
+    onShadowBounds: updateRoomShadowBounds,
     onRoomSwapped(room) {
       currentRoom = room;
+      activeRoomDims = room.dimensions;
     },
     onRoomChanged(info) {
       const themeKey =
@@ -205,6 +204,7 @@ function waitFrames(n) {
     },
     {
       name: 'barroco-doors',
+      worldPose: true,
       async load() { await roomManager.loadCategory('barroco', 'initial'); },
       pose(t) {
         const doors = currentRoom?.doorControllers || [];
@@ -312,7 +312,7 @@ function waitFrames(n) {
 
       const t = (f % FRAMES) / FRAMES;
       const pose = sc.pose(t);
-      setPose(pose);
+      setPose(sc.worldPose ? pose : roomPoseToWorld(currentRoom, pose));
       roomManager.update(1 / 60);
 
       for (const d of currentRoom?.doorControllers || []) {

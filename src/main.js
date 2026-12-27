@@ -13,6 +13,7 @@ import {
   setAtmosphereMode,
   cycleAtmosphereMode,
   updateAtmosphereTime,
+  mixLighting,
 } from './atmosphere.js';
 import { createPostProcessing } from './postprocessing.js';
 import { createPhotoMode } from './photoMode.js';
@@ -497,7 +498,9 @@ async function boot() {
         ? null
         : roomManager.getWalkThrough(picked.destination);
       if (route) {
-        glideToPose({ ...route.approach, onArrive: () => glideToPose(route.through) });
+        const follow = ([pose, ...rest]) =>
+          glideToPose({ ...pose, onArrive: rest.length ? () => follow(rest) : null });
+        follow(route);
       } else {
         roomManager.enterDestination(picked.destination);
       }
@@ -814,9 +817,11 @@ async function boot() {
     renderer,
     controls: { setSegments, setPose },
     catalog: catalogData,
-    onRoomBounds: (dims, shadowDims = dims) => {
-      updateRoomShadowBounds(shadowDims);
-      setCeilingHeight(dims?.ceilingHeight ?? dims?.height);
+    onShadowBounds: (bounds) => updateRoomShadowBounds(bounds),
+    onLightingMix: (categoryId, amount) => {
+      const from = getCategoryTheme('hub').lighting;
+      const to = getCategoryTheme(categoryId).lighting;
+      applyRoomLighting(mixLighting(from, to, amount), getAtmosphereMode());
     },
     onCeilingHeight: (height) => setCeilingHeight(height),
     usesHdrPipeline: () => postprocessing.isEnabled(),
@@ -831,13 +836,15 @@ async function boot() {
         hasExit: info.kind !== 'hub',
       });
       overlay.hide();
-      const themeKey =
-        info.kind === 'hub'
-          ? 'hub'
-          : info.kind === 'category'
-            ? info.category.id
-            : info.author.category;
-      applyRoomLighting(getCategoryTheme(themeKey).lighting, getAtmosphereMode());
+      if (!info.onFoot) {
+        const themeKey =
+          info.kind === 'hub'
+            ? 'hub'
+            : info.kind === 'category'
+              ? info.category.id
+              : info.author.category;
+        applyRoomLighting(getCategoryTheme(themeKey).lighting, getAtmosphereMode());
+      }
       attractSavedPose = null;
       attractBasePose = null;
       attractMovedCamera = false;
