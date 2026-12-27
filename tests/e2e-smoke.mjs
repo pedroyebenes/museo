@@ -1,4 +1,5 @@
 // Run from repository root with: npm run test:e2e
+import fs from 'node:fs';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
@@ -6,6 +7,15 @@ const server = await createServer({
   server: { host: '127.0.0.1', port: 0, open: false, hmr: false, watch: null },
   logLevel: 'error',
 });
+
+const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function readPngDimensions(buf) {
+  if (!buf || buf.length < 24 || !buf.subarray(0, 8).equals(PNG_SIG)) {
+    throw new Error('Downloaded file is not a valid PNG');
+  }
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
 
 let browser;
 try {
@@ -45,7 +55,7 @@ try {
 
   // Test 2: Full interactive desktop flow with WebGL
   {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, acceptDownloads: true });
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -75,6 +85,15 @@ try {
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#welcome:not(.hidden)', { timeout: 25000 });
     await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 25000 });
+
+    // Regression: opening <details> "Controles y atajos" must NOT enter the museum
+    await page.click('.welcome-controls-details summary');
+    await page.waitForTimeout(100);
+    const detailsOpen = await page.$eval('.welcome-controls-details', (el) => el.open);
+    const enteredEarly = await page.$eval('body', (el) => el.classList.contains('playing'));
+    if (!detailsOpen || enteredEarly) {
+      throw new Error(`Expected <details> to open without entering museum (open=${detailsOpen}, playing=${enteredEarly})`);
+    }
 
     await page.click('#enter-btn');
     await page.waitForSelector('body.playing', { timeout: 5000 });
@@ -150,8 +169,118 @@ try {
       throw new Error('Ctrl+F erroneously triggered museum favorite shortcut');
     }
 
+    // Cycle atmosphere via T and verify API & HUD label sync
+    const atmBefore = await page.evaluate(() => window.__museoAtmosphere.getMode());
+    await page.keyboard.press('t');
+    await page.waitForTimeout(80);
+    const atmAfter = await page.evaluate(() => window.__museoAtmosphere.getMode());
+    if (atmAfter === atmBefore || atmAfter !== 'sunset') {
+      throw new Error(`Expected T to cycle atmosphere from day to sunset, got ${atmBefore} -> ${atmAfter}`);
+    }
+    const atmLabel = await page.textContent('#atmosphere-btn-label');
+    if (atmLabel?.trim() !== 'Atardecer') {
+      throw new Error(`Expected #atmosphere-btn-label to be "Atardecer", got "${atmLabel}"`);
+    }
+    await page.evaluate(() => window.__museoAtmosphere.setMode('night'));
+    await page.waitForTimeout(60);
+    await page.evaluate(() => window.__museoAtmosphere.setMode('day'));
+
+    // Regression: Photo Mode FOV persists (does not snap back to 68), O closes while slider focused, downloads valid PNGs
+    await page.keyboard.press('o');
+    await page.waitForSelector('#photo-toolbar:not(.hidden)', { timeout: 5000 });
+    await page.locator('#photo-fov-slider').focus();
+    await page.evaluate(() => {
+      const slider = document.getElementById('photo-fov-slider');
+      slider.value = '35';
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await page.waitForTimeout(1050);
+    const heldFov = await page.evaluate(() => window.__museoCamera.getPose().fov);
+    if (Math.abs(heldFov - 35) > 0.5) {
+      throw new Error(`Photo Mode FOV reverted: expected ~35, got ${heldFov}`);
+    }
+
+    const [postcardDl] = await Promise.all([
+      page.waitForEvent('download', { timeout: 10000 }),
+      page.click('#photo-capture-postcard'),
+    ]);
+    const canvasDimsPostcard = await page.evaluate(() => {
+      const c = document.querySelector('body > canvas');
+      return { width: c.width, height: c.height };
+    });
+    const postcardBuf = fs.readFileSync(await postcardDl.path());
+    const postcardDims = readPngDimensions(postcardBuf);
+    if (
+      postcardDims.width <= canvasDimsPostcard.width ||
+      postcardDims.height <= canvasDimsPostcard.height
+    ) {
+      throw new Error(`Unexpected postcard PNG dimensions: ${JSON.stringify(postcardDims)} vs canvas ${JSON.stringify(canvasDimsPostcard)}`);
+    }
+
+    const [rawDl] = await Promise.all([
+      page.waitForEvent('download', { timeout: 10000 }),
+      page.click('#photo-capture-raw'),
+    ]);
+    const canvasDimsRaw = await page.evaluate(() => {
+      const c = document.querySelector('body > canvas');
+      return { width: c.width, height: c.height };
+    });
+    const rawBuf = fs.readFileSync(await rawDl.path());
+    const rawDims = readPngDimensions(rawBuf);
+    if (rawDims.width !== canvasDimsRaw.width || rawDims.height !== canvasDimsRaw.height) {
+      throw new Error(`Unexpected raw PNG dimensions: ${JSON.stringify(rawDims)} vs canvas ${JSON.stringify(canvasDimsRaw)}`);
+    }
+
+    await page.locator('#photo-fov-slider').focus();
+    await page.keyboard.press('o');
+    await page.waitForSelector('#photo-toolbar.hidden', { state: 'attached', timeout: 5000 });
+    const restoredFov = await page.evaluate(() => window.__museoCamera.getPose().fov);
+    if (Math.abs(restoredFov - 68) > 0.5) {
+      throw new Error(`Photo Mode failed to restore FOV: expected ~68, got ${restoredFov}`);
+    }
+
+    // Regression: quality cycle high -> medium -> low -> high + auto step-up
+    for (const mode of ['high', 'medium', 'low', 'high', 'auto']) {
+      await page.evaluate((m) => window.__museoQuality.setMode(m), mode);
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    }
+
+    // Regression: simulated WebGL context loss & restore
+    await page.evaluate(() => {
+      const canvas = document.querySelector('body > canvas');
+      canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+      canvas.dispatchEvent(new Event('webglcontextrestored'));
+    });
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+
     if (errors.length) throw new Error(errors.join('\n'));
-    console.log('E2E Test 2 OK: Catalog, favorites focus, tour, inspect, minimap, scale guide, help trap, Ctrl+F guard');
+    console.log('E2E Test 2 OK: full desktop flow + details guard + photo FOV/PNG/shortcut + quality cycle + context restore');
+    await ctx.close();
+  }
+
+  // Test 3: Deep link ?sala=...&cuadro=... preserves exact painting pose after attract mode (reducedMotion no-preference & reduce)
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion });
+    const page = await ctx.newPage();
+    await page.route('https://upload.wikimedia.org/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160"><rect width="200" height="160" fill="#7a6244"/></svg>' }),
+    );
+    await page.goto(
+      `${baseUrl}?sala=vincent-van-gogh&cuadro=van-gogh-noche-estrellada`,
+      { waitUntil: 'domcontentloaded' },
+    );
+    await page.waitForSelector('#welcome:not(.hidden)', { timeout: 25000 });
+    await page.waitForTimeout(350);
+    await page.click('#enter-btn');
+    await page.waitForSelector('body.playing', { timeout: 5000 });
+    await page.waitForTimeout(100);
+    const pose = await page.evaluate(() => window.__museoCamera.getPose());
+    // van-gogh-noche-estrellada sits on North wall (x=0, facing +Z). Spawn 'initial' is near +Z door;
+    // painting view pose is much closer to the North wall (z < 0).
+    if (pose.position[2] >= 0 || Math.abs(pose.position[0]) > 0.5) {
+      throw new Error(`Deep link (${reducedMotion}) lost painting pose: ${JSON.stringify(pose)}`);
+    }
+    console.log(`E2E Test 3 OK (${reducedMotion}): deep link pose preserved (${pose.position.map((n) => n.toFixed(2)).join(', ')})`);
     await ctx.close();
   }
 } finally {

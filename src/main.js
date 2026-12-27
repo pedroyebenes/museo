@@ -4,8 +4,18 @@ import {
   resetSceneEnvironment,
   updateRoomShadowBounds,
   applyRoomLighting,
+  applySceneAtmosphere,
   markShadowsDirty,
 } from './scene.js';
+import {
+  ATMOSPHERE_LABELS,
+  getAtmosphereMode,
+  setAtmosphereMode,
+  cycleAtmosphereMode,
+  updateAtmosphereTime,
+} from './atmosphere.js';
+import { createPostProcessing } from './postprocessing.js';
+import { createPhotoMode } from './photoMode.js';
 import {
   getQualityProfile,
   setQualityMode,
@@ -30,7 +40,7 @@ import {
 import { applyQualityToPaintingTextures } from './textureUtils.js';
 import { applyQualityToPaintingSharedMaterials } from './paintings.js';
 import { applyQualityToDoorAssets } from './doorAssets.js';
-import { isTouchPrimary } from './deviceUtils.js';
+import { isTouchPrimary, prefersReducedMotion } from './deviceUtils.js';
 import { createModalManager } from './modalManager.js';
 import { createControls } from './controls.js';
 import {
@@ -188,10 +198,18 @@ async function boot() {
   let scene;
   let camera;
   let renderer;
+  let postprocessing;
   try {
     ({ scene, camera, renderer } = createScene());
     initMaterialRenderer(renderer);
     applySceneQuality(getQualityProfile());
+    postprocessing = createPostProcessing({
+      renderer,
+      scene,
+      camera,
+      quality: getQualityProfile(),
+      atmosphereMode: getAtmosphereMode(),
+    });
   } catch (err) {
     console.error('WebGL no disponible:', err);
     try {
@@ -236,16 +254,25 @@ async function boot() {
   const mapBtn = document.getElementById('map-btn');
   const fpsBtn = document.getElementById('fps-btn');
   const catalogBtn = document.getElementById('catalog-btn');
+  const atmosphereBtn = document.getElementById('atmosphere-btn');
+  const atmosphereBtnLabel = document.getElementById('atmosphere-btn-label');
+  const photoBtn = document.getElementById('photo-btn');
 
   let catalog = null;
   let inspectModal = null;
   let minimap = null;
   let reportDialog = null;
   let tourController = null;
+  let photoMode = null;
   let roomManager;
   let syncRoomUrl = false;
   let suppressNextRoomUrlSync = false;
   let hasEntered = false;
+  let attractElapsed = 0;
+  let attractBasePose = null;
+  let attractSavedPose = null;
+  let attractMovedCamera = false;
+  let photoRestoreFps = false;
   let catalogOpenedFromPlaying = false;
   let restoreFpsAfterModal = false;
   let activeTourPaintingId = null;
@@ -254,6 +281,12 @@ async function boot() {
 
   function requestRender() {
     renderDirty = true;
+  }
+
+  function renderNow() {
+    if (contextLost) return;
+    postprocessing.render(0);
+    renderDirty = false;
   }
 
   const overlay = createInfoOverlay({
@@ -318,20 +351,62 @@ async function boot() {
     });
   }
 
+  function syncAtmosphereSelectors(mode = getAtmosphereMode()) {
+    const label = ATMOSPHERE_LABELS[mode] || 'Día';
+    document.querySelectorAll('[data-atmosphere-option]').forEach((btn) => {
+      const active = btn.dataset.atmosphereOption === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-atmosphere-status]').forEach((el) => {
+      el.textContent = label;
+    });
+    if (atmosphereBtnLabel) atmosphereBtnLabel.textContent = label;
+    photoMode?.syncLightLabel();
+  }
+
+  function handleAtmosphereChange(nextMode, { announce = true } = {}) {
+    const mode = setAtmosphereMode(nextMode);
+    applySceneAtmosphere(mode);
+    roomManager?.applyAtmosphere(mode);
+    postprocessing.setAtmosphere(mode);
+    syncAtmosphereSelectors(mode);
+    requestRender();
+    if (announce && document.body.classList.contains('playing')) {
+      hud.flash(`Ambiente: ${ATMOSPHERE_LABELS[mode] || mode}`, 1800);
+    }
+    return mode;
+  }
+
   let qualityChanging = false;
 
   function applyLiveQualityStep(res, direction) {
     const quality = getQualityProfile();
     applySceneQuality(quality);
     applyQualityToPaintingTextures(quality, renderer);
-    applyQualityToAllSharedMaterials(quality, { forceNeedsUpdate: true });
-    applyQualityToPaintingSharedMaterials(quality, renderer);
-    applyQualityToDoorAssets(quality, renderer);
-    applyQualityToModelTemplates(quality, { forceNeedsUpdate: true });
-    roomManager?.applyLiveQuality(quality, {
-      forceMaterialUpdate: true,
-      dropInactiveRooms: direction === 'down' && res.kind === 'tier',
-    });
+    if (direction === 'up' && res.kind === 'tier' && roomManager && !qualityChanging) {
+      qualityChanging = true;
+      roomManager
+        .rebuildForQuality({ rebuildMaterials: needsMaterialRebuild(quality) })
+        .catch((err) => {
+          console.warn('Error al reconstruir salas tras recuperar calidad:', err);
+        })
+        .finally(() => {
+          qualityChanging = false;
+          postprocessing.applyQuality(getQualityProfile());
+          requestRender();
+        });
+    } else {
+      applyQualityToAllSharedMaterials(quality, { forceNeedsUpdate: true });
+      applyQualityToPaintingSharedMaterials(quality, renderer);
+      applyQualityToDoorAssets(quality, renderer);
+      applyQualityToModelTemplates(quality, { forceNeedsUpdate: true });
+      roomManager?.applyLiveQuality(quality, {
+        forceMaterialUpdate: true,
+        dropInactiveRooms: direction === 'down' && res.kind === 'tier',
+      });
+    }
+    postprocessing.applyQuality(quality);
     requestRender();
     syncQualitySelectors(quality);
     if (document.body.classList.contains('playing')) {
@@ -391,6 +466,7 @@ async function boot() {
         roomManager?.applyLiveQuality(quality, { forceMaterialUpdate: true });
       }
 
+      postprocessing.applyQuality(quality);
       adaptiveQuality.reset();
       requestRender();
       syncQualitySelectors(quality);
@@ -552,8 +628,11 @@ async function boot() {
     setPose,
     setCeilingHeight,
     toggleZoom,
+    getFov,
+    setFov,
     lockOnClick,
     enterPointerLock,
+    exitPointerLock,
     togglePointerLock,
     pause: pauseControls,
     suspend: suspendControls,
@@ -564,12 +643,24 @@ async function boot() {
     renderer,
     scene,
     onLock: () => {
+      if (!hasEntered && attractMovedCamera) {
+        if (attractSavedPose) {
+          setPose(attractSavedPose);
+        } else {
+          roomManager?.resetToInitialPose();
+        }
+        attractSavedPose = null;
+        attractBasePose = null;
+        attractMovedCamera = false;
+      }
       hasEntered = true;
       adaptiveQuality.reset();
       requestRender();
       welcome.classList.add('hidden');
       document.body.classList.add('playing');
       catalogBtn?.classList.remove('hidden');
+      atmosphereBtn?.classList.remove('hidden');
+      photoBtn?.classList.remove('hidden');
       mapBtn?.classList.remove('hidden');
       fpsBtn?.classList.remove('hidden');
       helpBtn?.classList.remove('hidden');
@@ -579,6 +670,7 @@ async function boot() {
     },
     onUnlock: () => {
       if (anyModalOpen()) return;
+      photoMode?.close();
       if (hasEntered) {
         const enterBtn = document.getElementById('enter-btn');
         if (enterBtn) enterBtn.textContent = 'Continuar visita';
@@ -586,6 +678,8 @@ async function boot() {
       welcome.classList.remove('hidden');
       document.body.classList.remove('playing');
       catalogBtn?.classList.add('hidden');
+      atmosphereBtn?.classList.add('hidden');
+      photoBtn?.classList.add('hidden');
       mapBtn?.classList.add('hidden');
       fpsBtn?.classList.add('hidden');
       helpBtn?.classList.add('hidden');
@@ -672,6 +766,17 @@ async function boot() {
     });
   });
 
+  syncAtmosphereSelectors();
+  document.querySelectorAll('.atmosphere-setting').forEach((group) => {
+    group.addEventListener('click', (e) => e.stopPropagation());
+  });
+  document.querySelectorAll('[data-atmosphere-option]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleAtmosphereChange(btn.dataset.atmosphereOption);
+    });
+  });
+
   roomManager = createRoomManager({
     scene,
     camera,
@@ -698,7 +803,10 @@ async function boot() {
           : info.kind === 'category'
             ? info.category.id
             : info.author.category;
-      applyRoomLighting(getCategoryTheme(themeKey).lighting);
+      applyRoomLighting(getCategoryTheme(themeKey).lighting, getAtmosphereMode());
+      attractSavedPose = null;
+      attractBasePose = null;
+      attractMovedCamera = false;
       if (info.kind === 'hub') {
         hud.set(`Gran Atrio — ${info.total} categorías`);
         hud.setAuthorContext();
@@ -951,9 +1059,57 @@ async function boot() {
     minimap.open();
   }
 
+  photoMode = createPhotoMode({
+    camera,
+    renderer,
+    roomManager,
+    overlay,
+    getFov,
+    setFov,
+    getAtmosphereMode,
+    onCycleAtmosphere: () => handleAtmosphereChange(cycleAtmosphereMode()),
+    onRenderNow: renderNow,
+    onOpen: () => {
+      hud.closeBio();
+      if (!isTouchDevice && isPointerLocked()) {
+        photoRestoreFps = true;
+        exitPointerLock({ preserveMode: true });
+      }
+      requestRender();
+    },
+    onClose: ({ fromUser = false } = {}) => {
+      const shouldRestore = photoRestoreFps;
+      photoRestoreFps = false;
+      requestRender();
+      if (
+        shouldRestore &&
+        fromUser &&
+        !isTouchDevice &&
+        getControlMode() === 'fps' &&
+        !isPointerLocked() &&
+        !anyModalOpen() &&
+        document.body.classList.contains('playing')
+      ) {
+        enterPointerLock();
+      }
+    },
+    onFlash: (msg) => hud.flash(msg, 2000),
+  });
+
   catalogBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     openCatalog();
+  });
+  atmosphereBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  atmosphereBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    handleAtmosphereChange(cycleAtmosphereMode());
+  });
+  photoBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  photoBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!document.body.classList.contains('playing') || anyModalOpen()) return;
+    photoMode.toggle();
   });
   mapBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -995,6 +1151,9 @@ async function boot() {
     applyQualityToPaintingSharedMaterials(getQualityProfile(), renderer);
     applyQualityToDoorAssets(getQualityProfile(), renderer);
     applyQualityToModelTemplates(getQualityProfile(), { forceNeedsUpdate: true });
+    postprocessing.dispose();
+    postprocessing.applyQuality(getQualityProfile());
+    postprocessing.setAtmosphere(getAtmosphereMode());
     markShadowsDirty();
     requestRender();
     hud.flash('Contexto 3D recuperado', 2000);
@@ -1002,7 +1161,15 @@ async function boot() {
 
   loading.classList.add('hidden');
   requestRender();
-  welcome.addEventListener('click', lockOnClick);
+  welcome.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, input, select, textarea, summary, details, label')) {
+      return;
+    }
+    lockOnClick();
+  });
+  document.querySelectorAll('.welcome-controls-details').forEach((el) => {
+    el.addEventListener('click', (e) => e.stopPropagation());
+  });
   document.getElementById('enter-btn')?.addEventListener('click', (e) => {
     e.stopPropagation();
     lockOnClick();
@@ -1013,10 +1180,12 @@ async function boot() {
   });
 
   window.addEventListener('resize', () => {
+    const dpr = getQualityProfile().effectivePixelRatio;
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(getQualityProfile().effectivePixelRatio);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
+    postprocessing.resize(window.innerWidth, window.innerHeight, dpr);
     requestRender();
   });
 
@@ -1030,17 +1199,32 @@ async function boot() {
     }
   });
 
+  const NON_TEXT_INPUT_TYPES = new Set([
+    'range',
+    'checkbox',
+    'radio',
+    'button',
+    'submit',
+    'reset',
+    'color',
+  ]);
+
   function isTypingTarget(el) {
-    return Boolean(
-      el &&
-        (el.tagName === 'INPUT' ||
-          el.tagName === 'TEXTAREA' ||
-          el.isContentEditable),
-    );
+    if (!el) return false;
+    if (el.tagName === 'TEXTAREA' || el.isContentEditable) return true;
+    if (el.tagName === 'INPUT') {
+      const type = String(el.type || 'text').toLowerCase();
+      return !NON_TEXT_INPUT_TYPES.has(type);
+    }
+    return false;
   }
 
   window.addEventListener('keydown', (e) => {
     if (e.code === 'Escape') {
+      if (photoMode?.isOpen()) {
+        photoMode.close();
+        return;
+      }
       if (modals.handleEscape()) return;
       if (
         document.body.classList.contains('playing') &&
@@ -1097,6 +1281,12 @@ async function boot() {
     if (e.code === 'KeyL') {
       e.preventDefault();
       togglePointerLock();
+    } else if (e.code === 'KeyT') {
+      e.preventDefault();
+      handleAtmosphereChange(cycleAtmosphereMode());
+    } else if (e.code === 'KeyO') {
+      e.preventDefault();
+      photoMode?.toggle();
     } else if (e.code === 'KeyH') {
       const suppressed = overlay.toggleSuppressed();
       hud.flash(
@@ -1158,6 +1348,21 @@ async function boot() {
     capabilities: () => getQualityProfile().capabilities,
   };
 
+  window.__museoAtmosphere = {
+    getMode: () => getAtmosphereMode(),
+    setMode: (mode) => handleAtmosphereChange(mode),
+    cycle: () => handleAtmosphereChange(cycleAtmosphereMode()),
+  };
+
+  window.__museoCamera = {
+    getPose: () => ({
+      position: camera.position.toArray(),
+      yaw: camera.rotation.y,
+      pitch: camera.rotation.x,
+      fov: camera.fov,
+    }),
+  };
+
   function loop(now) {
     if (!visible) {
       rafId = null;
@@ -1173,10 +1378,59 @@ async function boot() {
 
     const isActivelyPlaying =
       document.body.classList.contains('playing') && !anyModalOpen();
+    const reducedMotion = prefersReducedMotion();
+
+    const isAttractMode =
+      !hasEntered &&
+      !anyModalOpen() &&
+      welcome &&
+      !welcome.classList.contains('hidden') &&
+      !reducedMotion;
+
+    if (isAttractMode) {
+      if (!attractSavedPose) {
+        attractSavedPose = {
+          position: camera.position.clone(),
+          yaw: camera.rotation.y,
+          pitch: camera.rotation.x,
+        };
+      }
+      attractElapsed += dt;
+      updateAtmosphereTime(dt);
+      const room = roomManager.getCurrentRoom();
+      if (room?.kind === 'hub') {
+        const angle = attractElapsed * 0.085;
+        camera.position.set(
+          Math.sin(angle) * 9.2,
+          2.6 + Math.sin(attractElapsed * 0.14) * 0.45,
+          Math.cos(angle) * 9.2,
+        );
+        camera.lookAt(0, 2.9, 0);
+        attractMovedCamera = true;
+      } else if (room) {
+        if (!attractBasePose) {
+          attractBasePose = {
+            position: attractSavedPose.position.clone(),
+            yaw: attractSavedPose.yaw,
+            pitch: attractSavedPose.pitch,
+          };
+        }
+        setPose({
+          position: attractBasePose.position,
+          yaw: attractBasePose.yaw + Math.sin(attractElapsed * 0.18) * 0.21,
+          pitch: attractBasePose.pitch + Math.sin(attractElapsed * 0.11) * 0.03,
+        });
+        attractMovedCamera = true;
+      }
+      roomManager.update(dt);
+      postprocessing.render(dt);
+      renderDirty = false;
+      return;
+    }
 
     if (!isActivelyPlaying) {
       if (renderDirty) {
-        renderer.render(scene, camera);
+        postprocessing.render(0);
         renderDirty = false;
       }
       return;
@@ -1191,6 +1445,9 @@ async function boot() {
       now,
     });
 
+    if (!reducedMotion) {
+      updateAtmosphereTime(dt);
+    }
     updateControls(dt);
     roomManager.update(dt);
     if (controlsActive()) {
@@ -1203,7 +1460,7 @@ async function boot() {
       }
     }
 
-    renderer.render(scene, camera);
+    postprocessing.render(dt);
     renderDirty = false;
   }
   rafId = requestAnimationFrame(loop);

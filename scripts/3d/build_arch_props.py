@@ -519,8 +519,10 @@ def build_armillary():
 
     trav_parts = []
     marble_parts = []
-    brass_parts = []
-    bronze_parts = []
+    ped_brass_parts = []
+    ped_bronze_parts = []
+    sphere_brass_parts = []
+    sphere_bronze_parts = []
 
     # Stepped travertine & marble classical circular pedestal
     step1_prof = [
@@ -560,9 +562,9 @@ def build_armillary():
     trav_parts.append(_lathe_object('Ped_Cap', cap_prof, segments=72, smooth_angle_deg=48, mat=trav_mat))
 
     # Brass base/neck collars on pedestal
-    brass_parts.append(_torus_ring('Ped_BrassBot', 0.625, 0.022, 64, 14, (0, 0, 0.42), mat=brass_mat))
-    brass_parts.append(_torus_ring('Ped_BrassTop', 0.585, 0.024, 64, 14, (0, 0, 1.10), mat=brass_mat))
-    brass_parts.append(_torus_ring('Ped_BrassRim', 0.742, 0.015, 64, 12, (0, 0, 1.242), mat=brass_mat))
+    ped_brass_parts.append(_torus_ring('Ped_BrassBot', 0.625, 0.022, 64, 14, (0, 0, 0.42), mat=brass_mat))
+    ped_brass_parts.append(_torus_ring('Ped_BrassTop', 0.585, 0.024, 64, 14, (0, 0, 1.10), mat=brass_mat))
+    ped_brass_parts.append(_torus_ring('Ped_BrassRim', 0.742, 0.015, 64, 12, (0, 0, 1.242), mat=brass_mat))
 
     # Ornate bronze central stem + 4 S-scroll brackets cradling horizon ring
     sphere_z = 2.34
@@ -576,7 +578,7 @@ def build_armillary():
         (0.095, 1.62),
         (0.06, 1.66),
     ]
-    bronze_parts.append(_lathe_object('Arm_Stem', stem_prof, segments=36, mat=bronze_mat))
+    ped_bronze_parts.append(_lathe_object('Arm_Stem', stem_prof, segments=36, mat=bronze_mat))
 
     for i in range(4):
         ang = (i / 4.0) * math.tau + math.pi * 0.25
@@ -587,18 +589,18 @@ def build_armillary():
             # Graceful S-scroll rising to meet horizon ring bottom
             z = 1.34 + (sphere_z - 1.36) * (t ** 1.35) + math.sin(t * math.pi * 2.0) * 0.055
             pts.append((r * math.cos(ang), r * math.sin(ang), z))
-        bronze_parts.append(_pipe_tube(f'Arm_Scroll_{i}', pts, radius=0.022, bevel_res=6, mat=bronze_mat))
+        ped_bronze_parts.append(_pipe_tube(f'Arm_Scroll_{i}', pts, radius=0.022, bevel_res=6, mat=bronze_mat))
         # Brass rosette finial at bracket attachment
         bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=0.036,
                                              location=(horizon_r * math.cos(ang), horizon_r * math.sin(ang), sphere_z))
         ros = bpy.context.active_object
         cb.set_smooth_shading(ros)
         ros.data.materials.append(brass_mat)
-        brass_parts.append(ros)
+        ped_brass_parts.append(ros)
 
     # Outer graduated meridian ring (vertical XZ plane) + tick marks
     meridian_r = 0.86
-    brass_parts.append(_torus_ring('Arm_Meridian', meridian_r, 0.028, 84, 16, (0, 0, sphere_z), (math.pi * 0.5, 0, 0), mat=brass_mat))
+    sphere_brass_parts.append(_torus_ring('Arm_Meridian', meridian_r, 0.028, 84, 16, (0, 0, sphere_z), (math.pi * 0.5, 0, 0), mat=brass_mat))
     for k in range(36):
         a = (k / 36.0) * math.tau
         tick_len = 0.032 if k % 3 == 0 else 0.018
@@ -606,11 +608,11 @@ def build_armillary():
         tz = sphere_z + (meridian_r + 0.026) * math.sin(a)
         tick = _bevel_box(f'Tick_{k}', (tick_len, 0.012, 0.012), (0, 0, 0), bevel=0.002, segments=1, mat=bronze_mat)
         tick.matrix_world = Matrix.Translation((tx, 0, tz)) @ Matrix.Rotation(-a, 4, 'Y')
-        bronze_parts.append(tick)
+        sphere_bronze_parts.append(tick)
 
     # Wide bronze Horizon ring
-    bronze_parts.append(_torus_ring('Arm_Horizon', horizon_r, 0.026, 84, 16, (0, 0, sphere_z), (0, 0, 0), mat=bronze_mat))
-    brass_parts.append(_torus_ring('Arm_HorizonTrim', horizon_r + 0.022, 0.008, 84, 10, (0, 0, sphere_z), (0, 0, 0), mat=brass_mat))
+    ped_bronze_parts.append(_torus_ring('Arm_Horizon', horizon_r, 0.026, 84, 16, (0, 0, sphere_z), (0, 0, 0), mat=bronze_mat))
+    ped_brass_parts.append(_torus_ring('Arm_HorizonTrim', horizon_r + 0.022, 0.008, 84, 10, (0, 0, sphere_z), (0, 0, 0), mat=brass_mat))
 
     # Tilted celestial sphere assembly (23.4° obliquity)
     tilt_m = Matrix.Translation((0, 0, sphere_z)) @ Matrix.Rotation(-0.41, 4, 'Y')
@@ -620,13 +622,13 @@ def build_armillary():
         obj.matrix_world = tilt_m @ obj.matrix_world
         return obj
 
-    brass_parts.append(_add_tilted(_torus_ring('Arm_Equator', 0.78, 0.017, 72, 12, mat=brass_mat)))
-    brass_parts.append(_add_tilted(_torus_ring('Arm_Colure1', 0.78, 0.015, 72, 12, rot=(math.pi * 0.5, 0, math.pi * 0.5), mat=brass_mat)))
-    brass_parts.append(_add_tilted(_torus_ring('Arm_Colure2', 0.78, 0.015, 72, 12, rot=(math.pi * 0.5, 0, 0), mat=brass_mat)))
+    sphere_brass_parts.append(_add_tilted(_torus_ring('Arm_Equator', 0.78, 0.017, 72, 12, mat=brass_mat)))
+    sphere_brass_parts.append(_add_tilted(_torus_ring('Arm_Colure1', 0.78, 0.015, 72, 12, rot=(math.pi * 0.5, 0, math.pi * 0.5), mat=brass_mat)))
+    sphere_brass_parts.append(_add_tilted(_torus_ring('Arm_Colure2', 0.78, 0.015, 72, 12, rot=(math.pi * 0.5, 0, 0), mat=brass_mat)))
 
     for z_off in (-0.39, 0.39):
         rr = math.sqrt(0.78 ** 2 - z_off ** 2)
-        brass_parts.append(_add_tilted(_torus_ring(f'Arm_Tropic_{z_off:.2f}', rr, 0.012, 64, 10, center=(0, 0, z_off), mat=brass_mat)))
+        sphere_brass_parts.append(_add_tilted(_torus_ring(f'Arm_Tropic_{z_off:.2f}', rr, 0.012, 64, 10, center=(0, 0, z_off), mat=brass_mat)))
 
     # Wide Zodiac Ecliptic Band (double-sided solid beveled cylinder band)
     bm_ec = bmesh.new()
@@ -655,7 +657,7 @@ def build_armillary():
     cb.set_smooth_shading(ec_obj, 42)
     ec_obj.data.materials.append(brass_mat)
     ec_obj.matrix_world = tilt_m @ Matrix.Rotation(0.41, 4, 'X')
-    brass_parts.append(ec_obj)
+    sphere_brass_parts.append(ec_obj)
 
     # 12 zodiacal divider studs on the ecliptic band
     for k in range(12):
@@ -663,7 +665,7 @@ def build_armillary():
         local_pos = Matrix.Rotation(0.41, 4, 'X') @ Vector((0.808 * math.cos(a), 0.808 * math.sin(a), 0.0))
         stud = _bevel_box(f'ZodiacStud_{k}', (0.016, 0.016, 0.105), bevel=0.003, segments=1, mat=bronze_mat)
         stud.matrix_world = tilt_m @ Matrix.Rotation(0.41, 4, 'X') @ Matrix.Translation((0.806 * math.cos(a), 0.806 * math.sin(a), 0.0)) @ Matrix.Rotation(a, 4, 'Z')
-        bronze_parts.append(stud)
+        sphere_bronze_parts.append(stud)
 
     # Central celestial arrow-spindle + finial tip + sun globe
     spindle_prof = [
@@ -674,27 +676,30 @@ def build_armillary():
         (0.045, 0.86),
         (0.004, 1.02),
     ]
-    bronze_parts.append(_add_tilted(_lathe_object('Arm_Spindle', spindle_prof, segments=20, mat=bronze_mat)))
+    sphere_bronze_parts.append(_add_tilted(_lathe_object('Arm_Spindle', spindle_prof, segments=20, mat=bronze_mat)))
 
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=0.14)
     sun = bpy.context.active_object
     sun.name = 'Arm_Sun'
     cb.set_smooth_shading(sun)
     sun.data.materials.append(brass_mat)
-    brass_parts.append(_add_tilted(sun))
+    sphere_brass_parts.append(_add_tilted(sun))
 
     # Meridian base cup seating onto pedestal cap
     cup_prof = [(0.18, 1.25), (0.14, 1.29), (0.06, 1.46)]
-    brass_parts.append(_lathe_object('Arm_BaseCup', cup_prof, segments=32, mat=brass_mat))
+    ped_brass_parts.append(_lathe_object('Arm_BaseCup', cup_prof, segments=32, mat=brass_mat))
 
-    # Bake each material group cleanly
+    # Bake each material group cleanly, keeping static pedestal separate from spinning celestial sphere
     trav_obj = _simple_mat_bake_group(trav_parts, 'Arm_Travertine', res=1024, ao_strength=0.40, ao_distance=0.45, samples=16, metallic=0.0)
     marble_obj = _simple_mat_bake_group(marble_parts, 'Arm_Marble', res=1024, ao_strength=0.42, ao_distance=0.45, samples=16, metallic=0.0)
-    brass_obj = _simple_mat_bake_group(brass_parts, 'Arm_Brass', res=512, ao_strength=0.35, ao_distance=0.30, samples=16, metallic=0.92)
-    bronze_obj = _simple_mat_bake_group(bronze_parts, 'Arm_Bronze', res=512, ao_strength=0.38, ao_distance=0.30, samples=16, metallic=0.86)
+    ped_brass_obj = _simple_mat_bake_group(ped_brass_parts, 'Arm_PedestalBrass', res=512, ao_strength=0.35, ao_distance=0.30, samples=16, metallic=0.92)
+    ped_bronze_obj = _simple_mat_bake_group(ped_bronze_parts, 'Arm_PedestalBronze', res=512, ao_strength=0.38, ao_distance=0.30, samples=16, metallic=0.86)
+    sphere_brass_obj = _simple_mat_bake_group(sphere_brass_parts, 'Arm_SphereBrass', res=512, ao_strength=0.35, ao_distance=0.30, samples=16, metallic=0.92)
+    sphere_bronze_obj = _simple_mat_bake_group(sphere_bronze_parts, 'Arm_SphereBronze', res=512, ao_strength=0.38, ao_distance=0.30, samples=16, metallic=0.86)
 
-    cb.ground_and_center_objects([trav_obj, marble_obj, brass_obj, bronze_obj])
-    cb.export_glb([trav_obj, marble_obj, brass_obj, bronze_obj], os.path.join(MODELS_DIR, 'armillary.glb'))
+    all_objs = [trav_obj, marble_obj, ped_brass_obj, ped_bronze_obj, sphere_brass_obj, sphere_bronze_obj]
+    cb.ground_and_center_objects(all_objs)
+    cb.export_glb(all_objs, os.path.join(MODELS_DIR, 'armillary.glb'))
 
 
 # ---------------------------------------------------------------------------

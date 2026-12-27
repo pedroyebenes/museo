@@ -26,7 +26,7 @@ const TIER_CONFIGS = {
   high: {
     antialias: true,
     shadows: true,
-    shadowMapSize: 2048,
+    shadowMapSize: 4096,
     maxPixelRatio: 2,
     enableEnvironmentMap: true,
     envMapIntensityScale: 1.0,
@@ -35,9 +35,20 @@ const TIER_CONFIGS = {
     enableVolumetricBeam: true,
     enableWallWash: true,
     enableSecondaryDecor: true,
+    enablePostProcessing: true,
+    enableGTAO: true,
+    gtaoSamples: 16,
+    enableBloom: true,
+    enableFloorReflections: true,
+    floorReflectionSize: 1024,
+    enableClearcoat: true,
+    enableImpastoRelief: true,
+    enableDustMotes: true,
+    enableCinematicGrade: true,
+    msaaSamples: 4,
     compactCoffers: false,
-    maxTextureSize: 2048,
-    anisotropy: 8,
+    maxTextureSize: 4096,
+    anisotropy: 16,
     plaqueScale: 1.0,
     maxAuthorRooms: 6,
     maxPaintingTextures: 80,
@@ -58,7 +69,7 @@ const TIER_CONFIGS = {
   },
   medium: {
     shadows: true,
-    shadowMapSize: 1024,
+    shadowMapSize: 2048,
     enableEnvironmentMap: true,
     envMapIntensityScale: 0.88,
     enableNormalMaps: true,
@@ -66,6 +77,17 @@ const TIER_CONFIGS = {
     enableVolumetricBeam: true,
     enableWallWash: true,
     enableSecondaryDecor: true,
+    enablePostProcessing: true,
+    enableGTAO: false,
+    gtaoSamples: 0,
+    enableBloom: true,
+    enableFloorReflections: false,
+    floorReflectionSize: 0,
+    enableClearcoat: true,
+    enableImpastoRelief: false,
+    enableDustMotes: true,
+    enableCinematicGrade: true,
+    msaaSamples: 2,
     compactCoffers: true,
     maxTextureSize: 1536,
     anisotropy: 4,
@@ -99,6 +121,17 @@ const TIER_CONFIGS = {
     enableVolumetricBeam: false,
     enableWallWash: false,
     enableSecondaryDecor: false,
+    enablePostProcessing: false,
+    enableGTAO: false,
+    gtaoSamples: 0,
+    enableBloom: false,
+    enableFloorReflections: false,
+    floorReflectionSize: 0,
+    enableClearcoat: false,
+    enableImpastoRelief: false,
+    enableDustMotes: false,
+    enableCinematicGrade: false,
+    msaaSamples: 0,
     compactCoffers: true,
     maxTextureSize: 1024,
     anisotropy: 1,
@@ -317,6 +350,8 @@ export function getQualityProfile() {
       : base.maxPixelRatio;
   const antialias =
     currentTier === 'medium' ? !caps.isTouch : base.antialias;
+  const msaaSamples =
+    currentTier === 'medium' && caps.isTouch ? 0 : base.msaaSamples;
   const deviceDpr =
     typeof window !== 'undefined' && Number.isFinite(window.devicePixelRatio)
       ? window.devicePixelRatio
@@ -328,6 +363,7 @@ export function getQualityProfile() {
   return {
     ...base,
     antialias,
+    msaaSamples,
     maxPixelRatio,
     effectivePixelRatio,
     isMobile: caps.isTouch,

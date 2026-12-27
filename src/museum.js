@@ -17,6 +17,8 @@ import {
   computePaintingCenterY,
   PAINTING_LAYOUT,
 } from './paintings.js';
+import { createDustMotes } from './atmosphere.js';
+import { createFloorReflection } from './floorReflection.js';
 
 const MIN_HEIGHT = 4.4;
 const MIN_SIDE = 6.8;
@@ -35,7 +37,7 @@ export function buildAuthorRoom(scene, config) {
 
   const walls = partitionPaintings(paintings);
 
-  const width = Math.max(MIN_SIDE, wallSpanNeeded(walls.N));
+  const width = Math.max(MIN_SIDE, wallSpanNeeded(walls.N, { axialNorth: true }));
   const depth = Math.max(
     MIN_SIDE,
     wallSpanNeeded(walls.W),
@@ -172,6 +174,30 @@ export function buildAuthorRoom(scene, config) {
     group.add(bench.group);
   }
 
+  const quality = getQualityProfile();
+  if (quality.enableFloorReflections) {
+    const refl = createFloorReflection(
+      new THREE.PlaneGeometry(width - 0.16, depth - 0.16),
+      {
+        surface: materials.categoryPalette?.useStoneAuthorFloor ? 'marble' : 'parquet',
+        quality,
+      },
+    );
+    if (refl) group.add(refl);
+  }
+  if (quality.enableDustMotes) {
+    group.add(
+      createDustMotes({
+        kind: 'box',
+        width: width * 0.55,
+        depth: depth * 0.55,
+        minY: 2.1,
+        maxY: height - 0.3,
+        count: 45,
+      }),
+    );
+  }
+
   freezeStaticRoom(group, doorControllers);
   scene.add(group);
 
@@ -290,15 +316,26 @@ function partitionPaintings(paintings) {
   const spans = { N: 0, E: 0, W: 0 };
   const counts = { N: 0, E: 0, W: 0 };
   const sides = ['N', 'E', 'W'];
-  const entries = paintings
-    .map((painting, index) => ({
-      painting,
-      index,
-      width: getPaintingLayoutExtents(painting).width,
-    }))
-    .sort((a, b) => b.width - a.width || a.index - b.index);
 
-  for (const entry of entries) {
+  // Curatorial axial sightline: reserve paintings[0] (signature work) for the North wall
+  const allEntries = paintings.map((painting, index) => ({
+    painting,
+    index,
+    width: getPaintingLayoutExtents(painting).width,
+  }));
+
+  let restEntries = allEntries;
+  if (allEntries.length > 0) {
+    const hero = allEntries[0];
+    walls.N.push({ painting: hero.painting, index: hero.index });
+    spans.N = spanAfterAdding(spans.N, counts.N, hero.width);
+    counts.N = 1;
+    restEntries = allEntries
+      .slice(1)
+      .sort((a, b) => b.width - a.width || a.index - b.index);
+  }
+
+  for (const entry of restEntries) {
     const side = sides.reduce((best, candidate) => {
       if (counts[candidate] === 0 && counts[best] > 0) return candidate;
       if (counts[candidate] > 0 && counts[best] === 0) return best;
@@ -323,15 +360,100 @@ function partitionPaintings(paintings) {
     walls[side].sort((a, b) => a.index - b.index);
   }
 
+  // Place the signature work (index 0) squarely in the center of the North wall
+  if (walls.N.length > 1) {
+    const heroPos = walls.N.findIndex((e) => e.index === 0);
+    if (heroPos !== -1) {
+      const [hero] = walls.N.splice(heroPos, 1);
+      walls.N.unshift(hero);
+    }
+  }
+
   return walls;
+}
+
+/**
+ * Pure layout helper for the North wall that anchors the signature painting (index 0)
+ * at exactly x = 0 and balances remaining paintings to its left and right.
+ */
+export function computeNorthWallLayout(
+  paintingsOnNorth = [],
+  paintingGap = PAINTING_LAYOUT.paintingGap,
+) {
+  if (!Array.isArray(paintingsOnNorth) || paintingsOnNorth.length === 0) {
+    return { placements: [], requiredContentSpan: 0 };
+  }
+
+  const measured = paintingsOnNorth.map((entry) => {
+    const { width, canvasH, framePad, labelScale } = getPaintingLayoutExtents(entry.painting);
+    return { entry, w: width, h: canvasH, framePad, labelScale };
+  });
+
+  const heroIdx = measured.findIndex((m) => m.entry.index === 0);
+  if (heroIdx === -1) {
+    const totalWidth =
+      measured.reduce((sum, m) => sum + m.w, 0) +
+      Math.max(0, measured.length - 1) * paintingGap;
+    let along = -totalWidth / 2;
+    const placements = measured.map((m) => {
+      along += m.w / 2;
+      const x = along;
+      along += m.w / 2 + paintingGap;
+      return { ...m, x };
+    });
+    return { placements, requiredContentSpan: totalWidth };
+  }
+
+  const [hero] = measured.splice(heroIdx, 1);
+  const left = [];
+  const right = [];
+  let leftExtent = hero.w / 2;
+  let rightExtent = hero.w / 2;
+
+  for (const item of measured) {
+    const nextLeft = leftExtent + paintingGap + item.w;
+    const nextRight = rightExtent + paintingGap + item.w;
+    if (nextLeft <= nextRight) {
+      left.push(item);
+      leftExtent = nextLeft;
+    } else {
+      right.push(item);
+      rightExtent = nextRight;
+    }
+  }
+
+  const placements = [{ ...hero, x: 0 }];
+  let cursorLeft = -hero.w / 2 - paintingGap;
+  for (const item of left) {
+    const x = cursorLeft - item.w / 2;
+    placements.push({ ...item, x });
+    cursorLeft -= item.w + paintingGap;
+  }
+
+  let cursorRight = hero.w / 2 + paintingGap;
+  for (const item of right) {
+    const x = cursorRight + item.w / 2;
+    placements.push({ ...item, x });
+    cursorRight += item.w + paintingGap;
+  }
+
+  placements.sort((a, b) => a.x - b.x);
+  return {
+    placements,
+    requiredContentSpan: 2 * Math.max(leftExtent, rightExtent),
+  };
 }
 
 function spanAfterAdding(currentSpan, count, width) {
   return currentSpan + (count > 0 ? PAINTING_LAYOUT.paintingGap : 0) + width;
 }
 
-function wallContentSpan(paintingsOnWall) {
+function wallContentSpan(paintingsOnWall, { axialNorth = false } = {}) {
   if (paintingsOnWall.length === 0) return 0;
+
+  if (axialNorth) {
+    return computeNorthWallLayout(paintingsOnWall).requiredContentSpan;
+  }
 
   const { paintingGap } = PAINTING_LAYOUT;
   const widths = paintingsOnWall.map(
@@ -342,10 +464,10 @@ function wallContentSpan(paintingsOnWall) {
   return sum + gaps;
 }
 
-function wallSpanNeeded(paintingsOnWall) {
+function wallSpanNeeded(paintingsOnWall, opts = {}) {
   if (paintingsOnWall.length === 0) return 0;
 
-  return wallContentSpan(paintingsOnWall) + PAINTING_LAYOUT.wallPadding * 2;
+  return wallContentSpan(paintingsOnWall, opts) + PAINTING_LAYOUT.wallPadding * 2;
 }
 
 function roomHeightNeeded(paintings) {
@@ -365,6 +487,22 @@ function roomHeightNeeded(paintings) {
 function layoutSlots(slots, sideList, opts) {
   const { side, paintings, fixedAxis, fixedValue, normal, rotY } = opts;
   const { paintingGap } = PAINTING_LAYOUT;
+
+  if (side === 'N') {
+    const { placements } = computeNorthWallLayout(paintings, paintingGap);
+    for (const p of placements) {
+      const y = computePaintingCenterY(p.h, p.framePad, p.labelScale);
+      const slot = {
+        side,
+        position: new THREE.Vector3(p.x, y, fixedValue),
+        normal: normal.clone(),
+        rotationY: rotY,
+      };
+      slots[p.entry.index] = slot;
+      sideList.push(slot);
+    }
+    return;
+  }
 
   const sizes = paintings.map((entry) => {
     const { width, canvasH, framePad, labelScale } = getPaintingLayoutExtents(entry.painting);

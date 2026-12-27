@@ -7,6 +7,8 @@ import {
 } from './doorAssets.js';
 import { addSconces, addVelvetBarrier, addPlanters } from './museumProps.js';
 import { mountInstancedModels } from './modelLoader.js';
+import { createVolumetricBeamMaterial, createDustMotes } from './atmosphere.js';
+import { createFloorReflection } from './floorReflection.js';
 
 const DOOR_W = 2.1;
 const DOOR_H = 3.0;
@@ -16,36 +18,6 @@ const PLASTER_TILE_W = 1.6;
 const TRAVERTINE_TILE = 2.4;
 const MAX_WALL_PANEL_ARC = 0.22;
 
-let lightBeamMat = null;
-
-function getLightBeamMaterial() {
-  if (lightBeamMat) return lightBeamMat;
-  const c = document.createElement('canvas');
-  c.width = 64;
-  c.height = 256;
-  const ctx = c.getContext('2d');
-  const g = ctx.createLinearGradient(0, 0, 0, c.height);
-  g.addColorStop(0.0, 'rgba(255, 250, 232, 0.95)');
-  g.addColorStop(0.45, 'rgba(255, 248, 224, 0.40)');
-  g.addColorStop(1.0, 'rgba(255, 246, 220, 0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, c.width, c.height);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.userData.shared = true;
-  lightBeamMat = new THREE.MeshBasicMaterial({
-    map: tex,
-    transparent: true,
-    opacity: 0.055,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending,
-  });
-  lightBeamMat.userData.shared = true;
-  return lightBeamMat;
-}
-
 export function buildRotundaShell(group, opts) {
   const { radius, height, doors, materials } = opts;
   const quality = getQualityProfile();
@@ -54,6 +26,13 @@ export function buildRotundaShell(group, opts) {
   const triggers = [];
 
   const floorMesh = addFloor(group, radius, mats, quality);
+  if (quality.enableFloorReflections) {
+    const refl = createFloorReflection(
+      new THREE.CircleGeometry(radius - 0.08, quality.floorSegments),
+      { surface: 'marble', quality },
+    );
+    if (refl) group.add(refl);
+  }
   addFloorInlays(group, radius, mats, quality);
   const staticArch = new THREE.Group();
   staticArch.name = 'static-arch';
@@ -64,7 +43,18 @@ export function buildRotundaShell(group, opts) {
     return [1.93 * Math.cos(a), 1.93 * Math.sin(a)];
   });
   addVelvetBarrier(group, posts, mats, true);
-  addClerestoryAndDome(group, staticArch, radius, height, mats, quality);
+  const { oculusY } = addClerestoryAndDome(group, staticArch, radius, height, mats, quality);
+  if (quality.enableDustMotes) {
+    group.add(
+      createDustMotes({
+        kind: 'rotunda',
+        radius: radius * 0.78,
+        minY: 1.6,
+        maxY: oculusY - 0.5,
+        count: 260,
+      }),
+    );
+  }
   addColumns(group, radius, height, doors, mats, quality);
   addRotundaPlanters(group, radius, doors);
   const doorControllers = [];
@@ -289,13 +279,17 @@ function addClerestoryAndDome(group, staticArch, radius, height, mats, quality) 
 
   const beamH = 10.5;
   const beam = new THREE.Mesh(
-    new THREE.CylinderGeometry(oculusR * 0.92, oculusR * 2.5, beamH, Math.max(16, Math.round(oculusSegs * 0.67)), 1, true),
-    getLightBeamMaterial(),
+    new THREE.CylinderGeometry(oculusR * 0.92, oculusR * 2.5, beamH, Math.max(24, Math.round(oculusSegs * 0.75)), 1, true),
+    createVolumetricBeamMaterial(),
   );
   beam.position.y = oculusY - beamH / 2;
   beam.userData.qualityFeature = 'volumetricBeam';
+  beam.userData.skipAO = true;
+  beam.raycast = () => {};
   beam.visible = quality.enableVolumetricBeam;
   group.add(beam);
+
+  return { oculusY };
 }
 
 function addColumns(group, radius, height, doors, mats, quality) {

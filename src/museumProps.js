@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { getSoftShadowTexture, getGalleryWashTexture } from './materials.js';
+import { getAtmosphereMode, getAtmosphereVisualParams } from './atmosphere.js';
 import { mountAsyncModel, mountInstancedModels } from './modelLoader.js';
 import { TrimBatch } from './architecture.js';
 import { getQualityProfile } from './qualityProfile.js';
@@ -36,16 +37,26 @@ export function getContactShadowMaterial(opacity = 0.34) {
 
 function getSconceGlowMaterial() {
   if (!sconceGlowMatCached) {
+    const p = getAtmosphereVisualParams(getAtmosphereMode());
     sconceGlowMatCached = new THREE.MeshBasicMaterial({
+      color: p.sconceColor,
       map: getGalleryWashTexture(),
       transparent: true,
-      opacity: 0.21,
+      opacity: p.sconceOpacity,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     sconceGlowMatCached.userData.shared = true;
   }
   return sconceGlowMatCached;
+}
+
+export function applyAtmosphereToProps(mode = getAtmosphereMode()) {
+  const p = getAtmosphereVisualParams(mode);
+  if (sconceGlowMatCached) {
+    sconceGlowMatCached.opacity = p.sconceOpacity;
+    sconceGlowMatCached.color.setHex(p.sconceColor);
+  }
 }
 
 function buildPlaneInstances(name, matrices, material) {
@@ -266,9 +277,32 @@ function buildLegacyBenchMesh({ length, depth, height, materials }) {
 export function createArmillaryCenterpiece({ materials }) {
   const group = new THREE.Group();
   group.name = 'hall:armillary-centerpiece';
+  const animatedTargets = [];
 
   mountAsyncModel(group, 'armillary', {
-    fallbackBuilder: () => buildLegacyArmillaryMesh({ materials }),
+    fallbackBuilder: () => {
+      const fb = buildLegacyArmillaryMesh({ materials });
+      animatedTargets.length = 0;
+      fb.traverse((obj) => {
+        if (obj.userData?.dynamicAnim === 'armillarySpin') {
+          animatedTargets.push(obj);
+        }
+      });
+      return fb;
+    },
+    onMount: (inst) => {
+      animatedTargets.length = 0;
+      inst.traverse((obj) => {
+        if (
+          obj.isMesh &&
+          (obj.name === 'Arm_SphereBrass' || obj.name === 'Arm_SphereBronze')
+        ) {
+          obj.userData.dynamicAnim = 'armillarySpin';
+          obj.matrixAutoUpdate = true;
+          animatedTargets.push(obj);
+        }
+      });
+    },
   });
 
   // Soft floor contact shadow under central pedestal
@@ -293,7 +327,7 @@ export function createArmillaryCenterpiece({ materials }) {
   }
   addMuseumBenches(group, benchSpecs, materials);
 
-  return { group, colliderSegments: [] };
+  return { group, animatedTargets, colliderSegments: [] };
 }
 
 function buildLegacyArmillaryMesh({ materials }) {
@@ -349,6 +383,7 @@ function buildLegacyArmillaryMesh({ materials }) {
 
   const tilted = new THREE.Group();
   tilted.rotation.z = -0.41;
+  tilted.userData.dynamicAnim = 'armillarySpin';
 
   const equator = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.016, 10, 64), brassMat);
   equator.rotation.x = Math.PI / 2;

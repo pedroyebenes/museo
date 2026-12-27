@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
+import { getAtmosphereMode, getAtmosphereVisualParams } from './atmosphere.js';
 import {
   configureCanvasTexture,
   createHeightBuffer,
@@ -244,7 +245,7 @@ const CATEGORY_THEMES = {
 };
 
 const TIER_RANK = { low: 0, medium: 1, high: 2 };
-const QUALITY_TEX_SLOTS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap'];
+const QUALITY_TEX_SLOTS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'bumpMap'];
 const materialQualityMeta = new WeakMap();
 
 let cached = null;
@@ -267,14 +268,31 @@ export function registerQualityMaterial(mat, { fallbackRoughness = null } = {}) 
           : mat.roughness;
     materialQualityMeta.set(mat, {
       normalMap: mat.normalMap || null,
+      baseNormalScale: mat.normalScale ? mat.normalScale.clone() : new THREE.Vector2(1, 1),
+      impastoNormalMap: null,
+      impastoNormalScale: null,
       roughnessMap: mat.roughnessMap || null,
       roughness: mat.roughness,
       metalness: mat.metalness,
       envMapIntensity: mat.envMapIntensity ?? 1,
+      clearcoat: mat.isMeshPhysicalMaterial ? (mat.clearcoat ?? 0) : 0,
+      clearcoatRoughness: mat.isMeshPhysicalMaterial ? (mat.clearcoatRoughness ?? 0.2) : 0.2,
       fallbackRoughness: inferredFallback,
     });
   }
   return mat;
+}
+
+export function setQualityMaterialImpastoNormal(mat, impastoNormalMap, impastoScale = 0.42) {
+  if (!mat || !(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial)) return;
+  registerQualityMaterial(mat);
+  const meta = materialQualityMeta.get(mat);
+  if (meta) {
+    meta.impastoNormalMap = impastoNormalMap || null;
+    meta.impastoNormalScale = new THREE.Vector2(impastoScale, impastoScale);
+  }
+  mat.userData.impastoNormalMap = impastoNormalMap || null;
+  applyQualityToMaterial(mat, getQualityProfile());
 }
 
 export function applyQualityToMaterial(
@@ -288,20 +306,31 @@ export function applyQualityToMaterial(
   const meta = materialQualityMeta.get(mat);
   if (!meta) return;
 
-  const nextNormal = quality.enableNormalMaps ? meta.normalMap : null;
+  const useImpasto = Boolean(
+    quality.enableNormalMaps && quality.enableImpastoRelief && meta.impastoNormalMap,
+  );
+  const nextNormal = quality.enableNormalMaps
+    ? useImpasto
+      ? meta.impastoNormalMap
+      : meta.normalMap
+    : null;
   const nextRoughMap = quality.enableRoughnessMaps ? meta.roughnessMap : null;
   const nextRoughness = quality.enableRoughnessMaps ? meta.roughness : meta.fallbackRoughness;
   const nextMetalness = quality.enableEnvironmentMap
     ? meta.metalness
     : Math.min(meta.metalness, 0.28);
+  const envAtmosphereScale = getAtmosphereVisualParams(getAtmosphereMode()).envIntensityScale;
   const nextEnvIntensity = quality.enableEnvironmentMap
-    ? meta.envMapIntensity * quality.envMapIntensityScale
+    ? meta.envMapIntensity * quality.envMapIntensityScale * envAtmosphereScale
     : 0;
 
   let needsUpdate = forceNeedsUpdate;
   if (mat.normalMap !== nextNormal) {
     mat.normalMap = nextNormal;
     needsUpdate = true;
+  }
+  if (mat.normalScale && nextNormal) {
+    mat.normalScale.copy(useImpasto ? meta.impastoNormalScale : meta.baseNormalScale);
   }
   if (mat.roughnessMap !== nextRoughMap) {
     mat.roughnessMap = nextRoughMap;
@@ -310,6 +339,11 @@ export function applyQualityToMaterial(
   mat.roughness = nextRoughness;
   mat.metalness = nextMetalness;
   mat.envMapIntensity = nextEnvIntensity;
+
+  if (mat.isMeshPhysicalMaterial) {
+    mat.clearcoat = quality.enableClearcoat ? meta.clearcoat : 0;
+    mat.clearcoatRoughness = meta.clearcoatRoughness;
+  }
 
   const maxAniso = renderer?.capabilities?.getMaxAnisotropy?.() ?? quality.anisotropy;
   const targetAniso = Math.max(1, Math.min(quality.anisotropy, maxAniso));
@@ -323,6 +357,55 @@ export function applyQualityToMaterial(
   }
 
   if (needsUpdate) mat.needsUpdate = true;
+}
+
+export function applyAtmosphereToSkylightMaterial(mat, mode = getAtmosphereMode()) {
+  if (!mat?.userData?.isSkylightGlass) return;
+  const base = mat.userData.baseSkylight;
+  if (!base) return;
+  const p = getAtmosphereVisualParams(mode);
+  if (p.skylightOverride) {
+    mat.color.set(p.skylightOverride.color);
+    mat.emissive.set(p.skylightOverride.emissive);
+    mat.emissiveIntensity = p.skylightOverride.intensity;
+    return;
+  }
+  mat.color.copy(base.color);
+  mat.emissive.copy(base.emissive);
+  if (p.skylightTint && p.skylightTintMix > 0) {
+    const tint = new THREE.Color(p.skylightTint);
+    mat.color.lerp(tint, p.skylightTintMix * 0.6);
+    mat.emissive.lerp(tint, p.skylightTintMix);
+  }
+  mat.emissiveIntensity = base.intensity * p.skylightBoost;
+}
+
+export function applyAtmosphereToRoomMaterials(group, mode = getAtmosphereMode()) {
+  if (!group) return;
+  const quality = getQualityProfile();
+  const p = getAtmosphereVisualParams(mode);
+  const seen = new Set();
+  group.traverse((obj) => {
+    if (!obj.isMesh || !obj.material) return;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const mat of mats) {
+      if (!mat || seen.has(mat)) continue;
+      seen.add(mat);
+      if (mat.userData?.isSkylightGlass) {
+        applyAtmosphereToSkylightMaterial(mat, mode);
+      } else if (mat.userData?.isPaintingCanvas) {
+        mat.emissiveIntensity = p.paintingEmissive;
+      }
+      if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
+        const meta = materialQualityMeta.get(mat);
+        if (meta) {
+          mat.envMapIntensity = quality.enableEnvironmentMap
+            ? meta.envMapIntensity * quality.envMapIntensityScale * p.envIntensityScale
+            : 0;
+        }
+      }
+    }
+  });
 }
 
 export function needsMaterialRebuild(quality = getQualityProfile()) {
@@ -428,14 +511,17 @@ function getParquetFloorMat() {
     normalTex: parquetNormal,
     roughTex: parquetRough,
   } = makeHerringboneParquetTextures(quality);
-  parquetMatCached = new THREE.MeshStandardMaterial({
+  parquetMatCached = new THREE.MeshPhysicalMaterial({
     map: parquetTex,
     normalMap: parquetNormal,
     normalScale: new THREE.Vector2(0.32, 0.32),
     roughnessMap: parquetRough,
     roughness: 1.0,
     metalness: 0.04,
-    envMapIntensity: 0.45,
+    clearcoat: 0.28,
+    clearcoatRoughness: 0.3,
+    reflectivity: 0.45,
+    envMapIntensity: 0.48,
   });
   parquetMatCached.userData = { shared: true };
   registerQualityMaterial(parquetMatCached, { fallbackRoughness: 0.48 });
@@ -463,7 +549,16 @@ function buildThemedMaterials(
   if (typeof theme.skylightIntensity === 'number') {
     skylightGlassMat.emissiveIntensity = theme.skylightIntensity;
   }
-  skylightGlassMat.userData = { shared };
+  skylightGlassMat.userData = {
+    shared,
+    isSkylightGlass: true,
+    baseSkylight: {
+      color: skylightGlassMat.color.clone(),
+      emissive: skylightGlassMat.emissive.clone(),
+      intensity: skylightGlassMat.emissiveIntensity,
+    },
+  };
+  applyAtmosphereToSkylightMaterial(skylightGlassMat, getAtmosphereMode());
 
   const plaster = cloneTinted(base.wallMat, wallColor, shared);
   plaster.vertexColors = true;
@@ -607,14 +702,17 @@ function build() {
     normalTex: travNormal,
     roughTex: travRough,
   } = makeTravertineFloorTextures(quality);
-  const travertineFloorMat = new THREE.MeshStandardMaterial({
+  const travertineFloorMat = new THREE.MeshPhysicalMaterial({
     map: travTex,
     normalMap: travNormal,
     normalScale: new THREE.Vector2(0.22, 0.22),
     roughnessMap: travRough,
     roughness: 1.0,
     metalness: 0.05,
-    envMapIntensity: 0.65,
+    clearcoat: 0.42,
+    clearcoatRoughness: 0.16,
+    reflectivity: 0.65,
+    envMapIntensity: 0.68,
   });
   travertineFloorMat.userData = { shared: true };
   registerQualityMaterial(travertineFloorMat, { fallbackRoughness: 0.38 });
@@ -672,7 +770,7 @@ function build() {
   registerQualityMaterial(limestoneMat, { fallbackRoughness: 0.82 });
   applyQualityToMaterial(limestoneMat, quality);
 
-  const columnMat = new THREE.MeshStandardMaterial({
+  const columnMat = new THREE.MeshPhysicalMaterial({
     color: 0xf2ece0,
     map: marbleColor,
     normalMap: marbleNormal,
@@ -680,7 +778,10 @@ function build() {
     roughnessMap: marbleRough,
     roughness: 1.0,
     metalness: 0.04,
-    envMapIntensity: 0.65,
+    clearcoat: 0.34,
+    clearcoatRoughness: 0.22,
+    reflectivity: 0.55,
+    envMapIntensity: 0.68,
   });
   columnMat.userData = { shared: true };
   registerQualityMaterial(columnMat, { fallbackRoughness: 0.44 });
@@ -1162,14 +1263,15 @@ export function getGalleryWashTexture() {
   const g = ctx.createRadialGradient(
     size / 2,
     size * 0.36,
-    size * 0.04,
+    size * 0.02,
     size / 2,
     size * 0.48,
-    size * 0.5,
+    size * 0.49,
   );
-  g.addColorStop(0.0, 'rgba(255, 249, 234, 0.95)');
-  g.addColorStop(0.45, 'rgba(255, 246, 224, 0.50)');
-  g.addColorStop(0.82, 'rgba(255, 242, 214, 0.12)');
+  g.addColorStop(0.0, 'rgba(255, 249, 234, 0.92)');
+  g.addColorStop(0.26, 'rgba(255, 246, 224, 0.58)');
+  g.addColorStop(0.54, 'rgba(255, 243, 216, 0.22)');
+  g.addColorStop(0.78, 'rgba(255, 241, 212, 0.05)');
   g.addColorStop(1.0, 'rgba(255, 240, 210, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);

@@ -1,17 +1,24 @@
 import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
+import {
+  computeAtmosphereLighting,
+  getAtmosphereMode,
+  normalizeAtmosphereMode,
+} from './atmosphere.js';
 
 let activeScene = null;
 let activeRenderer = null;
 let activeHemi = null;
 let activeKeyLight = null;
 let activeFillLight = null;
-let activeEnvTexture = null;
+let activeAtmosphereMode = 'day';
+const envTargetCache = new Map();
 let lastRoomDims = { width: 27, depth: 27, height: 12 };
-let lastLighting = null;
+let lastBaseLighting = null;
 
 export function createScene() {
   const quality = getQualityProfile();
+  activeAtmosphereMode = getAtmosphereMode();
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xece6da);
   scene.fog = new THREE.FogExp2(0xece6da, 0.0075);
@@ -31,7 +38,7 @@ export function createScene() {
   renderer.setPixelRatio(quality.effectivePixelRatio);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = quality.shadows;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -45,10 +52,11 @@ export function createScene() {
   const keyLight = new THREE.DirectionalLight(0xfff6e6, 0.85);
   keyLight.position.set(10, 22, 12);
   keyLight.castShadow = quality.shadows;
-  const initShadowSize = quality.shadowMapSize || 1024;
+  const maxTex = renderer.capabilities?.maxTextureSize || 4096;
+  const initShadowSize = Math.min(quality.shadowMapSize || 1024, maxTex);
   keyLight.shadow.mapSize.set(initShadowSize, initShadowSize);
-  keyLight.shadow.bias = -0.0005;
-  keyLight.shadow.normalBias = 0.03;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.normalBias = 0.025;
   keyLight.shadow.camera.near = 1;
   keyLight.shadow.camera.far = 90;
   scene.add(keyLight);
@@ -64,9 +72,9 @@ export function createScene() {
   activeHemi = hemi;
   activeKeyLight = keyLight;
   activeFillLight = fillLight;
-  activeEnvTexture = null;
+  envTargetCache.clear();
   lastRoomDims = { width: 27, depth: 27, height: 12 };
-  lastLighting = null;
+  lastBaseLighting = null;
 
   updateRoomShadowBounds(lastRoomDims);
 
@@ -77,32 +85,38 @@ export function createScene() {
     quality,
     updateRoomShadowBounds,
     applyRoomLighting,
+    applySceneAtmosphere,
     markShadowsDirty,
   };
 }
 
 export function resetSceneEnvironment() {
-  if (activeEnvTexture) {
-    activeEnvTexture.dispose();
-    activeEnvTexture = null;
+  for (const target of envTargetCache.values()) {
+    target?.dispose?.();
   }
+  envTargetCache.clear();
   if (activeScene) {
     activeScene.environment = null;
   }
 }
 
-export function ensureMuseumEnvironment(renderer = activeRenderer) {
-  if (activeEnvTexture) return activeEnvTexture;
+export function ensureMuseumEnvironment(
+  renderer = activeRenderer,
+  atmosphereMode = activeAtmosphereMode,
+) {
+  const mode = normalizeAtmosphereMode(atmosphereMode) || 'day';
+  if (envTargetCache.has(mode)) return envTargetCache.get(mode).texture;
   if (!renderer) return null;
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = createMuseumEnvironment();
-  activeEnvTexture = pmrem.fromScene(envScene, 0.039).texture;
+  const envScene = createMuseumEnvironment(mode);
+  const target = pmrem.fromScene(envScene, 0.036);
   envScene.traverse((obj) => {
     if (obj.geometry) obj.geometry.dispose();
     if (obj.material) obj.material.dispose();
   });
   pmrem.dispose();
-  return activeEnvTexture;
+  envTargetCache.set(mode, target);
+  return target.texture;
 }
 
 export function applySceneQuality(quality = getQualityProfile()) {
@@ -116,7 +130,7 @@ export function applySceneQuality(quality = getQualityProfile()) {
 
   if (activeScene) {
     const nextEnv = quality.enableEnvironmentMap
-      ? ensureMuseumEnvironment(activeRenderer)
+      ? ensureMuseumEnvironment(activeRenderer, activeAtmosphereMode)
       : null;
     if (activeScene.environment !== nextEnv) {
       activeScene.environment = nextEnv;
@@ -128,7 +142,8 @@ export function applySceneQuality(quality = getQualityProfile()) {
     const prevEnabled = activeRenderer.shadowMap.enabled;
     const prevSize = activeKeyLight.shadow.mapSize.x;
     const nextEnabled = Boolean(quality.shadows);
-    const nextSize = quality.shadowMapSize || prevSize || 1024;
+    const maxTex = activeRenderer.capabilities?.maxTextureSize || 4096;
+    const nextSize = Math.min(quality.shadowMapSize || prevSize || 1024, maxTex);
 
     if (prevEnabled !== nextEnabled || (nextEnabled && prevSize !== nextSize)) {
       shadowsChanged = true;
@@ -151,8 +166,8 @@ export function applySceneQuality(quality = getQualityProfile()) {
     }
   }
 
-  if (lastLighting) {
-    applyRoomLighting(lastLighting);
+  if (lastBaseLighting) {
+    applyRoomLighting(lastBaseLighting, activeAtmosphereMode);
   }
 
   return { shadowsChanged, envChanged };
@@ -164,13 +179,23 @@ export function markShadowsDirty() {
   }
 }
 
-export function applyRoomLighting(lighting) {
-  if (!lighting || !activeScene) return;
-  lastLighting = lighting;
+export function applyRoomLighting(
+  baseLighting,
+  atmosphereMode = activeAtmosphereMode,
+) {
+  if (!baseLighting || !activeScene) return;
+  const nextMode = normalizeAtmosphereMode(atmosphereMode) || 'day';
+  const modeChanged = nextMode !== activeAtmosphereMode;
+  activeAtmosphereMode = nextMode;
+  lastBaseLighting = baseLighting;
+
+  const lighting = computeAtmosphereLighting(baseLighting, nextMode);
   if (lighting.bg) activeScene.background.set(lighting.bg);
   if (activeScene.fog) {
     if (lighting.fog) activeScene.fog.color.set(lighting.fog);
-    if (typeof lighting.fogDensity === 'number') activeScene.fog.density = lighting.fogDensity;
+    if (typeof lighting.fogDensity === 'number') {
+      activeScene.fog.density = lighting.fogDensity;
+    }
   }
   if (activeHemi) {
     if (lighting.hemiSky) activeHemi.color.set(lighting.hemiSky);
@@ -182,19 +207,136 @@ export function applyRoomLighting(lighting) {
   }
   if (activeKeyLight) {
     if (lighting.keyColor) activeKeyLight.color.set(lighting.keyColor);
-    if (typeof lighting.keyIntensity === 'number') activeKeyLight.intensity = lighting.keyIntensity;
+    if (typeof lighting.keyIntensity === 'number') {
+      activeKeyLight.intensity = lighting.keyIntensity;
+    }
+    if (Array.isArray(lighting.keyPos) && lighting.keyPos.length === 3) {
+      const [kx, ky, kz] = lighting.keyPos;
+      if (
+        activeKeyLight.position.x !== kx ||
+        activeKeyLight.position.y !== ky ||
+        activeKeyLight.position.z !== kz
+      ) {
+        activeKeyLight.position.set(kx, ky, kz);
+        markShadowsDirty();
+      }
+    }
   }
   if (activeFillLight) {
     if (lighting.fillColor) activeFillLight.color.set(lighting.fillColor);
-    if (typeof lighting.fillIntensity === 'number') activeFillLight.intensity = lighting.fillIntensity;
+    if (typeof lighting.fillIntensity === 'number') {
+      activeFillLight.intensity = lighting.fillIntensity;
+    }
   }
   if (activeRenderer && typeof lighting.exposure === 'number') {
     activeRenderer.toneMappingExposure = lighting.exposure;
   }
+
+  if (modeChanged && getQualityProfile().enableEnvironmentMap) {
+    activeScene.environment = ensureMuseumEnvironment(activeRenderer, nextMode);
+  }
 }
 
-export function createMuseumEnvironment() {
+export function applySceneAtmosphere(atmosphereMode) {
+  const mode = normalizeAtmosphereMode(atmosphereMode) || 'day';
+  activeAtmosphereMode = mode;
+  if (activeScene && getQualityProfile().enableEnvironmentMap) {
+    activeScene.environment = ensureMuseumEnvironment(activeRenderer, mode);
+  }
+  if (lastBaseLighting) {
+    applyRoomLighting(lastBaseLighting, mode);
+  }
+  markShadowsDirty();
+}
+
+export function createMuseumEnvironment(atmosphereMode = 'day') {
+  const mode = normalizeAtmosphereMode(atmosphereMode) || 'day';
   const env = new THREE.Scene();
+
+  if (mode === 'night') {
+    env.background = new THREE.Color(0x161d2c);
+
+    const wallMat = new THREE.MeshBasicMaterial({ color: 0x26211c, side: THREE.BackSide });
+    const shell = new THREE.Mesh(new THREE.BoxGeometry(28, 14, 28), wallMat);
+    shell.position.set(0, 7, 0);
+    env.add(shell);
+
+    const floorMat = new THREE.MeshBasicMaterial({ color: 0x352a20 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(28, 28), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = 0.02;
+    env.add(floor);
+
+    const ceilingMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.28, 0.36, 0.55) });
+    const sky = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), ceilingMat);
+    sky.rotation.x = Math.PI / 2;
+    sky.position.set(0, 13.85, 0);
+    env.add(sky);
+
+    // Warm tungsten sconces & track accent pools for rich brass/marble night speculars
+    const tungstenMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.6, 2.55, 1.5) });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.95, 12, 8), tungstenMat);
+      orb.position.set(Math.cos(a) * 10.5, 4.4, Math.sin(a) * 10.5);
+      env.add(orb);
+    }
+    return env;
+  }
+
+  if (mode === 'sunset') {
+    env.background = new THREE.Color(0x9b7458);
+
+    const wallMat = new THREE.MeshBasicMaterial({ color: 0xc29e7e, side: THREE.BackSide });
+    const shell = new THREE.Mesh(new THREE.BoxGeometry(28, 14, 28), wallMat);
+    shell.position.set(0, 7, 0);
+    env.add(shell);
+
+    const floorMat = new THREE.MeshBasicMaterial({ color: 0x62452f });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(28, 28), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = 0.02;
+    env.add(floor);
+
+    const dadoMat = new THREE.MeshBasicMaterial({ color: 0x453126, side: THREE.BackSide });
+    const dado = new THREE.Mesh(new THREE.CylinderGeometry(13.6, 13.6, 2.8, 32, 1, true), dadoMat);
+    dado.position.y = 1.4;
+    env.add(dado);
+
+    const skyGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.6, 2.45, 1.55) });
+    const mainSky = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), skyGold);
+    mainSky.rotation.x = Math.PI / 2;
+    mainSky.position.set(0, 13.9, 0);
+    env.add(mainSky);
+
+    // Low raking golden-hour key side reflection
+    const rakingAmber = new THREE.MeshBasicMaterial({ color: new THREE.Color(4.2, 2.6, 1.35) });
+    const lowSun = new THREE.Mesh(new THREE.PlaneGeometry(10, 5.2), rakingAmber);
+    lowSun.position.set(13.8, 7.2, 4.0);
+    lowSun.rotation.y = -Math.PI / 2;
+    env.add(lowSun);
+
+    // Cool twilight sky bounce from opposite clerestory
+    const skyDusk = new THREE.Mesh(new THREE.PlaneGeometry(8, 4.6), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.05, 1.2, 1.65) }));
+    skyDusk.position.set(-13.8, 10.6, 0);
+    skyDusk.rotation.y = Math.PI / 2;
+    env.add(skyDusk);
+
+    const accentMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.9, 1.25) });
+    for (const pos of [
+      [7.5, 5.2, 8.0],
+      [-7.5, 5.2, 8.0],
+      [7.5, 5.2, -8.0],
+      [-7.5, 5.2, -8.0],
+    ]) {
+      const panel = new THREE.Mesh(new THREE.SphereGeometry(0.95, 12, 8), accentMat);
+      panel.position.set(pos[0], pos[1], pos[2]);
+      env.add(panel);
+    }
+    return env;
+  }
+
+  // Day museum environment with HDR skylight energy for crisp specular highlights
   env.background = new THREE.Color(0xdbd2c2);
 
   const wallMat = new THREE.MeshBasicMaterial({ color: 0xe6ddd0, side: THREE.BackSide });
@@ -202,22 +344,19 @@ export function createMuseumEnvironment() {
   shell.position.set(0, 7, 0);
   env.add(shell);
 
-  // Warm travertine/oak bounce floor for rich metallic & marble lower reflections
   const floorMat = new THREE.MeshBasicMaterial({ color: 0x9b866d });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(28, 28), floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = 0.02;
   env.add(floor);
 
-  // Warm dark bronze wainscoting reflection band around lower perimeter
   const dadoMat = new THREE.MeshBasicMaterial({ color: 0x5c4f41, side: THREE.BackSide });
   const dado = new THREE.Mesh(new THREE.CylinderGeometry(13.6, 13.6, 2.8, 32, 1, true), dadoMat);
   dado.position.y = 1.4;
   env.add(dado);
 
-  // Primary warm diffused overhead museum skylight laylight strips
-  const skyWarm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.28, 2.05) });
-  const skyCool = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.55, 1.65, 1.82) });
+  const skyWarm = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 3.04, 2.74) });
+  const skyCool = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.62, 1.72, 1.92) });
   const mainSky = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), skyWarm);
   mainSky.rotation.x = Math.PI / 2;
   mainSky.position.set(0, 13.9, 0);
@@ -237,8 +376,7 @@ export function createMuseumEnvironment() {
     env.add(galleryGlow);
   }
 
-  // Soft gallery track accent reflections on opposing walls for crisp brass/bronze speculars
-  const accentMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.78, 1.56) });
+  const accentMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.24, 1.96) });
   for (const pos of [
     [7.5, 5.2, 8.0],
     [-7.5, 5.2, 8.0],

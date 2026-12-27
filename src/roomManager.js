@@ -8,11 +8,19 @@ import { buildCategoryGallery } from './galleryHall.js';
 import {
   placePaintingsProgressive,
   applyQualityToPaintingSharedMaterials,
+  applyAtmosphereToPaintingSharedMaterials,
 } from './paintings.js';
 import { updateDoorControllers, applyQualityToDoorAssets } from './doorAssets.js';
 import { markShadowsDirty } from './scene.js';
 import { getQualityProfile } from './qualityProfile.js';
-import { applyQualityToMaterial, invalidateSharedMaterials } from './materials.js';
+import {
+  applyQualityToMaterial,
+  applyAtmosphereToRoomMaterials,
+  invalidateSharedMaterials,
+} from './materials.js';
+import { applyAtmosphereToProps } from './museumProps.js';
+import { getAtmosphereMode, syncAtmosphereUniforms } from './atmosphere.js';
+import { prefersReducedMotion } from './deviceUtils.js';
 import { preloadCoreModels, applyQualityToModelTemplates } from './modelLoader.js';
 import {
   retainTextures,
@@ -328,6 +336,10 @@ export function createRoomManager({
         obj.visible = Boolean(quality.enableWallWash);
       } else if (feature === 'secondaryDecor') {
         obj.visible = Boolean(quality.enableSecondaryDecor);
+      } else if (feature === 'floorReflection') {
+        obj.visible = Boolean(quality.enableFloorReflections);
+      } else if (feature === 'dustMotes') {
+        obj.visible = Boolean(quality.enableDustMotes);
       }
       if (!obj.isMesh || !obj.material) return;
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -441,6 +453,7 @@ export function createRoomManager({
     if (cached.urls) releaseTextures(cached.urls);
     cached.room?.group?.traverse((obj) => {
       obj.userData = { ...(obj.userData || {}), disposed: true };
+      if (obj.isReflector && typeof obj.dispose === 'function') obj.dispose();
       if (obj.isInstancedMesh) obj.dispose();
       if (obj.geometry && !obj.geometry.userData?.shared) obj.geometry.dispose();
       const materials = Array.isArray(obj.material)
@@ -508,10 +521,36 @@ export function createRoomManager({
     }
   }
 
+  function applyAtmosphere(mode = getAtmosphereMode()) {
+    syncAtmosphereUniforms(mode);
+    applyAtmosphereToPaintingSharedMaterials(mode);
+    applyAtmosphereToProps(mode);
+    if (hubCache.room?.group) {
+      applyAtmosphereToRoomMaterials(hubCache.room.group, mode);
+    }
+    for (const entry of categoryCache.values()) {
+      applyAtmosphereToRoomMaterials(entry.room?.group, mode);
+    }
+    for (const entry of authorCache.values()) {
+      applyAtmosphereToRoomMaterials(entry.room?.group, mode);
+    }
+  }
+
+  function resetToInitialPose() {
+    if (!currentRoom) return;
+    placeAtSpawn('initial', currentRoom);
+  }
+
   function update(dt) {
     currentCachedAuthor?.streamer?.updateFadeIns(dt);
     if (currentRoom?.doorControllers?.length) {
       updateDoorControllers(currentRoom.doorControllers, camera, dt);
+    }
+    const animTargets = currentRoom?.animatedTargets;
+    if (animTargets?.length && dt > 0 && !prefersReducedMotion()) {
+      for (let i = 0; i < animTargets.length; i++) {
+        animTargets[i].rotation.y += dt * 0.11;
+      }
     }
     if (triggerCooldown > 0) {
       triggerCooldown -= dt;
@@ -606,6 +645,8 @@ export function createRoomManager({
     getCurrentRoom,
     retryPainting,
     applyLiveQuality,
+    applyAtmosphere,
     rebuildForQuality,
+    resetToInitialPose,
   };
 }

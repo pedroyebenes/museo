@@ -408,11 +408,11 @@ export function freezeStaticRoom(root, doorControllers = []) {
   }
   root.updateMatrixWorld(true);
   root.traverse((obj) => {
-    if (obj === root || dynamic.has(obj)) return;
-    // Keep animated hinge subtrees unfrozen
+    if (obj === root || dynamic.has(obj) || obj.userData?.dynamicAnim) return;
+    // Keep animated hinge and kinetic prop subtrees unfrozen
     let p = obj.parent;
     while (p && p !== root) {
-      if (dynamic.has(p)) return;
+      if (dynamic.has(p) || p.userData?.dynamicAnim) return;
       p = p.parent;
     }
     obj.matrixAutoUpdate = false;

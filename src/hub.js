@@ -61,6 +61,7 @@ export function buildHub(scene, config) {
     triggers,
     doorInteractables,
     doorControllers,
+    animatedTargets: centerpiece.animatedTargets,
     dimensions: { width: RADIUS * 2, depth: RADIUS * 2, height: HEIGHT + 6.5, ceilingHeight: HEIGHT + 1.8 },
     author: null,
     kind: 'hub',

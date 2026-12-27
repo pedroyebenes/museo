@@ -46,41 +46,56 @@
             <button type="button" class="quality-btn" data-quality-option="low" aria-pressed="false">Baja</button>
           </div>
         </div>
-        <div class="controls-section controls-desktop">
-          <h2 class="controls-heading">Ordenador</h2>
-          <p class="control-guide-subheading">Modo Libre (predeterminado)</p>
-          <ul>
-            <li><b>Arrastrar</b> — mirar alrededor (o <b>J</b> / <b>K</b> para girar)</li>
-            <li><b>Clic en suelo o puerta</b> — caminar hasta ese punto o cruzar la puerta</li>
-            <li><b>Clic en cuadro</b> — acercarte al encuadre ideal; otro clic para inspeccionar</li>
-            <li><b>W A S D</b> o <b>flechas</b> — moverte libremente</li>
-          </ul>
-          <p class="control-guide-subheading">Modo FPS y atajos</p>
-          <ul>
-            <li><b>L</b> — alternar entre Modo Libre y Modo FPS (ratón capturado + <b>Esc</b> para salir)</li>
-            <li><b>Mayús</b> — correr · <b>Espacio</b> — subir flotando · <b>C</b> / <b>X</b> — bajar al suelo</li>
-            <li><b>Z</b> / <b>rueda</b> — zoom · <b>E</b> — inspeccionar · <b>[</b> / <b>]</b> — obra anterior / siguiente</li>
-            <li><b>P</b> / <b>N</b> — sala anterior / siguiente · <b>Tab</b> — plano de sala · <b>G</b> — escala 1,75 m</li>
-            <li><b>I</b> — biografía · <b>M</b> — catálogo · <b>F</b> — favorito · <b>H</b> — ocultar ficha · <b>R</b> — reportar</li>
-            <li><b>Esc</b> — volver a Modo Libre (otra vez para pausar)</li>
-          </ul>
+        <div class="atmosphere-setting">
+          <div class="quality-setting-header">
+            <span class="quality-setting-label">Ambiente de luz</span>
+            <span class="quality-setting-status" data-atmosphere-status>Día</span>
+          </div>
+          <div class="atmosphere-switcher" role="group" aria-label="Ambiente de luz">
+            <button type="button" class="quality-btn active" data-atmosphere-option="day" aria-pressed="true">Día</button>
+            <button type="button" class="quality-btn" data-atmosphere-option="sunset" aria-pressed="false">Atardecer</button>
+            <button type="button" class="quality-btn" data-atmosphere-option="night" aria-pressed="false">Noche</button>
+          </div>
         </div>
-        <div class="controls-section controls-mobile">
-          <h2 class="controls-heading">Móvil</h2>
-          <p class="control-guide-subheading">Modo Libre · 1 mano (predeterminado)</p>
-          <ul>
-            <li><b>Arrastrar</b> — mira alrededor desde cualquier zona de la pantalla</li>
-            <li><b>Tocar suelo o puerta</b> — camina hasta ese punto o cruza la puerta</li>
-            <li><b>Tocar cuadro</b> — acércate al encuadre ideal; tócalo de nuevo para inspeccionar</li>
-            <li><b>Barra inferior</b> — vuelve atrás, recorre obras con <b>‹ ›</b>, abre el catálogo o ajusta la altura</li>
-            <li><b>Pellizcar</b> — acerca o aleja el zoom (también en el visor 2D)</li>
-          </ul>
-          <p class="control-guide-subheading">Modo FPS · 2 manos</p>
-          <ul>
-            <li><b>Mitad izquierda / derecha</b> — muévete con el stick y mira alrededor</li>
-            <li><b>Botones inferiores</b> — subir/bajar, correr y mostrar u ocultar ficha</li>
-          </ul>
-        </div>
+        <details class="welcome-controls-details">
+          <summary>Controles y atajos</summary>
+          <div class="controls-section controls-desktop">
+            <h2 class="controls-heading">Ordenador</h2>
+            <p class="control-guide-subheading">Modo Libre (predeterminado)</p>
+            <ul>
+              <li><b>Arrastrar</b> — mirar alrededor (o <b>J</b> / <b>K</b> para girar)</li>
+              <li><b>Clic en suelo o puerta</b> — caminar hasta ese punto o cruzar la puerta</li>
+              <li><b>Clic en cuadro</b> — acercarte al encuadre ideal; otro clic para inspeccionar</li>
+              <li><b>W A S D</b> o <b>flechas</b> — moverte libremente</li>
+            </ul>
+            <p class="control-guide-subheading">Modo FPS y atajos</p>
+            <ul>
+              <li><b>L</b> — alternar entre Modo Libre y Modo FPS (ratón capturado + <b>Esc</b> para salir)</li>
+              <li><b>Mayús</b> — correr · <b>Espacio</b> — subir flotando · <b>C</b> / <b>X</b> — bajar al suelo</li>
+              <li><b>Z</b> / <b>rueda</b> — zoom · <b>E</b> — inspeccionar · <b>[</b> / <b>]</b> — obra anterior / siguiente</li>
+              <li><b>P</b> / <b>N</b> — sala anterior / siguiente · <b>Tab</b> — plano de sala · <b>G</b> — escala 1,75 m</li>
+              <li><b>T</b> — luz (Día / Atardecer / Noche) · <b>O</b> — modo foto y postal PNG</li>
+              <li><b>I</b> — biografía · <b>M</b> — catálogo · <b>F</b> — favorito · <b>H</b> — ocultar ficha · <b>R</b> — reportar</li>
+              <li><b>Esc</b> — volver a Modo Libre (otra vez para pausar)</li>
+            </ul>
+          </div>
+          <div class="controls-section controls-mobile">
+            <h2 class="controls-heading">Móvil</h2>
+            <p class="control-guide-subheading">Modo Libre · 1 mano (predeterminado)</p>
+            <ul>
+              <li><b>Arrastrar</b> — mira alrededor desde cualquier zona de la pantalla</li>
+              <li><b>Tocar suelo o puerta</b> — camina hasta ese punto o cruza la puerta</li>
+              <li><b>Tocar cuadro</b> — acércate al encuadre ideal; tócalo de nuevo para inspeccionar</li>
+              <li><b>Barra inferior</b> — vuelve atrás, recorre obras con <b>‹ ›</b>, abre el catálogo o ajusta la altura</li>
+              <li><b>Pellizcar</b> — acerca o aleja el zoom (también en el visor 2D)</li>
+            </ul>
+            <p class="control-guide-subheading">Modo FPS · 2 manos</p>
+            <ul>
+              <li><b>Mitad izquierda / derecha</b> — muévete con el stick y mira alrededor</li>
+              <li><b>Botones inferiores</b> — subir/bajar, correr y mostrar u ocultar ficha</li>
+            </ul>
+          </div>
+        </details>
         <p class="hint hint-desktop">Empiezas en el hall principal. Pulsa <b>M</b> para abrir el catálogo o cambia entre <b>Modo Libre</b> y <b>Modo FPS</b> con <b>L</b>.</p>
         <p class="hint hint-mobile">Puedes cambiar entre <b>Modo Libre</b> y <b>Modo FPS</b> en cualquier momento con el botón superior derecho. Para reportar un error, abre los detalles de una obra o la biografía del autor.</p>
       </div>
@@ -106,6 +121,19 @@
       <span class="catalog-btn-label">Catálogo</span>
       <kbd class="kbd-hint">M</kbd>
     </button>
+
+    <div class="hud-quick-bar">
+      <button type="button" id="atmosphere-btn" class="quick-hud-btn hidden" aria-label="Cambiar ambiente de luz" title="Ambiente de luz (T)">
+        <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-1.41 1.41L4.22 5.64zm12.73 12.72a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42zM2 13a1 1 0 1 1 0-2h2a1 1 0 1 1 0 2H2zm16 0a1 1 0 1 1 0-2h2a1 1 0 1 1 0 2h-2zM5.64 19.78a1 1 0 0 1-1.42-1.42l1.42-1.41a1 1 0 1 1 1.41 1.41l-1.41 1.42zm12.72-12.73a1 1 0 0 1-1.41-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41z"/></svg>
+        <span id="atmosphere-btn-label">Día</span>
+        <kbd class="kbd-hint">T</kbd>
+      </button>
+      <button type="button" id="photo-btn" class="quick-hud-btn hidden" aria-label="Abrir modo foto" title="Modo foto y postal (O)">
+        <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2.2A2.8 2.8 0 1 0 12 10.2a2.8 2.8 0 0 0 0 5.6z"/></svg>
+        <span>Foto</span>
+        <kbd class="kbd-hint">O</kbd>
+      </button>
+    </div>
 
     <div id="catalog-panel" class="catalog-panel hidden" role="dialog" aria-modal="true" aria-label="Catálogo del museo">
       <div class="catalog-card">
@@ -166,6 +194,17 @@
             <button type="button" class="quality-btn" data-quality-option="low" aria-pressed="false">Baja</button>
           </div>
         </div>
+        <div class="atmosphere-setting">
+          <div class="quality-setting-header">
+            <span class="quality-setting-label">Ambiente de luz</span>
+            <span class="quality-setting-status" data-atmosphere-status>Día</span>
+          </div>
+          <div class="atmosphere-switcher" role="group" aria-label="Ambiente de luz">
+            <button type="button" class="quality-btn active" data-atmosphere-option="day" aria-pressed="true">Día</button>
+            <button type="button" class="quality-btn" data-atmosphere-option="sunset" aria-pressed="false">Atardecer</button>
+            <button type="button" class="quality-btn" data-atmosphere-option="night" aria-pressed="false">Noche</button>
+          </div>
+        </div>
         <div class="controls-section controls-desktop">
           <p class="control-guide-subheading">Modo Libre (predeterminado)</p>
           <ul>
@@ -180,6 +219,7 @@
             <li><b>Mayús</b> — correr · <b>Espacio</b> — subir flotando · <b>C</b> / <b>X</b> — bajar al suelo</li>
             <li><b>Z</b> / <b>rueda</b> — zoom · <b>E</b> — inspeccionar · <b>[</b> / <b>]</b> — obra anterior / siguiente</li>
             <li><b>P</b> / <b>N</b> — sala anterior / siguiente · <b>Tab</b> — plano · <b>G</b> — escala 1,75 m</li>
+            <li><b>T</b> — luz (Día / Atardecer / Noche) · <b>O</b> — modo foto y postal PNG</li>
             <li><b>I</b> — biografía · <b>M</b> — catálogo · <b>F</b> — favorito · <b>H</b> — ocultar ficha · <b>R</b> — reportar</li>
             <li><b>Esc</b> — volver a Modo Libre (otra vez para pausar)</li>
           </ul>
@@ -333,6 +373,18 @@
           </div>
         </footer>
       </div>
+    </div>
+
+    <div id="photo-toolbar" class="photo-toolbar hidden" role="region" aria-label="Modo foto">
+      <button type="button" id="photo-capture-postcard" class="photo-tool-btn photo-tool-primary">Capturar postal</button>
+      <button type="button" id="photo-capture-raw" class="photo-tool-btn">Sin marco</button>
+      <label class="photo-fov-control" for="photo-fov-slider">
+        <span>Lente</span>
+        <input type="range" id="photo-fov-slider" min="28" max="80" step="1" value="68" />
+        <span id="photo-fov-value" class="photo-fov-value">68°</span>
+      </label>
+      <button type="button" id="photo-light-btn" class="photo-tool-btn">Luz: <span>Día</span></button>
+      <button type="button" id="photo-exit-btn" class="photo-tool-btn" aria-label="Salir del modo foto">Salir <kbd class="kbd-hint">O</kbd></button>
     </div>
 
     <div id="room-fade" class="room-fade" aria-hidden="true"></div>

@@ -75,6 +75,7 @@ export function createControls({
   let controlMode = readStoredControlMode();
   let autoMove = null;
   let freeLookActive = false;
+  let preserveModeOnNextUnlock = false;
   let freeYaw = camera.rotation.y;
   let freePitch = camera.rotation.x;
   let dragPointerId = null;
@@ -346,7 +347,9 @@ export function createControls({
     clearKeys();
     document.body.classList.remove('pointer-locked');
     syncFreeAnglesFromCamera();
-    if (!suspended && freeLookActive) {
+    const preserveMode = preserveModeOnNextUnlock;
+    preserveModeOnNextUnlock = false;
+    if (!preserveMode && !suspended && freeLookActive) {
       controlMode = 'free';
       saveControlMode(controlMode);
       syncControlModeClasses();
@@ -716,6 +719,21 @@ export function createControls({
     return zoomingIn;
   }
 
+  function getFov() {
+    return targetFov;
+  }
+
+  function setFov(nextFov, { immediate = true } = {}) {
+    const clamped = Math.max(MIN_FOV, Math.min(80, Number(nextFov) || DEFAULT_FOV));
+    targetFov = clamped;
+    if (immediate || prefersReducedMotion()) {
+      camera.fov = clamped;
+      camera.updateProjectionMatrix();
+      controls.pointerSpeed = camera.fov / DEFAULT_FOV;
+    }
+    return clamped;
+  }
+
   function resetZoom(immediate = false) {
     targetFov = DEFAULT_FOV;
     if ((immediate || prefersReducedMotion()) && Math.abs(camera.fov - DEFAULT_FOV) > 0.01) {
@@ -793,8 +811,11 @@ export function createControls({
     }
   }
 
-  function exitPointerLock() {
-    if (controls.isLocked) controls.unlock();
+  function exitPointerLock({ preserveMode = false } = {}) {
+    if (controls.isLocked) {
+      preserveModeOnNextUnlock = Boolean(preserveMode);
+      controls.unlock();
+    }
   }
 
   function togglePointerLock() {
@@ -956,6 +977,8 @@ export function createControls({
     setPose,
     setCeilingHeight,
     toggleZoom,
+    getFov,
+    setFov,
     resetZoom,
     lockOnClick,
     enterPointerLock,

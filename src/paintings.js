@@ -9,8 +9,10 @@ import {
   getCanvasWeaveNormalMap,
   getGalleryWashTexture,
   registerQualityMaterial,
+  setQualityMaterialImpastoNormal,
   applyQualityToMaterial,
 } from './materials.js';
+import { getAtmosphereMode, getAtmosphereVisualParams } from './atmosphere.js';
 
 let sharedWashMatCached = null;
 const sharedInnerMatCache = new Map();
@@ -20,15 +22,111 @@ const _paintTmpMat = new THREE.Matrix4();
 
 function getSharedWashMaterial() {
   if (!sharedWashMatCached) {
+    const p = getAtmosphereVisualParams(getAtmosphereMode());
     sharedWashMatCached = new THREE.MeshBasicMaterial({
+      color: p.washColor,
       map: getGalleryWashTexture(),
       transparent: true,
-      opacity: 0.15,
+      opacity: p.washOpacity,
       depthWrite: false,
     });
     sharedWashMatCached.userData.shared = true;
   }
   return sharedWashMatCached;
+}
+
+export function applyAtmosphereToPaintingSharedMaterials(mode = getAtmosphereMode()) {
+  const p = getAtmosphereVisualParams(mode);
+  if (sharedWashMatCached) {
+    sharedWashMatCached.opacity = p.washOpacity;
+    sharedWashMatCached.color.setHex(p.washColor);
+  }
+}
+
+function getImpastoStrength(categoryId) {
+  if (
+    categoryId === 'impresionismo-postimpresionismo' ||
+    categoryId === 'simbolismo-modernismo-naif' ||
+    categoryId === 'barroco'
+  ) {
+    return 2.2;
+  }
+  return 1.4;
+}
+
+/**
+ * Generates a single tangent-space normal map combining high-frequency linen weave
+ * derivatives and Sobel impasto brushstroke gradients so Three.js r160 renders both
+ * (since USE_NORMALMAP_TANGENTSPACE and USE_BUMPMAP are mutually exclusive).
+ */
+function createCombinedImpastoNormalTexture(texture, { impastoStrength = 1.4 } = {}) {
+  const img = texture?.image;
+  if (!img || !img.width || !img.height || typeof document === 'undefined') return null;
+  try {
+    const size = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, size, size);
+    const src = ctx.getImageData(0, 0, size, size);
+    const data = src.data;
+    const luma = new Float32Array(size * size);
+    for (let i = 0; i < size * size; i++) {
+      const k = i * 4;
+      luma[i] = (0.2126 * data[k] + 0.7152 * data[k + 1] + 0.0722 * data[k + 2]) / 255;
+    }
+    const out = ctx.createImageData(size, size);
+    const od = out.data;
+    const weaveFreq = Math.PI * 2 * (80 / size);
+    const weaveAmp = 0.14;
+    for (let y = 0; y < size; y++) {
+      const y0 = Math.max(0, y - 1);
+      const y1 = Math.min(size - 1, y + 1);
+      const weftSlope = Math.cos(y * weaveFreq) * weaveAmp;
+      for (let x = 0; x < size; x++) {
+        const x0 = Math.max(0, x - 1);
+        const x1 = Math.min(size - 1, x + 1);
+        const warpSlope = Math.cos(x * weaveFreq) * weaveAmp;
+
+        const tl = luma[y0 * size + x0];
+        const tc = luma[y0 * size + x];
+        const tr = luma[y0 * size + x1];
+        const ml = luma[y * size + x0];
+        const mr = luma[y * size + x1];
+        const bl = luma[y1 * size + x0];
+        const bc = luma[y1 * size + x];
+        const br = luma[y1 * size + x1];
+
+        const gx = (tr + 2 * mr + br - (tl + 2 * ml + bl)) * 0.25 * impastoStrength;
+        const gy = (bl + 2 * bc + br - (tl + 2 * tc + tr)) * 0.25 * impastoStrength;
+
+        let nx = -(gx + warpSlope);
+        let ny = -(gy + weftSlope);
+        let nz = 1.0;
+        const invLen = 1.0 / Math.hypot(nx, ny, nz);
+        nx *= invLen;
+        ny *= invLen;
+        nz *= invLen;
+
+        const k = (y * size + x) * 4;
+        od[k] = Math.max(0, Math.min(255, Math.round((nx * 0.5 + 0.5) * 255)));
+        od[k + 1] = Math.max(0, Math.min(255, Math.round((ny * 0.5 + 0.5) * 255)));
+        od[k + 2] = Math.max(0, Math.min(255, Math.round((nz * 0.5 + 0.5) * 255)));
+        od[k + 3] = 255;
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+    const normalTex = new THREE.CanvasTexture(canvas);
+    normalTex.colorSpace = THREE.NoColorSpace;
+    normalTex.wrapS = THREE.ClampToEdgeWrapping;
+    normalTex.wrapT = THREE.ClampToEdgeWrapping;
+    normalTex.needsUpdate = true;
+    return normalTex;
+  } catch {
+    return null;
+  }
 }
 
 export function applyQualityToPaintingSharedMaterials(
@@ -398,6 +496,7 @@ export function placePaintingsProgressive(
 
   function updateFadeIns(dt) {
     if (fading.size === 0 || disposed) return;
+    const targetEmissive = getAtmosphereVisualParams(getAtmosphereMode()).paintingEmissive;
     const step = dt / 0.22;
     for (const group of fading) {
       const mat = group.userData.canvasMesh?.material;
@@ -410,10 +509,10 @@ export function placePaintingsProgressive(
       const ease = p * (2 - p);
       const c = 0.53 + 0.47 * ease;
       mat.color.setRGB(c, c * 0.99 + 0.01 * ease, c * 0.96 + 0.04 * ease);
-      mat.emissiveIntensity = 0.06 + 0.19 * ease;
+      mat.emissiveIntensity = 0.06 + (targetEmissive - 0.06) * ease;
       if (p >= 1) {
         mat.color.setHex(0xffffff);
-        mat.emissiveIntensity = 0.25;
+        mat.emissiveIntensity = targetEmissive;
         fading.delete(group);
       }
     }
@@ -464,6 +563,15 @@ export function placePaintingsProgressive(
         if (canvasMesh?.material) {
           canvasMesh.material.map = texture;
           canvasMesh.material.emissiveMap = texture;
+          const catId = data.categoryId ?? data.category;
+          if (catId !== 'arte-japones' && getQualityProfile().enableImpastoRelief) {
+            const prevImpasto = canvasMesh.material.userData?.impastoNormalMap;
+            if (prevImpasto && !prevImpasto.userData?.shared) prevImpasto.dispose();
+            const impastoNormal = createCombinedImpastoNormalTexture(texture, {
+              impastoStrength: getImpastoStrength(catId),
+            });
+            setQualityMaterialImpastoNormal(canvasMesh.material, impastoNormal, 0.42);
+          }
           canvasMesh.material.needsUpdate = true;
         }
         delete group.userData.imageBroken;
@@ -856,22 +964,37 @@ function buildPaintingMesh(texture, data, { loading = false, externalDecor = fal
   innerFrame.receiveShadow = false;
   group.add(innerFrame);
 
-  // Painting canvas with subtle linen weave normal & luminous gallery lighting integration
+  // Painting canvas with linen weave normal, museum varnish / Japanese glass, and combined impasto normal
+  const categoryId = data.categoryId ?? data.category;
+  const isJapanese = categoryId === 'arte-japones';
   const displayTex =
     texture ??
     (loading ? getLoadingPlaceholderTexture() : buildPlaceholderTexture(data, w, h));
-  const canvasMaterial = new THREE.MeshStandardMaterial({
+  const canvasMaterial = new THREE.MeshPhysicalMaterial({
     map: displayTex,
     normalMap: quality.enableNormalMaps ? getCanvasWeaveNormalMap() : null,
-    normalScale: new THREE.Vector2(0.05, 0.05),
-    roughness: 0.84,
+    normalScale: new THREE.Vector2(isJapanese ? 0.025 : 0.055, isJapanese ? 0.025 : 0.055),
+    roughness: isJapanese ? 0.88 : 0.76,
     metalness: 0.0,
-    envMapIntensity: 0.15,
+    clearcoat: isJapanese ? 0.72 : 0.34,
+    clearcoatRoughness: isJapanese ? 0.06 : 0.28,
+    reflectivity: isJapanese ? 0.65 : 0.45,
+    envMapIntensity: isJapanese ? 0.38 : 0.26,
     emissive: 0xffffff,
     emissiveMap: displayTex,
-    emissiveIntensity: 0.25,
+    emissiveIntensity: getAtmosphereVisualParams(getAtmosphereMode()).paintingEmissive,
   });
-  registerQualityMaterial(canvasMaterial, { fallbackRoughness: 0.84 });
+  canvasMaterial.userData.isPaintingCanvas = true;
+  canvasMaterial.userData.categoryId = categoryId;
+  registerQualityMaterial(canvasMaterial, { fallbackRoughness: isJapanese ? 0.88 : 0.82 });
+  if (texture && !isJapanese && quality.enableImpastoRelief) {
+    const impastoNormal = createCombinedImpastoNormalTexture(texture, {
+      impastoStrength: getImpastoStrength(categoryId),
+    });
+    if (impastoNormal) {
+      setQualityMaterialImpastoNormal(canvasMaterial, impastoNormal, 0.42);
+    }
+  }
   applyQualityToMaterial(canvasMaterial, quality);
   const canvas = new THREE.Mesh(new THREE.PlaneGeometry(w, h), canvasMaterial);
   canvas.position.z = 0.002;
@@ -921,10 +1044,12 @@ function disposePaintingGroup(group) {
         : [];
     for (const mat of materials) {
       if (!mat || mat.userData?.shared) continue;
-      for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
+      for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'bumpMap']) {
         const tex = mat[key];
         if (tex && !tex.userData?.shared) tex.dispose();
       }
+      const impastoTex = mat.userData?.impastoNormalMap;
+      if (impastoTex && !impastoTex.userData?.shared) impastoTex.dispose();
       mat.dispose();
     }
   });

@@ -22,6 +22,8 @@ import {
   getUnitPlaneGeometry,
 } from './museumProps.js';
 import { mountAsyncModel } from './modelLoader.js';
+import { createDustMotes } from './atmosphere.js';
+import { createFloorReflection } from './floorReflection.js';
 
 const SIDE_ORNAMENT_MAP = {
   'renacimiento-manierismo': 'obelisk_classical',
@@ -87,7 +89,27 @@ export function buildCategoryGallery(scene, config) {
   staticArch.name = 'static-arch';
   group.add(staticArch);
 
+  const quality = getQualityProfile();
   const floorMesh = addRectangularFloor(group, materials, width, depth, TRAVERTINE_TILE, true);
+  if (quality.enableFloorReflections) {
+    const refl = createFloorReflection(
+      new THREE.PlaneGeometry(width - 0.16, depth - 0.16),
+      { surface: 'marble', quality },
+    );
+    if (refl) group.add(refl);
+  }
+  if (quality.enableDustMotes) {
+    group.add(
+      createDustMotes({
+        kind: 'box',
+        width: width * 0.58,
+        depth: depth * 0.8,
+        minY: 2.0,
+        maxY: WALL_H + VAULT_RISE * 0.65,
+        count: 140,
+      }),
+    );
+  }
   const { glassY } = addVaultAndSkylight(group, staticArch, width, depth, bayCount, materials);
 
   const chandelierKey =
