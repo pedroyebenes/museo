@@ -291,7 +291,12 @@ try {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.route(/^https:\/\/(upload\.wikimedia\.org|museo-media\.py-labs\.cc)\//, (route) =>
-      route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160"><rect width="200" height="160" fill="#7a6244"/></svg>' }),
+      // Unlike SVG, it can be decoded as an ImageBitmap.
+      route.fulfill({
+        path: 'public/textures/marble_color.webp',
+        contentType: 'image/webp',
+        headers: { 'access-control-allow-origin': '*' },
+      }),
     );
     await page.goto(`${baseUrl}?sala=claude-monet&calidad=low`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 25000 });
@@ -315,6 +320,7 @@ try {
     // The visitor arrives with the exit behind.
     await page.keyboard.down('s');
     await inRoom('room:category:impresionismo-postimpresionismo');
+    if (!page.url().includes('sala=claude-monet')) throw new Error('URL changed while walking');
     await page.waitForTimeout(500);
     await page.keyboard.up('s');
     // The URL follows once the visitor stands still.
@@ -362,11 +368,15 @@ try {
       { timeout: 25000 },
     );
     await page.waitForURL(/categoria=renacimiento-manierismo/, { timeout: 5000 });
+    await page.keyboard.down('s');
+    await page.waitForFunction(() => window.__museoCamera.getPose().room === 'room:hub', null, { timeout: 15000 });
+    await page.keyboard.up('s');
+    await page.waitForFunction(() => !location.search.includes('categoria='), null, { timeout: 5000 });
     const { jump, nearest } = await page.evaluate(() => window.__walk);
     if (jump > 0.5) throw new Error(`Teleported ${jump.toFixed(2)} m out of the atrium`);
     if (nearest < 2) throw new Error(`Walked through the armillary sphere (${nearest.toFixed(2)} m)`);
     if (errors.length) throw new Error(errors.join('\n'));
-    console.log(`E2E Test 5 OK: atrium to wing on foot (longest step ${jump.toFixed(2)} m)`);
+    console.log(`E2E Test 5 OK: atrium to wing and back on foot (longest step ${jump.toFixed(2)} m)`);
     await ctx.close();
   }
 } finally {

@@ -106,6 +106,8 @@ function tuneTemplate(scene) {
       if (!mat) continue;
       mat.userData = { ...(mat.userData || {}), shared: true };
 
+      // Drawing each side on its own rebuilds the material twice in every frame.
+      if (mat.transparent) mat.forceSinglePass = true;
       if (mat.transparent && mat.opacity < 0.6) {
         mat.depthWrite = false;
         isGlassMesh = true;

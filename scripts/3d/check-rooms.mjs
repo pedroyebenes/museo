@@ -33,8 +33,10 @@ try {
     let walks = 0;
     let poses = 0;
     let segments = [];
+    let shadowMoves = 0;
     const manager = createRoomManager({
       scene, camera, renderer, catalog,
+      onShadowBounds() { shadowMoves++; },
       controls: {
         setSegments(next) { segments = next; },
         setPose({ position, yaw, pitch = 0 }) {
@@ -43,18 +45,20 @@ try {
           camera.rotation.set(pitch, yaw, 0, 'YXZ');
         },
       },
-      onRoomSwapped(next) {
-        room = next;
-        room.group.traverse(obj => {
-          if (obj.isLight) throw Error(`Room light in ${room.group.name}`);
-          if (!obj.geometry || geometries.has(obj.geometry)) return;
-          geometries.add(obj.geometry);
-          for (const attr of Object.values(obj.geometry.attributes)) {
-            if (!attr.array.every(Number.isFinite)) throw Error(`Invalid mesh in ${room.group.name}`);
-          }
-        });
-      },
     });
+    let inspected = 0;
+    function inspect(next) {
+      next.group.traverse(obj => {
+        if (obj.isLight) throw Error(`Room light in ${next.group.name}`);
+        if (!obj.geometry || geometries.has(obj.geometry)) return;
+        geometries.add(obj.geometry);
+        for (const attr of Object.values(obj.geometry.attributes)) {
+          if (!attr.array.every(Number.isFinite)) throw Error(`Invalid mesh in ${next.group.name}`);
+        }
+      });
+      inspected++;
+    }
+
     function clearance() {
       const { x, z } = camera.position;
       return Math.min(...segments.map(s => {
@@ -89,9 +93,17 @@ try {
       look(1);
       for (let i = 0; i < 60; i++) manager.update(1 / 60);
       if (mounted().length !== 1) throw Error(`A room stayed mounted before ${target}`);
-      step(5, inside);
+      step(5, -door.passageLength / 2 + .1);
+      const movesBefore = shadowMoves;
+      step(-door.passageLength / 2 + .1, -door.passageLength / 2 - .4);
+      if (shadowMoves !== movesBefore) throw Error(`Shadows moved while crossing to ${target}`);
+      step(-door.passageLength / 2 - .4, inside);
       room = manager.getCurrentRoom();
       if (room.group.name !== target) throw Error(`Walked to ${room.group.name}, not ${target}`);
+      inspect(room);
+      if (door.leftHinge.rotation.y < 1 || door.rightHinge.rotation.y > -1 || !door.interior.visible) {
+        throw Error(`Door to ${target} not open`);
+      }
       if (start.group.visible) throw Error(`Room drawn while facing away from it in ${target}`);
       look(-1);
       manager.update(1 / 60);
@@ -108,6 +120,7 @@ try {
     await manager.loadHub();
     renderer.render(scene, camera);
     const hub = manager.getCurrentRoom();
+    inspect(hub);
     for (const [i, category] of catalog.categories.entries()) {
       const backToHub = walk(hub.doorControllers[i], 'room:category:' + category.id);
       renderer.render(scene, camera);
@@ -126,9 +139,76 @@ try {
       }
       backToHub();
     }
+    const settle = (frames) => {
+      for (let i = 0; i < frames; i++) manager.update(1 / 60);
+    };
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+    const stand = (door, n) => {
+      camera.position.set(door.position.x + door.normalX * n, 1.6, door.position.z + door.normalZ * n);
+      camera.lookAt(door.position.x - door.normalX * 9, 1.6, door.position.z - door.normalZ * 9);
+    };
+
+    // Jumping: the walls of the new room count from the first frame.
+    const [first, second] = catalog.categories;
+    await manager.loadHub();
+    if (!segments.length || clearance() < .32) throw Error('Old walls after a jump');
+
+    // Making rooms ready must not cost a whole frame, nor leave the viewport changed.
+    const getViewport = () => renderer.getViewport({ copy: v => v.clone() });
+    const viewport = getViewport().toArray();
+    const { render } = renderer;
+    let hidden = 0;
+    renderer.render = function (s, c) {
+      hidden++;
+      if (getViewport().z > 64) throw Error('Hidden draw at full size');
+      return render.call(this, s, c);
+    };
+    const drawHidden = async () => {
+      hidden = 0;
+      for (let i = 0; i < 200 && !hidden; i++) { settle(4); await wait(5); }
+      return hidden;
+    };
+    manager.handleContextRestored();
+    if (!await drawHidden()) throw Error('Nothing made ready again after losing the context');
+    renderer.render = render;
+    if (String(getViewport().toArray()) !== String(viewport)) {
+      throw Error('Viewport not restored');
+    }
+
+    // Changing quality inside a passage keeps it open around the visitor.
+    stand(manager.getCurrentRoom().doorControllers[0], 3);
+    settle(60);
+    stand(manager.getCurrentRoom().doorControllers[0], -1);
+    settle(5);
+    const before = camera.position.clone();
+    await manager.rebuildForQuality();
+    const [entrance] = manager.getCurrentRoom().doorControllers;
+    if (camera.position.distanceTo(before) > .01) throw Error('Moved by a change of quality');
+    if (entrance.openProgress < 1 || !scene.getObjectByName('room:category:' + first.id)) {
+      throw Error('Shut in the passage by a change of quality');
+    }
+    // A jump asked for meanwhile waits and wins.
+    const rebuilt = manager.rebuildForQuality();
+    if (!manager.isTransitioning() || !manager.getCurrentRoom()) throw Error('Empty while changing quality');
+    manager.loadCategory(second.id);
+    await rebuilt;
+    if (manager.getRoomState().categoryId !== second.id) throw Error('Jump lost while changing quality');
+
+    // Lowering quality drops the room made ready, which has to be made ready again.
+    stand(manager.getCurrentRoom().doorControllers[0], 5);
+    settle(20);
+    const { getQualityProfile } = await import('/src/qualityProfile.js');
+    const compile = renderer.compile;
+    let compiled = 0;
+    renderer.compile = function (...args) { compiled++; return compile.apply(this, args); };
+    manager.applyLiveQuality(getQualityProfile(), { dropInactiveRooms: true });
+    for (let i = 0; i < 100 && !compiled; i++) { settle(4); await wait(5); }
+    renderer.compile = compile;
+    if (!compiled) throw Error('Room not made ready again after lowering quality');
+
     await manager.loadAuthor(catalog.authors[0].id);
     renderer.render(scene, camera);
-    return { walks, authors: catalog.authors.length, models: Object.keys(MODEL_PATHS).length };
+    return { walks, inspected, authors: catalog.authors.length, models: Object.keys(MODEL_PATHS).length };
   });
   if (errors.length) throw Error(errors.join('\n'));
   console.log('Rooms OK', summary);

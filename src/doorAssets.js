@@ -360,7 +360,10 @@ export function buildRecessedPortal(parent, opts) {
     new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2), 0, .005, -depth / 2);
   passage.add(getVestibuleFloorShadowMaterial(),
     new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2), 0, .0085, -depth / 2);
-  passage.box(materials.skylightGlassMat, width * .7, .036, 1.6, 0, height, -depth * .6);
+  // Within this half: beyond it, the glass of the other one would flicker against it.
+  const glassL = Math.min(1.6, depth - .16);
+  passage.box(materials.skylightGlassMat, width * .7, .036, glassL, 0, height,
+    -Math.min(depth * .6, depth - glassL / 2));
   if (farOpeningHeight < height) {
     // Close the step between this ceiling and the lower opening of the author room.
     const headerY = farOpeningHeight + .05;

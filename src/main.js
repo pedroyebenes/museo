@@ -393,12 +393,15 @@ async function boot() {
     applyQualityToPaintingTextures(quality, renderer);
     if (direction === 'up' && res.kind === 'tier' && roomManager && !qualityChanging) {
       qualityChanging = true;
+      announceRoomToBrowser();
+      suppressNextRoomUrlSync = true;
       roomManager
         .rebuildForQuality({ rebuildMaterials: needsMaterialRebuild(quality) })
         .catch((err) => {
           console.warn('Error al reconstruir salas tras recuperar calidad:', err);
         })
         .finally(() => {
+          suppressNextRoomUrlSync = false;
           qualityChanging = false;
           postprocessing.applyQuality(getQualityProfile());
           requestRender();
@@ -1199,6 +1202,7 @@ async function boot() {
     postprocessing.dispose();
     postprocessing.applyQuality(getQualityProfile());
     postprocessing.setAtmosphere(getAtmosphereMode());
+    roomManager.handleContextRestored();
     markShadowsDirty();
     requestRender();
     hud.flash('Contexto 3D recuperado', 2000);

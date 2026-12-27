@@ -1,7 +1,12 @@
 import { createMiteredFrameGeometry, freezeStaticObject } from './architecture.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { CPU_CANVAS, loadPaintingTexture, getCachedTexture } from './textureUtils.js';
+import {
+  CPU_CANVAS,
+  loadPaintingTexture,
+  getCachedTexture,
+  releaseReplacedTexture,
+} from './textureUtils.js';
 import { getQualityProfile } from './qualityProfile.js';
 import { getUnitPlaneGeometry, getContactShadowMaterial } from './museumProps.js';
 import { mountInstancedModels } from './modelLoader.js';
@@ -533,6 +538,7 @@ export function placePaintingsProgressive(
       delete data.imageBroken;
       delete data.imageErrorCode;
 
+      const replaced = group.userData.canvasMesh?.material?.map;
       const builtSize = group.userData.builtSize;
       const nextSize = getPaintingSize(data, texture);
       const aspectMismatch =
@@ -584,6 +590,7 @@ export function placePaintingsProgressive(
         group.userData.loadState = 'loaded';
         startFadeIn(group);
       }
+      releaseReplacedTexture(replaced);
 
       loadedCount += 1;
       onProgress?.(loadedCount, total);

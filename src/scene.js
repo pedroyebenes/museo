@@ -389,6 +389,30 @@ export function createMuseumEnvironment(atmosphereMode = 'day') {
   return env;
 }
 
+/** Limits of a shadow camera at `offset` from the centre of the floor of a turned box. */
+export function computeShadowBox(offset, { width, depth, height, yaw = 0 }) {
+  const distance = offset.length();
+  const toLight = offset.clone().divideScalar(distance);
+  const right = new THREE.Vector3(0, 1, 0).cross(toLight).normalize();
+  const up = toLight.clone().cross(right);
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const extent = (axis) =>
+    (Math.abs(axis.x * c - axis.z * s) * width + Math.abs(axis.x * s + axis.z * c) * depth) / 2;
+  const across = extent(right);
+  const along = extent(up);
+  const reach = extent(toLight);
+  return {
+    left: -across,
+    right: across,
+    top: along + up.y * height,
+    bottom: -along,
+    // Low sun and long wings: some casters lie behind the light, so it may be negative.
+    near: Math.min(1, distance - reach - toLight.y * height),
+    far: distance + reach + 1,
+  };
+}
+
 /** Centres the key light on a room, or on several, and fits its shadow map to them. */
 export function updateRoomShadowBounds(dimensions = {}) {
   lastRoomDims = {
@@ -397,25 +421,14 @@ export function updateRoomShadowBounds(dimensions = {}) {
     width: dimensions.width || lastRoomDims.width || 24,
     depth: dimensions.depth || lastRoomDims.depth || 24,
     height: dimensions.height || lastRoomDims.height || 10,
+    yaw: dimensions.yaw ?? lastRoomDims.yaw ?? 0,
   };
   if (!activeKeyLight) return;
   activeKeyLight.target.position.set(lastRoomDims.x, 0, lastRoomDims.z);
   activeKeyLight.position.copy(activeKeyLight.target.position).add(keyOffset);
   if (!activeKeyLight.castShadow) return;
-  const { width, depth, height } = lastRoomDims;
-  const span = Math.min(38, Math.max(12, Math.hypot(width, depth) * 0.45));
   const cam = activeKeyLight.shadow.camera;
-  cam.left = -span;
-  cam.right = span;
-  cam.top = span;
-  cam.bottom = -span;
-  // Low sun and long wings: some casters lie behind the light, so `near` may be negative.
-  // Wings are turned towards the atrium, so count on the light coming along the diagonal.
-  const { x, y, z } = keyOffset;
-  const distance = keyOffset.length();
-  const reach = (Math.hypot(x, z) * Math.hypot(width, depth) * 0.5) / distance;
-  cam.near = Math.min(1, distance - reach - (y * height) / distance);
-  cam.far = Math.max(80, distance + reach + 2);
+  Object.assign(cam, computeShadowBox(keyOffset, lastRoomDims));
   cam.updateProjectionMatrix();
   markShadowsDirty();
 }

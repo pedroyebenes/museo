@@ -36,6 +36,7 @@ function supportsFlippedBitmaps() {
       canvas.height = 2;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(bitmap, 0, 0);
+      bitmap.close();
       return ctx.getImageData(0, 0, 1, 1).data[2] > 128;
     } catch {
       return false;
@@ -84,6 +85,14 @@ async function loadImageTexture(url, maxSize) {
 function disposeTexture(texture) {
   texture.dispose();
   texture.image?.close?.();
+}
+
+/** Frees the lower resolution version of a painting once nothing shows it any more. */
+export function releaseReplacedTexture(texture) {
+  // Placeholders have no such mark, and may be shown elsewhere.
+  if (!texture?.userData.maxTextureSize) return;
+  for (const cached of cache.values()) if (cached === texture) return;
+  disposeTexture(texture);
 }
 
 function touch(url) {

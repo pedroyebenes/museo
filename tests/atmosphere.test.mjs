@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { OrthographicCamera, Vector3 } from 'three';
+import { getCategoryTheme } from '../src/materials.js';
+import { computeShadowBox } from '../src/scene.js';
 import {
   ATMOSPHERE_MODES,
   computeAtmosphereLighting,
@@ -90,4 +94,33 @@ test('mixLighting goes from one wing to the other through every field', () => {
   const half = mixLighting(from, to, 0.5);
   assert.equal(half.exposure, 1.5);
   assert.match(half.bg, /^#(..)\1\1$/);
+});
+
+test('every wing has the same lighting fields as the atrium', () => {
+  const fields = Object.keys(getCategoryTheme('hub').lighting).sort();
+  const { categories } = JSON.parse(readFileSync('public/catalog/index.json', 'utf8'));
+  for (const { id } of categories) {
+    assert.notEqual(getCategoryTheme(id), getCategoryTheme('hub'), id);
+    assert.deepEqual(Object.keys(getCategoryTheme(id).lighting).sort(), fields, id);
+  }
+});
+
+test('the shadow box holds every corner of a turned room', () => {
+  const box = { width: 40, depth: 63, height: 8.2 };
+  for (const offset of [new Vector3(10, 22, 12), new Vector3(22, 11.5, 16), new Vector3(4, 24, 6)]) {
+    for (let yaw = 0; yaw < 6.3; yaw += 0.4) {
+      const camera = new OrthographicCamera();
+      Object.assign(camera, computeShadowBox(offset, { ...box, yaw }));
+      camera.updateProjectionMatrix();
+      camera.position.copy(offset);
+      camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
+      for (const [x, y, z] of [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i & 1, i & 2, i & 4])) {
+        const corner = new Vector3(
+          (x ? 0.5 : -0.5) * box.width, y ? box.height : 0, (z ? 0.5 : -0.5) * box.depth,
+        ).applyAxisAngle(new Vector3(0, 1, 0), yaw).project(camera);
+        for (const value of corner.toArray()) assert.ok(Math.abs(value) <= 1 + 1e-9, `${value}`);
+      }
+    }
+  }
 });
