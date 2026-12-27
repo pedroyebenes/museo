@@ -277,10 +277,60 @@ try {
     const pose = await page.evaluate(() => window.__museoCamera.getPose());
     // van-gogh-noche-estrellada sits on North wall (x=0, facing +Z). Spawn 'initial' is near +Z door;
     // painting view pose is much closer to the North wall (z < 0).
-    if (pose.position[2] >= 0 || Math.abs(pose.position[0]) > 0.5) {
+    if (pose.roomPosition[2] >= 0 || Math.abs(pose.roomPosition[0]) > 0.5) {
       throw new Error(`Deep link (${reducedMotion}) lost painting pose: ${JSON.stringify(pose)}`);
     }
-    console.log(`E2E Test 3 OK (${reducedMotion}): deep link pose preserved (${pose.position.map((n) => n.toFixed(2)).join(', ')})`);
+    console.log(`E2E Test 3 OK (${reducedMotion}): deep link pose preserved (${pose.roomPosition.map((n) => n.toFixed(2)).join(', ')})`);
+    await ctx.close();
+  }
+
+  // Test 4: continuous wing -> walk out of an author room and click its door to walk back in
+  {
+    const ctx = await browser.newContext({ viewport: { width: 640, height: 360 }, reducedMotion: 'no-preference' });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.route(/^https:\/\/(upload\.wikimedia\.org|museo-media\.py-labs\.cc)\//, (route) =>
+      route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160"><rect width="200" height="160" fill="#7a6244"/></svg>' }),
+    );
+    await page.goto(`${baseUrl}?sala=claude-monet&calidad=low`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 25000 });
+    await page.click('#enter-btn');
+    await page.waitForSelector('body.playing', { timeout: 5000 });
+    await page.evaluate(() => {
+      window.__walk = { jump: 0, last: window.__museoCamera.getPose().position };
+      requestAnimationFrame(function track() {
+        const { position } = window.__museoCamera.getPose();
+        const { last } = window.__walk;
+        window.__walk.jump = Math.max(
+          window.__walk.jump,
+          Math.hypot(position[0] - last[0], position[2] - last[2]),
+        );
+        window.__walk.last = position;
+        requestAnimationFrame(track);
+      });
+    });
+    const inRoom = (name) =>
+      page.waitForFunction((n) => window.__museoCamera.getPose().room === n, name, { timeout: 15000 });
+    // The visitor arrives with the exit behind.
+    await page.keyboard.down('s');
+    await inRoom('room:category:impresionismo-postimpresionismo');
+    await page.waitForTimeout(500);
+    await page.keyboard.up('s');
+    // The URL follows once the visitor stands still.
+    await page.waitForURL(/categoria=impresionismo-postimpresionismo/, { timeout: 3000 });
+    await page.mouse.click(320, 180);
+    await inRoom('room:author:claude-monet');
+    await page.waitForFunction(() => {
+      const { roomPosition } = window.__museoCamera.getPose();
+      return Math.abs(roomPosition[0]) < 0.3;
+    }, null, { timeout: 5000 });
+    await page.waitForURL(/sala=claude-monet/, { timeout: 3000 });
+    const { jump } = await page.evaluate(() => window.__walk);
+    // 6.5 m/s with the 50 ms cap on slow frames.
+    if (jump > 0.5) throw new Error(`Teleported ${jump.toFixed(2)} m in a continuous wing`);
+    if (errors.length) throw new Error(errors.join('\n'));
+    console.log(`E2E Test 4 OK: continuous wing walk (longest step ${jump.toFixed(2)} m)`);
     await ctx.close();
   }
 } finally {

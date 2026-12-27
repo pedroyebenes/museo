@@ -14,6 +14,7 @@ const FLOOR_REFLECTION_SHADER = {
     uBlurSpread: { value: 1.5 },
     uBaseOpacity: { value: 0.08 },
     uFresnelBoost: { value: 0.34 },
+    uFade: { value: 1 },
     uAtmosphereBoost: sharedAtmosphereUniforms.uReflectionBoost,
   },
   vertexShader: /* glsl */ `
@@ -36,6 +37,7 @@ const FLOOR_REFLECTION_SHADER = {
     uniform float uBaseOpacity;
     uniform float uFresnelBoost;
     uniform float uAtmosphereBoost;
+    uniform float uFade;
 
     varying vec4 vUv;
     varying vec3 vWorldPos;
@@ -57,7 +59,7 @@ const FLOOR_REFLECTION_SHADER = {
       vec3 viewDir = normalize(cameraPosition - vWorldPos);
       float ndv = clamp(dot(vec3(0.0, 1.0, 0.0), viewDir), 0.0, 1.0);
       float fresnel = pow(1.0 - ndv, 3.2);
-      float alpha = clamp((uBaseOpacity + uFresnelBoost * fresnel) * uAtmosphereBoost, 0.0, 0.48);
+      float alpha = clamp((uBaseOpacity + uFresnelBoost * fresnel) * uAtmosphereBoost, 0.0, 0.48) * uFade;
 
       gl_FragColor = vec4(refl * color, alpha);
       #include <tonemapping_fragment>

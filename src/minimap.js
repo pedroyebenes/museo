@@ -1,3 +1,5 @@
+import { getRoomYaw, roomToWorld, worldToRoom } from './continuous.js';
+
 /**
  * Interactive floor-plan minimap modal (Tab).
  * Renders the current room (circular hub, longitudinal gallery, or author room),
@@ -160,9 +162,11 @@ export function createMinimap({
     }
 
     // Player dot & direction cone
-    const pos = transform.toScreen(camera.position.x, camera.position.z);
-    const dirX = -Math.sin(camera.rotation.y);
-    const dirZ = -Math.cos(camera.rotation.y);
+    const local = worldToRoom(room, camera.position.x, camera.position.z);
+    const localYaw = camera.rotation.y - getRoomYaw(room);
+    const pos = transform.toScreen(local.x, local.z);
+    const dirX = -Math.sin(localYaw);
+    const dirZ = -Math.cos(localYaw);
     const yawAngle = Math.atan2(dirZ, dirX);
 
     ctx.fillStyle = 'rgba(216, 180, 114, 0.28)';
@@ -284,9 +288,9 @@ export function createMinimap({
       onGlideToPainting?.(res.hit.painting);
       return;
     }
-    const world = transform.toWorld(res.x, res.y);
+    const local = transform.toWorld(res.x, res.y);
     close();
-    onWalkToPoint?.(world);
+    onWalkToPoint?.(roomToWorld(roomManager.getCurrentRoom(), local.x, local.z));
   });
 
   closeBtn?.addEventListener('click', () => close());

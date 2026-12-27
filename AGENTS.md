@@ -43,6 +43,7 @@ Y en `public/catalog/index.json`:
 2. Índice da orden de alas y puertas: Gran Atrio -> galería longitudinal de categoría -> sala de autor -> cuadros.
 3. App carga `public/catalog/authors/{id}.json` y mantiene caché LRU de salas de autor (`MAX_AUTHOR_ROOMS = 6`, con `disposeRoom` al desalojar).
 4. Sala de autor es rectángulo; cuadros van en paredes norte, este y oeste.
+   Se entra andando: al acercarse a su puerta, la sala se monta detrás de ella, a `PASSAGE_LENGTH` m (`src/continuous.js`). Las salas se solapan en planta, así que solo hay una montada a la vez.
 5. Cargador mete `author` y `authorId` en memoria. Agente no los escribe en el JSON.
 6. Catálogo (`M`, botón Catálogo o desde menú de pausa `Esc`) salta a categoría, sala, cuadro o visita guiada; `Espacio` sube flotando y `C` / `X` baja al suelo (no usar `Ctrl` para evitar conflictos con `Ctrl+W`/`Ctrl+F`).
 
@@ -199,6 +200,11 @@ Si usuario pide paredes, texturas, estilos por ala, iluminación, controles o ar
   - En `PointerLockControls`, la cámara mira hacia `-Z` cuando `yaw = 0`: para enfocar de frente un cuadro con normal hacia la sala `n`, usar `Math.atan2(n.x, n.z)` (si se niega apunta `180°` al lado opuesto).
   - En `src/wallBuilder.js` y `src/rotunda.js`, paneles vecinos comparten offset UV en world space para evitar costuras.
   - Mantener el catálogo accesible también desde el menú de pausa (`Esc` / `#welcome` / `M`) y el modo flotar vertical (`Espacio` subir, `C` o `X` bajar) acotado al `ceilingHeight` de cada sala.
+- **Recorrido continuo galería ↔ autor** (`src/roomManager.js`, `src/continuous.js`):
+  - El mundo usa las coordenadas de la galería; la sala de autor lleva posición y giro en su `group`. No suponer que está en el origen: convertir con `roomToWorld` / `worldToRoom` / `roomPoseToWorld`.
+  - Lo que se añada a una sala se prepara oculto antes de abrir la puerta (`warmRoom`). Texturas de canvas pequeñas: crear el contexto con `CPU_CANVAS`.
+  - Cruzar a pie no debe cambiar URL ni título en ese frame (el navegador retiene el siguiente): se hace al pararse (`announceRoomWhenStill`).
+  - Medir tirones con `node scripts/3d/bench-walk.mjs --wing <categoría> --authors 0,3` (Edge de Windows desde WSL, sin otra carga en la GPU).
 - Validar con `npm test`, `npm run build`, `npm run test:rooms`, `npm run test:e2e` y comprobación visual en navegador (salas, esquinas, puertas, teletransporte y lucernarios).
 
 ## Checklist de salida

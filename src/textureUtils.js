@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
 
+// Context options for canvases that are drawn once and uploaded. By default the browser may
+// keep them on the GPU, and WebGL then waits ~5 ms per label to read them back.
+export const CPU_CANVAS = { willReadFrequently: true };
+
 const loader = new THREE.TextureLoader();
 loader.crossOrigin = 'anonymous';
 
@@ -16,6 +20,72 @@ const refs = new Map(); // url -> number of cached rooms referencing this textur
 const RETRY_DELAYS_MS = [1200, 3000];
 const MAX_RETRY_AFTER_MS = 10000;
 
+let bitmapFlipSupport = null;
+
+// Uploading an <img> decodes it on the main thread (~17 ms per painting). An ImageBitmap
+// is decoded in the background, but WebGL ignores flipY for it, so the browser has to
+// honour imageOrientation. Some older ones accept the option and do nothing.
+function supportsFlippedBitmaps() {
+  bitmapFlipSupport ??= (async () => {
+    if (typeof createImageBitmap !== 'function' || typeof fetch !== 'function') return false;
+    try {
+      const probe = new ImageData(new Uint8ClampedArray([255, 0, 0, 255, 0, 0, 255, 255]), 1, 2);
+      const bitmap = await createImageBitmap(probe, { imageOrientation: 'flipY' });
+      const canvas = document.createElement('canvas');
+      canvas.width = 1;
+      canvas.height = 2;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(bitmap, 0, 0);
+      return ctx.getImageData(0, 0, 1, 1).data[2] > 128;
+    } catch {
+      return false;
+    }
+  })();
+  return bitmapFlipSupport;
+}
+
+async function loadImageTexture(url, maxSize) {
+  if (await supportsFlippedBitmaps()) {
+    const response = await fetch(url, { mode: 'cors' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const blob = await response.blob();
+    try {
+      const options = {
+        imageOrientation: 'flipY',
+        premultiplyAlpha: 'none',
+        colorSpaceConversion: 'none',
+      };
+      let bitmap = await createImageBitmap(blob, options);
+      const { width, height } = bitmap;
+      const naturalLongSide = Math.max(width, height);
+      if (naturalLongSide > maxSize) {
+        // Shrink in the background as well: uploading a canvas stalls the frame.
+        const scale = maxSize / naturalLongSide;
+        bitmap.close();
+        bitmap = await createImageBitmap(blob, {
+          ...options,
+          resizeWidth: Math.round(width * scale),
+          resizeHeight: Math.round(height * scale),
+          resizeQuality: 'high',
+        });
+      }
+      const texture = new THREE.Texture(bitmap);
+      texture.flipY = false;
+      texture.userData.naturalLongSide = naturalLongSide;
+      texture.needsUpdate = true;
+      return texture;
+    } catch {
+      // Not decodable as a bitmap (SVG, for instance): let <img> try.
+    }
+  }
+  return loader.loadAsync(url);
+}
+
+function disposeTexture(texture) {
+  texture.dispose();
+  texture.image?.close?.();
+}
+
 function touch(url) {
   if (!cache.has(url)) return;
   const tex = cache.get(url);
@@ -28,7 +98,7 @@ function evictIfNeeded(maxTextures = getQualityProfile().maxPaintingTextures) {
   for (const [url, tex] of cache) {
     if (cache.size <= maxTextures) break;
     if ((refs.get(url) || 0) > 0) continue; // pinned by a live room
-    tex.dispose();
+    disposeTexture(tex);
     cache.delete(url);
   }
 }
@@ -93,11 +163,11 @@ function parseRetryAfterMs(headerVal) {
 
 // Load with exponential backoff (up to 3 total attempts). Respects Retry-After on
 // Wikimedia 429s when CORS exposes it, and probes HTTP status only on final failure.
-async function loadWithRetry(url) {
+async function loadWithRetry(url, maxSize) {
   let lastErr = null;
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
     try {
-      return await loader.loadAsync(url);
+      return await loadImageTexture(url, maxSize);
     } catch (err) {
       lastErr = err;
       if (attempt >= RETRY_DELAYS_MS.length) break;
@@ -201,23 +271,27 @@ export async function loadPaintingTexture(url, renderer = null) {
   if (pending.has(pendingKey)) return pending.get(pendingKey);
 
   const promise = (async () => {
-    const raw = await loadWithRetry(url);
+    const raw = await loadWithRetry(url, maxTextureSize);
     const source = raw.image;
-    const naturalLongSide = Math.max(source?.width || 0, source?.height || 0);
+    const naturalLongSide =
+      raw.userData.naturalLongSide ?? Math.max(source?.width || 0, source?.height || 0);
     const resized = resizeImage(source, maxTextureSize);
 
     let texture;
     if (resized === source) {
       texture = raw;
     } else {
-      raw.dispose();
       texture = new THREE.CanvasTexture(resized);
+      texture.flipY = raw.flipY;
+      disposeTexture(raw);
     }
 
     configureTexture(texture, renderer, { maxTextureSize, naturalLongSide });
+    // Upload on arrival, one at a time, not all together when the room is first drawn.
+    renderer?.initTexture?.(texture);
     const prev = cache.get(url);
     if (prev && prev !== texture && (refs.get(url) || 0) <= 0) {
-      prev.dispose();
+      disposeTexture(prev);
     }
     cache.set(url, texture);
     pending.delete(pendingKey);

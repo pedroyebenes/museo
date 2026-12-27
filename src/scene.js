@@ -218,7 +218,7 @@ export function applyRoomLighting(
         activeKeyLight.position.z !== kz
       ) {
         activeKeyLight.position.set(kx, ky, kz);
-        markShadowsDirty();
+        updateRoomShadowBounds();
       }
     }
   }
@@ -405,7 +405,12 @@ export function updateRoomShadowBounds(dimensions = {}) {
   cam.right = span;
   cam.top = span;
   cam.bottom = -span;
-  cam.far = Math.max(80, height + Math.max(width, depth) + 25);
+  // Low sun and long wings: some casters lie behind the light, so `near` may be negative.
+  const { x, y, z } = activeKeyLight.position;
+  const distance = Math.hypot(x, y, z);
+  const reach = (Math.abs(x) * width * 0.5 + Math.abs(z) * depth * 0.5) / distance;
+  cam.near = Math.min(1, distance - reach - (y * height) / distance);
+  cam.far = Math.max(80, distance + reach + 2);
   cam.updateProjectionMatrix();
   markShadowsDirty();
 }

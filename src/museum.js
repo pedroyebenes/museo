@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { getQualityProfile } from './qualityProfile.js';
+import { CPU_CANVAS } from './textureUtils.js';
 import { buildRoomShell } from './wallBuilder.js';
 import { freezeStaticRoom } from './architecture.js';
 import { getAuthorRoomMaterials } from './materials.js';
@@ -24,6 +25,14 @@ const MIN_HEIGHT = 4.4;
 const MIN_SIDE = 6.8;
 const DEFAULT_PAINTING_Y = 1.6;
 
+export function computeAuthorRoomSize(paintings, walls = partitionPaintings(paintings)) {
+  return {
+    width: Math.max(MIN_SIDE, wallSpanNeeded(walls.N, { axialNorth: true })),
+    depth: Math.max(MIN_SIDE, wallSpanNeeded(walls.W), wallSpanNeeded(walls.E)),
+    height: Math.max(MIN_HEIGHT, roomHeightNeeded(paintings)),
+  };
+}
+
 export function buildAuthorRoom(scene, config) {
   const {
     author,
@@ -37,13 +46,7 @@ export function buildAuthorRoom(scene, config) {
 
   const walls = partitionPaintings(paintings);
 
-  const width = Math.max(MIN_SIDE, wallSpanNeeded(walls.N, { axialNorth: true }));
-  const depth = Math.max(
-    MIN_SIDE,
-    wallSpanNeeded(walls.W),
-    wallSpanNeeded(walls.E),
-  );
-  const height = Math.max(MIN_HEIGHT, roomHeightNeeded(paintings));
+  const { width, depth, height } = computeAuthorRoomSize(paintings, walls);
 
   const group = new THREE.Group();
   group.name = `room:author:${authorId}`;
@@ -53,7 +56,7 @@ export function buildAuthorRoom(scene, config) {
 
   const materials = getAuthorRoomMaterials(author, categoryId);
 
-  const { floorMesh, segments, triggers, doorInteractables, doorControllers } = buildRoomShell(group, {
+  const { floorMesh, segments, doorInteractables } = buildRoomShell(group, {
     width,
     depth,
     height,
@@ -175,6 +178,7 @@ export function buildAuthorRoom(scene, config) {
   }
 
   const quality = getQualityProfile();
+  let floorReflection = null;
   if (quality.enableFloorReflections) {
     const refl = createFloorReflection(
       new THREE.PlaneGeometry(width - 0.16, depth - 0.16),
@@ -184,6 +188,7 @@ export function buildAuthorRoom(scene, config) {
       },
     );
     if (refl) group.add(refl);
+    floorReflection = refl;
   }
   if (quality.enableDustMotes) {
     group.add(
@@ -198,7 +203,7 @@ export function buildAuthorRoom(scene, config) {
     );
   }
 
-  freezeStaticRoom(group, doorControllers);
+  freezeStaticRoom(group);
   scene.add(group);
 
   const spawnZ = depth / 2 - Math.min(2.8, depth * 0.24);
@@ -212,12 +217,12 @@ export function buildAuthorRoom(scene, config) {
   return {
     group,
     floorMesh,
+    floorReflection,
     paintings,
     slots,
     segments,
-    triggers,
+    triggers: [],
     doorInteractables,
-    doorControllers,
     dimensions,
     author,
     authorId,
@@ -537,7 +542,7 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   const c = document.createElement('canvas');
   c.width = Math.round(LW * scale);
   c.height = Math.round(LH * scale);
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', CPU_CANVAS);
   ctx.scale(scale, scale);
 
   const bg = ctx.createLinearGradient(0, 0, 0, LH);

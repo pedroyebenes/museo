@@ -1,5 +1,6 @@
 import { moulding, TrimBatch } from './architecture.js';
 import { getQualityProfile } from './qualityProfile.js';
+import { CPU_CANVAS } from './textureUtils.js';
 import { getTemplateMeshParts } from './modelLoader.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -153,7 +154,7 @@ export function createDoorSignMesh({
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', CPU_CANVAS);
 
   drawPlaqueShape(ctx, W, H, { shape, borderColor });
 
@@ -307,6 +308,9 @@ export function buildRecessedPortal(parent, opts) {
     borderColor = isReturn ? '#d8ba7e' : '#c9a66b',
     materials,
     signYOffset = 0,
+    leaves = true,
+    passageLength = null,
+    farOpeningHeight = height,
   } = opts;
 
   const stoneMat = materials.limestoneMat;
@@ -404,17 +408,28 @@ export function buildRecessedPortal(parent, opts) {
   const jambH = height - headerH;
   for (const dir of [-1, 1]) {
     const x = dir * (width - frameW) / 2;
-    surround.add(leafDarkMat, makeWoodBoxGeo(frameW, jambH, frameD, x, jambH / 2, doorZ));
+    if (leaves) {
+      surround.add(leafDarkMat, makeWoodBoxGeo(frameW, jambH, frameD, x, jambH / 2, doorZ));
+    }
     surround.box(stoneMat, .08, height, .16, dir * (width / 2 + .04), height / 2, -.08);
   }
-  surround.add(leafDarkMat, makeWoodBoxGeo(width, headerH, frameD, 0,
-    height - headerH / 2, doorZ, { rotateGrain: true }));
+  if (leaves) {
+    surround.add(leafDarkMat, makeWoodBoxGeo(width, headerH, frameD, 0,
+      height - headerH / 2, doorZ, { rotateGrain: true }));
+  }
   surround.box(stoneMat, width, .06, .16, 0, height + .03, -.08);
   surround.box(trimMat, width + .12, .016, .32, 0, .008, -.02);
   surround.finish(portal, 'portal-surround');
 
+  // Far end of a walkable passage: the leaves and the passage belong to the nave portal.
+  if (!leaves) {
+    parent.add(portal);
+    return portal;
+  }
+
   const passage = new TrimBatch();
-  const depth = recessDepth + 2.4;
+  const walkable = passageLength !== null;
+  const depth = walkable ? passageLength : recessDepth + 2.4;
   const stone = stoneMat.clone();
   stone.color.multiplyScalar(.71);
   stone.envMapIntensity = .25;
@@ -432,13 +447,20 @@ export function buildRecessedPortal(parent, opts) {
   passage.add(getVestibuleFloorShadowMaterial(),
     new THREE.PlaneGeometry(width, depth).rotateX(-Math.PI / 2), 0, .0085, -depth / 2);
   passage.box(materials.skylightGlassMat, width * .7, .036, 1.6, 0, height, -depth * .6);
-  const backdrop = (isReturn ? getReturnPortalGlowMaterial() : getPortalGlowMaterial()).clone();
-  backdrop.color.copy(stoneMat.color).lerp(new THREE.Color('#d8cfc2'), .35);
-  backdrop.emissive.copy(stoneMat.color).multiplyScalar(.24);
-  backdrop.emissiveIntensity = .26;
-  backdrop.userData = { shared: false };
-  passage.add(backdrop, new THREE.PlaneGeometry(width, height), 0, height / 2, -depth + .02);
-  passage.frame(stoneMat, width - .24, height - .21, .14, .09, 0, height / 2 - .09, -depth + .31);
+  if (walkable) {
+    // Close the step between this ceiling and the lower opening of the author room.
+    const headerY = farOpeningHeight + .05;
+    passage.box(stone, width + .16, height + .05 - headerY, .1, 0,
+      (height + .05 + headerY) / 2, -depth + .06);
+  } else {
+    const backdrop = (isReturn ? getReturnPortalGlowMaterial() : getPortalGlowMaterial()).clone();
+    backdrop.color.copy(stoneMat.color).lerp(new THREE.Color('#d8cfc2'), .35);
+    backdrop.emissive.copy(stoneMat.color).multiplyScalar(.24);
+    backdrop.emissiveIntensity = .26;
+    backdrop.userData = { shared: false };
+    passage.add(backdrop, new THREE.PlaneGeometry(width, height), 0, height / 2, -depth + .02);
+    passage.frame(stoneMat, width - .24, height - .21, .14, .09, 0, height / 2 - .09, -depth + .31);
+  }
   const interior = passage.finish(portal, 'passage');
   interior.visible = false;
 
@@ -529,7 +551,11 @@ export function buildRecessedPortal(parent, opts) {
     interior,
     leafBindings: null,
     openProgress: 0,
-    maxAngle: 1.15,
+    maxAngle: walkable ? 1.52 : 1.15,
+    walkable,
+    // Set by the room manager on walkable doors; null keeps the proximity behaviour.
+    override: null,
+    closeRate: 4.2,
     syncLeaves() {
       if (!this.leafBindings) return;
       this.leftHinge.updateMatrix();
@@ -542,7 +568,17 @@ export function buildRecessedPortal(parent, opts) {
         b.im.instanceMatrix.needsUpdate = true;
       }
     },
+    snapOpen() {
+      this.override = true;
+      this.openProgress = 1;
+      this.interior.visible = true;
+      this.leftHinge.rotation.y = this.maxAngle;
+      this.rightHinge.rotation.y = -this.maxAngle;
+      this.syncLeaves();
+    },
     reset() {
+      this.override = null;
+      this.closeRate = 4.2;
       const wasDirty =
         this.openProgress !== 0 ||
         this.leftHinge.rotation.y !== 0 ||
@@ -659,24 +695,30 @@ export function updateDoorControllers(controllers, camera, dt) {
   let changed = false;
 
   for (const c of controllers) {
-    const dx = camera.position.x - c.position.x;
-    const dz = camera.position.z - c.position.z;
-    const alongN = dx * c.normalX + dz * c.normalZ;
-    const alongT = dx * c.tangentX + dz * c.tangentZ;
-    const facingDoor = -(_doorCamDir.x * c.normalX + _doorCamDir.z * c.normalZ);
-
-    const shouldOpen =
-      camera.position.y <= c.height + 0.5 &&
-      Math.abs(alongT) <= c.width * 0.72 &&
-      alongN >= -0.6 &&
-      (alongN <= 1.25 || (alongN <= 2.45 && facingDoor > 0.18));
+    let shouldOpen = c.override;
+    if (shouldOpen === null) {
+      if (c.walkable) {
+        shouldOpen = false;
+      } else {
+        const dx = camera.position.x - c.position.x;
+        const dz = camera.position.z - c.position.z;
+        const alongN = dx * c.normalX + dz * c.normalZ;
+        const alongT = dx * c.tangentX + dz * c.tangentZ;
+        const facingDoor = -(_doorCamDir.x * c.normalX + _doorCamDir.z * c.normalZ);
+        shouldOpen =
+          camera.position.y <= c.height + 0.5 &&
+          Math.abs(alongT) <= c.width * 0.72 &&
+          alongN >= -0.6 &&
+          (alongN <= 1.25 || (alongN <= 2.45 && facingDoor > 0.18));
+      }
+    }
 
     const prevProgress = c.openProgress;
     if (!shouldOpen && prevProgress === 0) continue;
     if (shouldOpen && prevProgress === 1) continue;
 
     const target = shouldOpen ? 1 : 0;
-    const rate = shouldOpen ? 7.0 : 4.2;
+    const rate = shouldOpen ? 7.0 : c.closeRate;
     let next = prevProgress + (target - prevProgress) * (1 - Math.exp(-rate * dt));
     if (!shouldOpen && next < 0.002) next = 0;
     if (shouldOpen && next > 0.998) next = 1;

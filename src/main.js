@@ -52,6 +52,7 @@ import {
   createReportDialog,
 } from './ui.js';
 import { createRoomManager } from './roomManager.js';
+import { getRoomYaw, worldToRoom } from './continuous.js';
 import { createCatalog } from './catalog.js';
 import { createInspectModal } from './inspect.js';
 import { createFavoritesStore } from './favorites.js';
@@ -267,6 +268,11 @@ async function boot() {
   let roomManager;
   let syncRoomUrl = false;
   let suppressNextRoomUrlSync = false;
+  // Room entered on foot whose URL and title are not set yet, and for how long the visitor
+  // has been still since.
+  let unannouncedRoom = null;
+  let stillTime = 0;
+  let lastCameraMatrix = null;
   let hasEntered = false;
   let attractElapsed = 0;
   let attractBasePose = null;
@@ -444,6 +450,7 @@ async function boot() {
   async function handleManualQualityChange(nextMode) {
     if (qualityChanging) return;
     qualityChanging = true;
+    announceRoomToBrowser();
     try {
       const { profile: quality, tierChanged } = setQualityMode(nextMode, { persist: true });
       applySceneQuality(quality);
@@ -486,7 +493,14 @@ async function boot() {
     const picked = focus.pickAtClientPoint(clientX, clientY, { maxDistance: 60 });
     if (picked?.kind === 'door' && picked.destination) {
       cancelAutoMove();
-      roomManager.enterDestination(picked.destination);
+      const route = prefersReducedMotion()
+        ? null
+        : roomManager.getWalkThrough(picked.destination);
+      if (route) {
+        glideToPose({ ...route.approach, onArrive: () => glideToPose(route.through) });
+      } else {
+        roomManager.enterDestination(picked.destination);
+      }
       return;
     }
     if (picked?.kind === 'painting') {
@@ -556,6 +570,23 @@ async function boot() {
     if (url !== currentUrl) {
       window.history.pushState(null, '', url);
     }
+  }
+
+  function announceRoomToBrowser(info = unannouncedRoom) {
+    unannouncedRoom = null;
+    if (!info) return;
+    updateDocumentTitle(info);
+    pushRoomUrl(info);
+  }
+
+  /** Changing the URL can hold the next frame for some 80 ms: wait until nothing moves. */
+  function announceRoomWhenStill(dt) {
+    if (!unannouncedRoom) return;
+    camera.updateMatrixWorld();
+    lastCameraMatrix ??= camera.matrixWorld.clone();
+    stillTime = camera.matrixWorld.equals(lastCameraMatrix) ? stillTime + dt : 0;
+    lastCameraMatrix.copy(camera.matrixWorld);
+    if (stillTime > 0.25) announceRoomToBrowser();
   }
 
   async function goToRoute(route) {
@@ -783,12 +814,15 @@ async function boot() {
     renderer,
     controls: { setSegments, setPose },
     catalog: catalogData,
-    onRoomBounds: (dims) => {
-      updateRoomShadowBounds(dims);
+    onRoomBounds: (dims, shadowDims = dims) => {
+      updateRoomShadowBounds(shadowDims);
       setCeilingHeight(dims?.ceilingHeight ?? dims?.height);
     },
+    onCeilingHeight: (height) => setCeilingHeight(height),
+    usesHdrPipeline: () => postprocessing.isEnabled(),
     onRoomChanged: (info) => {
-      cancelAutoMove();
+      // Walking through an open door must not interrupt the walk itself.
+      if (!info.onFoot) cancelAutoMove();
       activeTourPaintingId = info.paintingId ?? null;
       scaleGuide.updateForPainting(null, null);
       setMobileRoomContext({
@@ -820,8 +854,12 @@ async function boot() {
         const { prevAuthor, nextAuthor } = getAuthorNeighbors(info.author.id);
         hud.setAuthorContext({ author: info.author, prevAuthor, nextAuthor });
       }
-      updateDocumentTitle(info);
-      pushRoomUrl(info);
+      if (info.onFoot) {
+        unannouncedRoom = info;
+        stillTime = 0;
+      } else {
+        announceRoomToBrowser(info);
+      }
       requestRender();
     },
     onRoomSwapped: () => {
@@ -1191,6 +1229,7 @@ async function boot() {
 
   window.addEventListener('popstate', async () => {
     const route = resolveRoomRoute(catalogData);
+    unannouncedRoom = null;
     suppressNextRoomUrlSync = true;
     try {
       await goToRoute(route);
@@ -1355,12 +1394,20 @@ async function boot() {
   };
 
   window.__museoCamera = {
-    getPose: () => ({
-      position: camera.position.toArray(),
-      yaw: camera.rotation.y,
-      pitch: camera.rotation.x,
-      fov: camera.fov,
-    }),
+    getPose: () => {
+      const room = roomManager.getCurrentRoom();
+      const local = worldToRoom(room, camera.position.x, camera.position.z);
+      return {
+        position: camera.position.toArray(),
+        yaw: camera.rotation.y,
+        pitch: camera.rotation.x,
+        fov: camera.fov,
+        // Author rooms are placed behind their door, in the coordinates of the nave.
+        room: room?.group.name ?? null,
+        roomPosition: [local.x, camera.position.y, local.z],
+        roomYaw: camera.rotation.y - getRoomYaw(room),
+      };
+    },
   };
 
   function loop(now) {
@@ -1429,6 +1476,7 @@ async function boot() {
     }
 
     if (!isActivelyPlaying) {
+      announceRoomToBrowser();
       if (renderDirty) {
         postprocessing.render(0);
         renderDirty = false;
@@ -1450,6 +1498,7 @@ async function boot() {
     }
     updateControls(dt);
     roomManager.update(dt);
+    announceRoomWhenStill(dt);
     if (controlsActive()) {
       focus.update(now);
       if (scaleGuide.isEnabled()) {

@@ -1,11 +1,10 @@
 import { addWallBay, plaster, addCornice, addGlazing, addLaylightSurround, batchArchitecture, addRectangularFloor, getHiddenHitboxMaterial } from './architecture.js';
 import * as THREE from 'three';
 import { getSharedMaterials } from './materials.js';
-import { buildRecessedPortal, batchDoorLeaves } from './doorAssets.js';
+import { buildRecessedPortal } from './doorAssets.js';
 
 const DOOR_W = 1.85;
 const DOOR_H = 2.7;
-const RECESS_DEPTH = 1.2;
 
 const WAINSCOT_H = 1.08;
 
@@ -46,9 +45,7 @@ export function buildRoomShell(group, opts) {
   }
 
   const segments = [];
-  const triggers = [];
   const doorInteractables = [];
-  const doorControllers = [];
 
   for (const wallSpec of walls) {
     buildWall(
@@ -58,15 +55,12 @@ export function buildRoomShell(group, opts) {
       { width, depth, height },
       mats,
       segments,
-      triggers,
       doorInteractables,
-      doorControllers,
     );
   }
 
   batchArchitecture(group);
-  batchDoorLeaves(group, doorControllers);
-  return { floorMesh: floor, segments, triggers, doorInteractables, doorControllers };
+  return { floorMesh: floor, segments, doorInteractables };
 }
 
 function buildWall(
@@ -76,9 +70,7 @@ function buildWall(
   dims,
   mats,
   segments,
-  triggers,
   doorInteractables,
-  doorControllers,
 ) {
   const { side, doors = [] } = wallSpec;
   const { width, depth, height } = dims;
@@ -112,12 +104,12 @@ function buildWall(
     addLintel(staticArch, mats, d, axis, fixed, height, rotY, length);
 
     const doorCenter = placeAlong(axis, fixed, d.position, 0);
-    const portal = buildRecessedPortal(group, {
+    // The passage, its leaves and its colliders belong to the nave on the other side.
+    buildRecessedPortal(group, {
       position: doorCenter,
       rotationY: rotY,
       width: DOOR_W,
       height: DOOR_H,
-      recessDepth: RECESS_DEPTH,
       lintelH: height - DOOR_H,
       arched: false,
       isReturn,
@@ -128,14 +120,8 @@ function buildWall(
       textColor: d.textColor || '#f5eedc',
       borderColor: d.borderColor || '#c9a66b',
       materials: mats,
+      leaves: false,
     });
-    if (doorControllers && portal?.userData?.doorController) {
-      doorControllers.push(portal.userData.doorController);
-    }
-
-    addVestibuleColliders(segments, axis, fixed, d.position, normalIn);
-    triggers.push(makeTrigger(d, axis, fixed, normalIn));
-
     if (d.doorInfo && doorInteractables) {
       const center = placeAlong(axis, fixed, d.position, DOOR_H / 2);
       const hitbox = new THREE.Mesh(
@@ -285,50 +271,4 @@ function addCollisionSegment(segments, axis, fixed, from, to) {
   } else {
     segments.push({ ax: fixed, az: from, bx: fixed, bz: to });
   }
-}
-
-function addVestibuleColliders(segments, axis, fixed, doorPos, normalIn) {
-  for (const dir of [-1, 1]) {
-    const sidePos = doorPos + dir * (DOOR_W / 2);
-    if (axis === 'x') {
-      segments.push({
-        ax: sidePos,
-        az: fixed,
-        bx: sidePos,
-        bz: fixed - normalIn.z * RECESS_DEPTH,
-      });
-    } else {
-      segments.push({
-        ax: fixed,
-        az: sidePos,
-        bx: fixed - normalIn.x * RECESS_DEPTH,
-        bz: sidePos,
-      });
-    }
-  }
-}
-
-function makeTrigger(door, axis, fixed, normalIn) {
-  const inward = 0.25;
-  const outward = -RECESS_DEPTH + 0.05;
-  if (axis === 'x') {
-    const z1 = fixed + normalIn.z * inward;
-    const z2 = fixed + normalIn.z * outward;
-    return {
-      minX: door.position - DOOR_W / 2 - 0.05,
-      maxX: door.position + DOOR_W / 2 + 0.05,
-      minZ: Math.min(z1, z2),
-      maxZ: Math.max(z1, z2),
-      destination: door.destination,
-    };
-  }
-  const x1 = fixed + normalIn.x * inward;
-  const x2 = fixed + normalIn.x * outward;
-  return {
-    minX: Math.min(x1, x2),
-    maxX: Math.max(x1, x2),
-    minZ: door.position - DOOR_W / 2 - 0.05,
-    maxZ: door.position + DOOR_W / 2 + 0.05,
-    destination: door.destination,
-  };
 }

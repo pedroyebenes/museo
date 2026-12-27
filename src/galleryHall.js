@@ -23,7 +23,10 @@ import {
 } from './museumProps.js';
 import { mountAsyncModel } from './modelLoader.js';
 import { createDustMotes } from './atmosphere.js';
+import { CPU_CANVAS } from './textureUtils.js';
 import { createFloorReflection } from './floorReflection.js';
+import { PASSAGE_LENGTH } from './continuous.js';
+import { DOOR_HEIGHT as AUTHOR_DOOR_H } from './wallBuilder.js';
 
 const SIDE_ORNAMENT_MAP = {
   'renacimiento-manierismo': 'obelisk_classical',
@@ -83,6 +86,7 @@ export function buildCategoryGallery(scene, config) {
   const triggers = [];
   const doorInteractables = [];
   const doorControllers = [];
+  const authorDoors = new Map();
   const sconceSpecs = [];
 
   const staticArch = new THREE.Group();
@@ -91,12 +95,14 @@ export function buildCategoryGallery(scene, config) {
 
   const quality = getQualityProfile();
   const floorMesh = addRectangularFloor(group, materials, width, depth, TRAVERTINE_TILE, true);
+  let floorReflection = null;
   if (quality.enableFloorReflections) {
     const refl = createFloorReflection(
       new THREE.PlaneGeometry(width - 0.16, depth - 0.16),
       { surface: 'marble', quality },
     );
     if (refl) group.add(refl);
+    floorReflection = refl;
   }
   if (quality.enableDustMotes) {
     group.add(
@@ -172,6 +178,7 @@ export function buildCategoryGallery(scene, config) {
   // Build West & East longitudinal walls with bay pilasters
   buildLongWall(group, {
     side: 'W',
+    authorDoors,
     width,
     depth,
     doors: westDoors,
@@ -187,6 +194,7 @@ export function buildCategoryGallery(scene, config) {
 
   buildLongWall(group, {
     side: 'E',
+    authorDoors,
     width,
     depth,
     doors: eastDoors,
@@ -299,6 +307,8 @@ export function buildCategoryGallery(scene, config) {
   return {
     group,
     floorMesh,
+    floorReflection,
+    authorDoors,
     slots: [],
     segments,
     triggers,
@@ -418,6 +428,7 @@ function buildLongWall(
   group,
   {
     side,
+    authorDoors,
     width,
     depth,
     doors,
@@ -497,7 +508,6 @@ function buildLongWall(
       rotationY: rotY,
       width: DOOR_W,
       height: DOOR_H,
-      recessDepth: RECESS_DEPTH,
       lintelH,
       arched: true,
       isReturn: false,
@@ -506,32 +516,15 @@ function buildLongWall(
       textColor: d.textColor,
       borderColor: d.borderColor,
       materials,
+      passageLength: PASSAGE_LENGTH,
+      farOpeningHeight: AUTHOR_DOOR_H,
     });
-    if (doorControllers && portal?.userData?.doorController) {
-      doorControllers.push(portal.userData.doorController);
+    const controller = portal?.userData?.doorController;
+    if (controller) {
+      doorControllers.push(controller);
+      controller.authorId = d.destination.authorId;
+      authorDoors.set(d.destination.authorId, controller);
     }
-
-    // Side collision segments inside the recessed vestibule
-    for (const dir of [-1, 1]) {
-      const zSide = d.position + dir * (DOOR_W / 2);
-      segments.push({
-        ax: fixedX,
-        az: zSide,
-        bx: fixedX - normalIn.x * RECESS_DEPTH,
-        bz: zSide,
-      });
-    }
-
-    // Trigger inside vestibule & threshold
-    const xNear = fixedX + normalIn.x * 0.25;
-    const xFar = fixedX - normalIn.x * (RECESS_DEPTH - 0.05);
-    triggers.push({
-      minX: Math.min(xNear, xFar),
-      maxX: Math.max(xNear, xFar),
-      minZ: d.position - DOOR_W / 2 - 0.05,
-      maxZ: d.position + DOOR_W / 2 + 0.05,
-      destination: d.destination,
-    });
 
     if (d.doorInfo) {
       const hitbox = new THREE.Mesh(
@@ -876,7 +869,7 @@ function addCategoryIntroPlaque(group, { category, authorCount, x, z, rotationY,
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', CPU_CANVAS);
 
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, '#211c18');

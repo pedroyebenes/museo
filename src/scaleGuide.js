@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { getRoomYaw, roomToWorld } from './continuous.js';
 
 const FIGURE_HEIGHT_M = 1.75;
 const FIGURE_WIDTH_M = 0.64;
@@ -130,8 +131,9 @@ export function createScaleGuide(scene) {
     pos.x = Math.max(-maxX, Math.min(maxX, pos.x));
     pos.z = Math.max(-maxZ, Math.min(maxZ, pos.z));
 
-    m.position.copy(pos);
-    m.rotation.set(0, slot.rotationY, 0);
+    const world = roomToWorld(room, pos.x, pos.z);
+    m.position.set(world.x, pos.y, world.z);
+    m.rotation.set(0, slot.rotationY + getRoomYaw(room), 0);
     m.visible = true;
   }
 

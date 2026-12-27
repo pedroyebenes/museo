@@ -1,7 +1,7 @@
 import { createMiteredFrameGeometry, freezeStaticObject } from './architecture.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { loadPaintingTexture, getCachedTexture } from './textureUtils.js';
+import { CPU_CANVAS, loadPaintingTexture, getCachedTexture } from './textureUtils.js';
 import { getQualityProfile } from './qualityProfile.js';
 import { getUnitPlaneGeometry, getContactShadowMaterial } from './museumProps.js';
 import { mountInstancedModels } from './modelLoader.js';
@@ -69,6 +69,11 @@ function createCombinedImpastoNormalTexture(texture, { impastoStrength = 1.4 } =
     canvas.height = size;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return null;
+    if (!texture.flipY) {
+      // Bitmaps arrive upside down for WebGL.
+      ctx.translate(0, size);
+      ctx.scale(1, -1);
+    }
     ctx.drawImage(img, 0, 0, size, size);
     const src = ctx.getImageData(0, 0, size, size);
     const data = src.data;
@@ -1094,7 +1099,7 @@ function buildPlaceholderTexture(data, w, h) {
   const c = document.createElement('canvas');
   c.width = aspect >= 1 ? longSide : Math.round(longSide * aspect);
   c.height = aspect >= 1 ? Math.round(longSide / aspect) : longSide;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', CPU_CANVAS);
 
   ctx.fillStyle = '#f2ede3';
   ctx.fillRect(0, 0, c.width, c.height);
@@ -1190,7 +1195,7 @@ function buildLabel(data, labelScale = 1, externalDecor = false) {
   const c = document.createElement('canvas');
   c.width = 768;
   c.height = 256;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', CPU_CANVAS);
 
   const bg = ctx.createLinearGradient(0, 0, 0, c.height);
   bg.addColorStop(0, '#211c18');
