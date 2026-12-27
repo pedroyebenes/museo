@@ -158,19 +158,19 @@
       </div>
     </div>
 
-    <button type="button" id="map-btn" class="map-btn hidden" aria-label="Abrir plano de sala" title="Plano de sala (Tab)">
-      <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
-      <span class="fps-btn-label">Plano</span>
-      <kbd class="kbd-hint">Tab</kbd>
-    </button>
-
-    <button type="button" id="fps-btn" class="fps-btn hidden" aria-pressed="false" aria-label="Alternar Modo Libre y Modo FPS" title="Alternar Modo Libre y Modo FPS (L)">
-      <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 2v2.07A8.001 8.001 0 0 0 4.07 11H2v2h2.07A8.001 8.001 0 0 0 11 19.93V22h2v-2.07A8.001 8.001 0 0 0 19.93 13H22v-2h-2.07A8.001 8.001 0 0 0 13 4.07V2h-2zm1 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
-      <span class="fps-btn-label">FPS</span>
-      <kbd class="kbd-hint">L</kbd>
-    </button>
-
-    <button type="button" id="help-btn" class="help-btn hidden" aria-label="Ayuda y controles" title="Ayuda y controles (?)">?</button>
+    <div class="hud-actions">
+      <button type="button" id="map-btn" class="map-btn hidden" aria-label="Abrir plano de sala" title="Plano de sala (Tab)">
+        <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+        <span class="fps-btn-label">Plano</span>
+        <kbd class="kbd-hint">Tab</kbd>
+      </button>
+      <button type="button" id="fps-btn" class="fps-btn hidden" aria-pressed="false" aria-label="Alternar Modo Libre y Modo FPS" title="Alternar Modo Libre y Modo FPS (L)">
+        <svg class="fps-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 2v2.07A8.001 8.001 0 0 0 4.07 11H2v2h2.07A8.001 8.001 0 0 0 11 19.93V22h2v-2.07A8.001 8.001 0 0 0 19.93 13H22v-2h-2.07A8.001 8.001 0 0 0 13 4.07V2h-2zm1 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+        <span class="fps-btn-label">FPS</span>
+        <kbd class="kbd-hint">L</kbd>
+      </button>
+      <button type="button" id="help-btn" class="help-btn hidden" aria-label="Ayuda y controles" title="Ayuda y controles (?)">?</button>
+    </div>
 
     <div id="help-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Ayuda y controles">
       <div class="help-card">

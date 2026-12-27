@@ -4,6 +4,7 @@
   --museum-cream: #f0e8d6;
   --museum-muted: #a89880;
   --museum-border: rgba(199, 160, 96, 0.35);
+  --touch-mode-width: 5.6rem;
 }
 
 * { box-sizing: border-box; }
@@ -929,9 +930,9 @@ body.is-touch.mobile-mode-fps .touch-action-btn {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-width: 2.75rem;
+  width: var(--touch-mode-width);
   min-height: 2.75rem;
-  padding: 0.42rem 0.78rem;
+  padding: 0.42rem 0.5rem;
   border: 1px solid var(--museum-border);
   border-radius: 999px;
   background: rgba(12, 9, 7, 0.78);
@@ -1251,17 +1252,18 @@ body.is-touch .hud-nav-btn {
 
 body.is-touch #room-hud {
   top: max(0.85rem, env(safe-area-inset-top));
-  max-width: calc(100vw - 16rem);
+  max-width: calc(100vw - 27rem);
   padding: 0.32rem 0.6rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   body.is-touch #room-hud {
     top: max(4.1rem, calc(env(safe-area-inset-top) + 3.25rem));
-    max-width: calc(100vw - 7.8rem);
+    max-width: calc(100vw - 1.7rem);
   }
 
-  body.is-touch .author-bio-card {
+  body.is-touch .author-bio-card,
+  body.is-touch .hud-quick-bar {
     top: max(7.25rem, calc(env(safe-area-inset-top) + 6.4rem));
   }
 }
@@ -1418,11 +1420,23 @@ body:not(.is-touch) .hint-mobile {
 }
 
 /* In-play help button (top-right) + overlay. */
-.help-btn {
+.hud-actions {
   position: fixed;
   top: max(1rem, env(safe-area-inset-top));
   right: max(1rem, env(safe-area-inset-right));
   z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.hud-actions > * {
+  pointer-events: auto;
+}
+
+.help-btn {
+  flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
   display: inline-flex;
@@ -1446,10 +1460,6 @@ body:not(.is-touch) .hint-mobile {
 }
 
 .fps-btn {
-  position: fixed;
-  top: max(1rem, env(safe-area-inset-top));
-  right: max(4.35rem, calc(env(safe-area-inset-right) + 3.35rem));
-  z-index: 8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1511,9 +1521,28 @@ body.is-touch .kbd-hint {
   display: none !important;
 }
 
-@media not (pointer: coarse) and (min-width: 768px) {
-  #room-hud {
-    max-width: calc(100vw - 24rem);
+/* Centred between the corners, so clear of the wider one: the buttons on the right. */
+body:not(.is-touch) #room-hud {
+  max-width: calc(100vw - 41rem);
+}
+
+/* No room for all in one row: the title gets its own, and what was below moves down. */
+@media (max-width: 1023px) {
+  body:not(.is-touch) #room-hud {
+    top: max(4.3rem, calc(env(safe-area-inset-top) + 3.3rem));
+    max-width: calc(100vw - 2rem);
+  }
+
+  body:not(.is-touch) .hud-quick-bar,
+  body:not(.is-touch) .author-bio-card {
+    top: max(7.1rem, calc(env(safe-area-inset-top) + 6.1rem));
+  }
+}
+
+@media (max-width: 560px) {
+  .hud-actions .fps-btn-label,
+  .hud-actions .kbd-hint {
+    display: none;
   }
 }
 
@@ -1548,6 +1577,10 @@ body.pointer-locked .kbd-hint {
   background: rgba(199, 160, 96, 0.14);
 }
 
+body.is-touch .help-btn {
+  position: fixed;
+}
+
 body.is-touch.mobile-mode-tap .help-btn {
   top: max(0.85rem, env(safe-area-inset-top));
   left: max(0.85rem, env(safe-area-inset-left));
@@ -1557,6 +1590,12 @@ body.is-touch.mobile-mode-tap .help-btn {
 body.is-touch.mobile-mode-fps .help-btn {
   top: max(4.1rem, calc(env(safe-area-inset-top) + 3.25rem));
   right: max(0.85rem, env(safe-area-inset-right));
+}
+
+@media (max-width: 720px) {
+  body.is-touch.mobile-mode-fps .help-btn {
+    top: max(7.25rem, calc(env(safe-area-inset-top) + 6.4rem));
+  }
 }
 
 #help-modal { z-index: 20; cursor: default; }
@@ -1629,13 +1668,18 @@ body.is-touch.mobile-mode-fps .help-btn {
 
 body.is-touch .stream-indicator {
   top: max(4.1rem, calc(env(safe-area-inset-top) + 3.25rem));
-  left: max(0.85rem, env(safe-area-inset-left));
+  left: 50%;
   bottom: auto;
+  transform: translateX(-50%);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   body.is-touch .stream-indicator {
-    top: max(7.1rem, calc(env(safe-area-inset-top) + 6.25rem));
+    /* Below the help button of the FPS mode. */
+    top: max(10.5rem, calc(env(safe-area-inset-top) + 9.65rem));
+    right: max(0.85rem, env(safe-area-inset-right));
+    left: auto;
+    transform: none;
   }
 }
 
@@ -1837,10 +1881,6 @@ body.is-touch .stream-indicator {
 
 /* ---- Map button & Minimap modal ---- */
 .map-btn {
-  position: fixed;
-  top: max(1rem, env(safe-area-inset-top));
-  right: max(10.1rem, calc(env(safe-area-inset-right) + 9.1rem));
-  z-index: 8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1865,8 +1905,13 @@ body.is-touch .stream-indicator {
   outline: none;
 }
 
+/* The mode button of the touch controls takes the corner. */
+body.is-touch .hud-actions {
+  top: max(0.85rem, env(safe-area-inset-top));
+  right: calc(max(0.85rem, env(safe-area-inset-right)) + var(--touch-mode-width) + 0.5rem);
+}
+
 body.is-touch .map-btn {
-  right: max(4.2rem, calc(env(safe-area-inset-right) + 3.4rem));
   padding: 0.45rem 0.7rem;
 }
 

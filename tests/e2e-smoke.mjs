@@ -430,6 +430,54 @@ try {
     console.log('E2E Test 6 OK: URL and history during a change of quality');
     await ctx.close();
   }
+
+  // Test 7: buttons and title of the 3D view never overlap, whatever the screen
+  for (const touch of [false, true]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, isMobile: touch, hasTouch: touch });
+    const page = await ctx.newPage();
+    await page.route(/^https:\/\/(upload\.wikimedia\.org|museo-media\.py-labs\.cc)\//, (route) => route.abort());
+    // The longest name of an author.
+    await page.goto(`${baseUrl}?sala=jean-auguste-dominique-ingres&calidad=low`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 25000 });
+    await page.click('#enter-btn');
+    await page.waitForSelector('body.playing', { timeout: 5000 });
+    const sizes = touch
+      ? [[320, 640], [360, 740], [412, 800], [667, 375], [720, 400], [721, 400], [844, 390], [820, 1180], [1180, 820]]
+      : [[480, 640], [560, 700], [561, 700], [800, 600], [1023, 768], [1024, 768], [1280, 720], [1920, 1080]];
+    for (const mode of touch ? ['mobile-mode-tap', 'mobile-mode-fps'] : ['', 'pointer-locked']) {
+      if (mode === 'mobile-mode-fps') await page.tap('#touch-mode-btn');
+      if (touch) await page.waitForSelector(`body.${mode}`, { timeout: 3000 });
+      for (const [width, height] of sizes) {
+        await page.setViewportSize({ width, height });
+        const problems = await page.evaluate(({ locked }) => {
+          document.body.classList.toggle('pointer-locked', locked);
+          document.getElementById('atmosphere-btn-label').textContent = 'Atardecer';
+          const indicator = document.getElementById('stream-indicator');
+          indicator.textContent = 'Cargando obras 10/17…';
+          indicator.classList.remove('hidden');
+          const boxes = [...document.querySelectorAll(
+            '#catalog-btn, .hud-quick-bar button, .hud-actions button, #room-hud, #stream-indicator, #touch-controls button',
+          )]
+            .filter((el) => el.checkVisibility())
+            .map((el) => ({ id: el.id, rect: el.getBoundingClientRect() }));
+          if (boxes.length < 6) return ['controls not shown'];
+          const found = [];
+          boxes.forEach(({ id, rect: a }, i) => {
+            if (a.left < 0 || a.top < 0 || a.right > innerWidth || a.bottom > innerHeight) found.push(`${id} off screen`);
+            for (const { id: other, rect: b } of boxes.slice(0, i)) {
+              if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) found.push(`${other} over ${id}`);
+            }
+          });
+          if (document.getElementById('room-hud-text').clientWidth < 100) found.push('no room for the title');
+          return found;
+        }, { locked: mode === 'pointer-locked' });
+        if (problems.length) throw new Error(`${width}x${height} ${mode}: ${problems.join(', ')}`);
+        if (process.env.HUD_SHOTS) await page.screenshot({ path: `${process.env.HUD_SHOTS}/${width}${mode}.png` });
+      }
+    }
+    console.log(`E2E Test 7 OK (${touch ? 'touch' : 'desktop'}): nothing overlaps at ${sizes.length} screen sizes`);
+    await ctx.close();
+  }
 } finally {
   await browser?.close();
   await server.close();
