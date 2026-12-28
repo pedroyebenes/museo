@@ -259,6 +259,27 @@ async function boot() {
   const atmosphereBtn = document.getElementById('atmosphere-btn');
   const atmosphereBtnLabel = document.getElementById('atmosphere-btn-label');
   const photoBtn = document.getElementById('photo-btn');
+  const hudToggleBtn = document.getElementById('hud-toggle-btn');
+  const hudToggleBtnLabel = document.getElementById('hud-toggle-btn-label');
+  let hudHidden = false;
+
+  function setHudHidden(next) {
+    hudHidden = Boolean(next);
+    document.body.classList.toggle('hud-hidden', hudHidden);
+    if (hudHidden) hud.closeBio();
+    hudToggleBtn?.setAttribute('aria-pressed', hudHidden ? 'true' : 'false');
+    hudToggleBtn?.setAttribute(
+      'aria-label',
+      hudHidden ? 'Mostrar botones de la interfaz' : 'Ocultar botones de la interfaz',
+    );
+    hudToggleBtn?.setAttribute(
+      'title',
+      hudHidden ? 'Mostrar interfaz (U)' : 'Ocultar interfaz (U)',
+    );
+    if (hudToggleBtnLabel) {
+      hudToggleBtnLabel.textContent = hudHidden ? 'Mostrar' : 'Ocultar';
+    }
+  }
 
   let catalog = null;
   let inspectModal = null;
@@ -689,6 +710,7 @@ async function boot() {
       catalogBtn?.classList.remove('hidden');
       atmosphereBtn?.classList.remove('hidden');
       photoBtn?.classList.remove('hidden');
+      hudToggleBtn?.classList.remove('hidden');
       mapBtn?.classList.remove('hidden');
       fpsBtn?.classList.remove('hidden');
       helpBtn?.classList.remove('hidden');
@@ -708,6 +730,8 @@ async function boot() {
       catalogBtn?.classList.add('hidden');
       atmosphereBtn?.classList.add('hidden');
       photoBtn?.classList.add('hidden');
+      setHudHidden(false);
+      hudToggleBtn?.classList.add('hidden');
       mapBtn?.classList.add('hidden');
       fpsBtn?.classList.add('hidden');
       helpBtn?.classList.add('hidden');
@@ -853,7 +877,14 @@ async function boot() {
       } else {
         hud.set(`${info.author.name} (${info.paintingCount} obras)`);
         const { prevAuthor, nextAuthor } = getAuthorNeighbors(info.author.id);
-        hud.setAuthorContext({ author: info.author, prevAuthor, nextAuthor });
+        const categoryLabel = catalogData.categoriesById[info.author.category]?.label || '';
+        hud.setAuthorContext({
+          author: info.author,
+          prevAuthor,
+          nextAuthor,
+          categoryLabel,
+          paintingCount: info.paintingCount,
+        });
       }
       if (info.onFoot) {
         unannouncedRoom = info;
@@ -1151,6 +1182,12 @@ async function boot() {
     if (!document.body.classList.contains('playing') || anyModalOpen()) return;
     photoMode.toggle();
   });
+  hudToggleBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  hudToggleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!document.body.classList.contains('playing') || anyModalOpen()) return;
+    setHudHidden(!hudHidden);
+  });
   mapBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     if (minimap.isOpen()) minimap.close();
@@ -1323,6 +1360,9 @@ async function boot() {
     } else if (e.code === 'KeyO') {
       e.preventDefault();
       photoMode?.toggle();
+    } else if (e.code === 'KeyU') {
+      e.preventDefault();
+      if (!e.repeat) setHudHidden(!hudHidden);
     } else if (e.code === 'KeyH') {
       const suppressed = overlay.toggleSuppressed();
       hud.flash(

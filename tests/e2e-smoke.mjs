@@ -169,6 +169,29 @@ try {
       throw new Error('Ctrl+F erroneously triggered museum favorite shortcut');
     }
 
+    // Verify hide-UI toggle button & U shortcut on desktop
+    const checkHudHiddenState = async (expectHidden) => {
+      const hiddenIds = ['#room-hud', '#catalog-btn', '#atmosphere-btn', '#photo-btn', '#map-btn', '#help-btn'];
+      const res = await page.evaluate(({ ids, wantHidden }) => {
+        const bodyHas = document.body.classList.contains('hud-hidden');
+        const toggleVisible = document.getElementById('hud-toggle-btn')?.checkVisibility();
+        const others = ids.map((sel) => ({ sel, vis: Boolean(document.querySelector(sel)?.checkVisibility()) }));
+        const wrong = others.filter((o) => o.vis === wantHidden);
+        return { bodyHas, toggleVisible, wrong };
+      }, { ids: hiddenIds, wantHidden: expectHidden });
+      if (res.bodyHas !== expectHidden || !res.toggleVisible || res.wrong.length) {
+        throw new Error(`Desktop HUD hidden=${expectHidden} mismatch: ${JSON.stringify(res)}`);
+      }
+    };
+    await page.click('#hud-toggle-btn');
+    await checkHudHiddenState(true);
+    await page.click('#hud-toggle-btn');
+    await checkHudHiddenState(false);
+    await page.keyboard.press('u');
+    await checkHudHiddenState(true);
+    await page.keyboard.press('u');
+    await checkHudHiddenState(false);
+
     // Cycle atmosphere via T and verify API & HUD label sync
     const atmBefore = await page.evaluate(() => window.__museoAtmosphere.getMode());
     await page.keyboard.press('t');
@@ -473,6 +496,33 @@ try {
         }, { locked: mode === 'pointer-locked' });
         if (problems.length) throw new Error(`${width}x${height} ${mode}: ${problems.join(', ')}`);
         if (process.env.HUD_SHOTS) await page.screenshot({ path: `${process.env.HUD_SHOTS}/${width}${mode}.png` });
+      }
+      if (touch) {
+        await page.setViewportSize({ width: 360, height: 740 });
+        await page.tap('#hud-toggle-btn');
+        const touchRes = await page.evaluate(({ modeName }) => {
+          const bodyHas = document.body.classList.contains('hud-hidden');
+          const toggle = document.getElementById('hud-toggle-btn');
+          const rect = toggle?.getBoundingClientRect();
+          const toggleOk = Boolean(toggle?.checkVisibility()) && rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+          const hiddenSelectors = ['#room-hud', '#touch-dock', '#touch-mode-btn', '#atmosphere-btn', '#photo-btn', '#map-btn'];
+          const leaked = hiddenSelectors.filter((sel) => document.querySelector(sel)?.checkVisibility());
+          const zoneSel = modeName === 'mobile-mode-fps' ? '#touch-move-zone' : '#touch-tap-zone';
+          const zoneVisible = Boolean(document.querySelector(zoneSel)?.checkVisibility());
+          return { bodyHas, toggleOk, leaked, zoneSel, zoneVisible };
+        }, { modeName: mode });
+        if (!touchRes.bodyHas || !touchRes.toggleOk || touchRes.leaked.length || !touchRes.zoneVisible) {
+          throw new Error(`Touch HUD hide failed (${mode}): ${JSON.stringify(touchRes)}`);
+        }
+        await page.tap('#hud-toggle-btn');
+        const restored = await page.evaluate(() => ({
+          bodyHas: document.body.classList.contains('hud-hidden'),
+          hudVis: Boolean(document.getElementById('room-hud')?.checkVisibility()),
+          modeBtnVis: Boolean(document.getElementById('touch-mode-btn')?.checkVisibility()),
+        }));
+        if (restored.bodyHas || !restored.hudVis || !restored.modeBtnVis) {
+          throw new Error(`Touch HUD restore failed (${mode}): ${JSON.stringify(restored)}`);
+        }
       }
     }
     console.log(`E2E Test 7 OK (${touch ? 'touch' : 'desktop'}): nothing overlaps at ${sizes.length} screen sizes`);

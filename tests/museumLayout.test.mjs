@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { computeNorthWallLayout } from '../src/museum.js';
+import { computeNorthWallLayout, computeAuthorRoomFurnishings } from '../src/museum.js';
 import { getPaintingLayoutExtents, PAINTING_LAYOUT } from '../src/paintings.js';
 
 function makePainting(id, widthCm, heightCm = 100) {
@@ -47,6 +47,63 @@ test('computeNorthWallLayout keeps hero painting (index 0) centered at x=0 for 1
       const w = getPaintingLayoutExtents(p.entry.painting).width;
       assert.ok(p.x - w / 2 >= -halfSpan - 1e-6);
       assert.ok(p.x + w / 2 <= halfSpan + 1e-6);
+    }
+  }
+});
+
+test('computeAuthorRoomFurnishings keeps vitrine clear of center, walls, plaque, and paintings', () => {
+  const sizes = [
+    { width: 6.8, depth: 6.8, expectVitrine: false, expectBench: false },
+    { width: 9.8, depth: 9.8, expectVitrine: false, expectBench: true },
+    { width: 10.6, depth: 9.6, expectVitrine: true, expectBench: true },
+    { width: 14.7, depth: 13.2, expectVitrine: true, expectBench: true },
+    { width: 18, depth: 16, expectVitrine: true, expectBench: true },
+  ];
+
+  const vitrineHalfW = 1.1 / 2;
+  const vitrineHalfD = 0.68 / 2;
+
+  for (const { width, depth, expectVitrine, expectBench } of sizes) {
+    const f = computeAuthorRoomFurnishings({ width, depth, hasBio: true });
+
+    assert.ok(f.plaque, `expected plaque for ${width}x${depth}`);
+    const plaqueLeft = f.plaque.x - f.plaque.w / 2 - f.plaque.framePad;
+    const plaqueRight = f.plaque.x + f.plaque.w / 2 + f.plaque.framePad;
+    const plaqueBottom = f.plaque.y - f.plaque.h / 2 - f.plaque.framePad;
+    assert.ok(plaqueLeft >= -width / 2 + 0.25, `plaque left clips West wall in ${width}x${depth}`);
+    assert.ok(plaqueRight <= -1.25, `plaque right clips South pilaster in ${width}x${depth}: ${plaqueRight}`);
+    assert.ok(plaqueBottom > 1.13, `plaque bottom clips chair rail in ${width}x${depth}: ${plaqueBottom}`);
+
+    if (expectBench) {
+      assert.ok(f.bench, `expected bench for ${width}x${depth}`);
+      assert.equal(f.bench.x, 0);
+      assert.equal(f.bench.z, 0);
+    } else {
+      assert.equal(f.bench, null);
+    }
+
+    if (expectVitrine) {
+      assert.ok(f.vitrine, `expected vitrine for ${width}x${depth}`);
+      assert.notEqual(f.vitrine.x, 0);
+      assert.ok(Math.abs(f.vitrine.x) >= 1.5, `vitrine too close to center in ${width}x${depth}`);
+      assert.ok(
+        f.vitrine.x - vitrineHalfW - (-width / 2) >= 0.35,
+        `vitrine too close to West wall in ${width}x${depth}`,
+      );
+      assert.ok(
+        depth / 2 - (f.vitrine.z + vitrineHalfD) >= 0.12,
+        `vitrine too close to South wall in ${width}x${depth}`,
+      );
+      assert.ok(
+        plaqueLeft - (f.vitrine.x + vitrineHalfW) >= 0.4,
+        `vitrine too close to bio plaque in ${width}x${depth}`,
+      );
+      assert.ok(
+        f.vitrine.z - vitrineHalfD > depth / 2 - PAINTING_LAYOUT.wallPadding,
+        `vitrine overlaps West wall painting zone in ${width}x${depth}`,
+      );
+    } else {
+      assert.equal(f.vitrine, null, `expected no vitrine for ${width}x${depth}`);
     }
   }
 });

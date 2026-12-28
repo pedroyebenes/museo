@@ -3,7 +3,11 @@ import { getQualityProfile } from './qualityProfile.js';
 import { CPU_CANVAS } from './textureUtils.js';
 import { buildRoomShell } from './wallBuilder.js';
 import { freezeStaticRoom } from './architecture.js';
-import { getAuthorRoomMaterials } from './materials.js';
+import {
+  getAuthorRoomMaterials,
+  registerQualityMaterial,
+  applyQualityToMaterial,
+} from './materials.js';
 import {
   createMuseumBench,
   createRoomTrackLighting,
@@ -12,13 +16,19 @@ import {
   addDisplayCases,
   getBenchModelKey,
   getSconceModelKey,
+  getUnitPlaneGeometry,
+  getContactShadowMaterial,
 } from './museumProps.js';
 import {
   getPaintingLayoutExtents,
   computePaintingCenterY,
   PAINTING_LAYOUT,
 } from './paintings.js';
-import { createDustMotes } from './atmosphere.js';
+import {
+  createDustMotes,
+  getAtmosphereMode,
+  getAtmosphereVisualParams,
+} from './atmosphere.js';
 import { createFloorReflection } from './floorReflection.js';
 
 const MIN_HEIGHT = 4.4;
@@ -34,6 +44,43 @@ export function computeAuthorRoomSize(paintings, walls = partitionPaintings(pain
     depth: Math.max(MIN_SIDE, wallSpanNeeded(walls.W), wallSpanNeeded(walls.E)),
     height: Math.max(MIN_HEIGHT, roomHeightNeeded(paintings)),
   };
+}
+
+export function computeAuthorRoomFurnishings({ width, depth, hasBio = true }) {
+  const consoleSpec = {
+    x: Math.min(2.8, (width / 2 + 1.35) / 2),
+    wallZ: depth / 2,
+  };
+
+  let plaque = null;
+  if (hasBio) {
+    const w = 1.44;
+    const h = 1.08;
+    const framePad = 0.044;
+    const leftBound = -width / 2 + 0.30 + w / 2;
+    const rightBound = -1.35 - w / 2;
+    const plaqueX = Math.max(-2.45, Math.min(rightBound, (leftBound + rightBound) / 2));
+    plaque = {
+      x: plaqueX,
+      y: 1.76,
+      z: depth / 2 - 0.052,
+      w,
+      h,
+      framePad,
+    };
+  }
+
+  const vitrine =
+    width >= 10.6 && depth >= 9.6
+      ? { x: -width / 2 + 0.95, z: depth / 2 - 0.50, yaw: Math.PI }
+      : null;
+
+  const bench =
+    width >= 7.2 && depth >= 7.2
+      ? { length: 2.2, depth: 0.72, x: 0, z: 0, rotationY: 0 }
+      : null;
+
+  return { console: consoleSpec, plaque, vitrine, bench };
 }
 
 export function buildAuthorRoom(scene, config) {
@@ -150,31 +197,39 @@ export function buildAuthorRoom(scene, config) {
     createRoomTrackLighting(group, trackWalls, materials);
   }
 
-  if (bio) {
-    addAuthorBioPlaque(group, author, bio, width, depth, materials);
+  const furnishings = computeAuthorRoomFurnishings({
+    width,
+    depth,
+    hasBio: Boolean(bio),
+  });
+
+  if (bio && furnishings.plaque) {
+    addAuthorBioPlaque(group, {
+      author,
+      bio,
+      categoryLabel,
+      paintingCount: paintings.length,
+      placement: furnishings.plaque,
+      depth,
+      materials,
+    });
   }
 
-  const consoleX = Math.min(2.8, (width / 2 + 1.35) / 2);
-  addConsole(group, consoleX, depth / 2, {
+  const consoleX = furnishings.console.x;
+  addConsole(group, consoleX, furnishings.console.wallZ, {
     ornamentKey: categoryId === 'arte-japones' ? 'bonsai_japan' : 'urn_marble',
   });
   addSconce(group, consoleX, 2.08, depth / 2 - .003, Math.PI, 1, {
     modelKey: getSconceModelKey(categoryId),
   });
 
-  const hasVitrine = width >= 9.6 && depth >= 9.6;
-  const hasBench = width >= 7.2 && depth >= 7.2;
-  if (hasVitrine) {
-    addDisplayCases(group, [{ x: 0, z: -1.65, yaw: 0 }]);
+  if (furnishings.vitrine) {
+    addDisplayCases(group, [furnishings.vitrine]);
   }
-  if (hasBench) {
+  if (furnishings.bench) {
     const bench = createMuseumBench({
-      length: 2.2,
-      depth: 0.72,
+      ...furnishings.bench,
       materials,
-      x: 0,
-      z: hasVitrine ? 1.15 : 0,
-      rotationY: 0,
       modelKey: getBenchModelKey(categoryId),
     });
     group.add(bench.group);
@@ -536,11 +591,14 @@ function layoutSlots(slots, sideList, opts) {
   }
 }
 
-function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
-  const { plaqueScale, anisotropy } = getQualityProfile();
-  const LW = 900;
-  const LH = 680;
-  const scale = plaqueScale;
+function addAuthorBioPlaque(
+  group,
+  { author, bio, categoryLabel = '', paintingCount = 0, placement, depth, materials },
+) {
+  const quality = getQualityProfile();
+  const LW = 1200;
+  const LH = 900;
+  const scale = quality.tier === 'high' ? 1.2 : quality.tier === 'medium' ? 1.0 : 0.75;
   const c = document.createElement('canvas');
   c.width = Math.round(LW * scale);
   c.height = Math.round(LH * scale);
@@ -548,69 +606,103 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
   ctx.scale(scale, scale);
 
   const bg = ctx.createLinearGradient(0, 0, 0, LH);
-  bg.addColorStop(0, '#211c18');
-  bg.addColorStop(1, '#161310');
+  bg.addColorStop(0, '#faf6ee');
+  bg.addColorStop(1, '#ede5d5');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, LW, LH);
 
-  ctx.strokeStyle = '#c9a66b';
-  ctx.lineWidth = 8;
-  ctx.strokeRect(12, 12, LW - 24, LH - 24);
-  ctx.strokeStyle = 'rgba(245, 238, 220, 0.22)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(28, 28, LW - 56, LH - 56);
+  ctx.strokeStyle = 'rgba(155, 126, 82, 0.36)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(22, 22, LW - 44, LH - 44);
+  ctx.strokeStyle = 'rgba(155, 126, 82, 0.16)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(34, 34, LW - 68, LH - 68);
 
-  let y = 66;
-  ctx.fillStyle = '#f7f1e3';
-  ctx.font = 'italic 600 48px Georgia, "Times New Roman", serif';
+  const eyebrowParts = [];
+  if (categoryLabel) eyebrowParts.push(categoryLabel);
+  if (paintingCount > 0) {
+    eyebrowParts.push(`${paintingCount} ${paintingCount === 1 ? 'obra en sala' : 'obras en sala'}`);
+  }
+  let y = 62;
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
-  const title = bio.fullName || author;
-  y = drawWrappedText(ctx, title, LW / 2, y, LW - 120, 56);
-
-  ctx.fillStyle = '#d8b980';
-  ctx.font = '600 30px Georgia, serif';
-  y += 14;
-  ctx.fillText(bio.years || '', LW / 2, y);
-  y += 42;
-
-  if (bio.origin) {
-    ctx.fillStyle = '#c8baa2';
-    ctx.font = 'italic 25px Georgia, serif';
-    y = drawWrappedText(ctx, bio.origin, LW / 2, y, LW - 140, 34);
-    y += 10;
+  if (eyebrowParts.length > 0) {
+    ctx.fillStyle = '#866530';
+    ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText(ellipsizeText(ctx, eyebrowParts.join('  ·  ').toUpperCase(), LW - 160), LW / 2, y);
+    y = 104;
+  } else {
+    y = 88;
   }
 
-  ctx.strokeStyle = 'rgba(201, 166, 107, 0.55)';
+  const title = bio.fullName || author;
+  const titleMaxW = LW - 160;
+  let titleSize = 54;
+  let titleLines = [];
+  for (const size of [54, 46, 40]) {
+    titleSize = size;
+    ctx.font = `600 ${size}px Georgia, "Times New Roman", serif`;
+    titleLines = wrapLines(ctx, title, titleMaxW);
+    if (titleLines.length <= 2) break;
+  }
+  if (titleLines.length > 2) {
+    titleLines = titleLines.slice(0, 2);
+    titleLines[1] = ellipsizeText(ctx, titleLines[1], titleMaxW);
+  }
+  const titleLineH = Math.round(titleSize * 1.18);
+  ctx.fillStyle = '#16120e';
+  ctx.font = `600 ${titleSize}px Georgia, "Times New Roman", serif`;
+  for (const line of titleLines) {
+    ctx.fillText(line, LW / 2, y);
+    y += titleLineH;
+  }
+
+  const metaText = [bio.years, bio.origin].filter(Boolean).join('  ·  ');
+  if (metaText) {
+    y += 10;
+    ctx.fillStyle = '#69502b';
+    ctx.font = 'italic 500 28px Georgia, "Times New Roman", serif';
+    y = drawWrappedText(ctx, metaText, LW / 2, y, LW - 180, 36);
+  }
+
+  const dividerY = y + 26;
+  ctx.strokeStyle = 'rgba(176, 138, 73, 0.55)';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(180, y + 12);
-  ctx.lineTo(LW - 180, y + 12);
+  ctx.moveTo(180, dividerY);
+  ctx.lineTo(LW / 2 - 22, dividerY);
+  ctx.moveTo(LW / 2 + 22, dividerY);
+  ctx.lineTo(LW - 180, dividerY);
   ctx.stroke();
-  y += 38;
+
+  ctx.save();
+  ctx.translate(LW / 2, dividerY);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = '#b08a49';
+  ctx.fillRect(-5.5, -5.5, 11, 11);
+  ctx.restore();
+
+  y = dividerY + 38;
 
   if (bio.bio) {
-    const bioMaxW = LW - 152;
-    const availH = Math.max(60, LH - 44 - y);
+    const bioMaxW = LW - 184;
+    const availH = Math.max(80, LH - 92 - y);
     const presets = [
-      { size: 27, lineHeight: 38 },
-      { size: 25, lineHeight: 34 },
-      { size: 23, lineHeight: 31 },
-      { size: 21, lineHeight: 28 },
+      { size: 33, lineHeight: 47 },
+      { size: 30, lineHeight: 43 },
+      { size: 27, lineHeight: 39 },
+      { size: 24, lineHeight: 34 },
     ];
     let chosen = presets[presets.length - 1];
     let lines = [];
     for (const preset of presets) {
-      ctx.font = `400 ${preset.size}px Georgia, serif`;
+      ctx.font = `400 ${preset.size}px Georgia, "Times New Roman", serif`;
       lines = wrapLines(ctx, bio.bio, bioMaxW);
       if (lines.length * preset.lineHeight <= availH) {
         chosen = preset;
         break;
       }
     }
-    ctx.fillStyle = '#e6dfd0';
-    ctx.font = `400 ${chosen.size}px Georgia, serif`;
-    ctx.textAlign = 'left';
     const maxLines = Math.max(1, Math.floor(availH / chosen.lineHeight));
     const displayLines = lines.slice(0, maxLines);
     if (lines.length > maxLines) {
@@ -620,37 +712,67 @@ function addAuthorBioPlaque(group, author, bio, roomWidth, depth, materials) {
         bioMaxW,
       );
     }
+    const blockH = displayLines.length * chosen.lineHeight;
+    let bodyY = y + Math.max(0, Math.round((availH - blockH) * 0.36));
+
+    ctx.fillStyle = '#2a231c';
+    ctx.font = `400 ${chosen.size}px Georgia, "Times New Roman", serif`;
+    ctx.textAlign = 'left';
     for (const line of displayLines) {
-      ctx.fillText(line, 76, y);
-      y += chosen.lineHeight;
+      ctx.fillText(line, 92, bodyY);
+      bodyY += chosen.lineHeight;
     }
   }
 
+  ctx.fillStyle = '#8c7d6a';
+  ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Museo Virtual  ·  Biografía del artista', LW / 2, LH - 52);
+
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = anisotropy;
+  tex.anisotropy = quality.anisotropy;
 
-  const w = 1.32;
-  const h = w * (LH / LW);
-  const plaqueY = 1.88;
+  const { x: plaqueX, y: plaqueY, z: plaqueZ, w, h, framePad } = placement;
 
-  // Position cleanly between the South return doorway pilaster (-1.25) and the SW corner (-roomWidth/2)
-  const leftBound = -roomWidth / 2 + 0.35 + w / 2;
-  const rightBound = -1.35 - w / 2;
-  const plaqueX = Math.max(-2.4, Math.min(rightBound, (leftBound + rightBound) / 2));
+  const mat = new THREE.MeshStandardMaterial({
+    map: tex,
+    roughness: 0.88,
+    metalness: 0.0,
+    envMapIntensity: 0.14,
+    emissive: 0xffffff,
+    emissiveMap: tex,
+    emissiveIntensity: getAtmosphereVisualParams(getAtmosphereMode()).paintingEmissive * 0.78,
+  });
+  mat.userData.isPlaqueSurface = true;
+  registerQualityMaterial(mat, { fallbackRoughness: 0.88 });
+  applyQualityToMaterial(mat, quality);
 
-  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: false });
   const plaque = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-  plaque.position.set(plaqueX, plaqueY, depth / 2 - 0.065);
+  plaque.position.set(plaqueX, plaqueY, plaqueZ);
   plaque.rotation.y = Math.PI;
   group.add(plaque);
 
+  const fillet = new THREE.Mesh(
+    new THREE.BoxGeometry(w + 0.024, h + 0.024, 0.028),
+    materials.brassMat || materials.trimMat,
+  );
+  fillet.position.set(plaqueX, plaqueY, depth / 2 - 0.036);
+  group.add(fillet);
+
   const frame = new THREE.Mesh(
-    new THREE.BoxGeometry(w + 0.07, h + 0.07, 0.03),
+    new THREE.BoxGeometry(w + framePad * 2, h + framePad * 2, 0.032),
     materials.darkBronzeMat,
   );
-  frame.position.set(plaqueX, plaqueY, depth / 2 - 0.045);
+  frame.position.set(plaqueX, plaqueY, depth / 2 - 0.026);
   group.add(frame);
+
+  const shadow = new THREE.Mesh(getUnitPlaneGeometry(), getContactShadowMaterial(0.32));
+  shadow.scale.set(w + 0.24, h + 0.24, 1);
+  shadow.position.set(plaqueX - 0.015, plaqueY - 0.02, depth / 2 - 0.008);
+  shadow.rotation.y = Math.PI;
+  group.add(shadow);
 }
 
 function wrapLines(ctx, text, maxWidth) {

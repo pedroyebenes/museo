@@ -395,6 +395,8 @@ export function applyAtmosphereToRoomMaterials(group, mode = getAtmosphereMode()
         applyAtmosphereToSkylightMaterial(mat, mode);
       } else if (mat.userData?.isPaintingCanvas) {
         mat.emissiveIntensity = p.paintingEmissive;
+      } else if (mat.userData?.isPlaqueSurface) {
+        mat.emissiveIntensity = p.paintingEmissive * 0.78;
       }
       if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
         const meta = materialQualityMeta.get(mat);

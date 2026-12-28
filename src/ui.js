@@ -124,7 +124,7 @@ export function createInfoOverlay({
     titleEl.textContent = data.title;
 
     const subtitle =
-      data.subtitle ?? (data.author && data.year ? `${data.author} · ${data.year}` : null);
+      data.subtitle ?? ([data.author, data.year].filter(Boolean).join(' · ') || null);
     authorEl.textContent = subtitle ?? '';
     authorEl.style.display = subtitle ? '' : 'none';
 
@@ -276,6 +276,7 @@ export function createRoomHUD({ onPrevAuthor, onNextAuthor, onReport } = {}) {
   const nextBtn = document.getElementById('hud-next-author');
   const bioBtn = document.getElementById('hud-bio-btn');
   const bioCard = document.getElementById('author-bio-card');
+  const bioEyebrowEl = document.getElementById('author-bio-eyebrow');
   const bioNameEl = document.getElementById('author-bio-name');
   const bioMetaEl = document.getElementById('author-bio-meta');
   const bioTextEl = document.getElementById('author-bio-text');
@@ -328,7 +329,13 @@ export function createRoomHUD({ onPrevAuthor, onNextAuthor, onReport } = {}) {
     return willOpen;
   }
 
-  function setAuthorContext({ author = null, prevAuthor = null, nextAuthor = null } = {}) {
+  function setAuthorContext({
+    author = null,
+    prevAuthor = null,
+    nextAuthor = null,
+    categoryLabel = '',
+    paintingCount = 0,
+  } = {}) {
     closeBio();
     const hasNav = Boolean(author && prevAuthor && nextAuthor);
     prevBtn?.classList.toggle('hidden', !hasNav);
@@ -346,7 +353,20 @@ export function createRoomHUD({ onPrevAuthor, onNextAuthor, onReport } = {}) {
 
     bioAvailable = Boolean(author?.bio);
     bioBtn?.classList.toggle('hidden', !bioAvailable);
+    if (bioBtn) {
+      bioBtn.title = author ? `Biografía de ${author.name} (I)` : 'Biografía del autor (I)';
+    }
     if (bioAvailable) {
+      if (bioEyebrowEl) {
+        const eyebrow = [
+          categoryLabel,
+          paintingCount ? `${paintingCount} ${paintingCount === 1 ? 'obra' : 'obras'}` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        bioEyebrowEl.textContent = eyebrow;
+        bioEyebrowEl.style.display = eyebrow ? '' : 'none';
+      }
       if (bioNameEl) bioNameEl.textContent = author.fullName || author.name || '';
       if (bioMetaEl) {
         bioMetaEl.textContent = [author.years, author.origin].filter(Boolean).join(' · ');

@@ -173,8 +173,8 @@ function getSharedInnerFrameMaterial(style) {
 const CM_TO_M = 0.01;
 const FRAME_THICKNESS = 0.065;
 const FRAME_DEPTH = 0.07;
-const LABEL_HEIGHT = 0.17;
-const LABEL_WIDTH = 0.50;
+const LABEL_HEIGHT = 0.24;
+const LABEL_WIDTH = 0.54;
 const FALLBACK_LONG_SIDE = 2.0;
 const PAINTING_LOAD_CONCURRENCY = 4;
 
@@ -373,13 +373,13 @@ export function placePaintingsProgressive(
     _paintTmpMat.multiplyMatrices(slotMat, _paintLocalObj.matrix);
     frameShadowIM.setMatrixAt(decorIndex, _paintTmpMat);
 
-    _paintLocalObj.position.set(0.006, labelY - 0.006, -0.01);
+    _paintLocalObj.position.set(0.006, labelY - 0.006, -0.006);
     _paintLocalObj.scale.set(labelW + 0.04, labelH + 0.04, 1);
     _paintLocalObj.updateMatrix();
     _paintTmpMat.multiplyMatrices(slotMat, _paintLocalObj.matrix);
     labelShadowIM.setMatrixAt(decorIndex, _paintTmpMat);
 
-    _paintLocalObj.position.set(0, labelY, -0.003);
+    _paintLocalObj.position.set(0, labelY, 0.001);
     _paintLocalObj.scale.set(labelScale, labelScale, 1);
     _paintLocalObj.updateMatrix();
     _paintTmpMat.multiplyMatrices(slotMat, _paintLocalObj.matrix);
@@ -915,7 +915,7 @@ function getScaledFrameStyle(categoryId, w, h) {
 
 function getLabelScale(w, totalPad) {
   if (w < 0.42) {
-    return Math.max(0.58, Math.min(1.0, (w + totalPad * 2) / 0.45));
+    return Math.max(0.72, Math.min(1.0, (w + totalPad * 2) / 0.45));
   }
   return 1.0;
 }
@@ -1032,7 +1032,7 @@ function buildPaintingMesh(texture, data, { loading = false, externalDecor = fal
 
   const label = buildLabel(data, labelScale, externalDecor);
   const scaledLabelH = LABEL_HEIGHT * labelScale;
-  label.position.set(0, -h / 2 - totalPad - (scaledLabelH / 2 + 0.065), 0.004);
+  label.position.set(0, -h / 2 - totalPad - (scaledLabelH / 2 + 0.065), 0.008);
   group.add(label);
 
   group.userData.painting = data;
@@ -1198,7 +1198,7 @@ let labelBackingMat = null;
 
 function getLabelBacking() {
   if (!labelBackingGeo) {
-    labelBackingGeo = new THREE.BoxGeometry(LABEL_WIDTH + 0.012, LABEL_HEIGHT + 0.012, 0.012);
+    labelBackingGeo = new THREE.BoxGeometry(LABEL_WIDTH + 0.016, LABEL_HEIGHT + 0.016, 0.012);
     labelBackingGeo.userData.shared = true;
   }
   if (!labelBackingMat) {
@@ -1216,67 +1216,130 @@ function getLabelBacking() {
 }
 
 function buildLabel(data, labelScale = 1, externalDecor = false) {
+  const quality = getQualityProfile();
+  const W = 900;
+  const H = 400;
+  const resScale = quality.tier === 'high' ? 1.2 : quality.tier === 'medium' ? 1.0 : 0.75;
   const c = document.createElement('canvas');
-  c.width = 768;
-  c.height = 256;
+  c.width = Math.round(W * resScale);
+  c.height = Math.round(H * resScale);
   const ctx = c.getContext('2d', CPU_CANVAS);
+  ctx.scale(resScale, resScale);
 
-  const bg = ctx.createLinearGradient(0, 0, 0, c.height);
-  bg.addColorStop(0, '#211c18');
-  bg.addColorStop(1, '#161310');
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#faf6ee');
+  bg.addColorStop(1, '#efe8da');
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillRect(0, 0, W, H);
 
-  ctx.strokeStyle = '#c9a66b';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
-
-  ctx.strokeStyle = 'rgba(245, 238, 220, 0.22)';
+  ctx.strokeStyle = 'rgba(155, 126, 82, 0.28)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(14, 14, c.width - 28, c.height - 28);
+  ctx.strokeRect(14, 14, W - 28, H - 28);
 
-  const textWidth = c.width - 60;
-  const textX = 30;
+  ctx.fillStyle = '#b08a49';
+  ctx.fillRect(28, 28, 5, H - 56);
 
-  ctx.fillStyle = '#f7f1e3';
+  const textX = 52;
+  const textRight = W - 40;
+  const textWidth = textRight - textX;
+
+  // Eyebrow: uppercase author on left, painting year on right
+  ctx.textBaseline = 'top';
+  const yearText = data.year ? String(data.year) : '';
+  let yearReserve = 0;
+  if (yearText) {
+    ctx.fillStyle = '#7a5b2c';
+    ctx.font = '600 23px Georgia, "Times New Roman", serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(yearText, textRight, 31);
+    yearReserve = ctx.measureText(yearText).width + 20;
+  }
+  if (data.author) {
+    ctx.fillStyle = '#7a5b2c';
+    ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(
+      ellipsize(ctx, String(data.author).toUpperCase(), Math.max(80, textWidth - yearReserve)),
+      textX,
+      32,
+    );
+  }
+
+  // Title: 38px if fits in 1 line, else 32px wrapped up to 2 lines
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#16120e';
+  const rawTitle = String(data.title ?? '');
   ctx.font = '600 38px Georgia, "Times New Roman", serif';
-  ctx.textBaseline = 'middle';
-  const titleLines = wrapTextLines(ctx, data.title ?? '', textWidth, 2);
-  const titleStartY = titleLines.length <= 1 ? 92 : 66;
-  titleLines.forEach((entry, index) => {
-    ctx.fillText(entry, textX, titleStartY + index * 44);
-  });
+  const fitsSingleLine = ctx.measureText(rawTitle).width <= textWidth;
+  let titleEndY;
+  let descMaxLines;
+  if (fitsSingleLine) {
+    ctx.fillText(rawTitle, textX, 66);
+    titleEndY = 112;
+    descMaxLines = 3;
+  } else {
+    ctx.font = '600 32px Georgia, "Times New Roman", serif';
+    const titleLines = wrapTextLines(ctx, rawTitle, textWidth, 2);
+    titleLines.forEach((entry, index) => {
+      ctx.fillText(entry, textX, 66 + index * 38);
+    });
+    titleEndY = 66 + titleLines.length * 38;
+    descMaxLines = titleLines.length <= 1 ? 3 : 2;
+  }
 
-  ctx.strokeStyle = 'rgba(201, 166, 107, 0.35)';
-  ctx.lineWidth = 2;
+  // Hairline rule below title
+  const ruleY = titleEndY + 14;
+  ctx.strokeStyle = 'rgba(176, 138, 73, 0.42)';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(textX, 162);
-  ctx.lineTo(c.width - textX, 162);
+  ctx.moveTo(textX, ruleY);
+  ctx.lineTo(textRight, ruleY);
   ctx.stroke();
 
-  ctx.fillStyle = '#d9ccb6';
-  ctx.font = '500 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  const metaParts = [];
-  if (data.author && data.year) metaParts.push(`${data.author} · ${data.year}`);
-  const size = formatPaintingDimensions(data);
-  if (size) metaParts.push(size);
-  ctx.fillText(
-    ellipsize(ctx, metaParts.join(' · '), textWidth),
-    textX,
-    204,
-  );
+  // Curatorial description
+  if (data.description) {
+    ctx.fillStyle = '#332b23';
+    ctx.font = '400 21px Georgia, "Times New Roman", serif';
+    const descStartY = ruleY + 14;
+    const descLineH = 29;
+    const availLines = Math.max(1, Math.min(descMaxLines, Math.floor((352 - descStartY) / descLineH)));
+    const descLines = wrapTextLines(ctx, data.description, textWidth, availLines);
+    descLines.forEach((entry, index) => {
+      ctx.fillText(entry, textX, descStartY + index * descLineH);
+    });
+  }
+
+  // Technical footer
+  const footerParts = [data.medium, formatPaintingDimensions(data), data.collection].filter(Boolean);
+  if (footerParts.length > 0) {
+    ctx.fillStyle = '#6b5f50';
+    ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText(ellipsize(ctx, footerParts.join('  ·  '), textWidth), textX, 362);
+  }
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = getQualityProfile().anisotropy;
+  tex.anisotropy = quality.anisotropy;
 
   const labelW = LABEL_WIDTH * labelScale;
   const labelH = LABEL_HEIGHT * labelScale;
 
-  const card = new THREE.Mesh(
-    getUnitPlaneGeometry(),
-    new THREE.MeshBasicMaterial({ map: tex }),
-  );
+  const labelMat = new THREE.MeshStandardMaterial({
+    map: tex,
+    roughness: 0.88,
+    metalness: 0.0,
+    envMapIntensity: 0.14,
+    emissive: 0xffffff,
+    emissiveMap: tex,
+    emissiveIntensity: getAtmosphereVisualParams(getAtmosphereMode()).paintingEmissive * 0.78,
+  });
+  labelMat.userData.isPlaqueSurface = true;
+  registerQualityMaterial(labelMat, { fallbackRoughness: 0.88 });
+  applyQualityToMaterial(labelMat, quality);
+
+  const card = new THREE.Mesh(getUnitPlaneGeometry(), labelMat);
   card.scale.set(labelW, labelH, 1);
 
   if (externalDecor) {
